@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { config } from './config.js';
-import { dayStringShanghai, maskEmail, nextMidnightShanghai } from './util.js';
+import { dayStringShanghai, maskEmail, nextDailyResetShanghai } from './util.js';
 
 const seedState = JSON.parse(fs.readFileSync(config.seedPath, 'utf8'));
 
@@ -14,7 +14,7 @@ export function applyDynamicState(state, { player, email, now }) {
   }
   state.server_time = now;
   state.day = dayStringShanghai(now);
-  state.reset_at = nextMidnightShanghai(now);
+  state.reset_at = nextDailyResetShanghai(now, config.dailyResetHour);
   if (state.battlegrounds && typeof state.battlegrounds === 'object') {
     state.battlegrounds.now = now;
   }

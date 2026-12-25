@@ -15,6 +15,7 @@
 - 设备绑定游客：同设备一个游客存档，游客会话仅限原设备
 - 正式账号支持多页面、多设备同时在线
 - 登录闸门、注册、恢复码找回密码、游客账号自助注销
+- 抽卡页每日卡池轮换倒计时，默认北京时间 04:00 刷新
 - 手机端适配
 
 ## 技术栈
@@ -80,6 +81,7 @@ http://your-domain.example/_v024/minigames/pass/
   - 启动 `ark-game.service`
 - SQLite 数据库位于 `/opt/ark-game/data/ark-game.sqlite`，首次启动时按 `sql/sqlite-schema.sql` 自动初始化，不预置任何正式账号。
 - 种子存档来自 `data/seed-state.json`；卡池和卡面资源映射来自 `data/catalog.json`、`data/card-assets.json`。
+- 每日卡池轮换倒计时默认按北京时间每天 04:00 刷新；如需改时间，在 `/etc/ark-game.env` 设置 `ARK_DAILY_RESET_HOUR`（0–23）。
 - 线上 SQLite 数据库、真实账号、会话、设备映射、备份、服务器密钥、GitHub 凭据均**不在仓库中**。
 
 ## 手动运行（开发）

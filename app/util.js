@@ -73,11 +73,14 @@ export function dayStringShanghai(epochSeconds) {
   return d.toISOString().slice(0, 10);
 }
 
-/** Next 00:00 Asia/Shanghai, as Unix seconds. Shanghai has no DST. */
-export function nextMidnightShanghai(epochSeconds) {
+/** Next daily rotation at `resetHour` Asia/Shanghai, as Unix seconds. */
+export function nextDailyResetShanghai(epochSeconds, resetHour = 4) {
+  const hour = Number.isFinite(Number(resetHour)) ? Math.min(23, Math.max(0, Math.floor(Number(resetHour)))) : 4;
   const shifted = epochSeconds + 8 * 3600;
   const startOfDay = Math.floor(shifted / 86400) * 86400;
-  return startOfDay + 86400 - 8 * 3600;
+  const boundary = startOfDay + hour * 3600;
+  const next = shifted < boundary ? boundary : boundary + 86400;
+  return next - 8 * 3600;
 }
 
 export function sleep(ms) {

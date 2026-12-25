@@ -1,4 +1,4 @@
-﻿import { openCardViewer } from './card-viewer.js?v=20261225-28';
+﻿import { openCardViewer } from './card-viewer.js?v=20261225-30';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 
@@ -182,12 +182,10 @@ const refs = {
   drawLede: $('#drawLede'),
   drawTotalCount: $('#drawTotalCount'),
   drawShowcase: $('#drawShowcase'),
-  drawPoolInfoBtn: $('#drawPoolInfoBtn'),
+  drawCodexBtn: $('#drawCodexBtn'),
   drawStatDraws: $('#drawStatDraws'),
   drawStatDex: $('#drawStatDex'),
   drawStatDexMax: $('#drawStatDexMax'),
-  drawStatTray: $('#drawStatTray'),
-  drawStatTrayMax: $('#drawStatTrayMax'),
   singleBtn: $('#singleBtn'),
   singleKicker: $('#singleKicker'),
   singleLabel: $('#singleLabel'),
@@ -247,6 +245,8 @@ const S = {
   authMode: 'login',
   collectionIssue: '0',
   collectionSelectBuilt: false,
+  serverClockOffset: 0,
+  rotationRefreshFor: null,
 };
 
 let toastTimer = null;
@@ -260,6 +260,42 @@ function esc(value) {
   return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
   }[ch]));
+}
+
+function applyServerState(next) {
+  S.state = next || null;
+  const serverTime = Number(next && next.server_time);
+  if (Number.isFinite(serverTime) && serverTime > 0) {
+    S.serverClockOffset = serverTime - Date.now() / 1000;
+  }
+}
+
+function nextDailyResetFallback() {
+  const shifted = Date.now() / 1000 + 8 * 3600;
+  const startOfDay = Math.floor(shifted / 86400) * 86400;
+  const boundary = startOfDay + 4 * 3600;
+  return (shifted < boundary ? boundary : boundary + 86400) - 8 * 3600;
+}
+
+function updateRotationCountdown() {
+  const node = refs.drawPoolNote;
+  if (!node) return;
+  if (!S.state) {
+    node.textContent = '';
+    return;
+  }
+  const resetAt = Number(S.state.reset_at);
+  const target = Number.isFinite(resetAt) && resetAt > 0 ? resetAt : nextDailyResetFallback();
+  const now = Date.now() / 1000 + S.serverClockOffset;
+  const remaining = Math.max(0, Math.ceil(target - now));
+  const hours = String(Math.floor(remaining / 3600)).padStart(2, '0');
+  const minutes = String(Math.floor((remaining % 3600) / 60)).padStart(2, '0');
+  const seconds = String(remaining % 60).padStart(2, '0');
+  node.textContent = `每日卡池轮换 · 还剩 ${hours}:${minutes}:${seconds}`;
+  if (remaining <= 0 && Number.isFinite(resetAt) && resetAt > 0 && S.rotationRefreshFor !== resetAt) {
+    S.rotationRefreshFor = resetAt;
+    refreshState().catch(() => {});
+  }
 }
 
 function pad(value, width) {
@@ -636,7 +672,7 @@ function renderPoolBar() {
     html += `<button class="draw-pool-tab${active ? ' active' : ''}" type="button" role="tab" aria-selected="${active}" data-series="${number}"><span class="dot"${issueTint(number)}></span>第 ${number} 期</button>`;
   }
   refs.poolList.innerHTML = html;
-  refs.drawPoolNote.textContent = featured.length ? `本期精选 · ${featured.length} 个每日池` : '';
+  updateRotationCountdown();
 }
 
 function poolNumbers() {
@@ -722,13 +758,11 @@ function renderDrawStats() {
   if (!S.state) return;
   const unlocked = Array.isArray(S.state.unlocked) ? S.state.unlocked.length : 0;
   const total = S.catalog && Array.isArray(S.catalog.cards) ? S.catalog.cards.length : 784;
-  const tray = currentTray();
   refs.drawStatDraws.textContent = String(Number(S.state.draws || 0));
   refs.drawStatDex.textContent = String(unlocked);
   refs.drawStatDexMax.textContent = String(total);
-  refs.drawStatTray.textContent = String(tray.used.length);
-  refs.drawStatTrayMax.textContent = '8';
   refs.drawTotalCount.textContent = String(total);
+  updateRotationCountdown();
 }
 
 function renderActions() {
@@ -1323,7 +1357,7 @@ function setAuthMode(mode) {
 
 async function loadSession() {
   const next = await api('state', {});
-  S.state = next;
+  applyServerState(next);
   if (!S.catalog) await loadCatalog();
   S.selectedSeries = 0;
   S.selectedSlot = null;
@@ -1427,7 +1461,7 @@ async function submitAuth(event) {
       await loadSession();
     } else {
       const guest = await api('guest', {});
-      S.state = guest;
+      applyServerState(guest);
       await api('register', { email, password, player: guest.player });
       await loadSession();
     }
@@ -1541,7 +1575,7 @@ function handleApiError(error, { showEntryOn401 = true } = {}) {
 async function refreshState() {
   if (!S.state) return;
   try {
-    S.state = await api('state', {});
+    applyServerState(await api('state', {}));
     if (S.selectedSlot && currentTray().used.includes(S.selectedSlot)) S.selectedSlot = null;
     renderHeader();
     renderActiveView();
@@ -1575,7 +1609,7 @@ async function performDraw(mode, extra = {}) {
     if (mode === 'single') body.slot = slot;
     if (mode === 'many') body.count = Number(extra.count) || 100;
     const response = await api('draw', body);
-    S.state = response.state;
+    applyServerState(response.state);
     S.lastResults = Array.isArray(response.results) ? response.results : [];
     S.lastCost = Number(response.cost || 0);
     S.resultsOpen = S.lastResults.length > 0;
@@ -1607,7 +1641,7 @@ async function performReshuffle() {
       series: S.selectedSeries,
       request_id: requestId(),
     });
-    S.state = response.state;
+    applyServerState(response.state);
     S.selectedSlot = null;
     S.busy = false;
     renderHeader();
@@ -1699,7 +1733,7 @@ function openAutoSellModal() {
         config,
         request_id: requestId(),
       });
-      S.state = response.state;
+      applyServerState(response.state);
       closeModal();
       renderHeader();
       renderActiveView();
@@ -1783,7 +1817,7 @@ function openBindModal() {
     button.disabled = true;
     try {
       await api('register', { email, password, player: S.state.player });
-      S.state = await api('state', {});
+      applyServerState(await api('state', {}));
       closeModal();
       renderHeader();
       renderActiveView();
@@ -1799,7 +1833,7 @@ function openBindModal() {
 async function maybeReloadAfterError() {
   if (!S.state) return;
   try {
-    S.state = await api('state', {});
+    applyServerState(await api('state', {}));
     renderHeader();
     renderActiveView();
   } catch {
@@ -2104,6 +2138,7 @@ function openInventoryViewer(instanceId) {
     if (refs.modal && !refs.modal.classList.contains('hidden')) return;
     showGuideSlide(S.guideSlide + 1);
   }, 5500);
+  window.setInterval(updateRotationCountdown, 1000);
 
   const compactShowcase = window.matchMedia('(max-width: 1300px)');
   const rerenderMobileShowcase = () => {
@@ -2125,7 +2160,7 @@ function openInventoryViewer(instanceId) {
   refs.autoSellBtn.addEventListener('click', openAutoSellModal);
   refs.oddsBtn.addEventListener('click', openOddsModal);
   refs.drawResultsClose.addEventListener('click', closeDrawResults);
-  refs.drawPoolInfoBtn.addEventListener('click', () => {
+  refs.drawCodexBtn.addEventListener('click', () => {
     S.collectionIssue = String(S.selectedSeries);
     S.collectionSelectBuilt = false;
     setView('collection');
@@ -2217,6 +2252,8 @@ async function boot() {
 }
 
 boot();
+
+
 
 
 

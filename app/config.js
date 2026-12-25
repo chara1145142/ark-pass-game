@@ -26,4 +26,5 @@ export const config = {
   loginRateLimit: intEnv('ARK_LOGIN_RATE_LIMIT', 60),
   loginRateWindowSec: intEnv('ARK_LOGIN_RATE_WINDOW_SEC', 300),
   recoveryCodeTtlSec: intEnv('ARK_RECOVERY_TTL_HOURS', 2) * 3600,
+  dailyResetHour: intEnv('ARK_DAILY_RESET_HOUR', 4),
 };

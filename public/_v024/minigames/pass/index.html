@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#000000">
   <title>缘缘庄通行证</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="manifest" href="./manifest.webmanifest?v=20261225-28">
-  <link rel="stylesheet" href="./style.css?v=20261225-28">
+  <link rel="manifest" href="./manifest.webmanifest?v=20261225-30">
+  <link rel="stylesheet" href="./style.css?v=20261225-30">
 </head>
 <body>
   <div id="boot" class="boot" aria-live="polite">
@@ -125,9 +125,12 @@
       <section id="view-draw" class="view hidden draw-view">
         <div class="draw-pool-bar">
           <div id="poolList" class="draw-pool-tabs" role="tablist" aria-label="卡池选择"></div>
-          <div class="draw-pool-note">
-            <span id="drawPoolNote"></span>
-            <button id="refreshBtn" class="draw-refresh" type="button" hidden>换一盘</button>
+          <div class="draw-pool-meta">
+            <button id="drawWarehouseBtn" class="draw-pool-warehouse" type="button">通行证仓库</button>
+            <div class="draw-pool-note">
+              <span id="drawPoolNote"></span>
+              <button id="refreshBtn" class="draw-refresh" type="button" hidden>换一盘</button>
+            </div>
           </div>
         </div>
 
@@ -138,7 +141,6 @@
               <h1 class="draw-title"><span id="drawTitleA">缘起</span><span id="drawTitleB">一次相遇</span></h1>
               <p id="drawLede" class="draw-lede">来自 56 期的通行证与干员，在同一场抽盒中相遇。</p>
               <div class="draw-count"><strong id="drawTotalCount">784</strong><span>张可收集通行证</span></div>
-              <button id="drawPoolInfoBtn" class="draw-pool-info" type="button"><span>+</span>查看本池内容</button>
             </div>
 
             <div id="drawShowcase" class="draw-fan" aria-label="本池精选卡面"></div>
@@ -146,9 +148,12 @@
 
           <div class="draw-hero-bottom">
             <div class="draw-stats">
-              <div class="draw-stat"><span>累计抽取</span><strong id="drawStatDraws">0</strong></div>
-              <div class="draw-stat"><span>图鉴点亮</span><strong><b id="drawStatDex">0</b><i> / <span id="drawStatDexMax">784</span></i></strong></div>
-              <div class="draw-stat"><span>本盘进度</span><strong><b id="drawStatTray">0</b><i> / <span id="drawStatTrayMax">8</span></i></strong></div>
+              <div class="draw-stat draw-stat-card"><span>累计抽取</span><strong id="drawStatDraws">0</strong></div>
+              <button id="drawCodexBtn" class="draw-stat draw-stat-card draw-stat-link" type="button" aria-label="进入当期图鉴">
+                <span>图鉴点亮</span>
+                <strong><b id="drawStatDex">0</b><i> / <span id="drawStatDexMax">784</span></i></strong>
+                <small class="draw-stat-hint">点此进入图鉴</small>
+              </button>
             </div>
 
             <div class="draw-actions">
@@ -167,7 +172,6 @@
                 </button>
               </div>
               <div class="draw-utility-row">
-                <button id="drawWarehouseBtn" class="draw-utility-btn" type="button">通行证仓库</button>
                 <button id="oddsBtn" class="draw-utility-btn" type="button">查看概率</button>
                 <button id="autoSellBtn" class="draw-utility-btn" type="button" aria-pressed="false">自动售卖：关</button>
               </div>
@@ -299,9 +303,11 @@
 
   <div id="themeWash" class="theme-wash" aria-hidden="true"></div>
 
-  <script type="module" src="./app.js?v=20261225-28"></script>
+  <script type="module" src="./app.js?v=20261225-30"></script>
 </body>
 </html>
+
+
 
 
 
