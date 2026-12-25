@@ -1,0 +1,82 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { config } from './config.js';
+
+const catalog = JSON.parse(fs.readFileSync(config.catalogPath, 'utf8'));
+let cardAssets = {};
+try {
+  cardAssets = JSON.parse(fs.readFileSync(path.join(config.dataDir, 'card-assets.json'), 'utf8'));
+} catch {
+  /* The card-face pack is optional so the base catalog still boots on older data dirs. */
+}
+
+export const TIERS = ['common', 'rare', 'epic', 'legendary'];
+
+/** "char_002_amiya:1" -> card metadata, issue number -> card keys */
+const cards = new Map();
+const issueCards = new Map();
+const issues = [];
+
+for (const issue of catalog) {
+  const number = Number(issue.number);
+  const keys = [];
+  for (const operator of issue.operators || []) {
+    const editions = Math.min(2, Math.max(1, Number(operator.editions) || 1));
+    for (let stage = 1; stage <= editions; stage++) {
+      const key = `${operator.id}:${stage}`;
+      // This is the same rule the original client uses: core operators occupy
+      // the top two tiers, everything else the bottom two, and stage shifts
+      // the card one tier up.
+      const rarity = TIERS[(operator.core ? 2 : 0) + stage - 1];
+      keys.push(key);
+      cards.set(key, {
+        key,
+        id: operator.id,
+        name: operator.name || operator.id,
+        title: operator.title || '',
+        number,
+        stage,
+        rarity,
+        core: Boolean(operator.core),
+        stars: Number(operator.stars) || 0,
+        profession: operator.profession || '',
+        team: operator.team || '',
+        tint: issue.tint || '#888888',
+        ...(cardAssets[key] || {}),
+      });
+    }
+  }
+  issueCards.set(number, keys);
+  issues.push({ number, tint: issue.tint || '#888888', cards: keys });
+}
+
+export function quoteKeysForSeries(series) {
+  if (!Number.isInteger(series) || series < 0) return null;
+  if (series === 0) return [...issueCards.values()].flat();
+  return issueCards.get(series) || null;
+}
+
+export function allIssueNumbers() {
+  return [...issueCards.keys()];
+}
+
+export function getPoolKeys(series) {
+  if (series === 0) return [...cards.keys()];
+  return issueCards.get(series) || [];
+}
+
+export function getCard(key) {
+  return cards.get(key) || null;
+}
+
+export function getCards() {
+  return [...cards.values()];
+}
+
+export function getCatalogPayload() {
+  return {
+    tiers: TIERS,
+    issues: issues.map((issue) => ({ ...issue })),
+    cards: [...cards.values()],
+  };
+}

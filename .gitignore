@@ -1,0 +1,14 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+.env
+*.pw
+*.sqlite
+*.sqlite-*
+data/*.sqlite*
+data/*.sqlite-*
+backups/
+reference/
+.tools/
+design/card3d-all/ark-pass-card-v6.1-previews.zip

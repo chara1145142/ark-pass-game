@@ -1,0 +1,20 @@
+[Unit]
+Description=缘缘庄通行证 API (fan server)
+After=network.target
+
+[Service]
+Type=simple
+User=arkgame
+Group=arkgame
+WorkingDirectory=/opt/ark-game
+EnvironmentFile=/etc/ark-game.env
+ExecStart=/usr/bin/node /opt/ark-game/app/server.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

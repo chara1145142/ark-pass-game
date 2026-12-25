@@ -1,0 +1,70 @@
+:root {
+  --bg: #05070c;
+  --panel: #0b111c;
+  --line: rgba(255, 255, 255, .11);
+  --gold: #f2c84b;
+  --paper: #f5eedf;
+  --muted: #8792a6;
+  font-family: "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--paper); }
+body { padding: 32px 34px 60px; }
+.gallery-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.eyebrow { margin: 0 0 8px; color: var(--gold); font: 700 10px/1 "Bahnschrift", sans-serif; letter-spacing: .22em; }
+h1 { margin: 0; font-size: 31px; letter-spacing: .05em; }
+.sub { margin: 10px 0 0; color: var(--muted); font-size: 12px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+input, select {
+  min-height: 38px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #09111d;
+  color: var(--paper);
+  font: inherit;
+  font-size: 12px;
+}
+input[type="search"] { width: 220px; }
+select { cursor: pointer; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 20px;
+}
+.card-tile {
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  display: block;
+}
+.card-tile img {
+  display: block;
+  width: 100%;
+  aspect-ratio: .5;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  background: #080d17;
+  transition: transform .18s ease, border-color .18s ease;
+}
+.card-tile:hover img { transform: translateY(-3px); border-color: rgba(242, 200, 75, .5); }
+.meta { padding: 9px 2px 0; }
+.meta strong { display: block; overflow: hidden; color: #f2ead7; font-size: 11px; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.meta span { display: block; margin-top: 5px; color: var(--muted); font: 600 8px/1.4 "Bahnschrift", sans-serif; letter-spacing: .08em; }
+.empty { grid-column: 1 / -1; padding: 80px 0; text-align: center; color: var(--muted); }
+@media (max-width: 700px) {
+  body { padding: 20px 14px 44px; }
+  .gallery-head { display: block; }
+  .filters { justify-content: flex-start; margin-top: 18px; }
+  input[type="search"] { width: 100%; flex: 1 1 100%; }
+  .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 13px; }
+}

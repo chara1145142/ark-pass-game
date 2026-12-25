@@ -1,0 +1,66 @@
+/* Flat card-face export overrides for the v6 viewer card design. */
+html, body {
+  width: auto;
+  height: auto;
+  min-height: 100%;
+  margin: 0;
+  overflow: visible;
+  background: #05070c;
+}
+body.card-render { padding: 28px; }
+.render-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 28px;
+}
+.render-card {
+  position: relative;
+  flex: 0 0 350px;
+  width: 350px;
+  height: 700px;
+}
+.render-card .pass-card {
+  width: 100%;
+  height: 100%;
+  transform: none !important;
+  transition: none;
+}
+.render-card .card-face {
+  border-radius: 10px;
+}
+.render-card .front-titleplate strong {
+  white-space: nowrap;
+}
+.render-card .front-hero.art-portrait,
+.render-card .front-hero.art-print {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  transform: none;
+}
+.render-card .front-hero.art-portrait img,
+.render-card .front-hero.art-print img {
+  object-fit: cover;
+  object-position: center top;
+}
+.render-card .front-rarity.rarity-common {
+  color: #b0b7ba;
+  border-color: rgba(176, 183, 186, .5);
+  background: rgba(176, 183, 186, .06);
+}
+.render-card .front-rarity.rarity-rare {
+  color: #7bb3ff;
+  border-color: rgba(123, 179, 255, .5);
+  background: rgba(123, 179, 255, .06);
+}
+.render-card .front-rarity.rarity-epic {
+  color: #c79bff;
+  border-color: rgba(199, 155, 255, .5);
+  background: rgba(199, 155, 255, .06);
+}
+.render-card .front-rarity.rarity-legendary {
+  color: #f4d780;
+}

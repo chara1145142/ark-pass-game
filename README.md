@@ -1,0 +1,123 @@
+# 缘缘庄通行证 · Ark Pass Game
+
+非商业同人网页游戏：通行证抽盒、持有仓库、按源文件分类的图鉴、双形态 3D 卡面检视、个人展示与公开分享。
+
+本仓库是**可自行搭建的完整源码包**：服务端代码、前端 UI、SQLite schema、初始数据、全部运行时素材（卡面、卡面原图、缩略图等）都在仓库里。
+
+## 功能
+
+- 56 期 / 784 张通行证的抽盒与图鉴
+- 通行证仓库、抽卡页仓库入口
+- 同一角色 E1/E2 两形态并排打包，逐个打开 3D 检视
+- 3D 卡面：真实卡芯厚度、翻转、对光、拖拽旋转、双击翻面、分享
+- 图鉴顶部“我的展示”：默认展示仓库中成色最佳的通行证，支持自定义展示与公开展示链接
+- 公开展示页无需登录
+- 设备绑定游客：同设备一个游客存档，游客会话仅限原设备
+- 正式账号支持多页面、多设备同时在线
+- 登录闸门、注册、恢复码找回密码、游客账号自助注销
+- 手机端适配
+
+## 技术栈
+
+- Node.js 20（ESM）+ Fastify 5
+- SQLite（better-sqlite3，WAL 模式），启动时自动建表
+- 原生 JavaScript / CSS / HTML，无前端打包步骤
+- systemd + nginx
+- Playwright 仅用于设计稿/卡面生成脚本，不影响运行
+
+## 仓库结构
+
+```text
+app/                         Fastify 服务端
+  db.js / auth.js / draw.js  SQLite 数据层、账号与游客设备、抽盒
+  state.js / showcase.js     存档、展示
+data/                        初始种子、卡池、卡面资源映射；不包含线上 SQLite 数据库
+sql/                         SQLite schema；MySQL 文件仅作历史参考
+public/
+  _v024/minigames/pass/      前端 UI + 全部运行时素材
+    media/                   卡面、卡面原图、缩略图、展示图等
+deploy/                      systemd、nginx、一键 bootstrap
+design/                      3D 卡面视觉原型、卡面生成/渲染脚本与数据
+  card3d/                    3D 检视原型
+  card3d-all/                784 张卡面生成脚本与卡面数据
+```
+
+## 快速搭建
+
+要求：Linux（Debian/Ubuntu 为例）、Node.js 20+、nginx、npm、git、systemd。
+
+```bash
+# 1. 取仓库到 /opt/ark-game（bootstrap 默认使用此路径）
+sudo git clone https://github.com/chara1145142/ark-pass-game.git /opt/ark-game
+cd /opt/ark-game
+
+# 2. 如有已有网站的默认 nginx 站点，可先关闭；否则会与你自己的域名绑定冲突
+[ -e /etc/nginx/sites-enabled/default ] && sudo rm -f /etc/nginx/sites-enabled/default
+
+# 3. 可选：换成自己的域名；不设则按 Host/默认站点匹配
+sudo sed -i 's/server_name _;/server_name your-domain.example;/' deploy/ark-game.nginx.conf
+
+# 4. 安装依赖、创建 /etc/ark-game.env、建 systemd 服务、安装 nginx 配置并启动
+sudo bash deploy/bootstrap.sh
+```
+
+启动后访问：
+
+```text
+http://your-domain.example/_v024/minigames/pass/
+```
+
+本地访问可将 `your-domain.example` 换成你设置的域名；若保留 `server_name _;`，则确保没有其他 nginx 默认站点抢占 80 端口。
+
+### 首次运行行为
+
+- `deploy/bootstrap.sh` 会：
+  - 创建 `arkgame` 系统用户
+  - 创建权限为 600 的 `/etc/ark-game.env`（由 root 管理）
+  - 在 `/opt/ark-game` 执行 `npm ci --omit=dev`
+  - 安装 `/etc/systemd/system/ark-game.service`
+  - 安装 `/etc/nginx/conf.d/ark-game.conf`
+  - 启动 `ark-game.service`
+- SQLite 数据库位于 `/opt/ark-game/data/ark-game.sqlite`，首次启动时按 `sql/sqlite-schema.sql` 自动初始化，不预置任何正式账号。
+- 种子存档来自 `data/seed-state.json`；卡池和卡面资源映射来自 `data/catalog.json`、`data/card-assets.json`。
+- 线上 SQLite 数据库、真实账号、会话、设备映射、备份、服务器密钥、GitHub 凭据均**不在仓库中**。
+
+## 手动运行（开发）
+
+```bash
+npm ci
+ARK_HOST=127.0.0.1 ARK_PORT=3010 ARK_DB_PATH=./data/dev.sqlite node app/server.js
+```
+
+API 前缀为 `/api`；生产环境 nginx 将 `/_v024/minigames/pass/api/` 反向代理到 `127.0.0.1:3010`。前端是由 nginx 静态提供的 `public/_v024/minigames/pass/`。
+
+## 管理命令
+
+```bash
+cd /opt/ark-game
+set -a; . /etc/ark-game.env; set +a
+
+node app/admin.js issue-recovery-code user@example.com
+node app/admin.js revoke-sessions user@example.com
+node app/admin.js revoke-recovery-codes user@example.com
+node app/admin.js list-accounts
+```
+
+## 设计/卡面脚本
+
+- `design/card3d/`：3D 检视原型（HTML/CSS、样例素材、截图）。
+- `design/card3d-all/`：卡面数据解析、下载、渲染脚本，运行需要 Node.js + Playwright + Python/Pillow。
+- 原始 784 张卡面素材已经随 `public/.../media/` 提供，通常不需要重新生成。
+- 预览合集 `ark-pass-card-v6.1-previews.zip` 超过 GitHub 单文件限制，未放入仓库；可按 `design/card3d-all/README.md` 重新生成。
+- 设计脚本通过环境变量指定地址：`ARK_PASS_API_BASE`（默认 `http://127.0.0.1:3010`）和 `ARK_PASS_PUBLIC_BASE`（默认 `http://127.0.0.1/_v024/minigames/pass`），不要在脚本中写死服务器地址或 IP。
+
+## 数据与隐私
+
+- 本仓库不包含线上 SQLite 数据库、会话 Cookie、账号密码、服务器 IP、服务器域名、运维备份或第三方 API 密钥。
+- 生产环境请自行生成 `/etc/ark-game.env`，不要把生成的 env、数据库或密钥提交到 Git。
+- 账号密码使用 scrypt 哈希；会话 Cookie 为 HttpOnly + SameSite；游客设备映射存服务端数据库。
+- 部署配置中的 `your-domain.example` 是占位符，请按自己的服务器/域名修改后再执行 bootstrap。
+
+## 权利声明
+
+本项目是非商业同人游戏，与《明日方舟》/鹰角网络无隶属关系；相关角色、名称与素材权利归原权利方所有。若权利方要求，请下架或删除相关内容。代码与素材仅用于非商业同人交流。

@@ -1,0 +1,310 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#000000">
+  <title>缘缘庄通行证</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest?v=20261225-28">
+  <link rel="stylesheet" href="./style.css?v=20261225-28">
+</head>
+<body>
+  <div id="boot" class="boot" aria-live="polite">
+    <div class="brand-mark">缘缘庄通行证</div>
+    <div class="boot-note">正在载入</div>
+  </div>
+
+  <section id="entry" class="entry hidden" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
+    <div class="entry-card">
+      <div class="kicker">账号登录</div>
+      <h1 id="entryTitle">缘缘庄通行证</h1>
+      <p class="sub">登录后可继续你的账号存档。</p>
+
+      <div class="auth-tabs" role="tablist" aria-label="账号方式">
+        <button id="authLoginTab" class="auth-tab active" type="button" role="tab" aria-selected="true">登录</button>
+        <button id="authRegisterTab" class="auth-tab" type="button" role="tab" aria-selected="false">注册</button>
+      </div>
+
+      <form id="authForm" class="auth-form" novalidate>
+        <label for="authEmail">邮箱</label>
+        <input id="authEmail" type="email" inputmode="email" autocomplete="email" maxlength="254" required>
+
+        <label for="authPassword">密码</label>
+        <input id="authPassword" type="password" autocomplete="current-password" maxlength="128" required>
+
+        <div id="authConfirmWrap" class="hidden">
+          <label for="authConfirm">确认密码</label>
+          <input id="authConfirm" type="password" autocomplete="new-password" maxlength="128">
+        </div>
+
+        <div id="authError" class="form-error" role="alert"></div>
+        <button id="authSubmit" class="btn primary wide" type="submit">登录</button>
+      </form>
+
+      <div class="auth-help"><button id="recoverLink" class="link-btn" type="button">找回密码 / 使用恢复码</button></div>
+
+      <div class="entry-separator"><span>或</span></div>
+
+      <button id="guestButton" class="btn ghost wide" type="button">游客进入（仅本机）</button>
+      <p class="entry-note">账号存档登录后可跨设备使用。同一设备只保留一个游客存档，游客存档仅限本机；游客可在菜单中绑定邮箱转为正式账号。</p>
+    </div>
+  </section>
+
+  <section id="game" class="game hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-lockup">
+          <div class="brand-logo" aria-hidden="true">缘</div>
+          <div class="brand-text">
+            <div class="brand-mark">缘缘庄通行证</div>
+            <div class="brand-sub">YUANYUANZHUANG PASS</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div id="balanceWrap" class="balance-wrap">
+          <button id="balanceButton" class="balance-pill" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="查看缘元余额" title="查看缘元余额">
+            <span class="coin-mark" aria-hidden="true">币</span>
+            <strong id="balance">0</strong>
+          </button>
+          <div id="balancePopover" class="balance-popover hidden" role="dialog" aria-label="缘元余额">
+            <div class="balance-popover-label">缘元</div>
+            <div id="balanceExact" class="balance-popover-value">0</div>
+          </div>
+        </div>
+        <button id="avatarButton" class="avatar" type="button" aria-label="打开主菜单">
+          <span id="avatarGlyph">缘</span>
+        </button>
+        <button id="fullscreenButton" class="fullscreen-btn" type="button" aria-pressed="false" aria-label="进入全屏" title="进入全屏">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="fs-enter" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>
+            <path class="fs-exit" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+      <section id="view-guide" class="view">
+        <section class="guide-carousel" aria-label="推荐内容">
+          <div class="guide-carousel-viewport">
+            <div id="guideTrack" class="guide-carousel-track"></div>
+          </div>
+          <div class="guide-carousel-footer">
+            <div id="guideDots" class="guide-dots"></div>
+            <span id="guideCounter" class="guide-counter"></span>
+          </div>
+        </section>
+
+        <div class="guide-grid">
+          <section class="panel notice-panel">
+            <div class="panel-head">
+              <div>
+                <h2>系统公告</h2>
+              </div>
+              <button id="noticeMore" class="link-btn" type="button">更多</button>
+            </div>
+            <div id="noticeList" class="notice-list"></div>
+          </section>
+
+          <section class="panel event-panel">
+            <div class="panel-head">
+              <div>
+                <h2>活动</h2>
+              </div>
+              <button id="eventMore" class="link-btn" type="button">更多</button>
+            </div>
+            <div id="eventList" class="event-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="view-draw" class="view hidden draw-view">
+        <div class="draw-pool-bar">
+          <div id="poolList" class="draw-pool-tabs" role="tablist" aria-label="卡池选择"></div>
+          <div class="draw-pool-note">
+            <span id="drawPoolNote"></span>
+            <button id="refreshBtn" class="draw-refresh" type="button" hidden>换一盘</button>
+          </div>
+        </div>
+
+        <section class="draw-hero" id="hero" aria-label="抽通行证">
+          <div class="draw-hero-top">
+            <div class="draw-copy">
+              <div class="draw-kicker"><span id="drawKicker">缘缘庄通行证 · 混盒池</span></div>
+              <h1 class="draw-title"><span id="drawTitleA">缘起</span><span id="drawTitleB">一次相遇</span></h1>
+              <p id="drawLede" class="draw-lede">来自 56 期的通行证与干员，在同一场抽盒中相遇。</p>
+              <div class="draw-count"><strong id="drawTotalCount">784</strong><span>张可收集通行证</span></div>
+              <button id="drawPoolInfoBtn" class="draw-pool-info" type="button"><span>+</span>查看本池内容</button>
+            </div>
+
+            <div id="drawShowcase" class="draw-fan" aria-label="本池精选卡面"></div>
+          </div>
+
+          <div class="draw-hero-bottom">
+            <div class="draw-stats">
+              <div class="draw-stat"><span>累计抽取</span><strong id="drawStatDraws">0</strong></div>
+              <div class="draw-stat"><span>图鉴点亮</span><strong><b id="drawStatDex">0</b><i> / <span id="drawStatDexMax">784</span></i></strong></div>
+              <div class="draw-stat"><span>本盘进度</span><strong><b id="drawStatTray">0</b><i> / <span id="drawStatTrayMax">8</span></i></strong></div>
+            </div>
+
+            <div class="draw-actions">
+              <div class="draw-cta-row">
+                <button id="manyBtn" class="draw-many-btn" type="button" aria-label="百连抽">
+                  <span class="draw-many-glyph" aria-hidden="true">×100</span>
+                  <span class="draw-many-label">百连抽</span>
+                </button>
+                <button id="singleBtn" class="draw-cta primary" type="button">
+                  <small id="singleKicker">单盒</small>
+                  <span id="singleLabel">抽一盒</span>
+                </button>
+                <button id="tenBtn" class="draw-cta secondary" type="button">
+                  <small id="tenKicker">十连 · 10 盒</small>
+                  <span id="tenLabel">十连抽</span>
+                </button>
+              </div>
+              <div class="draw-utility-row">
+                <button id="drawWarehouseBtn" class="draw-utility-btn" type="button">通行证仓库</button>
+                <button id="oddsBtn" class="draw-utility-btn" type="button">查看概率</button>
+                <button id="autoSellBtn" class="draw-utility-btn" type="button" aria-pressed="false">自动售卖：关</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div id="drawHint" class="draw-hint hidden"></div>
+
+        <section id="drawResultsPanel" class="panel draw-results-panel hidden" aria-live="polite">
+          <div class="panel-head">
+            <div>
+              <h2>开盒结果</h2>
+              <p id="resultSummary" class="muted"></p>
+            </div>
+            <button id="drawResultsClose" class="icon-btn" type="button" aria-label="关闭开盒结果">×</button>
+          </div>
+          <div id="results" class="result-grid"></div>
+        </section>
+      </section>
+
+      <section id="view-inventory" class="view hidden">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>通行证仓库</h2>
+              <p id="inventorySummary" class="muted"></p>
+            </div>
+          </div>
+          <div id="inventoryList" class="inventory-list"></div>
+        </div>
+      </section>
+
+      <section id="view-collection" class="view hidden">
+        <div class="panel">
+          <button id="collectionBack" class="collection-back" type="button" aria-label="返回上一个界面">
+            <span aria-hidden="true">←</span>返回
+          </button>
+          <div class="panel-head">
+            <div>
+              <h2>图鉴</h2>
+              <p id="collectionSummary" class="muted"></p>
+            </div>
+            <label class="select-label">源文件
+              <select id="collectionIssue"></select>
+            </label>
+          </div>
+          <div id="collectionShowcase" class="codex-showcase"></div>
+          <div id="collectionGrid" class="collection-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="menuBackdrop" class="menu-backdrop hidden" aria-hidden="true"></div>
+    <aside id="menuDrawer" class="menu-drawer hidden" aria-label="主菜单">
+      <div class="drawer-head">
+        <div class="brand-lockup">
+          <div class="brand-logo" aria-hidden="true">缘</div>
+          <div class="brand-text">
+            <div class="brand-mark">缘缘庄通行证</div>
+            <div class="brand-sub">YUANYUANZHUANG PASS</div>
+          </div>
+        </div>
+        <button id="menuClose" class="icon-btn" type="button" aria-label="关闭主菜单">×</button>
+      </div>
+
+      <div class="drawer-account">
+        <div id="accountStatus" class="account-status"></div>
+        <div id="playerLine" class="player-line"></div>
+      </div>
+
+      <nav class="drawer-nav" aria-label="页面">
+        <button class="drawer-link active" type="button" data-view="guide">首页</button>
+        <button class="drawer-link" type="button" data-view="draw">抽通行证</button>
+        <button class="drawer-link" type="button" data-view="inventory">通行证仓库</button>
+        <button class="drawer-link" type="button" data-view="collection">图鉴</button>
+      </nav>
+
+      <div class="drawer-actions">
+        <button id="bindButton" class="btn ghost hidden" type="button">绑定账号</button>
+        <button id="deleteGuestButton" class="btn ghost danger hidden" type="button">注销游客账号</button>
+        <button id="logoutButton" class="btn ghost" type="button">退出账号</button>
+      </div>
+
+      <div class="drawer-theme">
+        <span>暗色模式</span>
+        <button id="themeToggle" class="theme-switch" type="button" role="switch" aria-checked="true" aria-label="切换暗色模式">
+          <span class="theme-switch-thumb"></span>
+        </button>
+      </div>
+    </aside>
+  </section>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle"></h3>
+        <button id="modalClose" class="icon-btn" type="button" aria-label="关闭">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="drawConfirm" class="draw-confirm hidden" role="dialog" aria-modal="true" aria-labelledby="drawConfirmTitle">
+    <div class="draw-confirm-card">
+      <div class="draw-confirm-head">
+        <div class="draw-confirm-brand"><span class="draw-confirm-brand-icon" aria-hidden="true">缘</span><span>缘缘庄通行证</span></div>
+        <button id="drawConfirmClose" class="icon-btn" type="button" aria-label="关闭确认界面">×</button>
+      </div>
+      <div class="draw-confirm-main">
+        <div class="draw-confirm-kicker">HEADHUNTING · 抽卡确认</div>
+        <h2 id="drawConfirmTitle">确认抽卡？</h2>
+        <p id="drawConfirmDesc" class="draw-confirm-desc"></p>
+        <div class="draw-confirm-grid">
+          <div><small>卡池</small><strong id="drawConfirmPool"></strong></div>
+          <div><small>次数</small><strong id="drawConfirmCount"></strong></div>
+          <div><small>消耗</small><strong id="drawConfirmCost"></strong></div>
+        </div>
+        <p id="drawConfirmNote" class="draw-confirm-note"></p>
+      </div>
+      <div class="draw-confirm-actions">
+        <button id="drawConfirmCancel" class="draw-confirm-btn cancel" type="button">取消</button>
+        <button id="drawConfirmOk" class="draw-confirm-btn confirm" type="button">确认抽卡</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <div id="themeWash" class="theme-wash" aria-hidden="true"></div>
+
+  <script type="module" src="./app.js?v=20261225-28"></script>
+</body>
+</html>
+
+
+
+
+
+

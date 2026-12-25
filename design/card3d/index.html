@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>通行证 3D 检视 · 视觉提案</title>
+  <link rel="stylesheet" href="./viewer.css">
+</head>
+<body data-mode="front">
+  <div class="viewer">
+    <img class="backdrop backdrop-desktop" src="./assets/backdrop-desktop.png" alt="">
+    <img class="backdrop backdrop-mobile" src="./assets/backdrop-mobile.png" alt="">
+    <div class="backdrop-tint"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="viewer-head">
+      <button class="back-link" type="button" aria-label="返回开盒结果">
+        <span class="back-chevron">‹</span><span>开盒结果</span>
+      </button>
+      <div class="head-center">
+        <span class="head-kicker" id="modeLabel">3D INSPECTION · 3D 检视</span>
+        <strong>通行证检视</strong>
+      </div>
+      <div class="head-right">
+        <span class="result-count">02 <i>/</i> 10</span>
+        <button class="close-button" type="button" aria-label="关闭检视">×</button>
+      </div>
+    </header>
+
+    <main class="viewer-body">
+      <section class="stage" aria-label="可旋转的通行证 3D 检视">
+        <div class="stage-serial" aria-hidden="true">0001</div>
+        <div class="stage-halo" aria-hidden="true"></div>
+        <div class="stage-ring ring-one" aria-hidden="true"></div>
+        <div class="stage-ring ring-two" aria-hidden="true"></div>
+        <div class="stage-beam" aria-hidden="true"></div>
+        <div class="datum" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="floor-shadow" aria-hidden="true"></div>
+
+        <div class="rig">
+          <div class="lanyard" aria-hidden="true">
+            <span class="lanyard-strap"></span>
+            <span class="lanyard-clip"><i></i></span>
+          </div>
+
+          <div class="card-edge"></div>
+          <div class="pass-card">
+            <div class="card-face front">
+              <div class="front-bg"></div>
+              <div class="front-grid"></div>
+              <div class="front-emblem" aria-hidden="true">RI</div>
+              <div class="front-hero" aria-hidden="true">
+                <img src="./assets/amiya_hd.webp" alt="">
+              </div>
+              <div class="front-veil" aria-hidden="true"></div>
+              <div class="front-topline"><span>RHODES ISLAND</span><i>PASS ARCHIVE / 07</i></div>
+              <div class="front-side-title" aria-hidden="true">RHODES ISLAND</div>
+              <div class="front-rarity"><span>✦</span> 传说</div>
+              <div class="front-titleplate">
+                <div class="front-stage">精英二阶段 <i>E2</i></div>
+                <strong>AMIYA</strong>
+                <span class="front-name-en">RHODES ISLAND</span>
+              </div>
+              <div class="front-footer">
+                <div class="front-serial"><small>NO.</small><b>0001</b></div>
+                <div class="front-barcode" aria-hidden="true"></div>
+                <div class="front-limit">非卖品 <i>·</i> FAN PASS</div>
+              </div>
+              <div class="front-rim"></div>
+              <div class="foil"></div>
+              <div class="glare"></div>
+              <span class="front-mark">RI</span>
+            </div>
+
+            <div class="card-face back">
+              <div class="back-pattern"></div>
+              <div class="back-slot"><span></span></div>
+              <div class="back-topline">RHODES ISLAND <i>·</i> PASS ARCHIVE</div>
+              <div class="back-crest">
+                <span class="crest-ring"></span>
+                <span class="crest-inner">缘</span>
+                <span class="crest-star">✦</span>
+              </div>
+              <div class="back-brand">缘缘庄通行证<small>YUANYUANZHUANG PASS</small></div>
+              <div class="back-subline">COLLECTIBLE / FAN PASS / 0001</div>
+              <div class="back-bottom">
+                <div class="back-serial"><small>SERIAL NO.</small><strong>0001</strong></div>
+                <div class="back-holo"><span>AUTHENTIC</span></div>
+                <div class="back-barcode"></div>
+              </div>
+              <div class="back-foil"></div>
+              <div class="back-glare"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="state-chip" id="stateChip">FRONT / 正面</div>
+        <div class="drag-hint"><span class="mouse-mark">↔</span> 按住拖动 · 旋转检视 <span class="hint-dot">·</span> 双击翻面</div>
+      </section>
+
+      <aside class="info-panel">
+        <div class="info-topline"><span>CARD FILE / 通行证档案</span><span>NO. 0001</span></div>
+        <div class="info-badges">
+          <span class="rarity-badge"><i>✦</i> 传说 <small>LEGENDARY</small></span>
+          <span class="stage-badge">精二 <small>E2</small></span>
+        </div>
+        <h1>AMIYA</h1>
+        <div class="name-en">RHODES ISLAND</div>
+        <p class="pool-line"><i></i> 混盒池 · 缘起，一次相遇</p>
+
+        <div class="info-rule"></div>
+
+        <div class="facts">
+          <div><small>卡池</small><strong>混盒池</strong></div>
+          <div><small>盘 / 盒</small><strong>第 1 盘 · 07 号盒</strong></div>
+          <div><small>阶段</small><strong>精英二</strong></div>
+          <div><small>钢印</small><strong>No.0001</strong></div>
+        </div>
+
+        <div class="wear-block">
+          <div class="wear-head"><span>磨损值</span><strong>0.041512</strong><em>0.83%</em><b>接近全新</b></div>
+          <div class="wear-track"><span></span><i></i></div>
+          <div class="wear-range"><span>0.000001</span><em>六位小数 · 随机生成</em><span>5.000000</span></div>
+        </div>
+
+        <div class="info-foot">
+          <span class="unlock-chip"><i></i> 图鉴新点亮</span>
+          <span class="info-note">点击结果卡进入 3D 检视</span>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="control-dock">
+      <div class="dock-actions">
+        <button class="dock-btn" type="button" data-action="flip">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A8 8 0 0 1 19.2 6M20 15.5A8 8 0 0 1 4.8 18M19.2 6H15M19.2 6v4.2M4.8 18H9M4.8 18v-4.2"/></svg>
+          <span>翻转</span><kbd>F</kbd>
+        </button>
+        <button class="dock-btn" type="button" data-action="holo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+          <span>对光检视</span>
+        </button>
+        <button class="dock-btn" type="button" data-action="share">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="5" r="2.4"/><circle cx="18" cy="19" r="2.4"/><path d="M8.2 10.8l7.4-4.4M8.2 13.2l7.4 4.4"/></svg>
+          <span>分享</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const mode = params.get('mode') || 'front';
+    document.body.dataset.mode = mode;
+    const labels = {
+      front: ['3D INSPECTION · 3D 检视', 'FRONT / 正面'],
+      back: ['REVERSE SIDE · 背面检视', 'REVERSE / 背面'],
+      holo: ['HOLO INSPECTION · 对光检视', 'HOLO / 对光']
+    };
+    const [kicker, chip] = labels[mode] || labels.front;
+    document.querySelector('#modeLabel').textContent = kicker;
+    document.querySelector('#stateChip').textContent = chip;
+    document.querySelectorAll('.dock-btn').forEach((button) => {
+      const active = (mode === 'back' && button.dataset.action === 'flip') || (mode === 'holo' && button.dataset.action === 'holo');
+      button.classList.toggle('active', active);
+    });
+  </script>
+</body>
+</html>

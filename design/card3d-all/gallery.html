@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>通行证 v6 · 全卡面预览</title>
+  <link rel="stylesheet" href="./gallery.css">
+</head>
+<body>
+  <header class="gallery-head">
+    <div>
+      <p class="eyebrow">ARK PASS ARCHIVE / FAN MADE</p>
+      <h1>通行证全卡面预览</h1>
+      <p class="sub" id="countLabel"></p>
+    </div>
+    <div class="filters">
+      <input id="search" type="search" placeholder="搜索英文名 / 卡 KEY" aria-label="搜索">
+      <select id="issue" aria-label="期数"></select>
+      <select id="stage" aria-label="阶段">
+        <option value="">全部阶段</option>
+        <option value="1">精英一 E1</option>
+        <option value="2">精英二 E2</option>
+      </select>
+      <select id="rarity" aria-label="品质">
+        <option value="">全部品质</option>
+        <option value="common">普通</option>
+        <option value="rare">稀有</option>
+        <option value="epic">史诗</option>
+        <option value="legendary">传说</option>
+      </select>
+    </div>
+  </header>
+  <main id="grid" class="gallery-grid"></main>
+  <script src="./cards-resolved-print.js"></script>
+  <script src="./gallery.js"></script>
+</body>
+</html>
