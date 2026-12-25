@@ -1,4 +1,4 @@
-﻿import { openCardViewer } from './card-viewer.js?v=20261225-32';
+﻿import { openCardViewer } from './card-viewer.js?v=20261225-34';
 
 const content = document.querySelector('#showcaseContent');
 const STAGE_LABEL = { 1: '精英一阶段', 2: '精英二阶段' };
@@ -110,6 +110,8 @@ async function load() {
 }
 
 load();
+
+
 
 
 

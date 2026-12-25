@@ -1,4 +1,4 @@
-﻿import { openCardViewer } from './card-viewer.js?v=20261225-32';
+﻿import { openCardViewer } from './card-viewer.js?v=20261225-34';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 
@@ -2194,6 +2194,8 @@ async function boot() {
 }
 
 boot();
+
+
 
 
 

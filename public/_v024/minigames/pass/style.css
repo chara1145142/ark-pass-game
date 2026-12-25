@@ -2850,12 +2850,12 @@ body.card-viewer-open { overflow: hidden; }
     justify-content: flex-end;
     gap: 5px;
   }
-  .draw-stat-card { flex: 0 0 auto; padding: 3px 6px; border-radius: 7px; }
+  .draw-stat-card { flex: 0 0 auto; padding: 2px 4px; border-radius: 7px; }
   .draw-stat-link { width: auto; }
-  .draw-stat > span { margin-bottom: 1px; font-size: 7px; letter-spacing: .01em; }
-  .draw-stat strong { font-size: 12px; line-height: 1.1; }
-  .draw-stat strong i { margin-left: 1px; font-size: 7px; }
-  .draw-stat-hint { margin-top: 1px; font-size: 7px; line-height: 1.1; letter-spacing: 0; }
+  .draw-stat > span { margin-bottom: 1px; font-size: 8px; line-height: 1.1; letter-spacing: 0; }
+  .draw-stat strong { font-size: 13px; line-height: 1.05; }
+  .draw-stat strong i { margin-left: 1px; font-size: 8px; }
+  .draw-stat-hint { margin-top: 1px; font-size: 8px; line-height: 1.05; letter-spacing: 0; }
 
   .draw-fan { align-items: start !important; align-content: start !important; }
   .draw-slat {
@@ -2866,4 +2866,46 @@ body.card-viewer-open { overflow: hidden; }
     align-self: start !important;
   }
   .draw-slat img { height: 100% !important; object-fit: contain !important; }
+}
+
+/* tablet/desktop: keep every illustration's ratio inside an adaptive square grid */
+@media (min-width: 521px) and (min-height: 561px) {
+  body.game-open.view-draw .draw-fan {
+    display: grid !important;
+    grid-template-columns: var(--grid-cols) !important;
+    grid-template-rows: repeat(var(--grid-rows), var(--grid-card)) !important;
+    gap: 10px !important;
+    align-content: center !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 10px 24px !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    --grid-card: clamp(150px, 28vh, 270px);
+    --grid-cols: repeat(2, var(--grid-card));
+    --grid-rows: 1;
+  }
+  body.game-open.view-draw .draw-fan::before { display: none !important; }
+  body.game-open.view-draw .draw-slat {
+    display: block !important;
+    width: var(--grid-card) !important;
+    height: var(--grid-card) !important;
+    flex: none !important;
+    aspect-ratio: 1 / 1 !important;
+    margin-left: 0 !important;
+    align-self: center !important;
+    max-width: none !important;
+    min-height: 0 !important;
+  }
+  body.game-open.view-draw .draw-slat img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+}
+@media (min-width: 1301px) and (min-height: 561px) {
+  body.game-open.view-draw .draw-fan {
+    --grid-cols: repeat(3, var(--grid-card));
+    --grid-rows: 2;
+  }
 }
