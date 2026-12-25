@@ -108,7 +108,25 @@ node app/admin.js list-accounts
 - `design/card3d/`：3D 检视原型（HTML/CSS、样例素材、截图）。
 - `design/card3d-all/`：卡面数据解析、下载、渲染脚本，运行需要 Node.js + Playwright + Python/Pillow。
 - 原始 784 张卡面素材已经随 `public/.../media/` 提供，通常不需要重新生成。
-- 预览合集 `ark-pass-card-v6.1-previews.zip` 超过 GitHub 单文件限制，未放入仓库；可按 `design/card3d-all/README.md` 重新生成。
+- 预览合集 `ark-pass-card-v6.1-previews.zip` 超过 GitHub 单文件限制，已拆成两个均小于 100 MB 的分卷，放在 `design/card3d-all/`：
+  - `ark-pass-card-v6.1-previews.zip.part-00`（94,371,840 bytes）
+  - `ark-pass-card-v6.1-previews.zip.part-01`（81,275,265 bytes）
+  - 合并后原 ZIP 的 SHA-256：`205413556660495ffbc3ab6ca1cf33ec3095a4b29979fbcc2c4721239120975b`
+  - Linux/macOS 合并：
+    ```bash
+    cd design/card3d-all
+    cat ark-pass-card-v6.1-previews.zip.part-00 ark-pass-card-v6.1-previews.zip.part-01 > ark-pass-card-v6.1-previews.zip
+    ```
+  - Windows 命令提示符合并：
+    ```bat
+    cd design\card3d-all
+    copy /b ark-pass-card-v6.1-previews.zip.part-00+ark-pass-card-v6.1-previews.zip.part-01 ark-pass-card-v6.1-previews.zip
+    ```
+    合并后校验：
+    ```powershell
+    Get-FileHash .\ark-pass-card-v6.1-previews.zip -Algorithm SHA256
+    ```
+  - 解压前必须先合并；`design/card3d-all/README.md` 也保留了生成脚本。
 - 设计脚本通过环境变量指定地址：`ARK_PASS_API_BASE`（默认 `http://127.0.0.1:3010`）和 `ARK_PASS_PUBLIC_BASE`（默认 `http://127.0.0.1/_v024/minigames/pass`），不要在脚本中写死服务器地址或 IP。
 
 ## 数据与隐私
