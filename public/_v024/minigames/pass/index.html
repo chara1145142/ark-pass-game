@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#000000">
   <title>缘缘庄通行证</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="manifest" href="./manifest.webmanifest?v=20261225-30">
-  <link rel="stylesheet" href="./style.css?v=20261225-30">
+  <link rel="manifest" href="./manifest.webmanifest?v=20261225-32">
+  <link rel="stylesheet" href="./style.css?v=20261225-32">
 </head>
 <body>
   <div id="boot" class="boot" aria-live="polite">
@@ -129,7 +129,6 @@
             <button id="drawWarehouseBtn" class="draw-pool-warehouse" type="button">通行证仓库</button>
             <div class="draw-pool-note">
               <span id="drawPoolNote"></span>
-              <button id="refreshBtn" class="draw-refresh" type="button" hidden>换一盘</button>
             </div>
           </div>
         </div>
@@ -139,7 +138,7 @@
             <div class="draw-copy">
               <div class="draw-kicker"><span id="drawKicker">缘缘庄通行证 · 混盒池</span></div>
               <h1 class="draw-title"><span id="drawTitleA">缘起</span><span id="drawTitleB">一次相遇</span></h1>
-              <p id="drawLede" class="draw-lede">来自 56 期的通行证与干员，在同一场抽盒中相遇。</p>
+              <p id="drawLede" class="draw-lede">来自 56 期的通行证与干员，在同一场抽卡中相遇。</p>
               <div class="draw-count"><strong id="drawTotalCount">784</strong><span>张可收集通行证</span></div>
             </div>
 
@@ -163,11 +162,11 @@
                   <span class="draw-many-label">百连抽</span>
                 </button>
                 <button id="singleBtn" class="draw-cta primary" type="button">
-                  <small id="singleKicker">单盒</small>
-                  <span id="singleLabel">抽一盒</span>
+                  <small id="singleKicker">单抽</small>
+                  <span id="singleLabel">单抽</span>
                 </button>
                 <button id="tenBtn" class="draw-cta secondary" type="button">
-                  <small id="tenKicker">十连 · 10 盒</small>
+                  <small id="tenKicker">十连 · 10 抽</small>
                   <span id="tenLabel">十连抽</span>
                 </button>
               </div>
@@ -184,10 +183,10 @@
         <section id="drawResultsPanel" class="panel draw-results-panel hidden" aria-live="polite">
           <div class="panel-head">
             <div>
-              <h2>开盒结果</h2>
+              <h2>抽卡结果</h2>
               <p id="resultSummary" class="muted"></p>
             </div>
-            <button id="drawResultsClose" class="icon-btn" type="button" aria-label="关闭开盒结果">×</button>
+            <button id="drawResultsClose" class="icon-btn" type="button" aria-label="关闭抽卡结果">×</button>
           </div>
           <div id="results" class="result-grid"></div>
         </section>
@@ -303,9 +302,11 @@
 
   <div id="themeWash" class="theme-wash" aria-hidden="true"></div>
 
-  <script type="module" src="./app.js?v=20261225-30"></script>
+  <script type="module" src="./app.js?v=20261225-32"></script>
 </body>
 </html>
+
+
 
 
 

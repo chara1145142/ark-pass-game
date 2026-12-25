@@ -15,6 +15,12 @@ export function applyDynamicState(state, { player, email, now }) {
   state.server_time = now;
   state.day = dayStringShanghai(now);
   state.reset_at = nextDailyResetShanghai(now, config.dailyResetHour);
+  // Legacy 8-box tray state and tray-derived odds are no longer used.
+  delete state.trays;
+  delete state.odds;
+  delete state.free_refresh_left;
+  delete state.free_refresh_max;
+  delete state.refresh_cost;
   if (state.battlegrounds && typeof state.battlegrounds === 'object') {
     state.battlegrounds.now = now;
   }

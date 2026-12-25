@@ -1,4 +1,4 @@
-﻿import { openCardViewer } from './card-viewer.js?v=20261225-30';
+﻿import { openCardViewer } from './card-viewer.js?v=20261225-32';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 
@@ -21,7 +21,7 @@ const DEFAULT_AUTO_SELL = {
 const POOL_SLOGANS = {
   0: {
     title: ['缘起', '一次相遇'],
-    lede: '来自 56 期的通行证与干员，在同一场抽盒中相遇。',
+    lede: '来自 56 期的通行证与干员，在同一场抽卡中相遇。',
   },
   27: {
     title: ['星海', '同路而行'],
@@ -64,18 +64,18 @@ const GUIDE_SLIDES = [
   },
   {
     badge: '公告',
-    title: '「通行证盲盒」页面调整说明',
+    title: '「通行证抽卡」页面调整说明',
     desc: '新的引导页与通行证入口已上线',
     cta: '查看公告',
     glyph: '告',
-    detail: '新版引导页已上线：首页提供活动广告、系统公告和活动入口。\n抽通行证入口位于左侧菜单，抽盒功能保持不变。',
+    detail: '新版引导页已上线：首页提供活动广告、系统公告和活动入口。\n抽通行证入口位于左侧菜单，抽卡改为每次独立概率。',
   },
   {
     badge: '通行证',
-    title: '缘缘庄通行证盲盒',
-    desc: '十连抽 · 每日精选 · 现在就去抽一盒',
-    cta: '前往抽盒',
-    glyph: '盒',
+    title: '缘缘庄通行证',
+    desc: '十连抽 · 每日精选 · 现在就去抽卡',
+    cta: '前往抽卡',
+    glyph: '抽',
     action: 'draw',
   },
 ];
@@ -83,7 +83,7 @@ const GUIDE_SLIDES = [
 const GUIDE_NOTICES = [
   {
     kind: '公告',
-    title: '「通行证盲盒」页面调整说明',
+    title: '「通行证抽卡」页面调整说明',
     date: '12.24',
     detail: '引导页、轮播位和系统公告已加入首页；抽通行证入口移到左侧菜单。',
   },
@@ -91,7 +91,7 @@ const GUIDE_NOTICES = [
     kind: '更新',
     title: '12 月 24 日例行维护公告',
     date: '12.21',
-    detail: '12 月 24 日例行维护：账号、抽盒、图鉴与自动售卖数据已同步；测试数据已清理。',
+    detail: '12 月 24 日例行维护：账号、抽卡、图鉴与自动售卖数据已同步；测试数据已清理。',
   },
   {
     kind: '活动',
@@ -193,7 +193,6 @@ const refs = {
   tenKicker: $('#tenKicker'),
   tenLabel: $('#tenLabel'),
   manyBtn: $('#manyBtn'),
-  refreshBtn: $('#refreshBtn'),
   drawWarehouseBtn: $('#drawWarehouseBtn'),
   autoSellBtn: $('#autoSellBtn'),
   oddsBtn: $('#oddsBtn'),
@@ -232,7 +231,6 @@ const S = {
   cardMap: new Map(),
   issueMap: new Map(),
   selectedSeries: 0,
-  selectedSlot: null,
   lastResults: [],
   lastCost: 0,
   resultsOpen: false,
@@ -424,15 +422,6 @@ async function loadCatalog() {
   S.issueMap = new Map((payload.issues || []).map((issue) => [Number(issue.number), issue]));
 }
 
-function currentTray(series = S.selectedSeries) {
-  const trays = S.state && S.state.trays && typeof S.state.trays === 'object' ? S.state.trays : {};
-  const tray = trays[String(series)] || {};
-  return {
-    round: Number.isInteger(tray.round) && tray.round > 0 ? tray.round : 1,
-    used: Array.isArray(tray.used) ? tray.used.filter((n) => Number.isInteger(n) && n >= 1 && n <= 8) : [],
-  };
-}
-
 function costFor(series = S.selectedSeries) {
   const costs = S.state && S.state.costs ? S.state.costs : {};
   return series === 0 ? Number(costs.mixed ?? 10) : Number(costs.series ?? 25);
@@ -453,7 +442,7 @@ function poolSlogan(series = S.selectedSeries) {
   if (POOL_SLOGANS[series]) return POOL_SLOGANS[series];
   return {
     title: [`第 ${series} 期`, '精选相遇'],
-    lede: `第 ${series} 期的通行证与干员，在这一盒中再次相逢。`,
+    lede: `第 ${series} 期的通行证与干员，在这一池中再次相逢。`,
   };
 }
 
@@ -538,20 +527,15 @@ function rarityBadge(rarity) {
   return `<span class="badge rarity ${key}">${TIER_LABEL[key]}</span>`;
 }
 
-function normalizedOdds(series) {
+function absoluteOdds(series) {
   const state = S.state || {};
-  const raw = state.odds && state.odds[String(series)];
-  let weights = null;
-  if (Array.isArray(raw) && raw.length === 4) {
-    weights = raw.map((entry) => (Array.isArray(entry) ? Number(entry[0]) / Number(entry[1]) : Number(entry)));
-  } else {
-    const base = state.base_odds && (series === 0 ? state.base_odds.mixed : state.base_odds.series);
-    if (Array.isArray(base) && base.length === 4) weights = base.map(Number);
-  }
-  if (!Array.isArray(weights)) weights = [73.3, 21, 4.5, 1.2];
-  const cleaned = weights.map((w) => (Number.isFinite(w) && w > 0 ? w : 0));
+  const base = state.base_odds && (series === 0 ? state.base_odds.mixed : state.base_odds.series);
+  const source = Array.isArray(base) && base.length === 4
+    ? base.map(Number)
+    : (series === 0 ? [73.3, 21, 4.5, 1.2] : [70, 27, 2.75, 0.25]);
+  const cleaned = source.map((w) => (Number.isFinite(w) && w > 0 ? w : 0));
   const sum = cleaned.reduce((a, b) => a + b, 0);
-  if (!(sum > 0)) return [0.733, 0.21, 0.045, 0.012];
+  if (!(sum > 0)) return series === 0 ? [0.733, 0.21, 0.045, 0.012] : [0.7, 0.27, 0.0275, 0.0025];
   return cleaned.map((w) => w / sum);
 }
 
@@ -687,7 +671,6 @@ function selectPool(series) {
   const number = Number(series);
   if (!poolNumbers().includes(number)) return;
   S.selectedSeries = number;
-  S.selectedSlot = null;
   S.lastResults = [];
   S.resultsOpen = false;
   S.lastCost = 0;
@@ -752,6 +735,17 @@ function renderDrawShowcase() {
     </article>
   `;
   }).join('');
+  for (const slat of refs.drawShowcase.querySelectorAll('.draw-slat')) {
+    const img = slat.querySelector('img');
+    if (!img) continue;
+    const applyRatio = () => {
+      if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+        slat.style.setProperty('--art-ratio', `${img.naturalWidth} / ${img.naturalHeight}`);
+      }
+    };
+    if (img.complete && img.naturalWidth > 0) applyRatio();
+    else img.addEventListener('load', applyRatio, { once: true });
+  }
 }
 
 function renderDrawStats() {
@@ -768,28 +762,23 @@ function renderDrawStats() {
 function renderActions() {
   if (!S.state) return;
   const series = S.selectedSeries;
-  const tray = currentTray();
-  const usedCount = tray.used.length;
-  const remaining = Math.max(0, 8 - usedCount);
   const cost = costFor();
   const balance = Number(S.state.balance || 0);
   const mixLeft = series === 0 ? mixedLeft() : Infinity;
   const autoOn = Boolean(S.state.auto_sell_cfg && S.state.auto_sell_cfg.enabled);
-  const canSingle = balance >= cost && mixLeft >= 1 && remaining > 0;
+  const canSingle = balance >= cost && mixLeft >= 1;
 
-  refs.singleKicker.textContent = `单盒 · 第 ${tray.round} 盘`;
-  refs.singleLabel.textContent = `抽一盒 · ${cost}`;
+  refs.singleKicker.textContent = '单抽';
+  refs.singleLabel.textContent = `单抽 · ${cost}`;
   refs.singleBtn.disabled = S.busy || !canSingle;
 
   const tenCost = cost * 10;
-  refs.tenKicker.textContent = '十连 · 10 盒';
+  refs.tenKicker.textContent = '十连 · 10 抽';
   refs.tenLabel.textContent = `十连抽 · ${tenCost}`;
   refs.tenBtn.disabled = S.busy || balance < tenCost || mixLeft < 10;
 
   refs.manyBtn.disabled = S.busy || balance < cost * 100 || mixLeft < 100;
-  refs.manyBtn.title = `百连抽 · 100 盒 · ${cost * 100} 缘元`;
-  refs.refreshBtn.hidden = series === 0 || usedCount === 0;
-  refs.refreshBtn.disabled = S.busy;
+  refs.manyBtn.title = `百连抽 · 100 抽 · ${cost * 100} 缘元`;
   refs.autoSellBtn.textContent = `自动售卖：${autoOn ? '开' : '关'}`;
   refs.autoSellBtn.setAttribute('aria-pressed', String(autoOn));
   refs.autoSellBtn.disabled = S.busy;
@@ -797,9 +786,8 @@ function renderActions() {
 
   let hint = '';
   if (S.busy) hint = '正在处理，请稍候…';
-  else if (balance < cost) hint = '缘元不足，无法开盒。';
+  else if (balance < cost) hint = '缘元不足，无法抽卡。';
   else if (series === 0 && mixLeft <= 0) hint = '混盒池次数已经用完。';
-  else if (remaining <= 0) hint = '这一盘已经开完，等待下一盘或换一盘。';
   refs.drawHint.textContent = hint;
   refs.drawHint.classList.toggle('hidden', !hint);
 }
@@ -819,7 +807,7 @@ function renderResults() {
   const soldTotal = sold.reduce((sum, r) => sum + Number(r.auto_sold || 0), 0);
   const fresh = results.filter((r) => r.new).length;
   const parts = [
-    `开盒 ${results.length} 盒`,
+    `抽取 ${results.length} 次`,
     `消耗 ${Number(S.lastCost || 0)} 缘元`,
   ];
   if (fresh) parts.push(`新点亮 ${fresh} 款`);
@@ -842,7 +830,7 @@ function renderResults() {
         <div class="result-name" title="${esc(name)}">${esc(name)}</div>
         <div class="result-sub">${rarityBadge(rarity)} ${esc(card ? stageLabel(card) : '')}</div>
         <div class="result-sub">#${pad(serial, 4)} · 磨损 ${wearText(wear)}</div>
-        <div class="result-sub">第 ${result.round || 1} 盘 · ${pad(result.slot || 0, 2)} 号盒</div>
+        <div class="result-sub">第 ${result.draw_number || 1} 抽</div>
         ${Number(result.auto_sold || 0) > 0 ? `<div class="result-sold">已回收 +${Number(result.auto_sold)} 缘元</div>` : ''}
       </div>
     </article>`;
@@ -864,7 +852,7 @@ function renderInventoryView() {
   const total = S.catalog && Array.isArray(S.catalog.cards) ? S.catalog.cards.length : 784;
   refs.inventorySummary.textContent = `已点亮 ${unlocked} / ${total} · 持有 ${instances.length} 张`;
   if (!instances.length) {
-    refs.inventoryList.innerHTML = '<div class="empty">还没有通行证。去“抽通行证”开一盒吧。</div>';
+    refs.inventoryList.innerHTML = '<div class="empty">还没有通行证。去“抽通行证”抽一发吧。</div>';
     return;
   }
   const sorted = [...instances].sort((a, b) => {
@@ -1360,7 +1348,6 @@ async function loadSession() {
   applyServerState(next);
   if (!S.catalog) await loadCatalog();
   S.selectedSeries = 0;
-  S.selectedSlot = null;
   S.lastResults = [];
   S.lastCost = 0;
   S.resultsOpen = false;
@@ -1496,7 +1483,7 @@ function openDeleteGuestModal() {
     return;
   }
   openModal('注销游客账号', `
-    <p class="modal-note">注销会永久删除当前游客存档、仓库收藏、图鉴点亮、余额和未完成的抽盒进度；旧存档无法恢复。注销后，本机可重新创建新的游客存档。</p>
+    <p class="modal-note">注销会永久删除当前游客存档、仓库收藏、图鉴点亮、余额和抽卡进度；旧存档无法恢复。注销后，本机可重新创建新的游客存档。</p>
     <div class="delete-guest-target">
       <span>即将注销</span>
       <strong>玩家 ${esc(S.state.player)}</strong>
@@ -1576,7 +1563,6 @@ async function refreshState() {
   if (!S.state) return;
   try {
     applyServerState(await api('state', {}));
-    if (S.selectedSlot && currentTray().used.includes(S.selectedSlot)) S.selectedSlot = null;
     renderHeader();
     renderActiveView();
   } catch (error) {
@@ -1586,17 +1572,6 @@ async function refreshState() {
 
 async function performDraw(mode, extra = {}) {
   if (S.busy || !S.state) return;
-  let slot = null;
-  if (mode === 'single') {
-    const used = new Set(currentTray().used);
-    const free = [1, 2, 3, 4, 5, 6, 7, 8].filter((n) => !used.has(n));
-    if (!free.length) {
-      showToast('没有空盒了。', 'error');
-      return;
-    }
-    slot = free[Math.floor(Math.random() * free.length)];
-    S.selectedSlot = slot;
-  }
   S.busy = true;
   renderActions();
   try {
@@ -1606,14 +1581,12 @@ async function performDraw(mode, extra = {}) {
       request_id: requestId(),
       ...extra,
     };
-    if (mode === 'single') body.slot = slot;
     if (mode === 'many') body.count = Number(extra.count) || 100;
     const response = await api('draw', body);
     applyServerState(response.state);
     S.lastResults = Array.isArray(response.results) ? response.results : [];
     S.lastCost = Number(response.cost || 0);
     S.resultsOpen = S.lastResults.length > 0;
-    S.selectedSlot = null;
     S.busy = false;
     renderHeader();
     renderActiveView();
@@ -1626,36 +1599,6 @@ async function performDraw(mode, extra = {}) {
     handleApiError(error, { showEntryOn401: false });
     if (error && error.status === 409) await refreshState();
     else if (S.state) renderDrawView();
-  } finally {
-    S.busy = false;
-    if (S.state) renderActions();
-  }
-}
-
-async function performReshuffle() {
-  if (S.busy || !S.state || S.selectedSeries === 0) return;
-  S.busy = true;
-  renderActions();
-  try {
-    const response = await api('reshuffle', {
-      series: S.selectedSeries,
-      request_id: requestId(),
-    });
-    applyServerState(response.state);
-    S.selectedSlot = null;
-    S.busy = false;
-    renderHeader();
-    renderDrawView();
-    showToast('已换到下一盘。', 'success');
-  } catch (error) {
-    S.busy = false;
-    if (error && error.status === 401) {
-      showEntry('登录已过期，请重新登录。');
-      return;
-    }
-    handleApiError(error, { showEntryOn401: false });
-    if (error && error.status === 409) await refreshState();
-    else if (S.state) renderActions();
   } finally {
     S.busy = false;
     if (S.state) renderActions();
@@ -1748,7 +1691,7 @@ function openAutoSellModal() {
 
 function openOddsModal() {
   const series = S.selectedSeries;
-  const odds = normalizedOdds(series);
+  const odds = absoluteOdds(series);
   const cards = getPoolCards(series);
   const counts = TIERS.map((tier) => cards.filter((card) => card.rarity === tier).length);
   const rows = TIERS.map((tier, index) => {
@@ -1762,12 +1705,12 @@ function openOddsModal() {
     </tr>`;
   }).join('');
   openModal(`概率表 · ${poolName(series)}`, `
-    <p class="modal-note">当前卡池：${esc(poolName(series))}，每盒 ${costFor(series)} 缘元。品质概率按卡池配置显示；单款概率 = 品质概率 ÷ 该品质款数。</p>
+    <p class="modal-note">当前卡池：${esc(poolName(series))}，每抽 ${costFor(series)} 缘元。每次抽取独立，按固定绝对概率计算，不受之前抽取结果影响；单款概率 = 品质概率 ÷ 该品质款数。</p>
     <table class="odds-table">
-      <thead><tr><th>品质</th><th>款数</th><th>品质概率</th><th>单款概率</th></tr></thead>
+      <thead><tr><th>品质</th><th>款数</th><th>品质概率（每抽）</th><th>单款概率（每抽）</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>
-    <p class="odds-note">实际开盒先按品质概率决定品质，再在该品质的通行证中等概率抽取。图鉴与持有记录会按实际结果更新。</p>
+    <p class="odds-note">每次抽取相互独立，先按品质绝对概率决定品质，再在该品质的通行证中等概率抽取；不设盒位或托盘机制。图鉴与持有记录会按实际结果更新。</p>
     <div class="modal-actions"><button id="oddsClose" class="btn" type="button">关闭</button></div>
   `);
   refs.modalBody.querySelector('#oddsClose').addEventListener('click', closeModal);
@@ -1854,14 +1797,14 @@ function openDrawConfirm(mode, count = 1) {
     return;
   }
   S.pendingDraw = { mode, count: boxes };
-  refs.drawConfirmTitle.textContent = boxes === 1 ? '确认抽一盒？' : boxes === 10 ? '确认十连抽？' : '确认百连抽？';
+  refs.drawConfirmTitle.textContent = boxes === 1 ? '确认单抽？' : boxes === 10 ? '确认十连抽？' : '确认百连抽？';
   refs.drawConfirmDesc.textContent = boxes === 1
-    ? '将随机打开一个未开盒位，需要立即使用缘元。'
+    ? '立即抽取 1 张通行证，按单次绝对概率计算。'
     : boxes === 10
-      ? '一次打开 10 盒，可能跨盘继续。'
-      : '一次打开 100 盒，可能跨多个盘。';
+      ? '一次抽取 10 抽，每次独立计算绝对概率。'
+      : '一次抽取 100 抽，每次独立计算绝对概率。';
   refs.drawConfirmPool.textContent = poolName();
-  refs.drawConfirmCount.textContent = `${boxes} 盒`;
+  refs.drawConfirmCount.textContent = `${boxes} 抽`;
   refs.drawConfirmCost.textContent = `${totalCost} 缘元`;
   refs.drawConfirmNote.textContent = `确认后立即扣除 ${totalCost} 缘元并开始抽卡。`;
   closeBalancePopover();
@@ -1979,7 +1922,7 @@ function initEvents() {
   const autoSold = Number(result.auto_sold || 0) > 0;
   openItemViewer(card, item, {
     owned: !autoSold,
-    boxLabel: `第 ${result.round || 1} 盘 · ${pad(result.slot || 0, 2)} 号盒`,
+    boxLabel: `第 ${result.draw_number || 1} 抽`,
     note: autoSold ? '本张开出后已自动售卖' : '拖动旋转 · 双击翻面',
   });
 }
@@ -2156,7 +2099,6 @@ function openInventoryViewer(instanceId) {
   refs.singleBtn.addEventListener('click', () => openDrawConfirm('single'));
   refs.tenBtn.addEventListener('click', () => openDrawConfirm('many', 10));
   refs.manyBtn.addEventListener('click', () => openDrawConfirm('many', 100));
-  refs.refreshBtn.addEventListener('click', performReshuffle);
   refs.autoSellBtn.addEventListener('click', openAutoSellModal);
   refs.oddsBtn.addEventListener('click', openOddsModal);
   refs.drawResultsClose.addEventListener('click', closeDrawResults);
@@ -2252,6 +2194,8 @@ async function boot() {
 }
 
 boot();
+
+
 
 
 

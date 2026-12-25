@@ -75,7 +75,7 @@ export function openCardViewer({ card, item = null, context = {}, onClose = null
   const boxLabel = context.boxLabel || (hasItem ? '仓库持有' : '图鉴预览');
 
   shadow.innerHTML = `
-    <link rel="stylesheet" href="./card-viewer.css?v=20261225-30">
+    <link rel="stylesheet" href="./card-viewer.css?v=20261225-32">
     <div class="viewer" data-mode="front" role="dialog" aria-modal="true" aria-label="通行证 3D 检视">
       <header class="viewer-head">
         <button class="back-link" type="button" data-close aria-label="返回">
@@ -349,6 +349,8 @@ export function openCardViewer({ card, item = null, context = {}, onClose = null
 export function closeCardViewer() {
   activeViewer?.close();
 }
+
+
 
 
 

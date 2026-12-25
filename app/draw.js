@@ -23,22 +23,14 @@ function randomUnit() {
   return crypto.randomInt(0, 1_000_000) / 1_000_000;
 }
 
-function normalizedOdds(state, series) {
-  const raw = state.odds && state.odds[String(series)];
-  let weights;
-  if (Array.isArray(raw) && raw.length === 4) {
-    weights = raw.map((entry) => {
-      if (Array.isArray(entry)) return Number(entry[0]) / Number(entry[1]);
-      return Number(entry);
-    });
-  } else {
-    const base = state.base_odds && (series === 0 ? state.base_odds.mixed : state.base_odds.series);
-    if (Array.isArray(base) && base.length === 4) weights = base.map(Number);
-  }
-  if (!Array.isArray(weights)) weights = [73.3, 21, 4.5, 1.2];
-  const cleaned = weights.map((w) => (Number.isFinite(w) && w > 0 ? w : 0));
+function absoluteOdds(state, series) {
+  const base = state.base_odds && (series === 0 ? state.base_odds.mixed : state.base_odds.series);
+  const source = Array.isArray(base) && base.length === 4
+    ? base.map(Number)
+    : (series === 0 ? [73.3, 21, 4.5, 1.2] : [70, 27, 2.75, 0.25]);
+  const cleaned = source.map((w) => (Number.isFinite(w) && w > 0 ? w : 0));
   const sum = cleaned.reduce((a, b) => a + b, 0);
-  if (!(sum > 0)) return [0.733, 0.21, 0.045, 0.012];
+  if (!(sum > 0)) return series === 0 ? [0.733, 0.21, 0.045, 0.012] : [0.7, 0.27, 0.0275, 0.0025];
   return cleaned.map((w) => w / sum);
 }
 
@@ -52,7 +44,7 @@ function buildPool(state, series) {
     const tier = TIERS.indexOf(card.rarity);
     if (tier >= 0) byTier[tier].push(card);
   }
-  const rawWeights = normalizedOdds(state, series);
+  const rawWeights = absoluteOdds(state, series);
   const weights = rawWeights.map((w, index) => (byTier[index].length ? w : 0));
   const totalWeight = weights.reduce((a, b) => a + b, 0);
   if (!(totalWeight > 0)) throw new HttpError(500, '卡池概率数据不完整。');
@@ -144,21 +136,6 @@ function shouldAutoSell(cfg, card, item, ownedBefore) {
   return true;
 }
 
-function ensureTray(state, series) {
-  if (!state.trays || typeof state.trays !== 'object') state.trays = {};
-  let tray = state.trays[String(series)];
-  if (!tray || typeof tray !== 'object') tray = { round: 1, used: [] };
-  if (!Number.isInteger(tray.round) || tray.round < 1) tray.round = 1;
-  if (!Array.isArray(tray.used)) tray.used = [];
-  tray.used = [...new Set(tray.used.filter((n) => Number.isInteger(n) && n >= 1 && n <= 8))];
-  if (tray.used.length >= 8) {
-    tray.round += 1;
-    tray.used = [];
-  }
-  state.trays[String(series)] = tray;
-  return tray;
-}
-
 async function allocateInstanceIds(conn, count) {
   await conn.execute("INSERT IGNORE INTO pass_counters (name, value) VALUES ('instance', 0)");
   const [rows] = await conn.execute("SELECT value FROM pass_counters WHERE name = 'instance' FOR UPDATE");
@@ -235,28 +212,10 @@ async function drawCore(conn, state, body) {
   }
 
   const mode = body?.mode || 'single';
-  if (!['single', 'tray', 'many'].includes(mode)) throw new HttpError(400, '抽卡方式错误。');
-
-  const tray = ensureTray(state, series);
-  let available = [1, 2, 3, 4, 5, 6, 7, 8].filter((n) => !tray.used.includes(n));
-  if (!available.length) {
-    tray.round += 1;
-    tray.used = [];
-    available = [1, 2, 3, 4, 5, 6, 7, 8];
-  }
-
-  let requestedSlot = null;
-  if (mode === 'single' && body?.slot !== undefined && body?.slot !== null) {
-    requestedSlot = Number(body.slot);
-    if (!Number.isInteger(requestedSlot) || requestedSlot < 1 || requestedSlot > 8) {
-      throw new HttpError(400, '盒号错误。');
-    }
-    if (tray.used.includes(requestedSlot)) throw new HttpError(400, '这一盒已经开过了。');
-  }
+  if (!['single', 'many'].includes(mode)) throw new HttpError(400, '抽卡方式错误。');
 
   let count;
   if (mode === 'single') count = 1;
-  else if (mode === 'tray') count = available.length;
   else {
     count = Number(body?.count);
     if (!Number.isInteger(count) || count < 1 || count > 1000) {
@@ -275,7 +234,7 @@ async function drawCore(conn, state, body) {
     const max = Number(state.mixed_max_draws || 0);
     const done = Number(state.mixed_draws || 0);
     if (max > 0 && done + count > max) {
-      throw new HttpError(400, `混盒池本次最多还能抽 ${Math.max(0, max - done)} 盒。`);
+      throw new HttpError(400, `混盒池本次最多还能抽 ${Math.max(0, max - done)} 抽。`);
     }
   }
 
@@ -293,32 +252,9 @@ async function drawCore(conn, state, body) {
   const results = [];
   const newUnlocked = [];
   let nextInstanceId = firstInstanceId;
+  const drawsBefore = Number(state.draws || 0);
 
   for (let index = 0; index < count; index++) {
-    let slot;
-    if (mode === 'tray') {
-      slot = available[index];
-    } else if (mode === 'single' && requestedSlot) {
-      slot = requestedSlot;
-    } else {
-      let free = [1, 2, 3, 4, 5, 6, 7, 8].filter((n) => !tray.used.includes(n));
-      if (!free.length) {
-        tray.round += 1;
-        tray.used = [];
-        free = [1, 2, 3, 4, 5, 6, 7, 8];
-      }
-      slot = free[crypto.randomInt(0, free.length)];
-    }
-
-    const round = tray.round;
-    if (tray.used.includes(slot)) throw new HttpError(409, '盒子状态已变化，请刷新后重试。');
-    tray.used.push(slot);
-    if (tray.used.length >= 8) {
-      tray.round += 1;
-      tray.used = [];
-      if (Array.isArray(tray.opened)) tray.opened = [];
-    }
-
     const card = pickFromPool(pool);
     const serial = await nextSerial(conn, card.key);
     const wear = randomUnit();
@@ -354,8 +290,7 @@ async function drawCore(conn, state, body) {
     }
 
     results.push({
-      slot,
-      round,
+      draw_number: drawsBefore + index + 1,
       key: card.key,
       new: isNew,
       auto_sold: item.auto_sold,
@@ -376,32 +311,6 @@ async function drawCore(conn, state, body) {
 
 export async function draw(session, body) {
   return runIdempotent(session, body, 'draw', (conn, state) => drawCore(conn, state, body));
-}
-
-export async function reshuffle(session, body) {
-  const series = Number(body?.series);
-  if (!Number.isInteger(series) || series <= 0) throw new HttpError(400, '混盒池不支持换盘。');
-  return runIdempotent(session, body, 'reshuffle', (conn, state) => {
-    const tray = ensureTray(state, series);
-    if (!tray.used.length) throw new HttpError(400, '这一盘还没有开过，不需要换盘。');
-    if (tray.used.length >= 8) throw new HttpError(400, '这一盘已经开完了。');
-    const freeLeft = Number(state.free_refresh_left || 0);
-    let charge = 0;
-    if (freeLeft > 0) {
-      state.free_refresh_left = freeLeft - 1;
-    } else {
-      charge = Number(state.refresh_cost || 0);
-      if (charge > 0) {
-        const balance = Number(state.balance || 0);
-        if (balance < charge) throw new HttpError(400, '缘元不足，无法换盘。');
-        state.balance = balance - charge;
-      }
-    }
-    tray.round += 1;
-    tray.used = [];
-    if (Array.isArray(tray.opened)) tray.opened = [];
-    return { cost: charge };
-  });
 }
 
 export async function setAutoSell(session, body) {

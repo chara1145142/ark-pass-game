@@ -1411,17 +1411,6 @@ body.game-open.theme-dark .top-nav-link.active { color: var(--gold); }
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-.draw-refresh {
-  border: 0;
-  padding: 0;
-  background: transparent;
-  color: var(--gold);
-  font: inherit;
-  font-size: 12px;
-  cursor: pointer;
-}
-.draw-refresh:hover { color: var(--text); }
-.draw-refresh:disabled { opacity: .45; cursor: default; }
 
 .draw-hero {
   position: relative;
@@ -2838,3 +2827,43 @@ body.card-viewer-open { overflow: hidden; }
 .delete-guest-target span { color: var(--faint); font-size: 10px; }
 .delete-guest-target strong { color: var(--text); font-size: 15px; letter-spacing: .04em; }
 .delete-guest-target small { color: var(--danger); font-size: 9px; }
+
+/* phone draw layout: compact counters beside the utility row, natural-ratio portraits */
+@media (max-width: 520px) {
+  .draw-hero-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "cta cta" "util stats";
+    align-items: center;
+    gap: 6px 8px;
+  }
+  .draw-actions { display: contents; }
+  .draw-cta-row { grid-area: cta; }
+  .draw-utility-row { grid-area: util; justify-content: flex-start; }
+  .draw-utility-btn { padding: 3px 6px; }
+  .draw-stats {
+    grid-area: stats;
+    width: auto;
+    max-width: none;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+  }
+  .draw-stat-card { flex: 0 0 auto; padding: 3px 6px; border-radius: 7px; }
+  .draw-stat-link { width: auto; }
+  .draw-stat > span { margin-bottom: 1px; font-size: 7px; letter-spacing: .01em; }
+  .draw-stat strong { font-size: 12px; line-height: 1.1; }
+  .draw-stat strong i { margin-left: 1px; font-size: 7px; }
+  .draw-stat-hint { margin-top: 1px; font-size: 7px; line-height: 1.1; letter-spacing: 0; }
+
+  .draw-fan { align-items: start !important; align-content: start !important; }
+  .draw-slat {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: var(--art-ratio, 1 / 1) !important;
+    align-self: start !important;
+  }
+  .draw-slat img { height: 100% !important; object-fit: contain !important; }
+}

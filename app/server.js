@@ -4,7 +4,7 @@ import { closeDb, query } from './db.js';
 import { HttpError } from './errors.js';
 import { checkRate } from './limits.js';
 import { getCatalogPayload, quoteKeysForSeries } from './catalog.js';
-import { draw, reshuffle, setAutoSell } from './draw.js';
+import { draw, setAutoSell } from './draw.js';
 import { getPublicShowcase, setShowcase } from './showcase.js';
 import {
   checkPlayerHeader,
@@ -102,11 +102,6 @@ app.get('/api/catalog', async () => getCatalogPayload());
 app.post('/api/draw', async (req) => {
   const session = await requireSession(req);
   return draw(session, req.body || {});
-});
-
-app.post('/api/reshuffle', async (req) => {
-  const session = await requireSession(req);
-  return reshuffle(session, req.body || {});
 });
 
 app.post('/api/set_auto_sell', async (req) => {
