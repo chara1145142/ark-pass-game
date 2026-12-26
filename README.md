@@ -20,6 +20,8 @@
 - 登录闸门、注册、恢复码找回密码、游客账号自助注销
 - 抽卡页每日卡池轮换倒计时，默认北京时间 04:00 刷新
 - 手机端适配
+- 模拟股市：15 个标的、囤股与 2–50 倍杠杆、K 线、诱多诱空、财报夜、NPC 大户、量化盯盘和周榜（见「模拟股市」一节）
+- 每日签到与每周低保
 
 ## 技术栈
 
@@ -35,12 +37,15 @@
 app/                         Fastify 服务端
   db.js / auth.js / draw.js  SQLite 数据层、账号与游客设备、抽盒
   state.js / showcase.js     存档、展示
+  market*.js                 模拟股市：引擎、运行时、NPC 与快讯、每日汇率
+  welfare.js                 每日签到与每周低保
 data/                        初始种子、卡池、卡面资源映射；不包含线上 SQLite 数据库
 sql/                         SQLite schema；MySQL 文件仅作历史参考
 public/
   _v024/minigames/pass/      前端 UI + 全部运行时素材
     media/                   卡面、卡面原图、缩略图、展示图等
 deploy/                      systemd、nginx、一键 bootstrap
+test/                        模拟股市的测试，npm test 运行
 design/                      3D 卡面视觉原型、卡面生成/渲染脚本与数据
   card3d/                    3D 检视原型
   card3d-all/                784 张卡面生成脚本与卡面数据
@@ -96,6 +101,41 @@ ARK_HOST=127.0.0.1 ARK_PORT=3010 ARK_DB_PATH=./data/dev.sqlite node app/server.j
 
 API 前缀为 `/api`；生产环境 nginx 将 `/_v024/minigames/pass/api/` 反向代理到 `127.0.0.1:3010`。前端是由 nginx 静态提供的 `public/_v024/minigames/pass/`。
 
+## 模拟股市
+
+服务启动后每 2 秒推进一次行情，首次启动会补 7 天历史 K 线（约 5 秒）。玩法规则在页面的「规则」里对玩家公开。
+
+两种玩法：
+
+- **囤股**：低买高卖，没有杠杆，不会爆仓；涨到成本 3 倍自动卖出。
+- **杠杆**：2–50 倍做多或做空，可设止盈止损，会爆仓。
+
+防止印钞靠四条规则，改数值前先看 `app/market-engine.js` 开头的说明，改完运行 `npm test`：
+
+- 每一跳的涨跌期望为 0。剧本、散户多空比、财报夜、爆仓和汇率只改变波动大小，不改变方向。
+- 单跳最多 0.5%，加上最高手续费仍小于维持保证金率 0.7%，所以不会穿仓。
+- 杠杆单笔最多赚保证金的 5 倍，囤股最多到成本的 3 倍，下单时就向资金池锁定这笔赔付，池子付不起就不接单。股市净发出的缘元不会超过 `ARK_MARKET_POOL`。
+- 玩家的买卖不推动价格，快讯和 NPC 只依据已经发生的行情，避免小号对敲和内幕套利。
+
+累计净赚越多，「量化盯盘」等级越高，手续费和盈利抽成也越高（抽成最高 20%）；亏回去会降级。
+
+- 散户越是一边倒做多，越容易抽到诱多剧本，做空则容易抽到诱空，幅度也更大。
+- 财报夜每天北京时间 12:30 和 20:30 各 20 分钟，全场波动放大，随机 3 个主角再放大。
+- 每周一结算收割款：资金池超出初始资金的部分 80% 销毁，20% 进返还基金。
+
+| 环境变量 | 默认值 | 说明 |
+|---|---|---|
+| `ARK_MARKET_ENABLED` | `true` | 设为 `false` 关闭股市；已有持仓会冻结到重新开启 |
+| `ARK_MARKET_POOL` | `50000` | 资金池初始缘元，只在首次建库时生效 |
+| `ARK_FX_ENABLED` | `true` | 每天从 [Frankfurter](https://frankfurter.dev/) 取一次汇率，换算成当天的波动系数；取不到就沿用旧值 |
+| `ARK_FX_BASE_URL` | `https://api.frankfurter.dev` | 自建 Frankfurter 时改成自己的地址 |
+
+## 签到与低保
+
+- 每日签到 50 缘元，另有最多 20 的加成，从股市返还基金里出，基金空了就没有加成。
+- 余额低于 20 且没有持仓、囤股时，每周可领一次 100 缘元低保。
+- 基础签到和低保是新发的缘元，数额在 `app/welfare.js` 开头调整。
+
 ## 管理命令
 
 ```bash
@@ -106,6 +146,7 @@ node app/admin.js issue-recovery-code user@example.com
 node app/admin.js revoke-sessions user@example.com
 node app/admin.js revoke-recovery-codes user@example.com
 node app/admin.js list-accounts
+node app/admin.js market-status
 ```
 
 ## 设计/卡面脚本

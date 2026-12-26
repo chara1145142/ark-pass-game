@@ -1,0 +1,201 @@
+/* ---------- 模拟股市：涨跌色与布局 ---------- */
+.market-view {
+  --mk-up: #d0393e;
+  --mk-down: #0b8a5a;
+  --mk-ma5: #c98a00;
+  --mk-ma20: #5a78d6;
+  position: relative;
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr) 292px;
+  grid-template-areas: "symbols chart ticket" "symbols panel ticket";
+  align-items: start;
+  gap: 14px;
+}
+body.game-open.theme-dark .market-view {
+  --mk-up: #f0565b;
+  --mk-down: #24b47e;
+  --mk-ma5: #f2c84b;
+  --mk-ma20: #7f9cf5;
+}
+.market-view .panel { padding: 16px; border-radius: 14px; }
+.mk-up { color: var(--mk-up); }
+.mk-down { color: var(--mk-down); }
+.mk-flat { color: var(--muted); }
+.mk-danger { color: var(--danger); }
+.mk-empty { margin: 0; padding: 18px 0; color: var(--muted); font-size: 13px; }
+
+/* ---------- 模拟股市：标的列表 ---------- */
+.mk-symbols { grid-area: symbols; display: grid; gap: 2px; padding: 8px !important; }
+.mk-symbol {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  font-size: 13px;
+  cursor: pointer;
+}
+.mk-symbol:hover { background: var(--btn-hover); }
+.mk-symbol.active { background: var(--field-bg); box-shadow: inset 2px 0 0 var(--gold); }
+.mk-symbol small { display: block; color: var(--muted); font-size: 11px; }
+.mk-symbol small.mk-up { color: var(--mk-up); }
+.mk-symbol small.mk-down { color: var(--mk-down); }
+.mk-symbol-price { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- 模拟股市：报价与 K 线 ---------- */
+.mk-chart-panel { grid-area: chart; min-width: 0; }
+.mk-quote { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mk-quote h2 { margin: 0; font-size: 16px; color: var(--text); }
+.mk-price { font-size: 24px; font-weight: 700; }
+.mk-crowd { margin-left: auto; min-width: 150px; }
+.mk-crowd-bar { height: 4px; margin-top: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--mk-up) var(--long, 50%), var(--mk-down) var(--long, 50%)); }
+.mk-macro { margin: 6px 0 0; min-height: 17px; color: var(--muted); font-size: 12px; }
+#marketEarnings { min-height: 0; }
+#marketEarnings.mk-hot { color: var(--danger); font-weight: 600; }
+.mk-frames { display: flex; align-items: center; gap: 4px; margin: 10px 0 6px; }
+.mk-frames button,
+.mk-seg button {
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+.mk-frames button:hover,
+.mk-seg button:hover { background: var(--btn-hover); }
+.mk-frames button[aria-pressed="true"],
+.mk-seg button[aria-pressed="true"] { border-color: var(--gold); color: var(--text); font-weight: 600; }
+.mk-frames [data-zoom="out"] { margin-left: auto; }
+.mk-chart { display: block; width: 100%; height: 380px; touch-action: pan-y; cursor: crosshair; }
+.mk-readout { min-height: 18px; margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+
+/* ---------- 模拟股市：下单与盯盘 ---------- */
+.mk-ticket { grid-area: ticket; display: grid; gap: 14px; }
+.mk-form { display: grid; gap: 8px; }
+.mk-form label { color: var(--muted); font-size: 12px; }
+.mk-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--field-bg);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.mk-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; }
+.mk-seg button { padding: 6px 0; border-color: var(--line); }
+.mk-sides button { padding: 9px 0; font-size: 14px; }
+.mk-sides button[data-side="long"][aria-pressed="true"] { border-color: var(--mk-up); color: var(--mk-up); }
+.mk-sides button[data-side="short"][aria-pressed="true"] { border-color: var(--mk-down); color: var(--mk-down); }
+.mk-leverages { grid-auto-flow: row; grid-template-columns: repeat(6, 1fr); }
+.mk-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mk-estimate { display: grid; gap: 4px; margin: 2px 0; font-size: 12px; }
+.mk-estimate div { display: flex; justify-content: space-between; gap: 10px; }
+.mk-estimate dt { color: var(--muted); white-space: nowrap; }
+.mk-estimate dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.mk-submit { padding: 12px; border: 0; border-radius: 9px; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
+.mk-submit:hover { filter: brightness(1.08); }
+.mk-submit:disabled { opacity: .5; cursor: not-allowed; }
+.mk-bg-up { background: #c93439; }
+.mk-bg-down { background: #0b7f53; }
+.mk-watch { padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; }
+.mk-watch-head { display: flex; justify-content: space-between; font-size: 13px; }
+.mk-watch-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 8px 0; }
+.mk-watch-bar i { height: 5px; border-radius: 3px; background: var(--line); }
+.mk-watch-bar i.on { background: var(--danger); }
+.mk-watch p { margin: 6px 0 0; color: var(--muted); line-height: 1.7; font-variant-numeric: tabular-nums; }
+
+.mk-modes button { padding: 9px 0; font-size: 14px; }
+.mk-holding:empty { display: none; }
+.mk-holding { margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; font-variant-numeric: tabular-nums; }
+.mk-holding-head { display: flex; justify-content: space-between; font-size: 13px; }
+.mk-holding p { margin: 6px 0 8px; color: var(--muted); line-height: 1.6; }
+.mk-seg button:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ---------- 模拟股市：持仓、快讯与榜单 ---------- */
+.mk-panel { grid-area: panel; min-width: 0; }
+.mk-tabs { display: flex; gap: 18px; overflow-x: auto; border-bottom: 1px solid var(--line); }
+.mk-tabs button { padding: 0 0 9px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font-size: 13px; white-space: nowrap; cursor: pointer; }
+.mk-tabs button[aria-selected="true"] { border-color: var(--gold); color: var(--text); font-weight: 600; }
+.mk-tabs .link-btn { margin-left: auto; padding: 0 0 9px; }
+.mk-list { max-height: 420px; overflow-y: auto; scrollbar-width: thin; }
+.mk-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "main net actions" "detail net actions";
+  align-items: center;
+  gap: 2px 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.mk-row-main { grid-area: main; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; }
+.mk-row-detail { grid-area: detail; color: var(--muted); font-size: 12px; }
+.mk-row-net { grid-area: net; text-align: right; }
+.mk-row-net small { display: block; font-size: 11px; font-weight: 400; }
+.mk-row-actions { grid-area: actions; display: flex; gap: 6px; }
+.mk-side { font-size: 12px; font-weight: 600; }
+.mk-spot { color: var(--text); }
+.mk-feed { display: grid; grid-template-columns: 40px 38px minmax(0, 1fr); gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line-soft); font-size: 13px; line-height: 1.5; }
+.mk-feed time { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.mk-feed-tag { color: var(--muted); font-size: 12px; font-weight: 600; }
+.mk-kind-liq,
+.mk-kind-earnings,
+.mk-kind-rumor { color: var(--danger); }
+.mk-kind-review,
+.mk-kind-sweep,
+.mk-kind-macro { color: var(--gold); }
+.mk-rank-note { margin: 12px 0; color: var(--muted); font-size: 12px; }
+.mk-ranks { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.mk-rank h3 { margin: 0 0 6px; font-size: 13px; }
+.mk-rank ol { margin: 0; padding-left: 22px; font-size: 13px; }
+.mk-rank li { padding: 4px 0; }
+.mk-rank li b { float: right; font-variant-numeric: tabular-nums; }
+.mk-rank li.me { color: var(--gold); }
+
+/* ---------- 模拟股市：规则弹窗与爆仓闪光 ---------- */
+.mk-rules { margin: 0 0 14px; padding-left: 18px; font-size: 13px; line-height: 1.7; }
+.mk-table-wrap { overflow-x: auto; }
+.mk-table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+.mk-table th,
+.mk-table td { padding: 6px 8px; border-bottom: 1px solid var(--line-soft); text-align: left; white-space: nowrap; }
+.mk-table th { color: var(--muted); font-weight: 500; }
+.mk-flash { position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: 0; box-shadow: inset 0 0 140px 30px var(--danger); }
+.mk-flash.on { animation: mk-flash .9s ease-out; }
+@keyframes mk-flash { 0%, 40% { opacity: .85; } 20% { opacity: .3; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .mk-flash.on { animation: none; }
+}
+
+/* ---------- 模拟股市：窄屏 ---------- */
+@media (max-width: 1180px) {
+  .market-view {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    grid-template-areas: "symbols symbols" "chart ticket" "panel ticket";
+  }
+  .mk-symbols { display: flex; overflow-x: auto; scrollbar-width: none; }
+  .mk-symbol { flex: 0 0 auto; }
+  .mk-symbol.active { box-shadow: inset 0 -2px 0 var(--gold); }
+}
+@media (max-width: 760px) {
+  .market-view {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "symbols" "chart" "ticket" "panel";
+    gap: 10px;
+  }
+  .market-view .panel { padding: 12px; }
+  .mk-chart { height: 280px; }
+  .mk-crowd { margin-left: 0; }
+  .mk-form input { font-size: 16px; }
+  .mk-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "main net" "detail detail" "actions actions"; }
+  .mk-row-actions { justify-content: flex-end; }
+  .mk-ranks { grid-template-columns: 1fr; gap: 12px; }
+  .mk-list { max-height: none; }
+}

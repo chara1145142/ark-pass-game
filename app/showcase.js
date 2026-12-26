@@ -37,7 +37,8 @@ function selectedInstance(state) {
   return { item: bestInstance(state), custom: false };
 }
 
-function ownerLabel(playerId) {
+/** 对外展示用的匿名玩家名，只保留编号后 4 位。 */
+export function ownerLabel(playerId) {
   const tail = String(playerId || '').replace(/[^a-zA-Z0-9]/g, '').slice(-4).toUpperCase();
   return tail ? `PASS-${tail}` : 'PASS-OWNER';
 }

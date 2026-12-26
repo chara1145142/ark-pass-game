@@ -27,4 +27,8 @@ export const config = {
   loginRateWindowSec: intEnv('ARK_LOGIN_RATE_WINDOW_SEC', 300),
   recoveryCodeTtlSec: intEnv('ARK_RECOVERY_TTL_HOURS', 2) * 3600,
   dailyResetHour: intEnv('ARK_DAILY_RESET_HOUR', 4),
+  marketEnabled: process.env.ARK_MARKET_ENABLED !== 'false',
+  marketPool: Math.max(1000, intEnv('ARK_MARKET_POOL', 50000)),
+  fxEnabled: process.env.ARK_FX_ENABLED !== 'false',
+  fxBaseUrl: (process.env.ARK_FX_BASE_URL || 'https://api.frankfurter.dev').replace(/\/+$/, ''),
 };

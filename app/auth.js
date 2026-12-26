@@ -18,6 +18,7 @@ import {
   recoveryCodeHash,
   verifyPassword,
 } from './password.js';
+import { forfeitPositions } from './market.js';
 import { newGuestState, serializeState } from './state.js';
 
 function isSecureRequest(req) {
@@ -330,6 +331,7 @@ export async function deleteGuestAccount(session) {
     if (row.account_id !== null && row.account_id !== undefined) {
       throw new HttpError(409, '正式账号不支持自助注销。');
     }
+    await forfeitPositions(conn, session.player_id);
     // Remove the guest save and every session/idempotency row attached to it.
     // The device mapping is removed too, so the same device may create a fresh
     // guest save through the explicit guest-entry endpoint.

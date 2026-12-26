@@ -8,7 +8,8 @@
   },
   "scripts": {
     "start": "node app/server.js",
-    "admin": "node app/admin.js"
+    "admin": "node app/admin.js",
+    "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
     "better-sqlite3": "^11.10.0",

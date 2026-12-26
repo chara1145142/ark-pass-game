@@ -84,3 +84,124 @@ INSERT OR IGNORE INTO schema_migrations (version) VALUES ('001_init');
 INSERT OR IGNORE INTO schema_migrations (version) VALUES ('002_draw');
 INSERT OR IGNORE INTO schema_migrations (version) VALUES ('003_device_guest');
 INSERT OR IGNORE INTO schema_migrations (version) VALUES ('004_sqlite');
+
+-- 模拟股市。资金池与持仓赔付的单位是「厘」（1 缘元 = 1000 厘），保证金是整数缘元。
+
+CREATE TABLE IF NOT EXISTS market_symbols (
+  code TEXT NOT NULL PRIMARY KEY,
+  price REAL NOT NULL,
+  state_json TEXT NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS market_candles (
+  code TEXT NOT NULL,
+  tf INTEGER NOT NULL,
+  t INTEGER NOT NULL,
+  o REAL NOT NULL,
+  h REAL NOT NULL,
+  l REAL NOT NULL,
+  c REAL NOT NULL,
+  v INTEGER NOT NULL,
+  PRIMARY KEY (code, tf, t)
+) WITHOUT ROWID;
+
+CREATE TABLE IF NOT EXISTS market_pool (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  seed INTEGER NOT NULL,
+  balance INTEGER NOT NULL CHECK (balance >= 0),
+  escrow INTEGER NOT NULL CHECK (escrow >= 0),
+  reserved INTEGER NOT NULL CHECK (reserved >= 0),
+  burned INTEGER NOT NULL,
+  welfare INTEGER NOT NULL DEFAULT 0 CHECK (welfare >= 0),
+  welfare_paid INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS market_positions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  player_id TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE,
+  request_id TEXT NOT NULL,
+  code TEXT NOT NULL,
+  side INTEGER NOT NULL,
+  margin INTEGER NOT NULL,
+  leverage INTEGER NOT NULL,
+  reserve INTEGER NOT NULL,
+  fee_rate REAL NOT NULL,
+  cut_rate REAL NOT NULL,
+  status TEXT NOT NULL,
+  close_req INTEGER NOT NULL DEFAULT 0,
+  tp REAL NULL,
+  sl REAL NULL,
+  entry REAL NULL,
+  open_tick INTEGER NULL,
+  created_at INTEGER NOT NULL,
+  opened_at INTEGER NULL,
+  exit_price REAL NULL,
+  reason TEXT NULL,
+  payout INTEGER NULL,
+  closed_at INTEGER NULL,
+  UNIQUE (player_id, request_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_market_positions_status ON market_positions(status);
+CREATE INDEX IF NOT EXISTS idx_market_positions_player ON market_positions(player_id, id);
+
+CREATE TABLE IF NOT EXISTS market_holdings (
+  player_id TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE,
+  code TEXT NOT NULL,
+  shares REAL NOT NULL,
+  cost INTEGER NOT NULL CHECK (cost > 0),
+  opened_at INTEGER NOT NULL,
+  PRIMARY KEY (player_id, code)
+);
+
+CREATE TABLE IF NOT EXISTS market_spot_orders (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  player_id TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE,
+  request_id TEXT NOT NULL,
+  code TEXT NOT NULL,
+  action TEXT NOT NULL,
+  amount INTEGER NOT NULL,
+  fee_rate REAL NOT NULL,
+  status TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  price REAL NULL,
+  cost INTEGER NULL,
+  payout INTEGER NULL,
+  reason TEXT NULL,
+  done_at INTEGER NULL,
+  UNIQUE (player_id, request_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_market_spot_status ON market_spot_orders(status);
+CREATE INDEX IF NOT EXISTS idx_market_spot_player ON market_spot_orders(player_id, id);
+
+CREATE TABLE IF NOT EXISTS market_traders (
+  player_id TEXT NOT NULL PRIMARY KEY REFERENCES players(player_id) ON DELETE CASCADE,
+  realized INTEGER NOT NULL DEFAULT 0,
+  dust INTEGER NOT NULL DEFAULT 0,
+  peak INTEGER NOT NULL DEFAULT 0,
+  trades INTEGER NOT NULL DEFAULT 0,
+  wins INTEGER NOT NULL DEFAULT 0,
+  liquidations INTEGER NOT NULL DEFAULT 0,
+  week TEXT NOT NULL DEFAULT '',
+  week_pnl INTEGER NOT NULL DEFAULT 0,
+  week_trades INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS market_feed (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  t INTEGER NOT NULL,
+  kind TEXT NOT NULL,
+  code TEXT NULL,
+  tone TEXT NOT NULL,
+  text TEXT NOT NULL,
+  price REAL NULL
+);
+
+CREATE TABLE IF NOT EXISTS market_meta (
+  name TEXT NOT NULL PRIMARY KEY,
+  value TEXT NOT NULL
+);
+
+INSERT OR IGNORE INTO schema_migrations (version) VALUES ('005_market');

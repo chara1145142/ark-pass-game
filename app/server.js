@@ -5,6 +5,16 @@ import { HttpError } from './errors.js';
 import { checkRate } from './limits.js';
 import { getCatalogPayload, quoteKeysForSeries } from './catalog.js';
 import { draw, setAutoSell } from './draw.js';
+import {
+  closePosition,
+  marketRank,
+  marketSnapshot,
+  openPosition,
+  protectPosition,
+  startMarket,
+  stopMarket,
+  tradeSpot,
+} from './market.js';
 import { getPublicShowcase, setShowcase } from './showcase.js';
 import {
   checkPlayerHeader,
@@ -27,6 +37,7 @@ import {
   systemStockResponse,
 } from './stubs.js';
 import { nowSec } from './util.js';
+import { claimCheckin, claimRelief, welfareStatus } from './welfare.js';
 
 const app = Fastify({
   logger: { level: config.logLevel },
@@ -115,6 +126,57 @@ app.post('/api/showcase', async (req) => {
 });
 
 app.get('/api/public_showcase/:player', async (req) => getPublicShowcase(req.params.player));
+
+// 模拟股市。下单和平仓只登记请求，由行情循环按下一跳价格成交。
+app.post('/api/market_snapshot', async (req) => {
+  const session = await requireSession(req);
+  return marketSnapshot(session, req.body || {});
+});
+
+app.post('/api/market_open', async (req) => {
+  const session = await requireSession(req);
+  checkRate(req, 'market', 120, 60);
+  return openPosition(session, req.body || {});
+});
+
+// 囤股：买入和卖出共用一条路由，由 body.action 区分。
+app.post('/api/market_spot', async (req) => {
+  const session = await requireSession(req);
+  checkRate(req, 'market', 120, 60);
+  return tradeSpot(session, req.body || {});
+});
+
+app.post('/api/market_close', async (req) => {
+  const session = await requireSession(req);
+  return closePosition(session, req.body || {});
+});
+
+app.post('/api/market_protect', async (req) => {
+  const session = await requireSession(req);
+  checkRate(req, 'market', 120, 60);
+  return protectPosition(session, req.body || {});
+});
+
+app.post('/api/market_rank', async (req) => {
+  const session = await requireSession(req);
+  return marketRank(session);
+});
+
+// 每日签到与每周低保。
+app.post('/api/welfare', async (req) => {
+  const session = await requireSession(req);
+  return welfareStatus(session);
+});
+
+app.post('/api/welfare_checkin', async (req) => {
+  const session = await requireSession(req);
+  return claimCheckin(session);
+});
+
+app.post('/api/welfare_relief', async (req) => {
+  const session = await requireSession(req);
+  return claimRelief(session);
+});
 
 // Lightweight session probe for the new minimal frontend. Unlike the entry
 // page's old quotes probe this returns 200 for an anonymous visitor instead of
@@ -239,6 +301,7 @@ async function shutdown(signal) {
   app.log.info({ signal }, 'shutting down');
   try {
     await app.close();
+    await stopMarket();
   } finally {
     try {
       await closeDb();
@@ -253,6 +316,7 @@ process.on('SIGTERM', () => { shutdown('SIGTERM').catch(() => process.exit(1)); 
 
 try {
   await query('SELECT 1');
+  await startMarket(app.log);
   await app.listen({ host: config.host, port: config.port });
   app.log.info({ host: config.host, port: config.port }, 'ark-game API listening');
 } catch (error) {

@@ -1,4 +1,5 @@
 ﻿import { openCardViewer } from './card-viewer.js?v=20261225-34';
+import { createMarketView } from './market.js?v=20261226-36';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 
@@ -55,6 +56,14 @@ const GUIDE_SLIDES = [
     detail: '缘缘庄杯周赛报名信息：周末晚 8 点开赛，冠军可领取限定外观。\n赛事入口筹备中，敬请期待。',
   },
   {
+    badge: '股市',
+    title: '模拟股市开盘',
+    desc: '15 个标的 · 最高 50 倍杠杆 · 小心诱多诱空',
+    cta: '进场看盘',
+    glyph: '涨',
+    action: 'market',
+  },
+  {
     badge: '活动',
     title: '冬日签到',
     desc: '12.20 - 12.31 · 累计领取 800 缘元',
@@ -102,6 +111,13 @@ const GUIDE_NOTICES = [
 ];
 
 const GUIDE_EVENTS = [
+  {
+    badge: '每日',
+    title: '每日签到与低保',
+    period: '每天 0 点刷新 · 50 缘元起',
+    detail: '每天签到领 50 缘元，股市收割款会额外补贴最多 20。余额低于 20 且没有持仓时，每周可领 100 缘元低保。',
+    action: 'welfare',
+  },
   {
     badge: '签到',
     title: '冬日签到',
@@ -172,6 +188,7 @@ const refs = {
   eventList: $('#eventList'),
   eventMore: $('#eventMore'),
   viewDraw: $('#view-draw'),
+  viewMarket: $('#view-market'),
   viewInventory: $('#view-inventory'),
   viewCollection: $('#view-collection'),
   poolList: $('#poolList'),
@@ -253,6 +270,8 @@ let fullscreenPending = false;
 let menuCloseTimer = null;
 let guideDrag = null;
 let guideAutoHoldUntil = 0;
+
+let marketView = null;
 
 function esc(value) {
   return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
@@ -568,6 +587,7 @@ function applyTheme(theme, persist = true) {
   document.body.classList.toggle('theme-light', !dark);
   if (refs.themeToggle) refs.themeToggle.setAttribute('aria-checked', String(dark));
   if (refs.themeColor) refs.themeColor.setAttribute('content', dark ? '#000000' : '#f4f7f8');
+  if (marketView) marketView.redraw();
   if (persist) {
     try { localStorage.setItem('ark-theme', S.theme); } catch { /* ignore */ }
   }
@@ -1123,6 +1143,48 @@ function openGuideInfo(title, detail) {
   refs.modalBody.querySelector('#guideInfoClose').addEventListener('click', closeModal);
 }
 
+/** 签到与低保弹窗。金额和能否领取都以服务器返回为准。 */
+async function openWelfare() {
+  const render = (status) => {
+    const { checkin, relief } = status;
+    const reliefNote = relief.claimed
+      ? '本周已领，下周一刷新'
+      : `余额低于 ${relief.line} 且没有持仓时可领，每周一次`;
+    openModal('每日签到与低保', `
+      <div class="rule-group">
+        <div class="rule-row"><span>每日签到 ${checkin.base} 缘元${checkin.bonus ? ` + 股市补贴 ${checkin.bonus}` : ''}</span>
+          <button class="btn small primary" type="button" data-welfare="checkin"${checkin.claimed ? ' disabled' : ''}>${checkin.claimed ? '今天已签到' : '签到'}</button></div>
+      </div>
+      <div class="rule-group">
+        <div class="rule-row"><span>破产低保 ${relief.amount} 缘元<br><small class="muted">${reliefNote}</small></span>
+          <button class="btn small" type="button" data-welfare="relief"${relief.available ? '' : ' disabled'}>${relief.claimed ? '本周已领' : '领取'}</button></div>
+      </div>`);
+    for (const button of refs.modalBody.querySelectorAll('[data-welfare]')) {
+      button.addEventListener('click', async () => {
+        button.disabled = true;
+        try {
+          const next = await api(`welfare_${button.dataset.welfare}`, {});
+          S.state.balance = next.balance;
+          renderHeader();
+          showToast(`到账 ${next.gained} 缘元。`, 'success');
+          render(next);
+        } catch (error) {
+          if (error.status === 401) handleApiError(error);
+          else {
+            showToast(error.message, 'error');
+            button.disabled = false;
+          }
+        }
+      });
+    }
+  };
+  try {
+    render(await api('welfare', {}));
+  } catch (error) {
+    handleApiError(error);
+  }
+}
+
 function openGuideMore(title, rowsHtml) {
   openModal(title, `<div class="guide-more-list">${rowsHtml}</div><div class="modal-actions"><button id="guideMoreClose" class="btn" type="button">关闭</button></div>`);
   refs.modalBody.querySelector('#guideMoreClose').addEventListener('click', closeModal);
@@ -1211,7 +1273,8 @@ function renderGuideView() {
 
 function renderActiveView() {
   if (!S.state) return;
-  if (S.view === 'guide') renderGuideView();
+  if (S.view === 'market') marketView.show();
+  else if (S.view === 'guide') renderGuideView();
   else if (S.view === 'inventory') renderInventoryView();
   else if (S.view === 'collection') renderCollectionView();
   else renderDrawView();
@@ -1273,6 +1336,8 @@ function setView(view) {
   if (view !== 'draw') closeDrawConfirm();
   refs.viewGuide.classList.toggle('hidden', view !== 'guide');
   refs.viewDraw.classList.toggle('hidden', view !== 'draw');
+  refs.viewMarket.classList.toggle('hidden', view !== 'market');
+  if (view !== 'market') marketView.hide();
   refs.viewInventory.classList.toggle('hidden', view !== 'inventory');
   refs.viewCollection.classList.toggle('hidden', view !== 'collection');
   if (view !== 'draw') S.resultsOpen = false;
@@ -1303,6 +1368,7 @@ function showGame() {
 
 function showEntry(error = '') {
   S.state = null;
+  if (marketView) marketView.reset();
   S.busy = false;
   S.lastResults = [];
   S.lastCost = 0;
@@ -2057,7 +2123,7 @@ function openInventoryViewer(instanceId) {
     if (!button) return;
     const slide = GUIDE_SLIDES[Number(button.dataset.slideIndex)];
     if (!slide) return;
-    if (slide.action === 'draw') setView('draw');
+    if (slide.action === 'draw' || slide.action === 'market') setView(slide.action);
     else openGuideInfo(slide.title, slide.detail || slide.desc);
   });
   refs.noticeList.addEventListener('click', (event) => {
@@ -2070,7 +2136,8 @@ function openInventoryViewer(instanceId) {
     const button = event.target.closest('[data-event-index]');
     if (!button) return;
     const item = GUIDE_EVENTS[Number(button.dataset.eventIndex)];
-    if (item) openGuideInfo(item.title, `${item.period}\n${item.detail}`);
+    if (item?.action === 'welfare') openWelfare();
+    else if (item) openGuideInfo(item.title, `${item.period}\n${item.detail}`);
   });
   refs.noticeMore.addEventListener('click', openNoticeMore);
   refs.eventMore.addEventListener('click', openEventMore);
@@ -2172,6 +2239,20 @@ async function cleanupLegacyWorkers() {
 async function boot() {
   S.theme = readStoredTheme();
   ensureDeviceId();
+  marketView = createMarketView({
+    api,
+    esc,
+    requestId,
+    showToast,
+    openModal,
+    closeModal,
+    onBalance(balance) {
+      if (!S.state) return;
+      S.state.balance = balance;
+      renderHeader();
+    },
+    onAuthError: (error) => handleApiError(error),
+  });
   initEvents();
   cleanupLegacyWorkers();
   try {

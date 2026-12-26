@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { closeDb, one, query } from './db.js';
 import { issueRecoveryCode } from './auth.js';
+import { marketStatus } from './market.js';
 import { formatShanghai, normalizeEmail, nowSec } from './util.js';
 
 function usage() {
@@ -9,6 +10,7 @@ function usage() {
   node app/admin.js revoke-sessions <email>       Log the account out on every device
   node app/admin.js revoke-recovery-codes <email> Invalidate unused reset codes
   node app/admin.js list-accounts                 Show recent accounts and bound players
+  node app/admin.js market-status                 Show the market pool ledger
 `);
 }
 
@@ -21,6 +23,10 @@ const [command, argument] = process.argv.slice(2);
 
 try {
   switch (command) {
+    case 'market-status': {
+      console.log(await marketStatus());
+      break;
+    }
     case 'issue-recovery-code': {
       if (!argument) { usage(); process.exitCode = 1; break; }
       const result = await issueRecoveryCode(argument);

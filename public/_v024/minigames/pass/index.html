@@ -9,6 +9,7 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="./manifest.webmanifest?v=20261225-34">
   <link rel="stylesheet" href="./style.css?v=20261225-34">
+  <link rel="stylesheet" href="./market.css?v=20261226-36">
 </head>
 <body>
   <div id="boot" class="boot" aria-live="polite">
@@ -192,6 +193,87 @@
         </section>
       </section>
 
+      <section id="view-market" class="view hidden market-view" aria-label="模拟股市">
+        <div id="marketSymbols" class="panel mk-symbols" aria-label="标的列表"></div>
+
+        <div class="panel mk-chart-panel">
+          <div class="mk-quote">
+            <h2 id="marketName">模拟股市</h2>
+            <span id="marketPrice" class="mk-price"></span>
+            <span id="marketChange"></span>
+            <span id="marketRange"></span>
+            <div class="mk-crowd">
+              <span id="marketCrowd"></span>
+              <div id="marketCrowdBar" class="mk-crowd-bar" aria-hidden="true"></div>
+            </div>
+          </div>
+          <p id="marketEarnings" class="mk-macro"></p>
+          <p id="marketMacro" class="mk-macro"></p>
+          <div id="marketFrames" class="mk-frames" role="group" aria-label="K 线周期">
+            <button type="button" data-zoom="out" aria-label="缩小 K 线">−</button>
+            <button type="button" data-zoom="in" aria-label="放大 K 线">+</button>
+          </div>
+          <canvas id="marketChart" class="mk-chart" role="img" aria-label="K 线图"></canvas>
+          <p id="marketReadout" class="mk-readout">正在载入行情</p>
+        </div>
+
+        <div class="panel mk-ticket">
+          <div id="marketModes" class="mk-seg mk-modes" role="group" aria-label="玩法">
+            <button type="button" data-mode="spot" aria-pressed="true">囤股</button>
+            <button type="button" data-mode="lever" aria-pressed="false">杠杆</button>
+          </div>
+          <form id="marketSpotForm" class="mk-form" novalidate>
+            <label for="marketAmount">买入金额（缘元）</label>
+            <input id="marketAmount" type="number" inputmode="numeric" min="20" step="1" value="20">
+            <div class="mk-seg" role="group" aria-label="按余额比例填写买入金额">
+              <button type="button" data-share="0.1">10%</button>
+              <button type="button" data-share="0.25">25%</button>
+              <button type="button" data-share="0.5">50%</button>
+              <button type="button" data-share="1">全部</button>
+            </div>
+            <dl id="marketSpotEstimate" class="mk-estimate"></dl>
+            <button id="marketBuy" class="mk-submit mk-bg-up" type="submit">买入</button>
+            <div id="marketHolding" class="mk-holding"></div>
+          </form>
+          <form id="marketForm" class="mk-form hidden" novalidate>
+            <div id="marketSides" class="mk-seg mk-sides" role="group" aria-label="方向">
+              <button type="button" data-side="long" aria-pressed="true">做多</button>
+              <button type="button" data-side="short" aria-pressed="false">做空</button>
+            </div>
+            <label for="marketMargin">保证金（缘元）</label>
+            <input id="marketMargin" type="number" inputmode="numeric" min="20" step="1" value="20">
+            <div class="mk-seg" role="group" aria-label="按余额比例填写保证金">
+              <button type="button" data-share="0.1">10%</button>
+              <button type="button" data-share="0.25">25%</button>
+              <button type="button" data-share="0.5">50%</button>
+              <button type="button" data-share="1">梭哈</button>
+            </div>
+            <label>杠杆</label>
+            <div id="marketLeverages" class="mk-seg mk-leverages" role="group" aria-label="杠杆倍数"></div>
+            <div class="mk-pair">
+              <div><label for="marketTp">止盈价</label><input id="marketTp" type="number" inputmode="decimal" min="0" step="any" placeholder="可不填"></div>
+              <div><label for="marketSl">止损价</label><input id="marketSl" type="number" inputmode="decimal" min="0" step="any" placeholder="可不填"></div>
+            </div>
+            <dl id="marketEstimate" class="mk-estimate"></dl>
+            <button id="marketSubmit" class="mk-submit mk-bg-up" type="submit">做多</button>
+          </form>
+          <div id="marketWatch" class="mk-watch"></div>
+        </div>
+
+        <div class="panel mk-panel">
+          <div id="marketTabs" class="mk-tabs" role="tablist" aria-label="持仓与市场信息">
+            <button type="button" role="tab" data-tab="positions" aria-selected="true">持仓 0</button>
+            <button type="button" role="tab" data-tab="history" aria-selected="false">历史</button>
+            <button type="button" role="tab" data-tab="feed" aria-selected="false">快讯</button>
+            <button type="button" role="tab" data-tab="whales" aria-selected="false">大户</button>
+            <button type="button" role="tab" data-tab="rank" aria-selected="false">周榜</button>
+            <button id="marketRules" class="link-btn" type="button">规则</button>
+          </div>
+          <div id="marketPanel" class="mk-list" role="tabpanel"></div>
+        </div>
+        <div id="marketFlash" class="mk-flash" aria-hidden="true"></div>
+      </section>
+
       <section id="view-inventory" class="view hidden">
         <div class="panel">
           <div class="panel-head">
@@ -245,6 +327,7 @@
       <nav class="drawer-nav" aria-label="页面">
         <button class="drawer-link active" type="button" data-view="guide">首页</button>
         <button class="drawer-link" type="button" data-view="draw">抽通行证</button>
+        <button class="drawer-link" type="button" data-view="market">模拟股市</button>
         <button class="drawer-link" type="button" data-view="inventory">通行证仓库</button>
         <button class="drawer-link" type="button" data-view="collection">图鉴</button>
       </nav>
@@ -302,7 +385,7 @@
 
   <div id="themeWash" class="theme-wash" aria-hidden="true"></div>
 
-  <script type="module" src="./app.js?v=20261225-34"></script>
+  <script type="module" src="./app.js?v=20261226-36"></script>
 </body>
 </html>
 
