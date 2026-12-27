@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import { withTransaction } from './db.js';
 import { HttpError } from './errors.js';
 import { TIERS, getCard, getPoolKeys } from './catalog.js';
-import { applyDynamicState } from './state.js';
+import { applyDynamicState, publicState } from './state.js';
 import { nowSec, sha256Hex } from './util.js';
 
 const RARITY_BASE = { common: 1, rare: 10, epic: 30, legendary: 100 };
@@ -21,6 +21,13 @@ const DEFAULT_AUTO_SELL = {
 
 function randomUnit() {
   return crypto.randomInt(0, 1_000_000) / 1_000_000;
+}
+
+/**
+ * 磨损值，0 最新、1 最旧。单抽偏旧，十连以上成色更好一些；两种都能出到任何磨损。
+ */
+export function rollWear(count, unit = randomUnit()) {
+  return Math.round(unit ** (count < 10 ? 0.55 : 1.3) * 1_000_000) / 1_000_000;
 }
 
 function absoluteOdds(state, series) {
@@ -189,7 +196,7 @@ async function runIdempotent(session, body, action, mutate) {
       email: session.email || null,
       now: nowSec(),
     });
-    const response = { ...(extras || {}), state };
+    const response = { ...(extras || {}), state: publicState(state) };
     await conn.execute(
       'UPDATE players SET state_json = ?, version = version + 1 WHERE player_id = ?',
       [JSON.stringify(state), session.player_id]
@@ -257,7 +264,7 @@ async function drawCore(conn, state, body) {
   for (let index = 0; index < count; index++) {
     const card = pickFromPool(pool);
     const serial = await nextSerial(conn, card.key);
-    const wear = randomUnit();
+    const wear = rollWear(count);
     const value = valuation(card, { serial_number: serial, wear_float: wear });
     const ownedBefore = Number(state.counts[card.key] || 0);
     const isNew = !unlockedSet.has(card.key);

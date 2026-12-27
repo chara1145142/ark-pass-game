@@ -1,0 +1,172 @@
+/* 抽卡页：卡池色块、待机盒子、本池卡面、抽卡按钮，以及确认框和抽卡结果。 */
+
+/* 抽卡页固定一屏，只有结果面板可以滚动。 */
+body.game-open.view-draw .content { overflow: hidden; padding-bottom: 14px; }
+.draw-view {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: 12px;
+  max-width: 1320px;
+  height: 100%;
+  overflow-x: clip;
+  overflow-clip-margin: 40px;
+  margin: 0 auto;
+}
+.draw-view > * { min-width: 0; }
+
+/* ---------- 卡池 ---------- */
+.draw-pools { display: flex; gap: 10px; padding: 4px; overflow-x: auto; scrollbar-width: none; }
+.draw-pools::-webkit-scrollbar { display: none; }
+.draw-pool {
+  --coat: #6b7280;
+  flex: 0 0 auto;
+  min-width: 58px;
+  height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 5px;
+  background:
+    linear-gradient(112deg, rgb(255 255 255 / .28), transparent 34%, rgb(255 92 152 / .4) 48%, rgb(255 224 96 / .42) 58%, rgb(92 226 236 / .42) 68%, rgb(126 112 255 / .3) 80%, transparent),
+    color-mix(in srgb, var(--coat) 82%, #fff);
+  color: #111214;
+  font: 900 19px/1 var(--display);
+  cursor: pointer;
+  transition: box-shadow .15s, filter .15s;
+}
+.draw-pool.mix { background: linear-gradient(100deg, #7ea4e4, #b79be8 28%, #e98fae 50%, #efb35c 74%, #7dcf9f); }
+.draw-pool:hover { filter: brightness(1.08); }
+.draw-pool[aria-selected="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+
+/* ---------- 盒子与说明 ---------- */
+.draw-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  min-height: 0;
+}
+.draw-info h1 { margin: 0 0 14px; font: 800 44px/1.1 var(--display); }
+.draw-info p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.draw-info .draw-timer { display: flex; align-items: baseline; gap: 10px; margin-top: 18px; font-size: 13px; }
+.draw-timer b { color: var(--text); font: 700 18px/1 var(--display); font-variant-numeric: tabular-nums; }
+.draw-box { position: relative; align-self: stretch; min-height: 0; touch-action: pan-y; cursor: grab; }
+.draw-box:active { cursor: grabbing; }
+.draw-box::before {
+  content: "";
+  position: absolute;
+  inset: 4% -8%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--coat, #888) 46%, transparent), transparent);
+  pointer-events: none;
+}
+/* 3D 就绪前的平面盒面，比例和实物一致 */
+.draw-box::after { content: ""; position: absolute; inset: 0; margin: auto; height: 84%; max-width: 86%; aspect-ratio: 768 / 1396; background: var(--pack) center / contain no-repeat; }
+.draw-box.live::after { display: none; }
+.draw-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.draw-roster { display: grid; gap: 14px; justify-self: end; width: min(100%, 350px); padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.draw-faces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.draw-faces span { overflow: hidden; border-radius: 7px; box-shadow: 0 0 0 1px var(--rarity-line, var(--line)); }
+.draw-faces img { display: block; width: 100%; aspect-ratio: 1 / 2; object-fit: cover; }
+.draw-roster-text { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.draw-roster-text b { font-size: 15px; }
+.draw-roster-text small { color: var(--muted); font-size: 13px; }
+.draw-roster-text small::after { content: " ›"; }
+
+/* ---------- 次要入口与抽卡按钮 ---------- */
+.draw-links { display: flex; justify-content: center; gap: 8px; }
+.draw-links button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 8px; background: none; color: var(--muted); font: inherit; font-size: 14px; white-space: nowrap; cursor: pointer; }
+.draw-links button:hover { background: var(--field-bg); color: var(--text); }
+.draw-links .icon { width: 18px; height: 18px; }
+.draw-links button[aria-pressed="true"] { color: var(--text); font-weight: 600; }
+.draw-cta-row { display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: 12px; width: min(100%, 680px); margin: 0 auto; }
+.draw-cta { display: grid; justify-items: center; align-content: center; gap: 5px; min-height: 62px; padding: 6px; border: 1px solid var(--btn-border); border-radius: 10px; background: var(--btn-bg); color: var(--text); font: inherit; cursor: pointer; }
+.draw-cta:hover { background: var(--btn-hover); }
+.draw-cta span { font-size: 17px; font-weight: 700; line-height: 1.2; }
+.draw-cta small { display: flex; align-items: center; gap: 5px; font-size: 13px; }
+.draw-cta small b { font: 700 14px/1 var(--display); }
+.draw-cta .coin-mark { width: 14px; height: 14px; background: radial-gradient(circle, #fff3cf 0 26%, #d9a93c 27% 100%); box-shadow: 0 0 0 1px rgb(0 0 0 / .18); }
+.draw-cta.hot { border-color: transparent; background: var(--foil); color: #14161a; }
+.draw-cta.hot:hover { filter: brightness(1.05); }
+.draw-cta:active { transform: translateY(1px); }
+.draw-cta:disabled { opacity: .42; filter: none; cursor: not-allowed; }
+.draw-cta.lack small { color: var(--danger); }
+.draw-cta.hot.lack small { color: #a01f12; }
+
+/* ---------- 抽卡结果 ---------- */
+.draw-results-panel.panel { position: absolute; inset: 0; z-index: 5; padding: 18px; overflow-y: auto; overscroll-behavior: contain; }
+.draw-results-panel .panel-head { position: sticky; top: -18px; z-index: 2; flex-direction: row; margin: -18px -18px 14px; padding: 16px 18px 12px; background: var(--panel); }
+.draw-results-panel .icon-btn { width: 40px; height: 40px; }
+
+/* ---------- 确认框 ---------- */
+.draw-confirm { position: fixed; inset: 0; z-index: 65; display: grid; place-items: center; padding: 20px; background: var(--backdrop); }
+.draw-confirm-card { position: relative; overflow: hidden; width: min(400px, 100%); padding: 24px 22px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--text); box-shadow: var(--shadow); animation: confirmIn .2s ease both; }
+.draw-confirm-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--foil); }
+.draw-confirm-head { display: flex; align-items: center; justify-content: space-between; }
+.draw-confirm-head h2 { margin: 0; font: 800 24px/1.2 var(--display); }
+.draw-confirm-head .icon-btn { width: 40px; height: 40px; margin-right: -8px; }
+.draw-confirm-list { margin: 14px 0 20px; }
+.draw-confirm-list div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid var(--line-soft); font-size: 15px; }
+.draw-confirm-list dt { color: var(--muted); }
+.draw-confirm-list dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.draw-confirm-actions { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; }
+.draw-confirm-actions .btn { min-height: 48px; font-size: 15px; }
+
+/* ---------- 平板与手机：说明在上、盒子居中、卡面排成一行 ---------- */
+@media (max-width: 1000px) {
+  .draw-main { position: relative; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 8px; }
+  .draw-info { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px 12px; }
+  .draw-info h1 { margin: 0; font-size: 28px; }
+  .draw-info #drawLede { grid-column: 1 / -1; grid-row: 2; overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+  .draw-info .draw-timer { margin: 0; gap: 7px; font-size: 12px; }
+  .draw-timer b { font-size: 15px; }
+  .draw-roster { justify-self: stretch; width: 100%; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 8px 12px 8px 8px; border-radius: 10px; background: var(--panel); }
+  .draw-faces { grid-template-columns: repeat(6, 34px); gap: 6px; }
+  .draw-faces span { border-radius: 4px; }
+  .draw-roster-text { display: grid; gap: 3px; text-align: right; }
+  .draw-roster-text b { font-size: 14px; white-space: nowrap; }
+  .draw-roster-text small { font-size: 12px; white-space: nowrap; }
+}
+@media (max-width: 760px) {
+  body.game-open.view-draw .content { padding: 6px 14px 12px; }
+  .draw-view { gap: 8px; }
+  .draw-links { justify-content: space-between; gap: 0; }
+  .draw-links button { padding: 0 8px; font-size: 13px; }
+  .draw-cta-row { gap: 8px; }
+  .draw-cta { min-height: 58px; }
+  .draw-cta span { font-size: 16px; }
+  .draw-pool { min-width: 54px; height: 40px; font-size: 17px; }
+  .draw-results-panel.panel { padding: 14px; border-radius: 12px; }
+  .draw-results-panel .panel-head { top: -14px; margin: -14px -14px 12px; padding: 12px 14px 10px; }
+}
+@media (max-width: 370px) {
+  .draw-faces { grid-template-columns: repeat(5, 32px); }
+  .draw-faces span:nth-child(6) { display: none; }
+}
+/* 矮屏手机：卡面缩成一行小头像，把高度让给盒子 */
+@media (max-width: 1000px) and (max-height: 700px) {
+  .draw-faces img { aspect-ratio: 1; object-position: 50% 22%; }
+  .draw-roster { padding-block: 6px; }
+}
+/* 高度不够时（主要是横屏手机）：左边盒子，右边说明和按钮 */
+@media (max-height: 560px) {
+  body.game-open.view-draw .content { padding: 4px 14px 8px; }
+  .draw-view { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 6px 18px; }
+  .draw-pools { grid-column: 2; grid-row: 1; }
+  .draw-main { grid-column: 1 / -1; grid-row: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: 56px auto auto minmax(0, 1fr); align-items: start; gap: 6px 18px; pointer-events: none; }
+  .draw-main > * { pointer-events: auto; }
+  .draw-box { grid-column: 1; grid-row: 1 / -1; }
+  .draw-info { grid-column: 2; grid-row: 2; }
+  .draw-info h1 { font-size: 22px; }
+  .draw-roster { grid-column: 2; grid-row: 3; }
+  .draw-pools,
+  .draw-links,
+  .draw-cta-row { z-index: 1; grid-column: 2; }
+  .draw-links { grid-row: 3; }
+  .draw-cta-row { grid-row: 4; }
+  .draw-cta { min-height: 46px; gap: 2px; }
+  .draw-pool { height: 36px; }
+}
+@media (max-height: 420px) {
+  .draw-roster { display: none; }
+}

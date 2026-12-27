@@ -2,6 +2,7 @@
 import { closeDb, one, query } from './db.js';
 import { issueRecoveryCode } from './auth.js';
 import { marketStatus } from './market.js';
+import { clearProfile } from './profile.js';
 import { formatShanghai, normalizeEmail, nowSec } from './util.js';
 
 function usage() {
@@ -10,6 +11,7 @@ function usage() {
   node app/admin.js revoke-sessions <email>       Log the account out on every device
   node app/admin.js revoke-recovery-codes <email> Invalidate unused reset codes
   node app/admin.js list-accounts                 Show recent accounts and bound players
+  node app/admin.js clear-profile <player>        Remove a player's nickname and avatar
   node app/admin.js market-status                 Show the market pool ledger
 `);
 }
@@ -25,6 +27,11 @@ try {
   switch (command) {
     case 'market-status': {
       console.log(await marketStatus());
+      break;
+    }
+    case 'clear-profile': {
+      if (!argument) { usage(); process.exitCode = 1; break; }
+      console.log('cleared:', (await clearProfile(argument)).label);
       break;
     }
     case 'issue-recovery-code': {

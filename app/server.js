@@ -5,6 +5,7 @@ import { HttpError } from './errors.js';
 import { checkRate } from './limits.js';
 import { getCatalogPayload, quoteKeysForSeries } from './catalog.js';
 import { draw, setAutoSell } from './draw.js';
+import { farmAction, farmSocial, farmState, readInbox, setFollow, stealCrop, visitFarm } from './farm.js';
 import {
   closePosition,
   marketRank,
@@ -15,6 +16,8 @@ import {
   stopMarket,
   tradeSpot,
 } from './market.js';
+import { saveProfile, sendAvatar } from './profile.js';
+import { releaseInfo, sendApk } from './release.js';
 import { getPublicShowcase, setShowcase } from './showcase.js';
 import {
   checkPlayerHeader,
@@ -29,7 +32,7 @@ import {
   resetPassword,
   setSessionCookie,
 } from './auth.js';
-import { applyDynamicState, parseState } from './state.js';
+import { applyDynamicState, parseState, publicState } from './state.js';
 import {
   broadcastsResponse,
   portfolioPulseResponse,
@@ -61,18 +64,18 @@ app.addContentTypeParser('application/json', { parseAs: 'string' }, (req, body, 
 });
 
 app.addHook('onSend', async (req, reply, payload) => {
-  reply.header('Cache-Control', 'no-store');
+  if (!reply.hasHeader('Cache-Control')) reply.header('Cache-Control', 'no-store');
   reply.header('X-Content-Type-Options', 'nosniff');
   return payload;
 });
 
 function stateForSession(session) {
   const state = parseState(session.state_json);
-  return applyDynamicState(state, {
+  return publicState(applyDynamicState(state, {
     player: session.player_id,
     email: session.email || null,
     now: nowSec(),
-  });
+  }));
 }
 
 app.get('/healthz', async () => ({ ok: true }));
@@ -86,11 +89,24 @@ app.post('/api/state', async (req) => {
 });
 
 app.post('/api/guest', async (req, reply) => {
+  checkRate(req, 'guest', config.guestRateLimit, 600);
   const guest = await createGuest(req);
   setSessionCookie(reply, req, guest.token);
   const state = parseState(guest.stateJson);
-  return applyDynamicState(state, { player: guest.playerId, email: null, now: nowSec() });
+  return {
+    ...publicState(applyDynamicState(state, { player: guest.playerId, email: null, now: nowSec() })),
+    resumed: guest.resumed,
+    starter: guest.starter !== false,
+  };
 });
+
+// 昵称和头像。头像地址用随机编号，不需要登录。
+app.post('/api/profile', async (req) => {
+  const session = await requireSession(req);
+  checkRate(req, 'profile', 30, 600);
+  return saveProfile(session, req.body || {});
+});
+app.get('/api/avatar/:token', (req, reply) => sendAvatar(req.params.token, reply));
 
 // The landing page uses this as its session probe, and the market screen uses
 // it for per-card price summaries. No market is implemented yet, so every card
@@ -109,6 +125,10 @@ app.post('/api/quotes', async (req, reply) => {
 });
 
 app.get('/api/catalog', async () => getCatalogPayload());
+
+// 安卓安装包：查最新版本和下载，都不需要登录。
+app.get('/api/app_release', async () => releaseInfo());
+app.get('/api/app_download', async (req, reply) => sendApk(reply));
 
 app.post('/api/draw', async (req) => {
   const session = await requireSession(req);
@@ -161,6 +181,20 @@ app.post('/api/market_rank', async (req) => {
   const session = await requireSession(req);
   return marketRank(session);
 });
+
+// 农庄：读存档会顺带推进时间，动作由 body.action 区分。
+async function farmCall(req, handler) {
+  const session = await requireSession(req);
+  checkRate(req, 'farm', 240, 60);
+  return handler(session, req.body || {});
+}
+app.post('/api/farm/state', (req) => farmCall(req, farmState));
+app.post('/api/farm/action', (req) => farmCall(req, farmAction));
+app.post('/api/farm/social', (req) => farmCall(req, (session) => farmSocial(session)));
+app.post('/api/farm/follow', (req) => farmCall(req, setFollow));
+app.post('/api/farm/visit', (req) => farmCall(req, visitFarm));
+app.post('/api/farm/steal', (req) => farmCall(req, stealCrop));
+app.post('/api/farm/inbox_read', (req) => farmCall(req, (session) => readInbox(session)));
 
 // 每日签到与每周低保。
 app.post('/api/welfare', async (req) => {

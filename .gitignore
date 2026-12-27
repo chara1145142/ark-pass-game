@@ -12,3 +12,7 @@ backups/
 reference/
 .tools/
 design/card3d-all/ark-pass-card-v6.1-previews.zip
+android/build/
+data/app/
+*.keystore
+*.apk

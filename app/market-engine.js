@@ -50,7 +50,7 @@ const SCRIPTS = [
   { key: 'swing', weight: 0.2, up: 0.05, dn: 0.05, trig: 0, calm: 0.0015, wild: 0.0015 },
 ];
 
-/** 量化盯盘等级：累计净赚越多，手续费倍数和盈利抽成越高；亏回去就降级。规则对玩家公开。 */
+/** 量化盯盘等级：累计净赚越多，手续费倍数和盈利抽成越高；亏回去就降级。属于平衡设计，不下发给玩家。 */
 export const WATCH_LEVELS = [
   { level: 0, name: '未被盯上', min: -Infinity, fee: 1, cut: 0 },
   { level: 1, name: '进入视野', min: 50, fee: 1.5, cut: 0.03 },

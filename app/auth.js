@@ -145,7 +145,7 @@ export async function requireSession(req) {
     throw new HttpError(401, message);
   }
   checkPlayerHeader(req, result.session);
-  return result.session;
+  return Object.assign(result.session, { device: requestDeviceHash(req) });
 }
 
 async function createSession(conn, playerId, accountId, req, deviceHash = null) {
@@ -173,6 +173,8 @@ async function createSession(conn, playerId, accountId, req, deviceHash = null) 
  * first use and reused afterwards. A guest that was already bound to an
  * account is not a guest anymore, so a fresh guest save can be created on the
  * same device; entering the bound account always requires the login form.
+ *
+ * 新手缘元每台设备只发一次：绑定或注销后再建的存档从 0 开始，当天的签到和当周的低保领过也算领过。
  */
 export async function createGuest(req) {
   const deviceHash = requestDeviceHash(req);
@@ -210,7 +212,11 @@ export async function createGuest(req) {
         }
 
         const playerId = randomPlayerId();
-        const stateJson = serializeState(newGuestState(playerId, now));
+        const [[perks]] = await conn.execute('SELECT checkin_day, relief_week FROM device_perks WHERE device_hash = ?', [deviceHash]);
+        const state = newGuestState(playerId, now);
+        if (perks) Object.assign(state, { balance: 0, ...perks });
+        else await conn.execute('INSERT INTO device_perks (device_hash) VALUES (?)', [deviceHash]);
+        const stateJson = serializeState(state);
         await conn.execute(
           'INSERT INTO players (player_id, state_json, version) VALUES (?, ?, 1)',
           [playerId, stateJson]
@@ -220,7 +226,7 @@ export async function createGuest(req) {
           [deviceHash, playerId]
         );
         const token = await createSession(conn, playerId, null, req, deviceHash);
-        return { playerId, token, stateJson, expiresAt: now + config.sessionTtlSec, resumed: false };
+        return { playerId, token, stateJson, expiresAt: now + config.sessionTtlSec, resumed: false, starter: !perks };
       });
     } catch (error) {
       if (error && error.code === 'ER_DUP_ENTRY') continue;

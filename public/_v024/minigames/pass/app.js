@@ -1,5 +1,16 @@
-﻿import { openCardViewer } from './card-viewer.js?v=20261225-34';
-import { createMarketView } from './market.js?v=20261226-36';
+﻿import { closeCardViewer, isCardViewerOpen, openCardViewer, passSeed } from './card-viewer.js?v=20261227-51';
+import { createMarketView } from './market.js?v=20261227-51';
+import { createFarmView } from './farm.js?v=20261227-51';
+import { createHomeView } from './home.js?v=20261227-51';
+import { coatOf } from './box-art.js?v=20261227-51';
+import { createDrawStage } from './draw-stage.js?v=20261227-51';
+import { playReveal, preloadReveal } from './reveal.js?v=20261227-51';
+import { createUpdater } from './update.js?v=20261227-51';
+import { avatarElement } from './avatar.js?v=20261227-51';
+import { openProfileEditor } from './profile-edit.js?v=20261227-51';
+import { copyText } from './copy.js?v=20261227-51';
+import { createTabGlide, glide, setSystemBars } from './motion.js?v=20261227-51';
+import { FINISHES, finishOf, wearGrade } from './pass-traits.js?v=20261227-51';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 
@@ -19,40 +30,19 @@ const DEFAULT_AUTO_SELL = {
   keep_last: false,
 };
 
-const POOL_SLOGANS = {
-  0: {
-    title: ['缘起', '一次相遇'],
-    lede: '来自 56 期的通行证与干员，在同一场抽卡中相遇。',
-  },
-  27: {
-    title: ['星海', '同路而行'],
-    lede: '莱茵生命的航迹越过荒原，旧日同行者再次相逢。',
-  },
-  3: {
-    title: ['雪原', '故人如初'],
-    lede: '风雪掠过乌萨斯的长夜，故人仍在灯火里等你。',
-  },
-  41: {
-    title: ['潮汐', '灯火归航'],
-    lede: '伊比利亚的海雾散开，审判官的灯照亮归航的路。',
-  },
-  51: {
-    title: ['雪境', '群峰回响'],
-    lede: '喀兰的雪落满山脊，银灰与同行者在峰顶听见回响。',
-  },
-  6: {
-    title: ['荒原', '引擎不熄'],
-    lede: '叙拉古的风沙与钢铁之间，几位老友把后背交给彼此。',
-  },
-};
-
 const GUIDE_SLIDES = [
+  {
+    badge: '农庄',
+    title: '缘缘农庄开张',
+    desc: '种田、养鱼、开客栈，还能去好友家串门',
+    cta: '去种田',
+    action: 'farm',
+  },
   {
     badge: '赛事',
     title: '缘缘庄杯周赛',
     desc: '周末晚 8 点开赛，冠军领取限定外观',
     cta: '立即报名',
-    glyph: '赛',
     detail: '缘缘庄杯周赛报名信息：周末晚 8 点开赛，冠军可领取限定外观。\n赛事入口筹备中，敬请期待。',
   },
   {
@@ -60,7 +50,6 @@ const GUIDE_SLIDES = [
     title: '模拟股市开盘',
     desc: '15 个标的 · 最高 50 倍杠杆 · 小心诱多诱空',
     cta: '进场看盘',
-    glyph: '涨',
     action: 'market',
   },
   {
@@ -68,7 +57,6 @@ const GUIDE_SLIDES = [
     title: '冬日签到',
     desc: '12.20 - 12.31 · 累计领取 800 缘元',
     cta: '查看活动',
-    glyph: '签',
     detail: '冬日签到：12.20 - 12.31 活动期间，累计签到可领取 800 缘元。\n活动入口筹备中，敬请期待。',
   },
   {
@@ -76,25 +64,35 @@ const GUIDE_SLIDES = [
     title: '「通行证抽卡」页面调整说明',
     desc: '新的引导页与通行证入口已上线',
     cta: '查看公告',
-    glyph: '告',
-    detail: '新版引导页已上线：首页提供活动广告、系统公告和活动入口。\n抽通行证入口位于左侧菜单，抽卡改为每次独立概率。',
+    detail: '新版引导页已上线：首页提供活动广告、系统公告和活动入口。\n抽卡入口在底部导航，抽卡改为每次独立概率。',
   },
   {
     badge: '通行证',
     title: '缘缘庄通行证',
     desc: '十连抽 · 每日精选 · 现在就去抽卡',
     cta: '前往抽卡',
-    glyph: '抽',
     action: 'draw',
   },
 ];
 
 const GUIDE_NOTICES = [
   {
+    kind: '更新',
+    title: '逐张揭晓、十二种卡面工艺，界面全面翻新',
+    date: '12.27',
+    detail: '十连、百连改为一张张翻开，点一下看下一张，点跳过直接看全部。\n稀有、史诗、传说各有四种工艺：镭射、极光、星河、日冕、流火等，检视和开盒时的光效都不同。\n通行证可以生成图片分享或保存。登录页跟随系统明暗，换了新图标，页面切换更顺。\n农庄修复田地状态错乱，牧场可以放走动物。',
+  },
+  {
+    kind: '更新',
+    title: '农庄开张，股市和通行证检视换新',
+    date: '12.27',
+    detail: '农庄上线：种田、养殖、鱼塘、客栈和好友串门，每天最多净赚 300 缘元，做完当日庄务另领 80。\n股市改版：行情列表带当日走势，新增分时图、布林带、MACD、RSI、KDJ、自选和全屏看图。\n通行证检视改为立体实物，磨损会直接显示在卡面上，稀有以上带镭射效果。',
+  },
+  {
     kind: '公告',
     title: '「通行证抽卡」页面调整说明',
     date: '12.24',
-    detail: '引导页、轮播位和系统公告已加入首页；抽通行证入口移到左侧菜单。',
+    detail: '引导页、轮播位和系统公告已加入首页；抽卡入口在底部导航。',
   },
   {
     kind: '更新',
@@ -115,7 +113,7 @@ const GUIDE_EVENTS = [
     badge: '每日',
     title: '每日签到与低保',
     period: '每天 0 点刷新 · 50 缘元起',
-    detail: '每天签到领 50 缘元，股市收割款会额外补贴最多 20。余额低于 20 且没有持仓时，每周可领 100 缘元低保。',
+    detail: '每天签到领 50 缘元，有机会额外多领，最多 20 缘元。余额低于 20 且没有持仓时，每周可领 100 缘元低保。',
     action: 'welfare',
   },
   {
@@ -141,9 +139,11 @@ const SHOWCASE_CARD_IDS = [
   'char_4247_oxi',
 ];
 
+// 仓库和图鉴是二级页面，底部导航上归在「我的」。
+const SUB_VIEWS = new Set(['inventory', 'collection']);
+
 const refs = {
   boot: $('#boot'),
-  themeColor: $('meta[name="theme-color"]'),
   entry: $('#entry'),
   game: $('#game'),
   content: $('.content'),
@@ -164,19 +164,20 @@ const refs = {
   balancePopover: $('#balancePopover'),
   balanceExact: $('#balanceExact'),
   playerLine: $('#playerLine'),
-  accountStatus: $('#accountStatus'),
   bindButton: $('#bindButton'),
   deleteGuestButton: $('#deleteGuestButton'),
   logoutButton: $('#logoutButton'),
-  avatarGlyph: $('#avatarGlyph'),
-  avatarButton: $('#avatarButton'),
+  meAvatar: $('#meAvatar'),
+  meName: $('#meName'),
+  meStats: $('#meStats'),
+  meInventory: $('#meInventory'),
+  meCollection: $('#meCollection'),
+  meAutoSell: $('#meAutoSell'),
   fullscreenButton: $('#fullscreenButton'),
   themeToggle: $('#themeToggle'),
+  entryTheme: $('#entryTheme'),
   themeWash: $('#themeWash'),
-  menuBackdrop: $('#menuBackdrop'),
-  menuDrawer: $('#menuDrawer'),
-  menuClose: $('#menuClose'),
-  navLinks: [...document.querySelectorAll('.drawer-link')],
+  navLinks: [...document.querySelectorAll('.tab-link')],
   viewGuide: $('#view-guide'),
   guideTrack: $('#guideTrack'),
   guideCarousel: $('.guide-carousel'),
@@ -189,31 +190,25 @@ const refs = {
   eventMore: $('#eventMore'),
   viewDraw: $('#view-draw'),
   viewMarket: $('#view-market'),
+  viewFarm: $('#view-farm'),
   viewInventory: $('#view-inventory'),
   viewCollection: $('#view-collection'),
+  viewMe: $('#view-me'),
   poolList: $('#poolList'),
   drawPoolNote: $('#drawPoolNote'),
-  drawKicker: $('#drawKicker'),
-  drawTitleA: $('#drawTitleA'),
-  drawTitleB: $('#drawTitleB'),
+  drawTitle: $('#drawTitle'),
   drawLede: $('#drawLede'),
-  drawTotalCount: $('#drawTotalCount'),
+  drawBox: $('#drawBox'),
   drawShowcase: $('#drawShowcase'),
+  drawRoster: $('#drawRoster'),
+  drawRosterLit: $('#drawRosterLit'),
   drawCodexBtn: $('#drawCodexBtn'),
-  drawStatDraws: $('#drawStatDraws'),
-  drawStatDex: $('#drawStatDex'),
-  drawStatDexMax: $('#drawStatDexMax'),
   singleBtn: $('#singleBtn'),
-  singleKicker: $('#singleKicker'),
-  singleLabel: $('#singleLabel'),
   tenBtn: $('#tenBtn'),
-  tenKicker: $('#tenKicker'),
-  tenLabel: $('#tenLabel'),
   manyBtn: $('#manyBtn'),
   drawWarehouseBtn: $('#drawWarehouseBtn'),
   autoSellBtn: $('#autoSellBtn'),
   oddsBtn: $('#oddsBtn'),
-  drawHint: $('#drawHint'),
   drawResultsPanel: $('#drawResultsPanel'),
   drawResultsClose: $('#drawResultsClose'),
   resultSummary: $('#resultSummary'),
@@ -222,16 +217,13 @@ const refs = {
   inventoryList: $('#inventoryList'),
   collectionSummary: $('#collectionSummary'),
   collectionIssue: $('#collectionIssue'),
-  collectionBack: $('#collectionBack'),
   collectionGrid: $('#collectionGrid'),
   collectionShowcase: $('#collectionShowcase'),
   drawConfirm: $('#drawConfirm'),
   drawConfirmTitle: $('#drawConfirmTitle'),
-  drawConfirmDesc: $('#drawConfirmDesc'),
   drawConfirmPool: $('#drawConfirmPool'),
-  drawConfirmCount: $('#drawConfirmCount'),
   drawConfirmCost: $('#drawConfirmCost'),
-  drawConfirmNote: $('#drawConfirmNote'),
+  drawConfirmLeft: $('#drawConfirmLeft'),
   drawConfirmClose: $('#drawConfirmClose'),
   drawConfirmCancel: $('#drawConfirmCancel'),
   drawConfirmOk: $('#drawConfirmOk'),
@@ -252,7 +244,7 @@ const S = {
   lastCost: 0,
   resultsOpen: false,
   pendingDraw: null,
-  collectionReturnView: 'guide',
+  subReturnView: 'me',
   busy: false,
   view: 'guide',
   guideSlide: 0,
@@ -265,13 +257,17 @@ const S = {
 };
 
 let toastTimer = null;
+let drawStage = null;
 let themeWashTimer = null;
 let fullscreenPending = false;
-let menuCloseTimer = null;
 let guideDrag = null;
 let guideAutoHoldUntil = 0;
 
 let marketView = null;
+let homeView = null;
+let farmView = null;
+let updater = null;
+let moveTab = null;
 
 function esc(value) {
   return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
@@ -308,7 +304,7 @@ function updateRotationCountdown() {
   const hours = String(Math.floor(remaining / 3600)).padStart(2, '0');
   const minutes = String(Math.floor((remaining % 3600) / 60)).padStart(2, '0');
   const seconds = String(remaining % 60).padStart(2, '0');
-  node.textContent = `每日卡池轮换 · 还剩 ${hours}:${minutes}:${seconds}`;
+  node.textContent = `${hours}:${minutes}:${seconds}`;
   if (remaining <= 0 && Number.isFinite(resetAt) && resetAt > 0 && S.rotationRefreshFor !== resetAt) {
     S.rotationRefreshFor = resetAt;
     refreshState().catch(() => {});
@@ -390,7 +386,7 @@ function showToast(message, tone = '') {
   toastTimer = setTimeout(() => {
     refs.toast.classList.add('hidden');
     toastTimer = null;
-  }, 3800);
+  }, 2600);
 }
 
 async function api(path, body = {}) {
@@ -404,6 +400,7 @@ async function api(path, body = {}) {
       credentials: 'same-origin',
       headers,
       body: JSON.stringify(body),
+      signal: AbortSignal.timeout?.(25000), // 网络卡死时要有个头，不然后面的操作全被堵住
     });
   } catch {
     const error = new Error('网络连接失败，请稍后再试。');
@@ -454,14 +451,22 @@ function mixedLeft() {
 }
 
 function poolName(series = S.selectedSeries) {
-  return series === 0 ? '混盒池' : `每日精选 · 第 ${series} 期`;
+  return series === 0 ? '混盒池' : `第 ${series} 期`;
 }
 
-function poolSlogan(series = S.selectedSeries) {
-  if (POOL_SLOGANS[series]) return POOL_SLOGANS[series];
+/** 给盒面和开盒动画用的卡池资料，格式见 reveal.js 的 playReveal()。 */
+function poolInfo(series = S.selectedSeries) {
+  const issue = S.issueMap.get(series);
+  const cards = getPoolCards(series);
+  const editions = new Map();
+  for (const card of cards) editions.set(card.name, (editions.get(card.name) || 0) + 1);
   return {
-    title: [`第 ${series} 期`, '精选相遇'],
-    lede: `第 ${series} 期的通行证与干员，在这一池中再次相逢。`,
+    name: poolName(series),
+    number: series,
+    tint: issue ? issue.tint : '',
+    issues: S.issueMap.size,
+    cards: cards.length,
+    operators: series ? [...editions].map(([name, count]) => ({ name, editions: count })) : [],
   };
 }
 
@@ -536,6 +541,13 @@ function openItemViewer(card, item, context = {}) {
   openCardViewer({ card, item, context, onClose: typeof context.onClose === 'function' ? context.onClose : null });
 }
 
+function openInventoryViewer(instanceId) {
+  const item = ownedInstances().find((entry) => Number(entry.instance_id) === Number(instanceId));
+  if (!item) return;
+  const card = S.cardMap.get(item.key);
+  if (card) openItemViewer(card, item, { owned: true, boxLabel: '仓库持有' });
+}
+
 function stageLabel(card) {
   if (!card) return '';
   return card.stage === 2 ? '阶段二' : '阶段一';
@@ -572,12 +584,20 @@ function formatPercent(value) {
   return `${percent.toFixed(4)}%`;
 }
 
-function readStoredTheme() {
+/** 用户选过明暗就用选的，没选过跟随系统。返回 light、dark 或 null（没选过）。 */
+function chosenTheme() {
   try {
-    return localStorage.getItem('ark-theme') === 'light' ? 'light' : 'dark';
+    const theme = localStorage.getItem('ark-theme');
+    return theme === 'light' || theme === 'dark' ? theme : null;
   } catch {
-    return 'dark';
+    return null;
   }
+}
+
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+function readStoredTheme() {
+  // 安卓 APP 里的网页读不到系统明暗，由外壳告诉它。
+  return chosenTheme() || ((window.ArkApp?.isNight?.() ?? systemDark.matches) ? 'dark' : 'light');
 }
 
 function applyTheme(theme, persist = true) {
@@ -586,7 +606,7 @@ function applyTheme(theme, persist = true) {
   document.body.classList.toggle('theme-dark', dark);
   document.body.classList.toggle('theme-light', !dark);
   if (refs.themeToggle) refs.themeToggle.setAttribute('aria-checked', String(dark));
-  if (refs.themeColor) refs.themeColor.setAttribute('content', dark ? '#000000' : '#f4f7f8');
+  setSystemBars(dark);
   if (marketView) marketView.redraw();
   if (persist) {
     try { localStorage.setItem('ark-theme', S.theme); } catch { /* ignore */ }
@@ -597,8 +617,8 @@ function animateThemeWash(targetTheme) {
   if (!refs.themeWash) return;
   const wash = refs.themeWash;
   wash.style.background = targetTheme === 'light'
-    ? 'linear-gradient(135deg, rgba(255,255,255,.98) 0%, rgba(221,247,235,.95) 52%, rgba(242,200,75,.55) 100%)'
-    : 'linear-gradient(135deg, rgba(0,0,0,.98) 0%, rgba(38,31,12,.95) 52%, rgba(242,200,75,.42) 100%)';
+    ? 'linear-gradient(135deg, rgba(255,255,255,.98) 0%, rgba(236,238,240,.95) 60%, rgba(198,183,255,.6) 100%)'
+    : 'linear-gradient(135deg, rgba(8,9,11,.98) 0%, rgba(22,25,30,.95) 60%, rgba(143,212,255,.4) 100%)';
   wash.classList.remove('active');
   void wash.offsetWidth;
   wash.classList.add('active');
@@ -646,16 +666,69 @@ function renderHeader() {
   refs.balance.textContent = formatCompactAmount(balance);
   refs.balanceExact.textContent = formatExactAmount(balance);
   const registered = Boolean(S.state.account && S.state.account.registered);
-  refs.playerLine.textContent = `玩家 ${S.state.player} · ${registered ? '账号存档' : '游客存档（仅本机）'}`;
-  refs.accountStatus.textContent = registered
-    ? `已绑定 ${S.state.account.email_hint || ''}`.trim()
-    : '游客存档（仅本机）';
+  refs.playerLine.textContent = `${S.state.player} · ${registered ? `已绑定 ${S.state.account.email_hint || '账号'}` : '游客存档，仅本机'}`;
+  refs.meName.textContent = ownerLabel();
+  refs.meAvatar.replaceChildren(avatarElement(S.state.profile, avatarGlyph()));
   refs.bindButton.classList.toggle('hidden', registered);
   refs.deleteGuestButton.classList.toggle('hidden', registered);
-  const hint = registered && S.state.account && S.state.account.email_hint
-    ? S.state.account.email_hint
-    : '';
-  refs.avatarGlyph.textContent = hint ? hint.slice(0, 1).toUpperCase() : '缘';
+}
+
+/** 自己对外显示的名字，和服务器 app/profile.js 的 ownerLabel 一致。 */
+function ownerLabel() {
+  const { profile, player } = S.state;
+  return profile?.nickname || `PASS-${String(player || '').replace(/[^a-zA-Z0-9]/g, '').slice(-4).toUpperCase()}`;
+}
+const avatarGlyph = () => [...(S.state.profile?.nickname || '缘')][0];
+
+function openProfileModal() {
+  if (!S.state) return;
+  openProfileEditor({
+    api, esc, openModal, closeModal, modalBody: refs.modalBody, state: S.state, glyph: avatarGlyph(),
+    onSaved(profile) {
+      S.state.profile = profile;
+      renderHeader();
+      renderActiveView();
+      showToast('资料已保存。', 'success');
+    },
+  });
+}
+
+function setBalance(balance) {
+  if (!S.state) return;
+  S.state.balance = balance;
+  renderHeader();
+}
+
+function codexProgress() {
+  return {
+    unlocked: Array.isArray(S.state?.unlocked) ? S.state.unlocked.length : 0,
+    total: Array.isArray(S.catalog?.cards) ? S.catalog.cards.length : 784,
+  };
+}
+
+function renderMeView() {
+  if (!S.state) return;
+  const { unlocked, total } = codexProgress();
+  const autoOn = Boolean(S.state.auto_sell_cfg && S.state.auto_sell_cfg.enabled);
+  refs.meStats.innerHTML = [
+    ['缘元', formatCompactAmount(S.state.balance)],
+    ['累计抽取', Number(S.state.draws || 0)],
+    ['图鉴进度', `${(unlocked / total * 100).toFixed(1)}%`],
+  ].map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('');
+  refs.meInventory.textContent = `${ownedInstances().length} 张`;
+  refs.meCollection.textContent = `${unlocked} / ${total}`;
+  refs.meAutoSell.textContent = autoOn ? '开' : '关';
+}
+
+/** 仓库里最近入手的若干张，供首页展示。 */
+function recentCards(limit) {
+  return [...ownedInstances()]
+    .sort((a, b) => Number(b.instance_id || 0) - Number(a.instance_id || 0))
+    .slice(0, limit)
+    .map((item) => {
+      const card = S.cardMap.get(item.key);
+      return { id: item.instance_id, name: displayName(card, item.key), rarity: item.rarity || (card && card.rarity) || 'common', html: cardFaceHtml(card, false) };
+    });
 }
 
 function renderPoolBar() {
@@ -663,19 +736,12 @@ function renderPoolBar() {
     ? S.state.featured.map(Number)
     : [];
   if (S.selectedSeries !== 0 && !featured.includes(S.selectedSeries)) S.selectedSeries = 0;
-  const issueTint = (number) => {
-    const issue = S.catalog && Array.isArray(S.catalog.issues)
-      ? S.catalog.issues.find((item) => Number(item.number) === Number(number))
-      : null;
-    const tint = issue && /^#[0-9a-fA-F]{3,8}$/.test(String(issue.tint || '')) ? issue.tint : '#f2c84b';
-    return ` style="--tab-tint:${esc(tint)}"`;
-  };
-  let html = `<button class="draw-pool-tab${S.selectedSeries === 0 ? ' active' : ''}" type="button" role="tab" aria-selected="${S.selectedSeries === 0}" data-series="0"><span class="dot"></span>混盒池</button>`;
-  for (const number of featured) {
+  refs.poolList.innerHTML = [0, ...featured].map((number) => {
     const active = S.selectedSeries === number;
-    html += `<button class="draw-pool-tab${active ? ' active' : ''}" type="button" role="tab" aria-selected="${active}" data-series="${number}"><span class="dot"${issueTint(number)}></span>第 ${number} 期</button>`;
-  }
-  refs.poolList.innerHTML = html;
+    const coat = number ? ` style="--coat:${esc(coatOf(poolInfo(number)).base)}"` : '';
+    return `<button class="draw-pool${number ? '' : ' mix'}" type="button" role="tab" aria-selected="${active}" aria-label="${poolName(number)}" data-series="${number}"${coat}>${number ? `#${number}` : 'MIX'}</button>`;
+  }).join('');
+  refs.poolList.querySelector('[aria-selected="true"]').scrollIntoView({ block: 'nearest', inline: 'nearest' });
   updateRotationCountdown();
 }
 
@@ -736,47 +802,18 @@ function showcaseCards() {
 
 function renderDrawShowcase() {
   if (!S.state) return;
-  const total = S.catalog && Array.isArray(S.catalog.cards) ? S.catalog.cards.length : 784;
-  const slogan = poolSlogan();
-  refs.drawKicker.textContent = `缘缘庄通行证 · ${poolName()}`;
-  refs.drawTitleA.textContent = slogan.title[0];
-  refs.drawTitleB.textContent = slogan.title[1];
-  refs.drawLede.textContent = slogan.lede;
-  refs.drawTotalCount.textContent = String(total);
-  const limit = window.matchMedia('(max-width: 1300px)').matches ? 2 : 6;
-  refs.drawShowcase.innerHTML = showcaseCards().slice(0, limit).map((card) => {
-    const hd = `./media/showcase/${card.id}_${card.stage}.webp`;
-    const fallback = `./media/thumbs/${card.id}_${card.stage}.jpg`;
-    return `
-    <article class="draw-slat" aria-label="${esc(card.name)}">
-      <img src="${hd}" alt="${esc(card.name)}" loading="eager" draggable="false" onerror="this.onerror=null;this.src='${fallback}'">
-      <span class="draw-slat-edge" aria-hidden="true"></span>
-      <span class="draw-slat-name">${esc(card.name)}</span>
-    </article>
-  `;
-  }).join('');
-  for (const slat of refs.drawShowcase.querySelectorAll('.draw-slat')) {
-    const img = slat.querySelector('img');
-    if (!img) continue;
-    const applyRatio = () => {
-      if (img.naturalWidth > 0 && img.naturalHeight > 0) {
-        slat.style.setProperty('--art-ratio', `${img.naturalWidth} / ${img.naturalHeight}`);
-      }
-    };
-    if (img.complete && img.naturalWidth > 0) applyRatio();
-    else img.addEventListener('load', applyRatio, { once: true });
-  }
-}
-
-function renderDrawStats() {
-  if (!S.state) return;
-  const unlocked = Array.isArray(S.state.unlocked) ? S.state.unlocked.length : 0;
-  const total = S.catalog && Array.isArray(S.catalog.cards) ? S.catalog.cards.length : 784;
-  refs.drawStatDraws.textContent = String(Number(S.state.draws || 0));
-  refs.drawStatDex.textContent = String(unlocked);
-  refs.drawStatDexMax.textContent = String(total);
-  refs.drawTotalCount.textContent = String(total);
-  updateRotationCountdown();
+  const pool = poolInfo();
+  const unlocked = new Set(Array.isArray(S.state.unlocked) ? S.state.unlocked : []);
+  const lit = getPoolCards(S.selectedSeries).filter((card) => unlocked.has(card.key)).length;
+  refs.drawTitle.textContent = pool.name;
+  refs.drawLede.textContent = pool.number
+    ? pool.operators.map((operator) => operator.name).join('、')
+    : `${pool.issues} 期通行证混装，每盒随机 1 款`;
+  refs.drawRoster.textContent = `本池 ${pool.cards} 款`;
+  refs.drawRosterLit.textContent = `已点亮 ${lit}`;
+  refs.drawCodexBtn.setAttribute('aria-label', `本池 ${pool.cards} 款，已点亮 ${lit} 款，打开图鉴`);
+  refs.drawShowcase.innerHTML = showcaseCards().map((card) => `<span class="r-${esc(card.rarity)}">${cardFaceHtml(card, false)}</span>`).join('');
+  if (S.view === 'draw') drawStage.show(pool);
 }
 
 function renderActions() {
@@ -786,30 +823,29 @@ function renderActions() {
   const balance = Number(S.state.balance || 0);
   const mixLeft = series === 0 ? mixedLeft() : Infinity;
   const autoOn = Boolean(S.state.auto_sell_cfg && S.state.auto_sell_cfg.enabled);
-  const canSingle = balance >= cost && mixLeft >= 1;
 
-  refs.singleKicker.textContent = '单抽';
-  refs.singleLabel.textContent = `单抽 · ${cost}`;
-  refs.singleBtn.disabled = S.busy || !canSingle;
-
-  const tenCost = cost * 10;
-  refs.tenKicker.textContent = '十连 · 10 抽';
-  refs.tenLabel.textContent = `十连抽 · ${tenCost}`;
-  refs.tenBtn.disabled = S.busy || balance < tenCost || mixLeft < 10;
-
-  refs.manyBtn.disabled = S.busy || balance < cost * 100 || mixLeft < 100;
-  refs.manyBtn.title = `百连抽 · 100 抽 · ${cost * 100} 缘元`;
-  refs.autoSellBtn.textContent = `自动售卖：${autoOn ? '开' : '关'}`;
+  // 钱不够时按钮照样能点，点了再说差多少；只把价格标红，不在页面上挂提示。
+  for (const [button, count] of [[refs.singleBtn, 1], [refs.tenBtn, 10], [refs.manyBtn, 100]]) {
+    button.querySelector('b').textContent = (cost * count).toLocaleString('zh-CN');
+    button.classList.toggle('lack', balance < cost * count || mixLeft < count);
+    button.disabled = S.busy;
+  }
+  refs.autoSellBtn.querySelector('span').textContent = `自动售卖 ${autoOn ? '开' : '关'}`;
   refs.autoSellBtn.setAttribute('aria-pressed', String(autoOn));
   refs.autoSellBtn.disabled = S.busy;
   refs.oddsBtn.disabled = S.busy;
+}
 
-  let hint = '';
-  if (S.busy) hint = '正在处理，请稍候…';
-  else if (balance < cost) hint = '缘元不足，无法抽卡。';
-  else if (series === 0 && mixLeft <= 0) hint = '混盒池次数已经用完。';
-  refs.drawHint.textContent = hint;
-  refs.drawHint.classList.toggle('hidden', !hint);
+/** 仓库和抽卡结果共用的小卡片：卡面、名字、钢印和磨损等级。attrs 是定位用的 data 属性。 */
+function passTile(card, item, { key, attrs, fresh = false, sold = 0, lazy = true }) {
+  const rarity = item.rarity || (card && card.rarity) || 'common';
+  const name = displayName(card, key);
+  return `<article class="pass-tile r-${esc(rarity)}" tabindex="0" role="button" ${attrs} aria-label="查看 ${esc(name)} 的 3D 通行证">
+    <div class="art">${cardArtHtml(card, lazy)}${fresh ? '<span class="tag-new">新</span>' : ''}${sold ? `<span class="tile-sold">已回收 +${sold}</span>` : ''}</div>
+    <h3 title="${esc(name)}">${esc(name)}</h3>
+    <p><b>${TIER_LABEL[rarity]}</b><span>${wearGrade(Number(item.wear_float) || 0)}</span></p>
+    <p class="tile-serial">No.${pad(Number(item.serial_number || 0), 4)}</p>
+  </article>`;
 }
 
 function renderResults() {
@@ -834,33 +870,14 @@ function renderResults() {
   if (sold.length) parts.push(`自动售卖 ${sold.length} 张 +${soldTotal}`);
   refs.resultSummary.textContent = parts.join(' · ');
 
-  refs.results.innerHTML = results.map((result, index) => {
-    const card = S.cardMap.get(result.key);
-    const item = result.drawn || {};
-    const rarity = item.rarity || (card && card.rarity) || 'common';
-    const serial = Number(item.serial_number || 0);
-    const wear = Number(item.wear_float || 0);
-    const name = displayName(card, result.key);
-    return `<article class="result-card" tabindex="0" role="button" data-result-index="${index}" aria-label="查看 ${esc(name)} 的 3D 通行证">
-      <div class="art">
-        ${cardArtHtml(card, false)}
-        ${result.new ? '<span class="tag-new">新</span>' : ''}
-      </div>
-      <div class="result-body">
-        <div class="result-name" title="${esc(name)}">${esc(name)}</div>
-        <div class="result-sub">${rarityBadge(rarity)} ${esc(card ? stageLabel(card) : '')}</div>
-        <div class="result-sub">#${pad(serial, 4)} · 磨损 ${wearText(wear)}</div>
-        <div class="result-sub">第 ${result.draw_number || 1} 抽</div>
-        ${Number(result.auto_sold || 0) > 0 ? `<div class="result-sold">已回收 +${Number(result.auto_sold)} 缘元</div>` : ''}
-      </div>
-    </article>`;
-  }).join('');
+  refs.results.innerHTML = results.map((result, index) => passTile(S.cardMap.get(result.key), result.drawn || {}, {
+    key: result.key, attrs: `data-result-index="${index}"`, fresh: Boolean(result.new), sold: Number(result.auto_sold || 0), lazy: index > 11,
+  })).join('');
 }
 
 function renderDrawView() {
   renderPoolBar();
   renderDrawShowcase();
-  renderDrawStats();
   renderActions();
   renderResults();
 }
@@ -883,20 +900,7 @@ function renderInventoryView() {
     if (rankA !== rankB) return rankB - rankA;
     return Number(b.instance_id || 0) - Number(a.instance_id || 0);
   });
-  refs.inventoryList.innerHTML = sorted.map((item) => {
-    const card = S.cardMap.get(item.key);
-    const rarity = item.rarity || (card && card.rarity) || 'common';
-    const wear = Number(item.wear_float || 0);
-    const name = displayName(card, item.key);
-    return `<article class="inv-card" tabindex="0" role="button" data-instance-id="${esc(item.instance_id)}" aria-label="查看 ${esc(name)} 的 3D 通行证">
-      <div class="inv-art">${cardArtHtml(card, true)}</div>
-      <div class="inv-info">
-        <div class="inv-name" title="${esc(name)}">${esc(name)}</div>
-        <div class="inv-sub">${rarityBadge(rarity)} ${esc(card ? stageLabel(card) : '')}</div>
-        <div class="inv-sub">#${pad(Number(item.serial_number || 0), 4)} · 磨损 ${wearText(wear)}</div>
-      </div>
-    </article>`;
-  }).join('');
+  refs.inventoryList.innerHTML = sorted.map((item) => passTile(S.cardMap.get(item.key), item, { key: item.key, attrs: `data-instance-id="${esc(item.instance_id)}"` })).join('');
 }
 
 function buildCollectionSelect() {
@@ -928,39 +932,29 @@ function renderCodexShowcase() {
   if (!item || !card) {
     refs.collectionShowcase.innerHTML = `<section class="showcase-panel showcase-empty">
       <div class="showcase-copy">
-        <div class="showcase-kicker">PASS SHOWCASE / 我的展示</div>
+        <p class="showcase-kicker">我的展示</p>
         <h3>还没有可展示的通行证</h3>
-        <p>先在仓库中持有一张通行证，图鉴会自动展示成色最好的一张。</p>
+        <p>抽到第一张后，这里会自动展示成色最好的一张。</p>
         <div class="showcase-actions"><button class="showcase-action primary" type="button" data-showcase-action="draw">去抽通行证</button></div>
       </div>
     </section>`;
     return;
   }
-  const wear = wearParts(item.wear_float);
   const title = displayName(card, item.key);
-  const owner = S.state && S.state.player ? `PASS-${String(S.state.player).replace(/[^a-zA-Z0-9]/g, '').slice(-4).toUpperCase()}` : 'PASS-OWNER';
-  refs.collectionShowcase.innerHTML = `<section class="showcase-panel">
+  const finish = FINISHES[card.rarity]?.[finishOf(card.rarity, passSeed(item.key, item.serial_number))];
+  refs.collectionShowcase.innerHTML = `<section class="showcase-panel r-${esc(card.rarity)}">
+    <button class="showcase-card" type="button" data-showcase-action="view" aria-label="查看 ${esc(title)} 的 3D 通行证">${cardFaceHtml(card, true)}</button>
     <div class="showcase-copy">
-      <div class="showcase-kicker">PASS SHOWCASE / 我的展示</div>
-      <h3>${selected.custom ? '自定义展示' : '成色最好的通行证'}</h3>
-      <p>${selected.custom ? '你正在展示仓库中的这一张通行证，其他玩家可通过展示链接查看。' : '默认自动展示仓库中成色最好的一张通行证；你也可以从仓库中自定义展示。'}</p>
-      <div class="showcase-meta">
-        <span>${esc(title)}</span>
-        <span>${card.stage === 2 ? '精二' : '精一'} · #${pad(item.serial_number, 4)}</span>
-        <span>磨损 ${esc(wear.raw)} / ${esc(wear.percent)}</span>
-      </div>
+      <p class="showcase-kicker">我的展示 · ${selected.custom ? '自选' : '成色最好'}</p>
+      <h3>${esc(title)}</h3>
+      <p class="showcase-meta"><b>${esc(TIER_LABEL[card.rarity] || '')}${finish ? ` · ${finish}` : ''}</b><span>${wearGrade(Number(item.wear_float || 0))} ${esc(wearParts(item.wear_float).percent)}</span><span>No.${pad(item.serial_number, 4)}</span></p>
       <div class="showcase-actions">
-        <button class="showcase-action primary" type="button" data-showcase-action="view">查看 3D</button>
-        <button class="showcase-action" type="button" data-showcase-action="pick">自定义展示</button>
-        <button class="showcase-action" type="button" data-showcase-action="share">复制展示链接</button>
+        <button class="showcase-action primary" type="button" data-showcase-action="pick">换一张</button>
+        <button class="showcase-action" type="button" data-showcase-action="share">复制链接</button>
         ${selected.custom ? '<button class="showcase-action" type="button" data-showcase-action="reset">恢复自动</button>' : ''}
       </div>
-      <div class="showcase-owner">展示号 <b>${esc(owner)}</b> · 其他玩家打开链接即可查看</div>
+      <p class="showcase-owner">展示名 ${esc(ownerLabel())}</p>
     </div>
-    <button class="showcase-card" type="button" data-showcase-action="view" aria-label="查看 ${esc(title)} 的 3D 通行证">
-      ${cardFaceHtml(card, true)}
-      <span class="showcase-card-tag">${selected.custom ? 'CUSTOM' : 'BEST WEAR'}</span>
-    </button>
   </section>`;
 }
 
@@ -1017,40 +1011,12 @@ async function saveShowcase(instanceId) {
   }
 }
 
-function fallbackCopy(text) {
-  const area = document.createElement('textarea');
-  area.value = text;
-  area.setAttribute('readonly', '');
-  area.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
-  document.body.append(area);
-  area.select();
-  let ok = false;
-  try {
-    ok = document.execCommand('copy');
-  } catch {
-    ok = false;
-  }
-  area.remove();
-  return ok;
-}
-
 async function copyShowcaseLink() {
   if (!S.state || !S.state.player) return;
   const url = new URL('./showcase.html', location.href);
   url.search = '';
   url.searchParams.set('u', S.state.player);
-  const link = url.href;
-  let copied = false;
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(link);
-      copied = true;
-    }
-  } catch {
-    copied = false;
-  }
-  if (!copied) copied = fallbackCopy(link);
-  if (copied) showToast('展示链接已复制，可以发给其他玩家查看。');
+  if (await copyText(url.href)) showToast('展示链接已复制，可以发给其他玩家查看。');
   else showToast('复制失败，请检查浏览器剪贴板权限。', 'error');
 }
 
@@ -1061,7 +1027,7 @@ function openShowcaseViewer() {
   openItemViewer(card, selected.item, {
     owned: true,
     boxLabel: '公开展示位',
-    note: '我的公开展示 · 拖动旋转 / 双击翻面',
+    note: '我的公开展示',
   });
 }
 
@@ -1072,7 +1038,6 @@ function openCodexFormViewer(cardKey) {
   openItemViewer(card, item, {
     owned: Boolean(item),
     boxLabel: item ? '仓库持有' : '图鉴预览',
-    note: item ? '拖动旋转 · 双击翻面' : '未拥有 · 图鉴预览',
   });
 }
 
@@ -1152,7 +1117,7 @@ async function openWelfare() {
       : `余额低于 ${relief.line} 且没有持仓时可领，每周一次`;
     openModal('每日签到与低保', `
       <div class="rule-group">
-        <div class="rule-row"><span>每日签到 ${checkin.base} 缘元${checkin.bonus ? ` + 股市补贴 ${checkin.bonus}` : ''}</span>
+        <div class="rule-row"><span>每日签到 ${checkin.base} 缘元${checkin.bonus ? ` + 额外加送 ${checkin.bonus}` : ''}</span>
           <button class="btn small primary" type="button" data-welfare="checkin"${checkin.claimed ? ' disabled' : ''}>${checkin.claimed ? '今天已签到' : '签到'}</button></div>
       </div>
       <div class="rule-group">
@@ -1168,6 +1133,8 @@ async function openWelfare() {
           renderHeader();
           showToast(`到账 ${next.gained} 缘元。`, 'success');
           render(next);
+          homeView.refreshWelfare();
+          if (S.view === 'me') renderMeView();
         } catch (error) {
           if (error.status === 401) handleApiError(error);
           else {
@@ -1244,7 +1211,7 @@ function renderGuideView() {
         <p>${esc(slide.desc)}</p>
         <button class="btn primary guide-slide-btn" type="button" data-slide-index="${index}">${esc(slide.cta)}</button>
       </div>
-      <span class="guide-slide-glyph" aria-hidden="true">${esc(slide.glyph)}</span>
+      <span class="guide-slide-print" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M8 8l24 24M92 8L68 32M8 92l24-24M92 92L68 68" stroke="currentColor" stroke-width="7"/></svg></span>
     </article>
   `).join('');
 
@@ -1274,79 +1241,52 @@ function renderGuideView() {
 function renderActiveView() {
   if (!S.state) return;
   if (S.view === 'market') marketView.show();
-  else if (S.view === 'guide') renderGuideView();
+  else if (S.view === 'farm') farmView.show();
+  else if (S.view === 'guide') {
+    renderGuideView();
+    homeView.show();
+  } else if (S.view === 'me') renderMeView();
   else if (S.view === 'inventory') renderInventoryView();
   else if (S.view === 'collection') renderCollectionView();
   else renderDrawView();
 }
 
-function openMenu() {
-  closeBalancePopover();
-  if (menuCloseTimer) {
-    clearTimeout(menuCloseTimer);
-    menuCloseTimer = null;
-  }
-  refs.menuBackdrop.classList.remove('hidden', 'closing');
-  refs.menuDrawer.classList.remove('hidden', 'closing');
-  refs.menuDrawer.setAttribute('aria-hidden', 'false');
-  document.body.classList.add('menu-open');
-  // Restart the entrance animation even if the menu is reopening mid-close.
-  refs.menuDrawer.style.animation = 'none';
-  refs.menuBackdrop.style.animation = 'none';
-  void refs.menuDrawer.offsetWidth;
-  refs.menuDrawer.style.animation = '';
-  refs.menuBackdrop.style.animation = '';
-}
-
-function closeMenu(immediate = false) {
-  if (!refs.menuDrawer) return;
-  if (menuCloseTimer) {
-    clearTimeout(menuCloseTimer);
-    menuCloseTimer = null;
-  }
-  if (immediate) {
-    refs.menuBackdrop.classList.add('hidden');
-    refs.menuDrawer.classList.add('hidden');
-    refs.menuBackdrop.classList.remove('closing');
-    refs.menuDrawer.classList.remove('closing');
-    refs.menuDrawer.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('menu-open');
-    return;
-  }
-  if (refs.menuDrawer.classList.contains('hidden') || refs.menuDrawer.classList.contains('closing')) return;
-  refs.menuDrawer.classList.add('closing');
-  refs.menuBackdrop.classList.add('closing');
-  refs.menuDrawer.setAttribute('aria-hidden', 'true');
-  document.body.classList.remove('menu-open');
-  menuCloseTimer = window.setTimeout(() => {
-    refs.menuBackdrop.classList.add('hidden');
-    refs.menuDrawer.classList.add('hidden');
-    refs.menuBackdrop.classList.remove('closing');
-    refs.menuDrawer.classList.remove('closing');
-    menuCloseTimer = null;
-  }, 200);
-}
-
-function setView(view) {
-  const previousView = S.view;
-  if (view === 'collection' && previousView && previousView !== 'collection') {
-    S.collectionReturnView = previousView;
-  }
+/** 切换页面。after 在新页面画好之后执行；quiet 为真时直接换，不播过渡。 */
+function setView(view, { after, quiet = false } = {}) {
+  const from = S.view;
+  const tabOf = (name) => (SUB_VIEWS.has(name) ? 'me' : name);
+  const orderOf = (name) => refs.navLinks.findIndex((link) => link.dataset.view === tabOf(name));
+  if (SUB_VIEWS.has(view) && !SUB_VIEWS.has(from)) S.subReturnView = from;
   S.view = view;
-  if (view !== 'draw') closeDrawConfirm();
-  refs.viewGuide.classList.toggle('hidden', view !== 'guide');
-  refs.viewDraw.classList.toggle('hidden', view !== 'draw');
-  refs.viewMarket.classList.toggle('hidden', view !== 'market');
-  if (view !== 'market') marketView.hide();
-  refs.viewInventory.classList.toggle('hidden', view !== 'inventory');
-  refs.viewCollection.classList.toggle('hidden', view !== 'collection');
-  if (view !== 'draw') S.resultsOpen = false;
-  document.body.classList.toggle('view-draw', view === 'draw');
   for (const link of refs.navLinks) {
-    const active = link.dataset.view === view;
+    const active = link.dataset.view === tabOf(view);
     link.classList.toggle('active', active);
     link.setAttribute('aria-current', active ? 'page' : 'false');
+    if (active) moveTab(link);
   }
+  const swap = () => {
+    // 过渡要等一帧才执行，连着点时只画最后一次要去的页面。
+    if (S.view !== view || !S.state) return;
+    paintView(view);
+    after?.();
+  };
+  if (quiet || from === view) swap();
+  else glide(swap, SUB_VIEWS.has(view) ? 'in' : SUB_VIEWS.has(from) ? 'out' : orderOf(view) > orderOf(from) ? 'next' : 'prev');
+}
+
+function paintView(view) {
+  if (view !== 'draw') {
+    closeDrawConfirm();
+    drawStage.hide();
+    S.resultsOpen = false;
+  }
+  for (const [name, section] of Object.entries({
+    guide: refs.viewGuide, draw: refs.viewDraw, market: refs.viewMarket, farm: refs.viewFarm, inventory: refs.viewInventory, collection: refs.viewCollection, me: refs.viewMe,
+  })) section.classList.toggle('hidden', view !== name);
+  if (view !== 'market') marketView.hide();
+  if (view !== 'farm') farmView.hide();
+  if (view !== 'guide') homeView.hide();
+  document.body.classList.toggle('view-draw', view === 'draw');
   renderActiveView();
   if (refs.content) refs.content.scrollTop = 0;
 }
@@ -1358,23 +1298,25 @@ function showGame() {
   document.body.classList.add('game-open');
   document.documentElement.classList.add('game-locked');
   applyTheme(S.theme, false);
-  closeMenu();
   closeBalancePopover();
   closeModal();
   S.busy = false;
   renderHeader();
-  setView(S.view || 'draw');
+  setView(S.view || 'draw', { quiet: true });
 }
 
 function showEntry(error = '') {
   S.state = null;
   if (marketView) marketView.reset();
+  if (homeView) homeView.hide();
+  if (farmView) farmView.reset();
+  if (drawStage) drawStage.hide();
   S.busy = false;
   S.lastResults = [];
   S.lastCost = 0;
   S.resultsOpen = false;
   S.pendingDraw = null;
-  S.collectionReturnView = 'guide';
+  S.subReturnView = 'me';
   closeDrawConfirm();
   leaveFullscreenForEntry();
   refs.boot.classList.add('hidden');
@@ -1382,8 +1324,6 @@ function showEntry(error = '') {
   refs.entry.classList.remove('hidden');
   document.body.classList.remove('game-open', 'view-draw');
   document.documentElement.classList.remove('game-locked');
-  if (refs.themeColor) refs.themeColor.setAttribute('content', '#000000');
-  closeMenu(true);
   closeBalancePopover();
   closeModal();
   S.authMode = 'login';
@@ -1393,7 +1333,8 @@ function showEntry(error = '') {
   refs.authConfirm.value = '';
   refs.authSubmit.disabled = false;
   refs.guestButton.disabled = false;
-  if (!error) refs.authEmail.focus();
+  // 手机上自动聚焦会弹出键盘，把页面顶走。
+  if (!error && window.matchMedia('(pointer: fine)').matches) refs.authEmail.focus();
 }
 
 function setAuthMode(mode) {
@@ -1418,7 +1359,7 @@ async function loadSession() {
   S.lastCost = 0;
   S.resultsOpen = false;
   S.pendingDraw = null;
-  S.collectionReturnView = 'guide';
+  S.subReturnView = 'me';
   S.view = 'guide';
   S.guideSlide = 0;
   S.collectionIssue = '0';
@@ -1517,6 +1458,8 @@ async function submitAuth(event) {
       applyServerState(guest);
       await api('register', { email, password, player: guest.player });
       await loadSession();
+      if (guest.resumed) showToast('本机的游客存档已经绑定到新账号，缘元和收藏都不变。', 'success');
+      else if (!guest.starter) showToast(NO_STARTER);
     }
   } catch (error) {
     if (S.authMode === 'login') S.state = null;
@@ -1527,13 +1470,16 @@ async function submitAuth(event) {
   }
 }
 
+const NO_STARTER = '这台设备领过新手缘元，新存档从 0 开始。';
+
 async function enterGuest() {
   if (S.busy) return;
   S.busy = true;
   refs.guestButton.disabled = true;
   try {
-    await api('guest', {});
+    const guest = await api('guest', {});
     await loadSession();
+    if (!guest.starter) showToast(NO_STARTER);
   } catch (error) {
     S.busy = false;
     refs.guestButton.disabled = false;
@@ -1549,7 +1495,7 @@ function openDeleteGuestModal() {
     return;
   }
   openModal('注销游客账号', `
-    <p class="modal-note">注销会永久删除当前游客存档、仓库收藏、图鉴点亮、余额和抽卡进度；旧存档无法恢复。注销后，本机可重新创建新的游客存档。</p>
+    <p class="modal-note">注销会永久删除当前游客存档、仓库收藏、图鉴点亮、余额和抽卡进度；旧存档无法恢复。注销后本机可以再建新的游客存档，但新手缘元每台设备只发一次，新存档从 0 缘元开始。</p>
     <div class="delete-guest-target">
       <span>即将注销</span>
       <strong>玩家 ${esc(S.state.player)}</strong>
@@ -1640,6 +1586,7 @@ async function performDraw(mode, extra = {}) {
   if (S.busy || !S.state) return;
   S.busy = true;
   renderActions();
+  const pool = poolInfo();
   try {
     const body = {
       series: S.selectedSeries,
@@ -1655,7 +1602,27 @@ async function performDraw(mode, extra = {}) {
     S.resultsOpen = S.lastResults.length > 0;
     S.busy = false;
     renderHeader();
-    renderActiveView();
+    drawStage.hide();
+    await playReveal(S.lastResults.map((result) => {
+      const card = S.cardMap.get(result.key);
+      const rarity = (result.drawn && result.drawn.rarity) || (card && card.rarity) || 'common';
+      const item = result.drawn || {};
+      return {
+        rarity,
+        name: displayName(card, result.key),
+        sub: `#${pad(Number(item.serial_number || 0), 4)} · 磨损 ${wearText(item.wear_float)}`,
+        image: cardFaceSrc(card),
+        thumb: card ? `./media/thumbs/${card.id}_${card.stage}.jpg` : '',
+        fallback: cardImageFallback(card),
+        cutout: card?.art,
+        pair: card?.pair,
+        fresh: Boolean(result.new),
+        serial: Number(item.serial_number || 0),
+        wear: Number(item.wear_float || 0),
+        seed: passSeed(result.key, item.serial_number),
+      };
+    }), { esc, pool });
+    if (S.state) renderActiveView();
   } catch (error) {
     S.busy = false;
     if (error && error.status === 401) {
@@ -1777,6 +1744,7 @@ function openOddsModal() {
       <tbody>${rows}</tbody>
     </table>
     <p class="odds-note">每次抽取相互独立，先按品质绝对概率决定品质，再在该品质的通行证中等概率抽取；不设盒位或托盘机制。图鉴与持有记录会按实际结果更新。</p>
+    <p class="odds-note">磨损与品质无关。单抽容易出磨损高的旧卡，平均约 65%；十连以上成色更好，平均约 44%。两种抽法都有机会抽到崭新或战痕累累的。</p>
     <div class="modal-actions"><button id="oddsClose" class="btn" type="button">关闭</button></div>
   `);
   refs.modalBody.querySelector('#oddsClose').addEventListener('click', closeModal);
@@ -1784,9 +1752,8 @@ function openOddsModal() {
 
 function openBindModal() {
   if (!S.state) return;
-  closeMenu();
   openModal('绑定账号', `
-    <p class="modal-note">绑定后可以使用邮箱和密码登录当前游客存档。</p>
+    <p class="modal-note">绑定后用邮箱和密码就能登录当前存档，缘元和收藏都不变。</p>
     <form id="bindForm" class="auth-form" novalidate>
       <label for="bindEmail">邮箱</label>
       <input id="bindEmail" type="email" autocomplete="email" maxlength="254" required>
@@ -1855,7 +1822,7 @@ function openDrawConfirm(mode, count = 1) {
   const boxes = mode === 'single' ? 1 : Math.max(1, Number(count) || 1);
   const totalCost = costFor() * boxes;
   if (Number(S.state.balance || 0) < totalCost) {
-    showToast('缘元不足，无法抽卡。', 'error');
+    showToast(`缘元不足，还差 ${(totalCost - Number(S.state.balance || 0)).toLocaleString('zh-CN')}`, 'error');
     return;
   }
   if (S.selectedSeries === 0 && mixedLeft() < boxes) {
@@ -1863,20 +1830,14 @@ function openDrawConfirm(mode, count = 1) {
     return;
   }
   S.pendingDraw = { mode, count: boxes };
-  refs.drawConfirmTitle.textContent = boxes === 1 ? '确认单抽？' : boxes === 10 ? '确认十连抽？' : '确认百连抽？';
-  refs.drawConfirmDesc.textContent = boxes === 1
-    ? '立即抽取 1 张通行证，按单次绝对概率计算。'
-    : boxes === 10
-      ? '一次抽取 10 抽，每次独立计算绝对概率。'
-      : '一次抽取 100 抽，每次独立计算绝对概率。';
+  refs.drawConfirmTitle.textContent = `抽 ${boxes} 盒`;
   refs.drawConfirmPool.textContent = poolName();
-  refs.drawConfirmCount.textContent = `${boxes} 抽`;
-  refs.drawConfirmCost.textContent = `${totalCost} 缘元`;
-  refs.drawConfirmNote.textContent = `确认后立即扣除 ${totalCost} 缘元并开始抽卡。`;
+  refs.drawConfirmCost.textContent = `${totalCost.toLocaleString('zh-CN')} 缘元`;
+  refs.drawConfirmLeft.textContent = `${(Number(S.state.balance || 0) - totalCost).toLocaleString('zh-CN')} 缘元`;
   closeBalancePopover();
-  closeMenu();
   refs.drawConfirm.classList.remove('hidden');
   refs.drawConfirmOk.focus({ preventScroll: true });
+  preloadReveal();
 }
 
 function closeDrawConfirm() {
@@ -1989,36 +1950,29 @@ function initEvents() {
   openItemViewer(card, item, {
     owned: !autoSold,
     boxLabel: `第 ${result.draw_number || 1} 抽`,
-    note: autoSold ? '本张开出后已自动售卖' : '拖动旋转 · 双击翻面',
+    note: autoSold ? '本张开出后已自动售卖' : '',
   });
-}
-
-function openInventoryViewer(instanceId) {
-  const item = ownedInstances().find((entry) => Number(entry.instance_id) === Number(instanceId));
-  if (!item) return;
-  const card = S.cardMap.get(item.key);
-  if (card) openItemViewer(card, item, { owned: true, boxLabel: '仓库持有', note: '拖动旋转 · 双击翻面' });
 }
 
   refs.drawWarehouseBtn.addEventListener('click', () => setView('inventory'));
   refs.results.addEventListener('click', (event) => {
-    const card = event.target.closest?.('.result-card');
+    const card = event.target.closest?.('.pass-tile');
     if (card) openResultViewer(Number(card.dataset.resultIndex));
   });
   refs.results.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter' && event.key !== ' ') return;
-    const card = event.target.closest?.('.result-card');
+    const card = event.target.closest?.('.pass-tile');
     if (!card) return;
     event.preventDefault();
     openResultViewer(Number(card.dataset.resultIndex));
   });
   refs.inventoryList.addEventListener('click', (event) => {
-    const card = event.target.closest?.('.inv-card');
+    const card = event.target.closest?.('.pass-tile');
     if (card) openInventoryViewer(card.dataset.instanceId);
   });
   refs.inventoryList.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter' && event.key !== ' ') return;
-    const card = event.target.closest?.('.inv-card');
+    const card = event.target.closest?.('.pass-tile');
     if (!card) return;
     event.preventDefault();
     openInventoryViewer(card.dataset.instanceId);
@@ -2038,7 +1992,7 @@ function openInventoryViewer(instanceId) {
     else if (action === 'draw') setView('draw');
   });
 
-  refs.collectionBack.addEventListener('click', () => setView(S.collectionReturnView || 'guide'));
+  for (const button of document.querySelectorAll('[data-sub-back]')) button.addEventListener('click', () => setView(S.subReturnView));
   refs.drawConfirmClose.addEventListener('click', closeDrawConfirm);
   refs.drawConfirmCancel.addEventListener('click', closeDrawConfirm);
   refs.drawConfirmOk.addEventListener('click', confirmPendingDraw);
@@ -2048,18 +2002,25 @@ function openInventoryViewer(instanceId) {
 
   refs.balanceButton.addEventListener('click', () => toggleBalancePopover());
   refs.themeToggle.addEventListener('click', toggleTheme);
+  refs.entryTheme.addEventListener('click', toggleTheme);
+  systemDark.addEventListener('change', () => {
+    if (!chosenTheme()) applyTheme(readStoredTheme(), false);
+  });
   document.addEventListener('click', (event) => {
     if (refs.balanceWrap && !refs.balanceWrap.contains(event.target)) closeBalancePopover();
   });
 
-  refs.avatarButton.addEventListener('click', openMenu);
-  refs.menuClose.addEventListener('click', () => closeMenu());
-  refs.menuBackdrop.addEventListener('click', () => closeMenu());
   refs.navLinks.forEach((link) => {
-    link.addEventListener('click', () => {
-      setView(link.dataset.view || 'guide');
-      closeMenu();
-    });
+    link.addEventListener('click', () => setView(link.dataset.view));
+  });
+  refs.viewMe.addEventListener('click', (event) => {
+    const { view, action } = event.target.closest('button')?.dataset || {};
+    if (view) setView(view);
+    else if (action === 'profile') openProfileModal();
+    else if (action === 'welfare') openWelfare();
+    else if (action === 'autosell') openAutoSellModal();
+    else if (action === 'odds') openOddsModal();
+    else if (action === 'app') updater.open();
   });
 
   const endGuideDrag = (cancelled, event) => {
@@ -2123,7 +2084,7 @@ function openInventoryViewer(instanceId) {
     if (!button) return;
     const slide = GUIDE_SLIDES[Number(button.dataset.slideIndex)];
     if (!slide) return;
-    if (slide.action === 'draw' || slide.action === 'market') setView(slide.action);
+    if (slide.action) setView(slide.action);
     else openGuideInfo(slide.title, slide.detail || slide.desc);
   });
   refs.noticeList.addEventListener('click', (event) => {
@@ -2150,13 +2111,6 @@ function openInventoryViewer(instanceId) {
   }, 5500);
   window.setInterval(updateRotationCountdown, 1000);
 
-  const compactShowcase = window.matchMedia('(max-width: 1300px)');
-  const rerenderMobileShowcase = () => {
-    if (S.state && S.view === 'draw') renderDrawShowcase();
-  };
-  if (typeof compactShowcase.addEventListener === 'function') compactShowcase.addEventListener('change', rerenderMobileShowcase);
-  else if (typeof compactShowcase.addListener === 'function') compactShowcase.addListener(rerenderMobileShowcase);
-
   refs.poolList.addEventListener('click', (event) => {
     const button = event.target.closest('button[data-series]');
     if (!button) return;
@@ -2176,11 +2130,9 @@ function openInventoryViewer(instanceId) {
   });
 
   refs.bindButton.addEventListener('click', () => {
-    closeMenu();
     openBindModal();
   });
   refs.deleteGuestButton.addEventListener('click', () => {
-    closeMenu();
     openDeleteGuestModal();
   });
   refs.logoutButton.addEventListener('click', logout);
@@ -2196,16 +2148,56 @@ function openInventoryViewer(instanceId) {
   });
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
-    if (refs.drawConfirm && !refs.drawConfirm.classList.contains('hidden')) closeDrawConfirm();
-    else if (refs.modal && !refs.modal.classList.contains('hidden')) closeModal();
-    else if (refs.menuDrawer && !refs.menuDrawer.classList.contains('hidden')) closeMenu();
-    else if (refs.balancePopover && !refs.balancePopover.classList.contains('hidden')) closeBalancePopover();
-    else if (S.resultsOpen && S.view === 'draw') closeDrawResults();
-    else if (document.documentElement.classList.contains('immersive')) {
+    if (closeTopLayer()) return;
+    if (document.documentElement.classList.contains('immersive')) {
       event.preventDefault();
       exitImmersive();
     }
   });
+}
+
+/** 关掉最上面的一层弹窗或面板；没有可关的返回 false。 */
+function closeTopLayer() {
+  if (!refs.drawConfirm.classList.contains('hidden')) closeDrawConfirm();
+  else if (!refs.modal.classList.contains('hidden')) closeModal();
+  else if (!refs.balancePopover.classList.contains('hidden')) closeBalancePopover();
+  else if (marketView.back() || farmView.back()) return true;
+  else if (S.resultsOpen && S.view === 'draw') closeDrawResults();
+  else return false;
+  return true;
+}
+
+/** 安卓返回键：依次关检视器、开卡动画、弹窗，再退回上级页面和首页。返回 false 时由 APP 处理退出。 */
+function handleBack() {
+  const overlay = document.querySelector('.rv');
+  if (closeCardViewer()) return true;
+  if (overlay) {
+    overlay.querySelector('.rv-skip').click();
+    return true;
+  }
+  if (closeTopLayer()) return true;
+  if (!S.state || S.view === 'guide') return false;
+  setView(SUB_VIEWS.has(S.view) ? S.subReturnView : 'guide');
+  return true;
+}
+
+/**
+ * 浏览器里的返回键和侧滑也按 handleBack() 走：垫一条历史记录，被退掉时先处理本页的返回，再垫回去。
+ * 没有可退的就不再垫，下一次返回正常离开。
+ */
+function catchBrowserBack() {
+  let armed = false;
+  const arm = () => {
+    if (armed) return;
+    armed = true;
+    history.pushState({ ark: 1 }, '');
+  };
+  window.addEventListener('popstate', () => {
+    armed = false;
+    if (handleBack()) arm();
+  });
+  // 只有用户真的动过页面，浏览器才认这条记录。
+  document.addEventListener('click', () => S.state && arm());
 }
 
 function closeDrawResults() {
@@ -2237,7 +2229,10 @@ async function cleanupLegacyWorkers() {
 }
 
 async function boot() {
-  S.theme = readStoredTheme();
+  window.arkBack = handleBack;
+  document.documentElement.classList.toggle('in-app', Boolean(window.ArkApp));
+  applyTheme(readStoredTheme(), false);
+  moveTab = createTabGlide(document.querySelector('.tab-bar'));
   ensureDeviceId();
   marketView = createMarketView({
     api,
@@ -2246,14 +2241,43 @@ async function boot() {
     showToast,
     openModal,
     closeModal,
-    onBalance(balance) {
-      if (!S.state) return;
-      S.state.balance = balance;
-      renderHeader();
-    },
+    onBalance: setBalance,
     onAuthError: (error) => handleApiError(error),
   });
+  farmView = createFarmView({
+    api,
+    esc,
+    showToast,
+    openModal,
+    closeModal,
+    onBalance: setBalance,
+    onAuthError: (error) => handleApiError(error),
+  });
+  drawStage = createDrawStage(refs.drawBox);
+  homeView = createHomeView({
+    api,
+    esc,
+    showToast,
+    onBalance: setBalance,
+    onAuthError: (error) => handleApiError(error),
+    openMarket(symbol) {
+      setView('market', { after: () => symbol && marketView.select(symbol) });
+    },
+    openView: (view) => setView(view),
+    openCard: openInventoryViewer,
+    recentCards,
+    codexProgress,
+  });
+  updater = createUpdater({
+    esc,
+    showToast,
+    openModal,
+    closeModal,
+    // 有弹窗、抽卡或检视器开着时不打断
+    canPrompt: () => !S.busy && refs.modal.classList.contains('hidden') && refs.drawConfirm.classList.contains('hidden') && !document.querySelector('.rv') && !isCardViewerOpen(),
+  });
   initEvents();
+  if (!window.ArkApp) catchBrowserBack();
   cleanupLegacyWorkers();
   try {
     const probe = await api('session', {});
@@ -2272,18 +2296,7 @@ async function boot() {
       showToast(error && error.message ? error.message : '无法连接服务器。', 'error');
     }
   }
+  updater.check();
 }
 
 boot();
-
-
-
-
-
-
-
-
-
-
-
-

@@ -4,24 +4,87 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#16191e">
   <title>缘缘庄通行证</title>
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="manifest" href="./manifest.webmanifest?v=20261225-34">
-  <link rel="stylesheet" href="./style.css?v=20261225-34">
-  <link rel="stylesheet" href="./market.css?v=20261226-36">
+  <link rel="icon" href="./favicon.svg?v=20261227-51" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-180.png?v=20261227-51">
+  <link rel="manifest" href="./manifest.webmanifest?v=20261227-51">
+  <link rel="stylesheet" href="./style.css?v=20261227-51">
+  <link rel="stylesheet" href="./market.css?v=20261227-51">
+  <link rel="stylesheet" href="./ui.css?v=20261227-51">
+  <link rel="stylesheet" href="./farm.css?v=20261227-51">
+  <link rel="stylesheet" href="./draw.css?v=20261227-51">
+  <link rel="stylesheet" href="./reveal.css?v=20261227-51">
+  <link rel="stylesheet" href="./card-viewer.css?v=20261227-51">
 </head>
 <body>
+  <script>
+    // 样式出来之前先定好明暗，免得闪一下。规则和 app.js 的 readStoredTheme() 一致。
+    (() => {
+      let theme = null;
+      try { theme = localStorage.getItem('ark-theme'); } catch { /* 读不到就跟随系统 */ }
+      if (theme !== 'light' && theme !== 'dark') {
+        const night = window.ArkApp?.isNight?.() ?? matchMedia('(prefers-color-scheme: dark)').matches;
+        theme = night ? 'dark' : 'light';
+      }
+      document.body.className = `theme-${theme}`;
+
+      // 脚本有一个没下载成功，整页都不会动：自动重来三次，还不行就给个按钮。
+      const mark = 'ark-reload';
+      window.arkLoaded = () => {
+        try { sessionStorage.removeItem(mark); } catch { /* 不影响 */ }
+      };
+      window.arkLoadFailed = () => {
+        let tries = 3;
+        try {
+          tries = Number(sessionStorage.getItem(mark)) || 0;
+          sessionStorage.setItem(mark, String(tries + 1));
+        } catch { /* 存不了次数就不自动重来，免得没完没了 */ }
+        if (tries < 3) {
+          setTimeout(() => location.reload(), 1200 * (tries + 1));
+          return;
+        }
+        window.arkLoaded();
+        document.querySelector('.boot-note').textContent = '网络不太稳，没有加载完';
+        document.querySelector('#bootRetry').hidden = false;
+      };
+    })();
+  </script>
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5C6.5 10 10 7.5 12 4c2 3.5 5.5 6 9 7.5M5.5 11v9h13v-9M10 20v-5h4v5"/></symbol>
+    <symbol id="i-draw" viewBox="0 0 24 24"><path d="M9 5.5 16.5 4l3 13.5L12 19zM9 5.5 4.5 7.5 9 20l3-1M14 9.5l1.7 2-1 2.4-1.7-2z"/></symbol>
+    <symbol id="i-farm" viewBox="0 0 24 24"><path d="M12 20v-9M12 13c0-4-3-7-8-7 0 5 3 7 8 7zM12 11c0-4 3-6 8-6 0 4-3 6-8 6zM5 20h14"/></symbol>
+    <symbol id="i-market" viewBox="0 0 24 24"><path d="M6 4v3M6 15v4M4 7h4v8H4zM12 7v3M12 17v3M10 10h4v7h-4zM18 3v2M18 12v4M16 5h4v7h-4z"/></symbol>
+    <symbol id="i-me" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20c.6-4 3.7-6 7.5-6s6.9 2 7.5 6"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M6 4h12v16H6zM9 4v16M12 8h3M12 11.5h3"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 9h16v4H4zM5.5 13v7h13v-7M12 9v11M12 9C9 9 7 7.5 7.5 5.5S11 4 12 9c1-5 4-5.5 4.5-3.5S15 9 12 9"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol>
+    <symbol id="i-sell" viewBox="0 0 24 24"><path d="M5 8h13l-3-3M19 16H6l3 3"/></symbol>
+    <symbol id="i-odds" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 8 8h-8zM15 3.5A8 8 0 0 1 20.5 9H15z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M14 5H5.500v14H14M10 12h10M16.500 8.500 20 12l-3.500 3.500"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11 12 15.5l4.5-4.5M5 19.5h14"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></symbol>
+  </svg>
   <div id="boot" class="boot" aria-live="polite">
+    <img class="brand-logo" src="./favicon.svg?v=20261227-51" alt="">
     <div class="brand-mark">缘缘庄通行证</div>
     <div class="boot-note">正在载入</div>
+    <button id="bootRetry" class="btn primary" type="button" onclick="location.reload()" hidden>重新加载</button>
   </div>
 
   <section id="entry" class="entry hidden" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
+    <button id="entryTheme" class="entry-theme" type="button" aria-label="切换明暗"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
+    <div class="entry-hero" aria-hidden="true"><div class="entry-fan"><i style="--n:-2"><img src="./media/thumbs/char_010_chen_2.jpg" alt="" draggable="false"></i><i style="--n:2"><img src="./media/thumbs/char_4247_oxi_2.jpg" alt="" draggable="false"></i><i style="--n:-1"><img src="./media/thumbs/char_113_cqbw_2.jpg" alt="" draggable="false"></i><i style="--n:1"><img src="./media/thumbs/char_400_weedy_2.jpg" alt="" draggable="false"></i><i style="--n:0"><img src="./media/thumbs/char_002_amiya_2.jpg" alt="" draggable="false"></i></div></div>
     <div class="entry-card">
-      <div class="kicker">账号登录</div>
-      <h1 id="entryTitle">缘缘庄通行证</h1>
-      <p class="sub">登录后可继续你的账号存档。</p>
+      <div class="entry-brand">
+        <img class="brand-logo" src="./favicon.svg?v=20261227-51" alt="">
+        <div><h1 id="entryTitle">缘缘庄通行证</h1><p>开盒、种田、看盘，都在这里</p></div>
+      </div>
 
       <div class="auth-tabs" role="tablist" aria-label="账号方式">
         <button id="authLoginTab" class="auth-tab active" type="button" role="tab" aria-selected="true">登录</button>
@@ -29,27 +92,19 @@
       </div>
 
       <form id="authForm" class="auth-form" novalidate>
-        <label for="authEmail">邮箱</label>
-        <input id="authEmail" type="email" inputmode="email" autocomplete="email" maxlength="254" required>
-
-        <label for="authPassword">密码</label>
-        <input id="authPassword" type="password" autocomplete="current-password" maxlength="128" required>
-
-        <div id="authConfirmWrap" class="hidden">
-          <label for="authConfirm">确认密码</label>
-          <input id="authConfirm" type="password" autocomplete="new-password" maxlength="128">
-        </div>
-
+        <div class="auth-field"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><input id="authEmail" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="邮箱" aria-label="邮箱" required></div>
+        <div class="auth-field"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><input id="authPassword" type="password" autocomplete="current-password" maxlength="128" placeholder="密码" aria-label="密码" required></div>
+        <div id="authConfirmWrap" class="auth-field hidden"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><input id="authConfirm" type="password" autocomplete="new-password" maxlength="128" placeholder="再输一次密码" aria-label="确认密码"></div>
         <div id="authError" class="form-error" role="alert"></div>
         <button id="authSubmit" class="btn primary wide" type="submit">登录</button>
       </form>
 
-      <div class="auth-help"><button id="recoverLink" class="link-btn" type="button">找回密码 / 使用恢复码</button></div>
-
-      <div class="entry-separator"><span>或</span></div>
-
-      <button id="guestButton" class="btn ghost wide" type="button">游客进入（仅本机）</button>
-      <p class="entry-note">账号存档登录后可跨设备使用。同一设备只保留一个游客存档，游客存档仅限本机；游客可在菜单中绑定邮箱转为正式账号。</p>
+      <button id="guestButton" class="btn wide" type="button">先逛逛，游客进入</button>
+      <div class="entry-links">
+        <button id="recoverLink" class="link-btn" type="button">找回密码</button>
+        <a id="entryApp" class="link-btn hidden" href="./api/app_download">下载安卓 APP</a>
+      </div>
+      <p class="entry-note">游客存档只存在这台设备上，之后可以绑定邮箱。</p>
     </div>
   </section>
 
@@ -57,7 +112,7 @@
     <header class="topbar">
       <div class="topbar-left">
         <div class="brand-lockup">
-          <div class="brand-logo" aria-hidden="true">缘</div>
+          <img class="brand-logo" src="./favicon.svg?v=20261227-51" alt="">
           <div class="brand-text">
             <div class="brand-mark">缘缘庄通行证</div>
             <div class="brand-sub">YUANYUANZHUANG PASS</div>
@@ -68,7 +123,7 @@
       <div class="topbar-right">
         <div id="balanceWrap" class="balance-wrap">
           <button id="balanceButton" class="balance-pill" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="查看缘元余额" title="查看缘元余额">
-            <span class="coin-mark" aria-hidden="true">币</span>
+            <span class="coin-mark" aria-hidden="true"></span>
             <strong id="balance">0</strong>
           </button>
           <div id="balancePopover" class="balance-popover hidden" role="dialog" aria-label="缘元余额">
@@ -76,9 +131,6 @@
             <div id="balanceExact" class="balance-popover-value">0</div>
           </div>
         </div>
-        <button id="avatarButton" class="avatar" type="button" aria-label="打开主菜单">
-          <span id="avatarGlyph">缘</span>
-        </button>
         <button id="fullscreenButton" class="fullscreen-btn" type="button" aria-pressed="false" aria-label="进入全屏" title="进入全屏">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path class="fs-enter" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>
@@ -88,8 +140,16 @@
       </div>
     </header>
 
+    <nav class="tab-bar" aria-label="页面">
+      <button class="tab-link" type="button" data-view="guide"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>首页</span></button>
+      <button class="tab-link" type="button" data-view="draw"><svg class="icon" aria-hidden="true"><use href="#i-draw"/></svg><span>抽卡</span></button>
+      <button class="tab-link" type="button" data-view="farm"><svg class="icon" aria-hidden="true"><use href="#i-farm"/></svg><span>农庄</span></button>
+      <button class="tab-link" type="button" data-view="market"><svg class="icon" aria-hidden="true"><use href="#i-market"/></svg><span>股市</span></button>
+      <button class="tab-link" type="button" data-view="me"><svg class="icon" aria-hidden="true"><use href="#i-me"/></svg><span>我的</span></button>
+    </nav>
+
     <main class="content">
-      <section id="view-guide" class="view">
+      <section id="view-guide" class="view home-view">
         <section class="guide-carousel" aria-label="推荐内容">
           <div class="guide-carousel-viewport">
             <div id="guideTrack" class="guide-carousel-track"></div>
@@ -100,7 +160,34 @@
           </div>
         </section>
 
-        <div class="guide-grid">
+        <section class="panel home-today" aria-label="今日">
+          <div class="almanac">
+            <div class="almanac-date"><strong id="almanacDay"></strong><span id="almanacMonth"></span></div>
+            <dl id="almanacLines" class="almanac-lines"></dl>
+          </div>
+          <button class="home-codex" type="button" data-home-view="collection">
+            <span>图鉴进度</span><b id="homeCodex"></b>
+            <i id="homeCodexBar" aria-hidden="true"></i>
+          </button>
+          <div id="homeWelfare" class="home-welfare"></div>
+        </section>
+
+        <section class="panel home-market" aria-label="行情">
+          <div class="panel-head">
+            <h2>行情</h2>
+            <button class="link-btn" type="button" data-home-symbol="">去股市</button>
+          </div>
+          <div id="homeMarket" class="home-market-body"><p class="muted">正在载入行情</p></div>
+        </section>
+
+        <section class="panel home-recent" aria-label="最近抽到">
+          <div class="panel-head">
+            <h2>最近抽到</h2>
+            <button class="link-btn" type="button" data-home-view="inventory">仓库</button>
+          </div>
+          <div id="homeRecent" class="home-recent-list"></div>
+        </section>
+
           <section class="panel notice-panel">
             <div class="panel-head">
               <div>
@@ -120,66 +207,34 @@
             </div>
             <div id="eventList" class="event-list"></div>
           </section>
-        </div>
       </section>
 
       <section id="view-draw" class="view hidden draw-view">
-        <div class="draw-pool-bar">
-          <div id="poolList" class="draw-pool-tabs" role="tablist" aria-label="卡池选择"></div>
-          <div class="draw-pool-meta">
-            <button id="drawWarehouseBtn" class="draw-pool-warehouse" type="button">通行证仓库</button>
-            <div class="draw-pool-note">
-              <span id="drawPoolNote"></span>
-            </div>
+        <div id="poolList" class="draw-pools" role="tablist" aria-label="卡池选择"></div>
+
+        <section class="draw-main" id="hero" aria-label="抽通行证">
+          <div class="draw-info">
+            <h1 id="drawTitle"></h1>
+            <p id="drawLede"></p>
+            <p class="draw-timer"><span>今日卡池轮换</span><b id="drawPoolNote"></b></p>
           </div>
-        </div>
-
-        <section class="draw-hero" id="hero" aria-label="抽通行证">
-          <div class="draw-hero-top">
-            <div class="draw-copy">
-              <div class="draw-kicker"><span id="drawKicker">缘缘庄通行证 · 混盒池</span></div>
-              <h1 class="draw-title"><span id="drawTitleA">缘起</span><span id="drawTitleB">一次相遇</span></h1>
-              <p id="drawLede" class="draw-lede">来自 56 期的通行证与干员，在同一场抽卡中相遇。</p>
-              <div class="draw-count"><strong id="drawTotalCount">784</strong><span>张可收集通行证</span></div>
-            </div>
-
-            <div id="drawShowcase" class="draw-fan" aria-label="本池精选卡面"></div>
-          </div>
-
-          <div class="draw-hero-bottom">
-            <div class="draw-stats">
-              <div class="draw-stat draw-stat-card"><span>累计抽取</span><strong id="drawStatDraws">0</strong></div>
-              <button id="drawCodexBtn" class="draw-stat draw-stat-card draw-stat-link" type="button" aria-label="进入当期图鉴">
-                <span>图鉴点亮</span>
-                <strong><b id="drawStatDex">0</b><i> / <span id="drawStatDexMax">784</span></i></strong>
-                <small class="draw-stat-hint">点此进入图鉴</small>
-              </button>
-            </div>
-
-            <div class="draw-actions">
-              <div class="draw-cta-row">
-                <button id="manyBtn" class="draw-many-btn" type="button" aria-label="百连抽">
-                  <span class="draw-many-glyph" aria-hidden="true">×100</span>
-                  <span class="draw-many-label">百连抽</span>
-                </button>
-                <button id="singleBtn" class="draw-cta primary" type="button">
-                  <small id="singleKicker">单抽</small>
-                  <span id="singleLabel">单抽</span>
-                </button>
-                <button id="tenBtn" class="draw-cta secondary" type="button">
-                  <small id="tenKicker">十连 · 10 抽</small>
-                  <span id="tenLabel">十连抽</span>
-                </button>
-              </div>
-              <div class="draw-utility-row">
-                <button id="oddsBtn" class="draw-utility-btn" type="button">查看概率</button>
-                <button id="autoSellBtn" class="draw-utility-btn" type="button" aria-pressed="false">自动售卖：关</button>
-              </div>
-            </div>
-          </div>
+          <div id="drawBox" class="draw-box" role="img"></div>
+          <button id="drawCodexBtn" class="draw-roster" type="button">
+            <span id="drawShowcase" class="draw-faces" aria-hidden="true"></span>
+            <span class="draw-roster-text"><b id="drawRoster"></b><small id="drawRosterLit"></small></span>
+          </button>
         </section>
 
-        <div id="drawHint" class="draw-hint hidden"></div>
+        <nav class="draw-links" aria-label="抽卡相关">
+          <button id="oddsBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-odds"/></svg>概率</button>
+          <button id="autoSellBtn" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-sell"/></svg><span></span></button>
+          <button id="drawWarehouseBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg>仓库</button>
+        </nav>
+        <div class="draw-cta-row">
+          <button id="singleBtn" class="draw-cta" type="button"><span>单抽</span><small><i class="coin-mark" aria-hidden="true"></i><b></b></small></button>
+          <button id="tenBtn" class="draw-cta hot" type="button"><span>十连</span><small><i class="coin-mark" aria-hidden="true"></i><b></b></small></button>
+          <button id="manyBtn" class="draw-cta" type="button"><span>百连</span><small><i class="coin-mark" aria-hidden="true"></i><b></b></small></button>
+        </div>
 
         <section id="drawResultsPanel" class="panel draw-results-panel hidden" aria-live="polite">
           <div class="panel-head">
@@ -193,89 +248,151 @@
         </section>
       </section>
 
-      <section id="view-market" class="view hidden market-view" aria-label="模拟股市">
-        <div id="marketSymbols" class="panel mk-symbols" aria-label="标的列表"></div>
+      <section id="view-farm" class="view hidden farm-view" aria-label="农庄">
+        <div class="fm-main">
+          <div id="farmTabs" class="fm-tabs" role="tablist" aria-label="农庄分区"></div>
+          <div id="farmStatus" class="fm-status"></div>
+          <div id="farmStage" class="fm-stage"><p class="fm-tip">正在载入</p></div>
+          <div id="farmTools" class="fm-tools"></div>
+        </div>
+        <aside id="farmToday" class="panel fm-today" aria-label="今日庄务"></aside>
+      </section>
 
-        <div class="panel mk-chart-panel">
-          <div class="mk-quote">
-            <h2 id="marketName">模拟股市</h2>
-            <span id="marketPrice" class="mk-price"></span>
-            <span id="marketChange"></span>
-            <span id="marketRange"></span>
-            <div class="mk-crowd">
-              <span id="marketCrowd"></span>
-              <div id="marketCrowdBar" class="mk-crowd-bar" aria-hidden="true"></div>
+      <section id="view-market" class="view hidden market-view" aria-label="模拟股市">
+        <!-- 左栏：行情列表。手机上是独立一页，点标的进详情。 -->
+        <div class="panel mk-board">
+          <button id="marketBrief" class="mk-brief" type="button"></button>
+          <div class="mk-board-bar">
+            <div id="marketFilters" class="mk-chips" role="group" aria-label="筛选标的">
+              <button type="button" data-filter="all" aria-pressed="true">全部</button>
+              <button type="button" data-filter="star" aria-pressed="false">自选</button>
+              <button type="button" data-filter="futures" aria-pressed="false">期货</button>
+              <button type="button" data-filter="equity" aria-pressed="false">股票</button>
             </div>
           </div>
-          <p id="marketEarnings" class="mk-macro"></p>
-          <p id="marketMacro" class="mk-macro"></p>
-          <div id="marketFrames" class="mk-frames" role="group" aria-label="K 线周期">
-            <button type="button" data-zoom="out" aria-label="缩小 K 线">−</button>
-            <button type="button" data-zoom="in" aria-label="放大 K 线">+</button>
+          <div id="marketSort" class="mk-cols" role="group" aria-label="排序">
+            <button type="button" data-sort="name">名称</button>
+            <span>今日走势</span>
+            <button type="button" data-sort="price">最新价</button>
+            <button type="button" data-sort="change">涨跌幅</button>
           </div>
-          <canvas id="marketChart" class="mk-chart" role="img" aria-label="K 线图"></canvas>
-          <p id="marketReadout" class="mk-readout">正在载入行情</p>
+          <div id="marketSymbols" class="mk-symbols" aria-label="标的列表"></div>
         </div>
 
+        <!-- 中栏：报价与图表 -->
+        <div class="panel mk-main">
+          <div class="mk-title">
+            <button class="mk-back" type="button" data-back aria-label="返回行情列表"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <h2 id="marketName">模拟股市</h2>
+            <span id="marketCode" class="mk-code"></span>
+            <button id="marketStar" class="mk-star" type="button" aria-pressed="false" aria-label="加入自选"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></svg></button>
+          </div>
+          <div class="mk-quote">
+            <div class="mk-last"><strong id="marketPrice" class="mk-price"></strong><span id="marketChange"></span></div>
+            <dl id="marketStats" class="mk-stats"></dl>
+          </div>
+          <button id="marketTicker" class="mk-ticker" type="button" data-open-feed></button>
+          <div class="mk-tools">
+            <div id="marketFrames" class="mk-frames" role="group" aria-label="图表周期"></div>
+            <div id="marketIndicators" class="mk-indicators" role="group" aria-label="技术指标"></div>
+          </div>
+          <div class="mk-stage">
+            <div id="marketLegend" class="mk-legend"></div>
+            <canvas id="marketChart" class="mk-chart" tabindex="0" role="img" aria-label="价格走势图，左右键查看每根 K 线，加减号缩放"></canvas>
+            <div id="marketTip" class="mk-tip" hidden></div>
+            <p id="marketReadout" class="mk-readout" role="status">正在载入行情</p>
+          </div>
+          <div class="mk-crowd"><span id="marketLong"></span><div id="marketCrowdBar" class="mk-crowd-bar" aria-hidden="true"><i></i><i></i></div><span id="marketShort"></span></div>
+          <div id="marketMine" class="mk-mine"></div>
+        </div>
+
+        <div class="mk-trade-bar">
+          <button class="btn" type="button" data-sheet="spot">囤股</button>
+          <button class="btn primary" type="button" data-sheet="lever">杠杆</button>
+        </div>
+        <div class="mk-sheet-backdrop" data-sheet-close></div>
+
+        <!-- 右栏：下单。手机上是底部抽屉。 -->
         <div class="panel mk-ticket">
-          <div id="marketModes" class="mk-seg mk-modes" role="group" aria-label="玩法">
+          <div class="mk-sheet-head">
+            <strong id="marketSheetTitle"></strong>
+            <button class="icon-btn" type="button" data-sheet-close aria-label="收起下单">×</button>
+          </div>
+          <div id="marketModes" class="mk-modes" role="group" aria-label="玩法">
             <button type="button" data-mode="spot" aria-pressed="true">囤股</button>
             <button type="button" data-mode="lever" aria-pressed="false">杠杆</button>
           </div>
           <form id="marketSpotForm" class="mk-form" novalidate>
-            <label for="marketAmount">买入金额（缘元）</label>
-            <input id="marketAmount" type="number" inputmode="numeric" min="20" step="1" value="20">
-            <div class="mk-seg" role="group" aria-label="按余额比例填写买入金额">
-              <button type="button" data-share="0.1">10%</button>
-              <button type="button" data-share="0.25">25%</button>
-              <button type="button" data-share="0.5">50%</button>
-              <button type="button" data-share="1">全部</button>
+            <div id="marketActions" class="mk-seg mk-sides" role="group" aria-label="买卖">
+              <button type="button" data-action="buy" aria-pressed="true">买入</button>
+              <button type="button" data-action="sell" aria-pressed="false">卖出</button>
             </div>
+            <div id="marketBuyBox" class="mk-box">
+              <div class="mk-label"><label for="marketAmount">买入金额</label><span data-available></span></div>
+              <div class="mk-input"><input id="marketAmount" type="number" inputmode="numeric" min="20" step="1" value="20"><span>缘元</span></div>
+              <div class="mk-seg" role="group" aria-label="按余额比例填写买入金额">
+                <button type="button" data-share="0.1">10%</button>
+                <button type="button" data-share="0.25">25%</button>
+                <button type="button" data-share="0.5">50%</button>
+                <button type="button" data-share="1">全部</button>
+              </div>
+            </div>
+            <div id="marketSellBox" class="mk-box hidden"></div>
             <dl id="marketSpotEstimate" class="mk-estimate"></dl>
             <button id="marketBuy" class="mk-submit mk-bg-up" type="submit">买入</button>
-            <div id="marketHolding" class="mk-holding"></div>
           </form>
           <form id="marketForm" class="mk-form hidden" novalidate>
             <div id="marketSides" class="mk-seg mk-sides" role="group" aria-label="方向">
               <button type="button" data-side="long" aria-pressed="true">做多</button>
               <button type="button" data-side="short" aria-pressed="false">做空</button>
             </div>
-            <label for="marketMargin">保证金（缘元）</label>
-            <input id="marketMargin" type="number" inputmode="numeric" min="20" step="1" value="20">
+            <div class="mk-label"><label for="marketMargin">保证金</label><span data-available></span></div>
+            <div class="mk-input"><input id="marketMargin" type="number" inputmode="numeric" min="20" step="1" value="20"><span>缘元</span></div>
             <div class="mk-seg" role="group" aria-label="按余额比例填写保证金">
               <button type="button" data-share="0.1">10%</button>
               <button type="button" data-share="0.25">25%</button>
               <button type="button" data-share="0.5">50%</button>
               <button type="button" data-share="1">梭哈</button>
             </div>
-            <label>杠杆</label>
-            <div id="marketLeverages" class="mk-seg mk-leverages" role="group" aria-label="杠杆倍数"></div>
-            <div class="mk-pair">
-              <div><label for="marketTp">止盈价</label><input id="marketTp" type="number" inputmode="decimal" min="0" step="any" placeholder="可不填"></div>
-              <div><label for="marketSl">止损价</label><input id="marketSl" type="number" inputmode="decimal" min="0" step="any" placeholder="可不填"></div>
-            </div>
+            <div class="mk-label"><span>杠杆倍数</span></div>
+            <div id="marketLeverages" class="mk-seg" role="group" aria-label="杠杆倍数"></div>
+            <details class="mk-more">
+              <summary>止盈止损</summary>
+              <div class="mk-pair">
+                <div><label for="marketTp">止盈价</label><input id="marketTp" type="number" inputmode="decimal" min="0" step="any" placeholder="可不填"></div>
+                <div><label for="marketSl">止损价</label><input id="marketSl" type="number" inputmode="decimal" min="0" step="any" placeholder="可不填"></div>
+              </div>
+            </details>
             <dl id="marketEstimate" class="mk-estimate"></dl>
             <button id="marketSubmit" class="mk-submit mk-bg-up" type="submit">做多</button>
           </form>
-          <div id="marketWatch" class="mk-watch"></div>
         </div>
 
+        <!-- 下方：持仓、资讯、榜单。手机上与行情列表共用顶部标签。 -->
         <div class="panel mk-panel">
-          <div id="marketTabs" class="mk-tabs" role="tablist" aria-label="持仓与市场信息">
-            <button type="button" role="tab" data-tab="positions" aria-selected="true">持仓 0</button>
-            <button type="button" role="tab" data-tab="history" aria-selected="false">历史</button>
-            <button type="button" role="tab" data-tab="feed" aria-selected="false">快讯</button>
-            <button type="button" role="tab" data-tab="whales" aria-selected="false">大户</button>
-            <button type="button" role="tab" data-tab="rank" aria-selected="false">周榜</button>
+          <div class="mk-tabs">
+            <div id="marketTabs" role="tablist" aria-label="行情、持仓与资讯">
+              <button class="mk-only-phone" type="button" role="tab" data-tab="quotes" aria-selected="false">行情</button>
+              <button type="button" role="tab" data-tab="positions" aria-selected="true">持仓</button>
+              <button type="button" role="tab" data-tab="feed" aria-selected="false">资讯</button>
+              <button type="button" role="tab" data-tab="rank" aria-selected="false">榜单</button>
+            </div>
             <button id="marketRules" class="link-btn" type="button">规则</button>
           </div>
-          <div id="marketPanel" class="mk-list" role="tabpanel"></div>
+          <div class="mk-panel-body">
+            <div id="marketAccount" class="mk-account"></div>
+            <div id="marketSubs" class="mk-chips"></div>
+            <div id="marketPanel" class="mk-list" role="tabpanel"></div>
+          </div>
         </div>
         <div id="marketFlash" class="mk-flash" aria-hidden="true"></div>
       </section>
 
       <section id="view-inventory" class="view hidden">
         <div class="panel">
+          <button class="collection-back" type="button" data-sub-back aria-label="返回上一个界面">
+            <span aria-hidden="true">←</span>返回
+          </button>
           <div class="panel-head">
             <div>
               <h2>通行证仓库</h2>
@@ -288,7 +405,7 @@
 
       <section id="view-collection" class="view hidden">
         <div class="panel">
-          <button id="collectionBack" class="collection-back" type="button" aria-label="返回上一个界面">
+          <button class="collection-back" type="button" data-sub-back aria-label="返回上一个界面">
             <span aria-hidden="true">←</span>返回
           </button>
           <div class="panel-head">
@@ -304,47 +421,40 @@
           <div id="collectionGrid" class="collection-grid"></div>
         </div>
       </section>
-    </main>
 
-    <div id="menuBackdrop" class="menu-backdrop hidden" aria-hidden="true"></div>
-    <aside id="menuDrawer" class="menu-drawer hidden" aria-label="主菜单">
-      <div class="drawer-head">
-        <div class="brand-lockup">
-          <div class="brand-logo" aria-hidden="true">缘</div>
-          <div class="brand-text">
-            <div class="brand-mark">缘缘庄通行证</div>
-            <div class="brand-sub">YUANYUANZHUANG PASS</div>
-          </div>
+      <section id="view-me" class="view hidden me-view" aria-label="我的">
+        <div class="panel me-card">
+          <button class="me-face" type="button" data-action="profile" aria-label="编辑昵称和头像">
+            <span id="meAvatar"></span>
+            <span class="me-id">
+              <span class="account-status"><span id="meName"></span><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg></span>
+              <span id="playerLine" class="player-line"></span>
+            </span>
+          </button>
+          <button id="bindButton" class="btn primary hidden" type="button">绑定账号</button>
+          <dl id="meStats" class="me-stats"></dl>
         </div>
-        <button id="menuClose" class="icon-btn" type="button" aria-label="关闭主菜单">×</button>
-      </div>
-
-      <div class="drawer-account">
-        <div id="accountStatus" class="account-status"></div>
-        <div id="playerLine" class="player-line"></div>
-      </div>
-
-      <nav class="drawer-nav" aria-label="页面">
-        <button class="drawer-link active" type="button" data-view="guide">首页</button>
-        <button class="drawer-link" type="button" data-view="draw">抽通行证</button>
-        <button class="drawer-link" type="button" data-view="market">模拟股市</button>
-        <button class="drawer-link" type="button" data-view="inventory">通行证仓库</button>
-        <button class="drawer-link" type="button" data-view="collection">图鉴</button>
-      </nav>
-
-      <div class="drawer-actions">
-        <button id="bindButton" class="btn ghost hidden" type="button">绑定账号</button>
-        <button id="deleteGuestButton" class="btn ghost danger hidden" type="button">注销游客账号</button>
-        <button id="logoutButton" class="btn ghost" type="button">退出账号</button>
-      </div>
-
-      <div class="drawer-theme">
-        <span>暗色模式</span>
-        <button id="themeToggle" class="theme-switch" type="button" role="switch" aria-checked="true" aria-label="切换暗色模式">
-          <span class="theme-switch-thumb"></span>
-        </button>
-      </div>
-    </aside>
+        <nav class="panel me-list" aria-label="我的内容">
+          <button class="me-row" type="button" data-view="inventory"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg><span>通行证仓库</span><span id="meInventory" class="me-value"></span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+          <button class="me-row" type="button" data-view="collection"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>图鉴</span><span id="meCollection" class="me-value"></span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+          <button class="me-row" type="button" data-action="welfare"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg><span>签到与低保</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+          <button class="me-row" type="button" data-action="autosell"><svg class="icon" aria-hidden="true"><use href="#i-sell"/></svg><span>自动售卖</span><span id="meAutoSell" class="me-value"></span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+          <button class="me-row" type="button" data-action="odds"><svg class="icon" aria-hidden="true"><use href="#i-odds"/></svg><span>抽卡概率</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+        </nav>
+        <div class="panel me-list">
+          <div class="me-row"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg><span>暗色模式</span>
+            <button id="themeToggle" class="theme-switch" type="button" role="switch" aria-checked="true" aria-label="切换暗色模式">
+              <span class="theme-switch-thumb"></span>
+            </button>
+          </div>
+          <button id="meApp" class="me-row hidden" type="button" data-action="app"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span></span><span class="me-value"></span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+        </div>
+        <div class="me-exit">
+          <button id="logoutButton" class="me-logout" type="button"><svg class="icon" aria-hidden="true"><use href="#i-exit"/></svg>退出账号</button>
+          <button id="deleteGuestButton" class="me-delete hidden" type="button">注销游客账号</button>
+        </div>
+      </section>
+    </main>
   </section>
 
   <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -360,23 +470,17 @@
   <div id="drawConfirm" class="draw-confirm hidden" role="dialog" aria-modal="true" aria-labelledby="drawConfirmTitle">
     <div class="draw-confirm-card">
       <div class="draw-confirm-head">
-        <div class="draw-confirm-brand"><span class="draw-confirm-brand-icon" aria-hidden="true">缘</span><span>缘缘庄通行证</span></div>
+        <h2 id="drawConfirmTitle"></h2>
         <button id="drawConfirmClose" class="icon-btn" type="button" aria-label="关闭确认界面">×</button>
       </div>
-      <div class="draw-confirm-main">
-        <div class="draw-confirm-kicker">HEADHUNTING · 抽卡确认</div>
-        <h2 id="drawConfirmTitle">确认抽卡？</h2>
-        <p id="drawConfirmDesc" class="draw-confirm-desc"></p>
-        <div class="draw-confirm-grid">
-          <div><small>卡池</small><strong id="drawConfirmPool"></strong></div>
-          <div><small>次数</small><strong id="drawConfirmCount"></strong></div>
-          <div><small>消耗</small><strong id="drawConfirmCost"></strong></div>
-        </div>
-        <p id="drawConfirmNote" class="draw-confirm-note"></p>
-      </div>
+      <dl class="draw-confirm-list">
+        <div><dt>卡池</dt><dd id="drawConfirmPool"></dd></div>
+        <div><dt>消耗</dt><dd id="drawConfirmCost"></dd></div>
+        <div><dt>抽完剩余</dt><dd id="drawConfirmLeft"></dd></div>
+      </dl>
       <div class="draw-confirm-actions">
-        <button id="drawConfirmCancel" class="draw-confirm-btn cancel" type="button">取消</button>
-        <button id="drawConfirmOk" class="draw-confirm-btn confirm" type="button">确认抽卡</button>
+        <button id="drawConfirmCancel" class="btn" type="button">取消</button>
+        <button id="drawConfirmOk" class="btn primary" type="button">确认抽卡</button>
       </div>
     </div>
   </div>
@@ -385,7 +489,7 @@
 
   <div id="themeWash" class="theme-wash" aria-hidden="true"></div>
 
-  <script type="module" src="./app.js?v=20261226-36"></script>
+  <script type="module" src="./app.js?v=20261227-51" onload="arkLoaded()" onerror="arkLoadFailed()"></script>
 </body>
 </html>
 

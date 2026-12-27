@@ -1,6 +1,7 @@
 import { withTransaction, query } from './db.js';
 import { getCard } from './catalog.js';
 import { HttpError } from './errors.js';
+import { ownerLabel, profileOf } from './profile.js';
 import { parseState } from './state.js';
 
 const TIER_RANK = { common: 0, rare: 1, epic: 2, legendary: 3 };
@@ -37,14 +38,9 @@ function selectedInstance(state) {
   return { item: bestInstance(state), custom: false };
 }
 
-/** 对外展示用的匿名玩家名，只保留编号后 4 位。 */
-export function ownerLabel(playerId) {
-  const tail = String(playerId || '').replace(/[^a-zA-Z0-9]/g, '').slice(-4).toUpperCase();
-  return tail ? `PASS-${tail}` : 'PASS-OWNER';
-}
-
 export function showcasePayload(state) {
-  const owner = { id: state.player || '', label: ownerLabel(state.player) };
+  const { nickname, avatar } = profileOf(state);
+  const owner = { id: state.player || '', label: ownerLabel(state.player, nickname), avatar };
   const selected = selectedInstance(state);
   if (!selected.item) {
     return { owner, custom: false, empty: true, card: null, item: null };
@@ -74,6 +70,7 @@ export function showcasePayload(state) {
       face: card.face,
       art: card.art,
       artKind: card.artKind,
+      pair: card.pair,
     } : null,
   };
 }

@@ -45,7 +45,8 @@ async function readStatus(conn, playerId, now) {
   };
 }
 
-async function grant(conn, playerId, amount, field, mark) {
+/** 入账并记下领取标记；标记同时记在设备上，换新存档也算领过。field 是 checkin_day 或 relief_week。 */
+async function grant(conn, session, amount, field, mark) {
   await conn.execute(
     `UPDATE players
         SET state_json = json_set(state_json,
@@ -53,7 +54,12 @@ async function grant(conn, playerId, amount, field, mark) {
               '$.${field}', ?),
             version = version + 1
       WHERE player_id = ?`,
-    [amount, mark, playerId]
+    [amount, mark, session.player_id]
+  );
+  if (!session.device) return;
+  await conn.execute(
+    `INSERT INTO device_perks (device_hash, ${field}) VALUES (?, ?) ON CONFLICT (device_hash) DO UPDATE SET ${field} = excluded.${field}`,
+    [session.device, mark]
   );
 }
 
@@ -66,7 +72,7 @@ export async function claimCheckin(session, now = nowSec()) {
   return withTransaction(async (conn) => {
     const { checkin } = await readStatus(conn, session.player_id, now);
     if (checkin.claimed) throw new HttpError(409, '今天已经签到过了。');
-    await grant(conn, session.player_id, checkin.base + checkin.bonus, 'checkin_day', dayStringShanghai(now));
+    await grant(conn, session, checkin.base + checkin.bonus, 'checkin_day', dayStringShanghai(now));
     if (checkin.bonus) {
       await conn.execute(
         'UPDATE market_pool SET welfare = welfare - ?, welfare_paid = welfare_paid + ? WHERE id = 1',
@@ -83,7 +89,7 @@ export async function claimRelief(session, now = nowSec()) {
     const { relief } = await readStatus(conn, session.player_id, now);
     if (relief.claimed) throw new HttpError(409, '本周低保已经领过了。');
     if (!relief.available) throw new HttpError(400, `余额低于 ${RELIEF_LINE} 缘元，且没有持仓和囤股时才能领取。`);
-    await grant(conn, session.player_id, RELIEF_AMOUNT, 'relief_week', weekKey(now));
+    await grant(conn, session, RELIEF_AMOUNT, 'relief_week', weekKey(now));
     return { gained: RELIEF_AMOUNT, ...(await readStatus(conn, session.player_id, now)) };
   });
 }

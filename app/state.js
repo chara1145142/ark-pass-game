@@ -32,6 +32,11 @@ export function newGuestState(playerId, now) {
   return applyDynamicState(state, { player: playerId, email: null, now });
 }
 
+/** 发给前端的主站状态：农庄存档较大，只由农庄接口返回。 */
+export function publicState({ farm, ...state }) {
+  return state;
+}
+
 export function parseState(json) {
   return JSON.parse(json);
 }

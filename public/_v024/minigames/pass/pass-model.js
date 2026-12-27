@@ -1,0 +1,511 @@
+// 通行证模型：外形、正反两面的印刷、挂带、磨损和品质特效，以及画布舞台 Stage。
+// 开盒（unbox.js）和检视（card-viewer.js）共用，保证抽到的和仓库里看到的是同一张卡。
+import * as THREE from './vendor/three.module.min.js';
+import { artFonts, labelArt, passFront, passLayers, passPair, passRear, strapArt } from './box-art.js?v=20261227-51';
+import { TIER_COLOR, finishOf, marksOf, rankOf } from './pass-traits.js?v=20261227-51';
+
+export const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
+export const ease = (value) => {
+  const t = clamp(value);
+  return t * t * (3 - 2 * t);
+};
+
+export const textureOf = (canvas) => {
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.anisotropy = 8;
+  return texture;
+};
+
+export function add(parent, geometry, material, z = 0) {
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.position.z = z;
+  parent.add(mesh);
+  return mesh;
+}
+
+export function pivot(parent, x, y, z) {
+  const group = new THREE.Group();
+  group.position.set(x, y, z);
+  parent.add(group);
+  return group;
+}
+
+export function block(group, w, h, d, material) {
+  return add(group, new THREE.BoxGeometry(w, h, d), material);
+}
+
+// ---------- 通行证 ----------
+
+function roundedRect(width, height, radius) {
+  const shape = new THREE.Shape();
+  const x = width / 2;
+  const y = height / 2;
+  shape.moveTo(-x + radius, -y);
+  shape.lineTo(x - radius, -y);
+  shape.quadraticCurveTo(x, -y, x, -y + radius);
+  shape.lineTo(x, y - radius);
+  shape.quadraticCurveTo(x, y, x - radius, y);
+  shape.lineTo(-x + radius, y);
+  shape.quadraticCurveTo(-x, y, -x, y - radius);
+  shape.lineTo(-x, -y + radius);
+  shape.quadraticCurveTo(-x, -y, -x + radius, -y);
+  return shape;
+}
+/** 通行证外形：圆角长方形，顶上一条穿挂带的长孔。 */
+function passShape() {
+  const shape = roundedRect(1.8, 3.6, 0.061);
+  const slot = new THREE.Path();
+  slot.moveTo(-0.3, 1.672);
+  slot.lineTo(0.3, 1.672);
+  slot.absarc(0.3, 1.715, 0.043, -Math.PI / 2, Math.PI / 2, false);
+  slot.lineTo(-0.3, 1.758);
+  slot.absarc(-0.3, 1.715, 0.043, Math.PI / 2, Math.PI * 1.5, false);
+  shape.holes.push(slot);
+  return shape;
+}
+
+const PRINT_VERTEX = `
+varying vec2 coord; varying vec3 plane;
+void main() { coord = uv; plane = normalMatrix * normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`;
+// 印刷面，从下往上：底图、立绘、不动的边框和文字栏、品质特效、磨损。特效避开画面里靠前的部分，正着看不会挡住人物，倾斜时才扫过去。
+// 普通卡没有特效，只有塑料的一点反光。稀有是镭射膜、立体或光栅；史诗是整面的光效；传说另有流动的金边。
+// 三档各有四种工艺，由 finish 选，名字在 pass-traits.js 的 FINISHES。
+// split 表示已经分层（box-art.js 的 passLayers）：整幅立绘按深度图 relief 各浮各的，一直伸到文字栏后面，没有固定的凸起区域；
+// 总的高低差由 depth 决定。cover 盖在最前面，不跟着动。
+// 光栅卡往两侧转过去会翻到 pair 那张；没有 pair 的翻成同一张的银蓝单色版。
+// 磨掉的地方露出塑料底，特效也跟着没了。
+const PRINT_FRAGMENT = `
+uniform sampler2D art, marks, figure, relief, cover, strips, pair; uniform float foil, tier, finish, wear, seed, time, depth, split, paired, lens;
+varying vec2 coord; varying vec3 plane;
+float hash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 71.7))) * 4375.5); }
+vec2 hash2(vec2 p) { return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 4358.5); }
+float noise(vec2 p) {
+  vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), f.x), f.y);
+}
+float fbm(vec2 p) { return noise(p) * .52 + noise(p * 2.1 + 7.) * .27 + noise(p * 4.3 + 3.) * .14 + noise(p * 8.7 + 1.) * .07; }
+vec3 rainbow(float t) { return .5 + .5 * cos(6.2831853 * (t + vec3(.1, .39, .67))); }
+/** 到卡边或挂孔边的距离，卡内为正。 */
+float rimOf(vec2 p) {
+  vec2 q = abs(p) - vec2(.9, 1.8) + .061;
+  float box = .061 - length(max(q, 0.)) - min(max(q.x, q.y), 0.);
+  return min(box, length(vec2(max(abs(p.x) - .3, 0.), p.y - 1.715)) - .043);
+}
+/** 碎冰纹：x 是这块碎片的编号，y 是到裂缝的距离。 */
+vec2 shard(vec2 p) {
+  vec2 cell = floor(p), id = vec2(0.); float near = 9., next = 9.;
+  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+    vec2 at = cell + vec2(float(x), float(y));
+    float d = length(at + hash2(at) - p);
+    if (d < near) { next = near; near = d; id = at; } else next = min(next, d);
+  }
+  return vec2(hash(id + 3.7), next - near);
+}
+/** 一层星点：size 越大越密，keep 是留下的比例。 */
+float stars(vec2 p, float size, float keep, float tilt) {
+  vec2 cell = floor(p * size), seat = fract(p * size) - .5;
+  float glint = pow(max(0., cos(6.2832 * (hash(cell) + tilt * 2.3 + time * .07 * (hash(cell + 5.) - .5)))), 60.);
+  return glint * step(1. - keep, hash(cell + 9.)) * (1. - smoothstep(.08, .4, length(seat)));
+}
+vec3 rare(vec2 p, float band, float tilt, float wave, float shine) {
+  if (finish < .5) return rainbow(band * 1.3 + .2) * (shine * .34 + pow(.5 + .5 * cos((band - .2) * 12.6), 14.) * .12);
+  if (finish < 1.5) {
+    // 立体：底上几层越来越深的取景框，跟着角度错开
+    vec3 glow = vec3(0.);
+    for (int i = 1; i < 5; i++) {
+      float n = float(i);
+      vec2 q = abs(p + vec2(tilt, tilt * .4) * n * .16 - vec2(0., .3)) - vec2(.86, 1.32) * (1. - n * .13);
+      float edge = abs(length(max(q, 0.)) + min(max(q.x, q.y), 0.));
+      glow += mix(vec3(.45, .75, 1.), rainbow(band + n * .16), .4) * (1. - smoothstep(.004, .02, edge)) * (.42 - n * .06);
+    }
+    return glow;
+  }
+  if (finish < 2.5) return vec3(0.);
+  float r = length(p - vec2(-.3, .8));
+  return rainbow(r * .5 + band * .6) * pow(.5 + .5 * sin(r * 30. - tilt * 9. - time * .7), 7.) * (.08 + .32 * wave);
+}
+vec3 epic(vec2 p, float band, float tilt, float wave, bool gold) {
+  if (gold || finish < .5) {
+    vec2 ice = shard(p * (gold ? 5.2 : 3.8) + vec2(p.y * .5, 0.));
+    float flash = pow(max(0., cos(6.2832 * (ice.x + tilt * 1.35 + coord.y * .3))), 9.);
+    vec3 tint = gold ? mix(vec3(1., .82, .42), rainbow(ice.x + band), .45) : rainbow(ice.x * .7 + band * .8);
+    return tint * (flash * .27 + (1. - smoothstep(0., .035, ice.y)) * (.05 + .3 * flash));
+  }
+  if (finish < 1.5) {
+    float drift = fbm(vec2(p.x * 1.4, p.y * .6 - time * .1) + seed) * 6.;
+    float veil = pow(.5 + .5 * sin(p.x * 5. + drift + time * .35 + tilt * 5.), 3.);
+    vec3 tint = mix(vec3(.16, 1., .72), vec3(.66, .34, 1.), smoothstep(-1.1, 1.3, p.y + sin(p.x * 3. + time * .3) * .3));
+    return tint * veil * (.16 + .34 * smoothstep(-1.7, .9, p.y));
+  }
+  if (finish < 2.5) {
+    float cloud = fbm(p * 1.5 + vec2(time * .025, tilt * .5) + seed);
+    vec3 tint = mix(vec3(.2, .36, 1.), vec3(.86, .34, 1.), smoothstep(.35, .7, fbm(p * 1.1 - time * .02 + 4.)));
+    return tint * pow(cloud, 2.2) * .85 + vec3(.9, .94, 1.) * (stars(p + tilt * .1, 15., .34, tilt) * 1.3 + stars(p + tilt * .22, 30., .22, tilt));
+  }
+  vec2 q = mat2(.7071, -.7071, .7071, .7071) * p * 2.7, f = fract(q) - .5;
+  float side = floor(atan(f.y, f.x) / 1.5708 + 2.), id = hash(floor(q) * 4. + side);
+  float flash = pow(max(0., cos(6.2832 * (id * .6 + tilt * 1.5 + coord.y * .5 + time * .02))), 5.);
+  float seam = 1. - smoothstep(.0, .03, min(abs(abs(f.x) - abs(f.y)), .5 - max(abs(f.x), abs(f.y))));
+  return rainbow(id * .4 + band) * (flash * .36 + seam * (.05 + .25 * wave));
+}
+vec3 legend(vec2 p, float band, float tilt, float wave) {
+  if (finish < .5) {
+    vec2 from = p - vec2(0., .5);
+    float ray = pow(.5 + .5 * sin(atan(from.y, from.x) * 26. + tilt * 9.), 6.) * smoothstep(.25, 1.1, length(from));
+    return vec3(1., .78, .36) * ray * (.05 + .28 * wave) + epic(p, band, tilt, wave, true);
+  }
+  if (finish < 1.5) {
+    // 熔金：金脉在卡面上慢慢流
+    vec2 q = p * 1.3 + seed;
+    float melt = fbm(q + 2.1 * fbm(q + vec2(time * .05, -time * .07)) + tilt * .35);
+    float vein = 1. - smoothstep(0., .045, abs(melt - .5)), thin = 1. - smoothstep(0., .016, abs(melt - .6));
+    float run = pow(.5 + .5 * sin(melt * 40. + p.y * 3. - time * 1.4 + tilt * 6.), 4.);
+    return mix(vec3(.86, .46, .08), vec3(1., .93, .6), run) * (vein * (.2 + .6 * run) + thin * .5);
+  }
+  if (finish < 2.5) {
+    // 流火：火从下沿和两角烧上来，带着火星
+    float height = (p.y + 1.8) / 3.6;
+    float tongue = fbm(vec2(p.x * 2.6, p.y * 1.5 - time * .75) + seed) * 1.5 + abs(p.x) * .22;
+    float fire = smoothstep(.5, 1.25, tongue + .42 - height * 1.35);
+    vec2 q = vec2(p.x * 9., p.y * 7. - time * 2.1);
+    float ember = step(.86, hash(floor(q))) * (1. - smoothstep(.04, .22, length(fract(q) - .5 - .25 * sin(time * 2. + floor(q.y)))));
+    return mix(vec3(1., .14, .02), vec3(1., .6, .14), fire * fire) * fire * .8 + vec3(1., .6, .2) * ember * (1.1 - height) * .9;
+  }
+  // 虹彩：彩光绕着人物打转
+  vec2 from = p - vec2(0., .35);
+  float r = length(from), around = atan(from.y, from.x);
+  float swirl = pow(.5 + .5 * sin(around * 3. + r * 8. - time * .8 + tilt * 6.), 3.);
+  float halo = 1. - smoothstep(0., .05, abs(fract(r * 1.6 - time * .12) - .5) * .5);
+  return rainbow(around / 6.2832 + r * .45 - time * .05 + tilt) * smoothstep(.1, .8, r) * (swirl * .42 + halo * .2);
+}
+/** 卡面比没印字的立绘亮出多少。at 是卡面像素坐标，row 是它在 strips 里的位置。 */
+float gain(vec2 at, vec2 row) {
+  return dot(texture2D(strips, vec2(row.x / 700., 1. - row.y / 56.)).rgb - textureLod(figure, vec2(at.x / 700., 1. - at.y / 1400.), 0.).rgb, vec3(.3333));
+}
+/** 印在画面上的小字：和立绘相减，再扣掉两侧没有字的地方量到的底光。返回颜色和浓淡。 */
+vec4 smallType(vec2 at) {
+  bool upright = at.x > 22. && at.x < 40. && at.y > 308. && at.y < 574.;
+  if (!upright && (at.y < 33. || at.y > 47. || at.x < 34. || at.x > 666.)) return vec4(0.);
+  vec4 plain = textureLod(figure, vec2(at.x / 700., 1. - at.y / 1400.), 0.);
+  vec3 ink = upright ? vec3(.97, .957, .91) : at.x < 350. ? vec3(.957, .925, .83) : vec3(.95, .784, .294);
+  vec2 row = upright ? vec2(at.y - 300., at.x + 11.) : vec2(at.x, at.y - 26.);
+  float near = upright ? 20. - at.x : 30. - at.y, far = upright ? 43. - at.x : 51. - at.y;
+  vec2 across = upright ? vec2(1., 0.) : vec2(0., 1.);
+  float glow = .5 * (gain(at + across * near, row + vec2(0., near)) + gain(at + across * far, row + vec2(0., far)));
+  float over = max(0., gain(at, row) - glow - .04) / max(.2, dot(ink - plain.rgb, vec3(.3333)));
+  return vec4(ink, min(1., over) * step(.98, plain.a));
+}
+vec3 screen(vec3 under, vec3 light) { return 1. - (1. - under) * (1. - clamp(light, 0., 1.)); }
+void main() {
+  vec2 p = (coord - .5) * vec2(1.8, 3.6);
+  float rim = rimOf(p);
+  float tilt = plane.x * .92 - plane.y * .55;
+  float slant = smoothstep(.1, .42, length(plane.xy));
+  float inside = smoothstep(.02, .24, rim) * smoothstep(-1.12, -.75, p.y);
+  vec3 base = texture2D(art, coord).rgb;
+  // 画面里靠前的部分，特效要避开；没分层的按中间一个椭圆算。
+  float person = (1. - smoothstep(.55, 1.15, length((p - vec2(0., .2)) * vec2(1.05, .62)))) * inside;
+  if (split > .5) {
+    // 顺着视线从最前往后找第一处碰到的画面；比 .35 靠前的往外浮，靠后的往里沉。
+    vec2 lean = clamp(plane.xy, -.55, .55) * vec2(1., .5) * depth * .11;
+    float level = 1., above = 0., gap = 0.;
+    for (int i = 0; i < 16; i++) {
+      gap = level - texture2D(relief, coord - lean * (level - .35)).r;
+      if (gap <= 0.) break;
+      above = gap;
+      level -= .0667;
+    }
+    level = clamp(level + .0667 * clamp(-gap / max(above - gap, .001), 0., 1.) * step(level, .999), 0., 1.);
+    vec2 at = coord - lean * (level - .35);
+    vec4 body = texture2D(figure, at);
+    float over = texture2D(relief, at + lean * .3 + vec2(-.007, .005) * depth).r - texture2D(relief, at).r;
+    base = (base * (1. - body.a) + body.rgb) * (1. - .42 * smoothstep(.06, .6, over));
+    vec4 front = texture2D(cover, coord);
+    base = base * (1. - front.a) + front.rgb;
+    vec4 type = smallType(vec2(coord.x * 700., (1. - coord.y) * 1400.));
+    base = mix(base, type.rgb, type.a);
+    person = body.a * smoothstep(.25, .55, level);
+  }
+  float ridge = 0.;
+  if (lens > .5) {
+    float row = coord.x * 84., at = fract(row) - .5;
+    float view = abs(plane.x + (coord.x - .5) * .05) + at * .07;
+    float turn = smoothstep(.21, .27, view) * smoothstep(.0, .05, rim) * smoothstep(-1.12, -.85, p.y);
+    turn *= smoothstep(0., .014, length(max(abs(p - vec2(.687, 1.56)) - vec2(.112, .046), 0.))); // 品质标不翻
+    float gray = dot(base, vec3(.3, .59, .11));
+    vec3 other = paired > .5 ? texture2D(pair, coord).rgb : mix(vec3(.03, .07, .2), vec3(.8, .95, 1.), pow(gray, .8)) * (.92 + .16 * rainbow(coord.y * .9 + tilt));
+    base = mix(base, other, turn);
+    ridge = cos(at * 6.2832) * smoothstep(.08, .3, abs(plane.x)) * inside;
+    person = 1.;
+  }
+  float band = coord.x * .62 + coord.y * .64 + tilt * 1.6;
+  float wave = sin(band * 7.4 + 1.7) * .5 + .5;
+  float shine = pow(max(0., cos((band - .63) * 6.28)), 28.) * (tier > .5 ? mix(1. - person, 1., slant) : 1.);
+  float ink = smoothstep(.13, .70, max(max(base.r, base.g), base.b));
+
+  vec4 mark = texture2D(marks, coord);
+  float fine = noise(p * 90. + seed), rough = fbm(p * 6.5 + seed);
+  float corner = 1. - smoothstep(0., .5, length(abs(p) - vec2(.9, 1.8)));
+  // 磨边：从卡边往里啃，角上最重；磨损很高时中间也会整块掉漆。
+  float reach = (pow(wear, 2.6) * .115 + wear * .02) * (.25 + 2.4 * rough * rough + 1.1 * corner);
+  float bare = wear < .03 ? 0. : 1. - smoothstep(reach * .7, reach + .004, rim + (fine - .5) * .02 * wear);
+  float flake = fbm(p * 2.7 + seed * 1.7) + (fine - .5) * .08;
+  bare = max(bare, smoothstep(0., .02, flake - mix(1.12, .675, wear)));
+  bare = max(bare, mark.g);
+  float whole = 1. - bare;
+
+  float grain = hash(floor(coord * vec2(960., 1750.))) - .5;
+  vec3 metal = base * (.57 + .36 * wave) + rainbow(band * .94) * (.11 + .24 * wave) + grain * .094;
+  float mask = ink * (1. - smoothstep(.93, .99, min(base.r, min(base.g, base.b)))) * (1. - person);
+  vec3 rgb = mix(base, metal, mask * foil) + (.055 + .155 * foil) * shine;
+
+  float fresh = whole * (1. - wear * .55);
+  if (tier > .5) {
+    float lit = .22 + .78 * wave;
+    float frame = smoothstep(.026, .031, rim) * (1. - smoothstep(.041, .046, rim));
+    vec3 trim = tier > 2.5 ? mix(vec3(.72, .45, .12), vec3(1., .9, .58), wave) : mix(vec3(.62, .7, .8), rainbow(band * 1.7), tier > 1.5 ? .6 : .3);
+    float around = atan(p.y * .5, p.x);
+    float run = tier > 2.5 ? pow(.5 + .5 * cos(around - time * 1.1), 26.) + pow(.5 + .5 * cos(around - time * 1.1 + 3.1416), 26.) : 0.;
+    vec3 light = tier < 1.5 ? rare(p, band, tilt, wave, shine)
+      : rainbow(band * 1.3 + .2) * shine * .2 + (tier < 2.5 ? epic(p, band, tilt, wave, false) : legend(p, band, tilt, wave)) + stars(p, 46., tier > 2.5 ? .2 : .1, tilt) * 1.1;
+    light *= (.45 + .55 * ink) * fresh;
+    // 正看时人物身上几乎不加光，歪过去才泛出一层。
+    vec3 sheen = light * mix(.06, .42, slant);
+    rgb = screen(rgb, mix(light, sheen, person));
+    rgb += ridge * vec3(.05) * fresh;
+    rgb = mix(rgb, trim * (.62 + .6 * lit) + run, frame * fresh * (tier > 1.5 ? .92 : .6));
+  }
+
+  // 旧了会褪色发黄、积灰；细划痕平时很淡，对着光才亮起来。
+  float gray = dot(rgb, vec3(.3, .59, .11));
+  rgb = mix(rgb, (vec3(gray) * .82 + .13) * vec3(1.03, .99, .87), wear * .4);
+  float grime = smoothstep(.44, .82, fbm(p * 2.3 + seed * .7 + 9.)) * wear + corner * wear * .22;
+  rgb *= 1. - grime * vec3(.32, .39, .52);
+  rgb = mix(rgb, vec3(.8, .79, .75), mark.b * .34);
+  float raking = .1 + 1.3 * pow(max(0., cos((band - .63) * 6.28)), 7.);
+  rgb += mark.r * (.09 + .5 * raking) * (.35 + .65 * gray);
+  vec3 plastic = vec3(.9, .89, .85) * (.84 + .14 * wave + .08 * (fine - .5)) * (1. - grime * .5) * (1. - wear * .16);
+  float lip = smoothstep(.15, .5, bare) * (1. - smoothstep(.5, .95, bare));
+  rgb = mix(rgb, plastic, bare) - lip * .16;
+  rgb += (.13 + .15 * step(.5, tier)) * (1. - wear * .5) * pow(1. - abs(plane.z), 3.);
+  gl_FragColor = vec4(rgb, 1.);
+}`;
+
+/** 稀有的第三种是光栅卡，两张图叠印在一起，不再分前后层。 */
+const isLens = (tier, finish) => tier === 1 && finish === 2;
+/** 画面最前和最后之间的高低差：立体卡最高，史诗和传说次之，其余稀有卡只有一点。 */
+const depthOf = (tier, finish) => (tier === 1 ? [0.3, 1.15, 0, 0.3][finish] : [0, 0, 0.7, 0.85][tier]);
+
+/** 把一面印刷贴到通行证外形上；rear 为真时朝背面。返回材质，检视时要改它的 time。 */
+function print(parent, shape, art, rear = false) {
+  const geometry = new THREE.ShapeGeometry(shape, 12);
+  if (rear) {
+    geometry.scale(-1, 1, 1);
+    const index = geometry.index.array;
+    for (let i = 0; i < index.length; i += 3) [index[i], index[i + 2]] = [index[i + 2], index[i]];
+  }
+  const { uv, position } = geometry.attributes;
+  for (let i = 0; i < position.count; i++) uv.setXY(i, position.getX(i) / 1.8 + 0.5, position.getY(i) / 3.6 + 0.5);
+  const { tier, finish, wear, seed } = art;
+  const layers = rear ? null : art.layers;
+  const lens = !rear && isLens(tier, finish);
+  const extra = (canvas) => (canvas ? textureOf(canvas) : null);
+  const figure = extra(layers?.figure);
+  const cover = extra(layers?.cover);
+  const relief = extra(layers?.relief);
+  for (const texture of layers ? [figure, cover] : []) texture.premultiplyAlpha = true;
+  // 错开后边上会露出立绘以外的地方，用镜像接上。
+  for (const texture of layers ? [figure, relief] : []) texture.wrapS = texture.wrapT = THREE.MirroredRepeatWrapping;
+  const material = new THREE.ShaderMaterial({
+    uniforms: {
+      art: { value: textureOf(rear ? art.rear : layers?.back || art.front) },
+      figure: { value: figure },
+      relief: { value: relief },
+      cover: { value: cover },
+      strips: { value: extra(layers?.strips) },
+      pair: { value: lens ? extra(art.pair) : null },
+      split: { value: layers ? 1 : 0 },
+      depth: { value: rear ? 0 : depthOf(tier, finish) },
+      lens: { value: lens ? 1 : 0 },
+      paired: { value: lens && art.pair ? 1 : 0 },
+      marks: { value: textureOf(marksOf(seed + (rear ? 977 : 0), wear)) },
+      foil: { value: rear ? 0.2 * Math.min(1, tier) : [0, 0.06, 0.14, 0.2][tier] },
+      tier: { value: rear ? Math.max(0, tier - 1) : tier },
+      finish: { value: finish },
+      wear: { value: wear },
+      seed: { value: (seed % 997) + (rear ? 41 : 0) },
+      time: { value: 0 },
+    },
+    vertexShader: PRINT_VERTEX,
+    fragmentShader: PRINT_FRAGMENT,
+  });
+  add(parent, geometry, material, rear ? -0.042 : 0.042).rotation.y = rear ? Math.PI : 0;
+  return material;
+}
+
+/** 挂带、扣环和布标，跟着通行证一起抽出来。wear 越高，织带越灰。 */
+function makeStrap(parent, wear) {
+  const metal = new THREE.MeshStandardMaterial({ color: 0x1b1b1f, metalness: 0.3, roughness: 0.35 });
+  const clip = pivot(parent, 0, 2.895, 0.013);
+  const point = ([x, y]) => new THREE.Vector3(x, y, 0);
+  const loop = new THREE.CatmullRomCurve3([[-0.32, 1.45], [0, 1.693], [0.31, 1.47], [0.49, 0.92], [0.46, 0.64], [0, 0.62], [-0.46, 0.64], [-0.49, 0.78]].map(point));
+  add(clip, new THREE.TubeGeometry(loop, 72, 0.071, 12, false), metal);
+  add(clip, new THREE.TubeGeometry(new THREE.LineCurve3(point([-0.49, 0.78]), point([-0.32, 1.45])), 4, 0.025, 10, false), new THREE.MeshStandardMaterial({ color: 0xd5dbe2, metalness: 0.4, roughness: 0.23 }));
+  const fabric = pivot(parent, 0, 2.625, 0);
+  block(fabric, 0.752, 1.808, 0.11, new THREE.MeshStandardMaterial({ color: 0x151416, roughness: 0.86 }));
+  const textile = (canvas) => {
+    const map = textureOf(canvas);
+    map.colorSpace = THREE.SRGBColorSpace;
+    return new THREE.MeshStandardMaterial({ map, color: new THREE.Color(1, 1, 1).lerp(new THREE.Color(0.62, 0.55, 0.43), wear * 0.8), roughness: 0.91, side: THREE.DoubleSide });
+  };
+  const cloth = textile(strapArt());
+  add(fabric, new THREE.PlaneGeometry(0.757, 1.81), cloth, 0.075);
+  add(fabric, new THREE.PlaneGeometry(0.757, 1.81), cloth, -0.075).rotation.y = Math.PI;
+  const label = add(fabric, new THREE.PlaneGeometry(1.29, 0.38), textile(labelArt()), -0.02);
+  label.position.x = 0.553;
+  label.rotation.z = -Math.PI / 2;
+  for (const y of [1.717, 3.51]) {
+    const fold = add(parent, new THREE.CylinderGeometry(0.072, 0.072, 0.747, 20), metal);
+    fold.position.y = y;
+    fold.rotation.z = Math.PI / 2;
+  }
+}
+
+/** 备好通行证两面的贴图。card: { rarity, name, sub, image, fallback, cutout, pair, serial, wear, seed }，wear 不给就是全新的。 */
+export async function passArt(card) {
+  const [front] = await Promise.all([passFront(card), artFonts()]);
+  const rear = passRear(card, TIER_COLOR[card.rarity]);
+  const tier = rankOf(card.rarity);
+  const finish = finishOf(card.rarity, card.seed);
+  const lens = isLens(tier, finish);
+  const [layers, pair] = await Promise.all([front && tier && !lens ? passLayers(front, card.cutout) : null, lens ? passPair(card) : null]);
+  return { front: front || rear, rear, layers, pair, tier, finish, wear: clamp(Number(card.wear) || 0), seed: card.seed || 0 };
+}
+
+/** 按 passArt() 的结果搭出通行证。userData 里 faces 是两面的材质，fitting 是挂带。 */
+export function makePass(art) {
+  const pass = new THREE.Group();
+  const shape = passShape();
+  const body = new THREE.ExtrudeGeometry(shape, { depth: 0.054, bevelSize: 0.012, bevelThickness: 0.012, bevelSegments: 3, curveSegments: 10 });
+  const shell = new THREE.Color(0xe3e8ec).lerp(new THREE.Color(0xb9ad93), art.wear * 0.7);
+  add(pass, body, new THREE.MeshStandardMaterial({ color: shell, metalness: 0.15, roughness: 0.22 + 0.5 * art.wear }), -0.027);
+  const faces = [print(pass, shape, art), print(pass, shape, art, true)];
+  const fitting = pivot(pass, 0, 1.68, 0);
+  makeStrap(pivot(fitting, 0, -1.68, 0), art.wear);
+  pass.userData = { art, fitting, faces };
+  return pass;
+}
+
+/** 移出场景并释放几何、材质和贴图。 */
+export function release(group) {
+  group?.removeFromParent();
+  group?.traverse((object) => {
+    if (!object.isMesh) return;
+    object.geometry.dispose();
+    object.material.map?.dispose();
+    for (const { value } of Object.values(object.material.uniforms || {})) if (value?.isTexture) value.dispose();
+    object.material.dispose();
+  });
+}
+
+// ---------- 舞台 ----------
+
+/** 画布、镜头、补间和按需绘制，拆盒、待机盒子和检视共用。子类实现 draw(now)，返回真表示还要继续画。 */
+export class Stage {
+  constructor(stage, lost) {
+    this.stage = stage;
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.PerspectiveCamera(30, 1, 1, 40);
+    this.camera.position.z = 10;
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' });
+    if (!context) throw new Error('WebGL2 不可用');
+    this.renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true, antialias: true });
+    this.renderer.setPixelRatio(clamp(devicePixelRatio, 1.5, 2));
+    canvas.addEventListener('webglcontextlost', (event) => {
+      event.preventDefault();
+      if (this.disposed) return;
+      this.dispose();
+      lost();
+    });
+    this.scene.add(new THREE.HemisphereLight(0xffffff, 0x9bb0c2, 2.25));
+    const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+    sun.position.set(-4, 7, 4);
+    this.scene.add(sun);
+    stage.append(canvas);
+    this.render = this.render.bind(this);
+    this.observer = new ResizeObserver(() => this.resize());
+    this.observer.observe(stage);
+    this.resize();
+    stage.onpointerdown = (event) => this.down(event);
+    stage.onpointermove = (event) => this.move(event);
+    stage.onpointerup = stage.onpointercancel = stage.onlostpointercapture = (event) => this.up(event);
+  }
+
+  resize() {
+    const width = this.stage.clientWidth || 1;
+    const height = this.stage.clientHeight || 1;
+    this.renderer.setSize(width, height, false);
+    this.camera.aspect = width / height;
+    this.camera.updateProjectionMatrix();
+    this.request();
+  }
+
+  /** 镜头退到多远才能完整看到 width × height 的范围。 */
+  fit(width, height) {
+    const span = 2 * Math.tan((this.camera.fov * Math.PI) / 360);
+    return Math.max(height / span, width / (span * this.camera.aspect));
+  }
+
+  request() {
+    if (!this.frame && !this.disposed && !this.paused) this.frame = requestAnimationFrame(this.render);
+  }
+
+  animate(ms, update) {
+    this.stop();
+    if (this.disposed) return Promise.resolve();
+    return new Promise((resolve) => {
+      this.motion = { start: performance.now(), ms, update, resolve };
+      this.request();
+    });
+  }
+
+  stop() {
+    const { motion } = this;
+    this.motion = null;
+    motion?.resolve();
+  }
+
+  render(now) {
+    this.frame = 0;
+    if (this.disposed) return;
+    const { motion } = this;
+    if (motion) {
+      const t = motion.ms > 0 ? clamp((now - motion.start) / motion.ms) : 1;
+      motion.update(t);
+      if (t === 1 && this.motion === motion) {
+        this.motion = null;
+        motion.resolve();
+      }
+    }
+    const step = Math.min(100, now - (this.last || now) || 16.7);
+    this.last = now;
+    const again = this.draw(now, 1 - 0.8 ** (step / 16.7));
+    this.renderer.render(this.scene, this.camera);
+    if (this.motion || again) this.request();
+    else this.last = 0;
+  }
+
+  dispose() {
+    if (this.disposed) return;
+    this.disposed = true;
+    this.stop();
+    cancelAnimationFrame(this.frame);
+    this.observer.disconnect();
+    this.stage.onpointerdown = this.stage.onpointermove = this.stage.onpointerup = this.stage.onpointercancel = this.stage.onlostpointercapture = null;
+    release(this.box);
+    release(this.pass);
+    this.renderer.dispose();
+    this.renderer.domElement.remove();
+  }
+}

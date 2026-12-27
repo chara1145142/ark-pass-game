@@ -40,6 +40,23 @@ CREATE TABLE IF NOT EXISTS guest_devices (
   last_seen_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+-- 每台设备领过的新手福利。绑定或注销游客后再建新存档时照着它来，免得同一台设备反复领。
+CREATE TABLE IF NOT EXISTS device_perks (
+  device_hash TEXT NOT NULL PRIMARY KEY,
+  checkin_day TEXT NULL,
+  relief_week TEXT NULL,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+INSERT OR IGNORE INTO device_perks (device_hash) SELECT device_hash FROM guest_devices;
+INSERT OR IGNORE INTO device_perks (device_hash) SELECT DISTINCT device_hash FROM sessions WHERE device_hash IS NOT NULL;
+
+-- 玩家头像。昵称和头像编号在 players.state_json 的 profile 字段。
+CREATE TABLE IF NOT EXISTS avatars (
+  player_id TEXT NOT NULL PRIMARY KEY REFERENCES players(player_id) ON DELETE CASCADE,
+  token TEXT NOT NULL UNIQUE,
+  data BLOB NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS recovery_codes (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   account_id INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
@@ -84,6 +101,17 @@ INSERT OR IGNORE INTO schema_migrations (version) VALUES ('001_init');
 INSERT OR IGNORE INTO schema_migrations (version) VALUES ('002_draw');
 INSERT OR IGNORE INTO schema_migrations (version) VALUES ('003_device_guest');
 INSERT OR IGNORE INTO schema_migrations (version) VALUES ('004_sqlite');
+
+-- 农庄好友。互相关注才能串门；农庄存档本身在 players.state_json 的 farm 字段。
+
+CREATE TABLE IF NOT EXISTS follows (
+  follower_id TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE,
+  followee_id TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (follower_id, followee_id),
+  CHECK (follower_id <> followee_id)
+);
+CREATE INDEX IF NOT EXISTS idx_follows_followee ON follows(followee_id);
 
 -- 模拟股市。资金池与持仓赔付的单位是「厘」（1 缘元 = 1000 厘），保证金是整数缘元。
 

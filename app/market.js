@@ -21,7 +21,6 @@ import {
   SYMBOLS,
   TICK_SEC,
   TIMEFRAMES,
-  WATCH_LEVELS,
   liquidationPrice,
   newSymbolState,
   pushTick,
@@ -46,7 +45,7 @@ import {
   rumorItem,
   stepNpc,
 } from './market-story.js';
-import { ownerLabel } from './showcase.js';
+import { ownerLabel, profileColumns } from './profile.js';
 import { dayStringShanghai, nowSec, randomToken } from './util.js';
 
 const MILLI = 1000;
@@ -60,7 +59,9 @@ const EARNINGS_VOL = 1.8;
 const EARNINGS_MARKET = 2.5;
 const BACKFILL_DAYS = 7;
 const SPLIT_FACTOR = 5;
-const BARS_PER_REQUEST = 400;
+/** 单次最多下发的 K 线数；1 分钟线要够画一整天的分时图。 */
+const BARS_PER_REQUEST = { 60: 1440, default: 400 };
+const TREND_POINTS = 48;
 const RETAIN_BARS = { 60: 1440, 300: 2016, 900: 1344, 3600: 1440, 86400: 730 };
 
 const M = {
@@ -95,19 +96,14 @@ async function savePool(conn, pool) {
   );
 }
 
-/** 每周一结算收割款：资金池超出初始资金且没被锁定的部分，大头销毁，其余进返还基金补贴签到。 */
+/** 每周一结算收割款：资金池超出初始资金且没被锁定的部分，大头销毁，其余进返还基金补贴签到。不发快讯。 */
 function sweepPool(pool) {
   const excess = Math.min(pool.balance - pool.seed, pool.balance - pool.reserved);
-  if (excess <= 0) return null;
+  if (excess <= 0) return;
   const burned = Math.floor(excess * BURN_SHARE);
   pool.balance -= excess;
   pool.burned += burned;
   pool.welfare += excess - burned;
-  return {
-    kind: 'sweep',
-    tone: 'flat',
-    text: `量化集团周报：上周收割 ${Math.floor(excess / MILLI)} 缘元，销毁 ${Math.floor(burned / MILLI)}，其余补贴每日签到`,
-  };
 }
 
 /** 囤股最多赚到成本的 SPOT_CAP_MULT 倍，按成本锁定这笔赔付。 */
@@ -386,11 +382,16 @@ async function processPositions(conn, pool, states, tick, time) {
         symbol: position.code,
         tone: 'danger',
         price,
-        text: `${ownerLabel(position.player_id)} 的 ${defOf(position.code).name} ${position.leverage}x ${position.side > 0 ? '多' : '空'}单爆仓，量化集团笑纳`,
+        text: `${await nameOf(conn, position.player_id)} 的 ${defOf(position.code).name} ${position.leverage}x ${position.side > 0 ? '多' : '空'}单爆仓`,
       });
     }
   }
   return items;
+}
+
+async function nameOf(conn, playerId) {
+  const [[row]] = await conn.execute(`SELECT ${profileColumns('p')} FROM players p WHERE p.player_id = ?`, [playerId]);
+  return ownerLabel(playerId, row?.nickname);
 }
 
 /** 按现价卖出一部分囤股；全部卖出时删除持股。返回本次成本和到手金额（厘）。 */
@@ -529,7 +530,7 @@ export async function tickMarket(time = nowSec()) {
     items.push(...await processPositions(conn, pool, states, tick, time));
     await processSpot(conn, pool, states, time);
     if (week !== M.week) {
-      items.push(sweepPool(pool));
+      sweepPool(pool);
       await saveMeta(conn, 'pool_week', week);
     }
     await savePool(conn, pool);
@@ -750,7 +751,7 @@ export async function forfeitPositions(conn, playerId) {
 const round = (value, digits = 2) => Math.round(value * 10 ** digits) / 10 ** digits;
 const px = (value) => (value == null ? null : round(value, 3));
 const toYuan = (milli) => round((milli || 0) / MILLI);
-/** 量化集团累计从玩家手里赚走的缘元，含已销毁和已返还的部分。 */
+/** 股市累计从玩家手里收走的缘元，含已销毁和已返还的部分。只给运维看。 */
 const harvestedYuan = (pool) => toYuan(pool.balance + pool.burned + pool.welfare + pool.welfare_paid - pool.seed);
 
 function holdingView(row, level) {
@@ -815,21 +816,17 @@ function positionView(row) {
   };
 }
 
-function traderView(row) {
-  const realized = (row?.realized || 0) / MILLI;
-  const level = watchLevel(realized);
-  const next = WATCH_LEVELS.find((item) => item.min > realized) || null;
+/** 盯盘等级和升级门槛属于平衡设计，不下发给玩家，只给实际要付的费率。 */
+function traderView(row, level) {
   return {
-    realized: round(realized),
+    realized: toYuan(row?.realized),
     peak: toYuan(row?.peak),
     trades: row?.trades || 0,
     wins: row?.wins || 0,
     liquidations: row?.liquidations || 0,
-    level: level.level,
-    level_name: level.name,
     fee_rate: BASE_FEE * level.fee,
+    spot_fee_rate: SPOT_FEE * level.fee,
     cut_rate: level.cut,
-    next_at: next ? next.min : null,
   };
 }
 
@@ -838,7 +835,7 @@ const barView = (bar) => [bar.t, px(bar.o), px(bar.h), px(bar.l), px(bar.c), Mat
 async function marketBars(code, tf, after) {
   const rows = await query(
     'SELECT t, o, h, l, c, v FROM market_candles WHERE code = ? AND tf = ? AND t >= ? ORDER BY t DESC LIMIT ?',
-    [code, tf, after, BARS_PER_REQUEST]
+    [code, tf, after, BARS_PER_REQUEST[tf] || BARS_PER_REQUEST.default]
   );
   const bars = rows.reverse().map(barView);
   const live = M.states.get(code).bars[tf];
@@ -846,22 +843,42 @@ async function marketBars(code, tf, after) {
   return bars;
 }
 
-/** 行情页的主接口：一次返回报价、K 线、持仓、战绩和快讯。after 用于只取新增 K 线。 */
+/** 各标的当日走势（5 分钟收盘价，抽稀到 TREND_POINTS 个点），给行情列表画迷你图。首点是开盘价，末点是现价。 */
+async function marketTrends() {
+  const codes = SYMBOLS.map((def) => def.code);
+  const start = M.states.get(codes[0]).bars[86400]?.t ?? nowSec();
+  const rows = await query(
+    `SELECT code, c FROM market_candles WHERE code IN (${codes.map(() => '?').join(',')}) AND tf = 300 AND t >= ? ORDER BY code, t`,
+    [...codes, start]
+  );
+  const closes = new Map(codes.map((code) => [code, []]));
+  for (const row of rows) closes.get(row.code).push(row.c);
+  return Object.fromEntries(codes.map((code) => {
+    const state = M.states.get(code);
+    const list = closes.get(code);
+    const step = Math.max(1, Math.ceil(list.length / TREND_POINTS));
+    const points = list.filter((close, index) => index % step === step - 1).map(px);
+    return [code, [px(state.bars[86400]?.o ?? state.price), ...points, px(state.price)]];
+  }));
+}
+
+/** 行情页的主接口：一次返回报价、K 线、持仓、战绩和快讯。after 用于只取新增 K 线，trends 为真时附带全部标的的当日走势。 */
 export async function marketSnapshot(session, body = {}) {
   requireMarket();
   const symbol = defOf(body.symbol) ? body.symbol : SYMBOLS[7].code;
   const tf = TIMEFRAMES.includes(Number(body.tf)) ? Number(body.tf) : 60;
   const after = Number.isSafeInteger(body.after) && body.after > 0 ? body.after : 0;
   const playerId = session.player_id;
-  const [bars, open, closed, held, buying, sold, traders, feed, marks, crowd, pools, balances] = await Promise.all([
+  const [bars, trends, open, closed, held, buying, sold, traders, feed, marks, crowd, pools, balances] = await Promise.all([
     marketBars(symbol, tf, after),
+    body.trends === true ? marketTrends() : undefined,
     query("SELECT * FROM market_positions WHERE player_id = ? AND status IN ('pending', 'open') ORDER BY id DESC", [playerId]),
     query("SELECT * FROM market_positions WHERE player_id = ? AND status = 'closed' ORDER BY closed_at DESC, id DESC LIMIT 20", [playerId]),
     query('SELECT * FROM market_holdings WHERE player_id = ? ORDER BY opened_at DESC', [playerId]),
     query("SELECT * FROM market_spot_orders WHERE player_id = ? AND status = 'pending' ORDER BY id DESC", [playerId]),
     query("SELECT * FROM market_spot_orders WHERE player_id = ? AND status = 'done' AND payout IS NOT NULL ORDER BY id DESC LIMIT 20", [playerId]),
     query('SELECT * FROM market_traders WHERE player_id = ?', [playerId]),
-    query('SELECT id, t, kind, code AS symbol, tone, text FROM market_feed ORDER BY id DESC LIMIT 40'),
+    query('SELECT id, t, kind, code AS symbol, tone, text FROM market_feed ORDER BY id DESC LIMIT 80'),
     query("SELECT t, tone, text, price FROM market_feed WHERE code = ? AND kind = 'review' ORDER BY id DESC LIMIT 30", [symbol]),
     query(CROWD_SQL),
     query('SELECT * FROM market_pool WHERE id = 1'),
@@ -870,7 +887,7 @@ export async function marketSnapshot(session, body = {}) {
   const crowdOf = crowdReader(crowd);
   const pool = pools[0];
   const room = await reserveRoom({ execute: async (sql, params) => [await query(sql, params)] }, pool, playerId);
-  const trader = traderView(traders[0]);
+  const level = watchLevel((traders[0]?.realized || 0) / MILLI);
   const now = nowSec();
   const earnings = earningsAt(now);
   return {
@@ -880,6 +897,7 @@ export async function marketSnapshot(session, body = {}) {
     tf,
     after,
     bars,
+    trends,
     marks,
     symbols: SYMBOLS.map((def) => {
       const state = M.states.get(def.code);
@@ -890,16 +908,18 @@ export async function marketSnapshot(session, body = {}) {
         cat: def.cat,
         price: px(state.price),
         change: day ? state.price / day.o - 1 : 0,
+        open: px(day?.o ?? state.price),
+        volume: Math.round(day?.v ?? 0),
         high: px(day?.h ?? state.price),
         low: px(day?.l ?? state.price),
         long_pct: Math.round(crowdOf(state) * 100),
       };
     }),
     positions: open.map(positionView),
-    holdings: held.map((row) => holdingView(row, WATCH_LEVELS[trader.level])),
+    holdings: held.map((row) => holdingView(row, level)),
     spot_orders: buying.map(spotOrderView),
     history: [...closed.map(positionView), ...sold.map(soldView)].sort((a, b) => b.closed_at - a.closed_at).slice(0, 20),
-    trader,
+    trader: traderView(traders[0], level),
     feed,
     npcs: npcView(M.npcs, M.states),
     earnings: {
@@ -907,24 +927,17 @@ export async function marketSnapshot(session, body = {}) {
       leads: earnings.active && M.earnings.start === earnings.start ? M.earnings.leads.map((code) => defOf(code).name) : [],
     },
     macro: { vol_index: M.volIndex, text: M.macroText },
-    pool: {
-      free: toYuan(pool.balance - pool.reserved),
-      harvested: harvestedYuan(pool),
-    },
     rules: {
       tick_sec: TICK_SEC,
       min_margin: MIN_MARGIN,
       max_positions: MAX_POSITIONS,
       lever_room: toYuan(Math.max(0, room.lever)),
       spot_room: Math.max(0, Math.floor(room.spot / spotReserve(MILLI))),
-      spot_fee: SPOT_FEE,
       spot_cap_mult: SPOT_CAP_MULT,
       sell_percents: SELL_PERCENTS,
       leverages: LEVERAGES,
       max_profit_mult: MAX_PROFIT_MULT,
       maintenance: MAINTENANCE,
-      base_fee: BASE_FEE,
-      levels: WATCH_LEVELS.map((item) => ({ level: item.level, name: item.name, min: item.level ? item.min : null, fee: item.fee, cut: item.cut })),
     },
   };
 }
@@ -933,14 +946,15 @@ export async function marketSnapshot(session, body = {}) {
 export async function marketRank(session) {
   requireMarket();
   const week = weekKey(nowSec());
-  const columns = 'player_id, week_pnl, week_trades';
+  const from = `SELECT t.player_id, t.week_pnl, t.week_trades, ${profileColumns('p')} FROM market_traders t JOIN players p ON p.player_id = t.player_id`;
   const [top, bottom, mine] = await Promise.all([
-    query(`SELECT ${columns} FROM market_traders WHERE week = ? AND week_pnl > 0 ORDER BY week_pnl DESC LIMIT 10`, [week]),
-    query(`SELECT ${columns} FROM market_traders WHERE week = ? AND week_pnl < 0 ORDER BY week_pnl ASC LIMIT 10`, [week]),
-    query(`SELECT ${columns} FROM market_traders WHERE week = ? AND player_id = ?`, [week, session.player_id]),
+    query(`${from} WHERE t.week = ? AND t.week_pnl > 0 ORDER BY t.week_pnl DESC LIMIT 10`, [week]),
+    query(`${from} WHERE t.week = ? AND t.week_pnl < 0 ORDER BY t.week_pnl ASC LIMIT 10`, [week]),
+    query(`${from} WHERE t.week = ? AND t.player_id = ?`, [week, session.player_id]),
   ]);
   const view = (row) => ({
-    label: ownerLabel(row.player_id),
+    label: ownerLabel(row.player_id, row.nickname),
+    avatar: row.avatar || '',
     pnl: toYuan(row.week_pnl),
     trades: row.week_trades,
     me: row.player_id === session.player_id,

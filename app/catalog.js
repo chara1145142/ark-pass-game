@@ -50,6 +50,12 @@ for (const issue of catalog) {
   issues.push({ number, tint: issue.tint || '#888888', cards: keys });
 }
 
+// 光栅卡倾斜时翻到同一位干员另一阶段的卡面。精英二借用精英一立绘的（print-e2-fallback）两面一样，不给 pair。
+for (const card of cards.values()) {
+  const other = cards.get(`${card.id}:${3 - card.stage}`);
+  if (other?.face && ![card, other].some((one) => one.artKind === 'print-e2-fallback')) card.pair = other.face;
+}
+
 export function quoteKeysForSeries(series) {
   if (!Number.isInteger(series) || series < 0) return null;
   if (series === 0) return [...issueCards.values()].flat();

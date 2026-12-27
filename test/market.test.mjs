@@ -73,6 +73,14 @@ test('初始化：补历史 K 线，重复启动不重置行情', async () => {
   assert.equal(snapshot.symbols.length, 15);
   assert.ok(snapshot.bars.length > 300);
   for (const [, o, h, l, c] of snapshot.bars) assert.ok(h >= Math.max(o, c) && l <= Math.min(o, c));
+  assert.equal(snapshot.trends, undefined);
+  const { trends, symbols } = await market.marketSnapshot(session(players[0]), { trends: true });
+  for (const item of symbols) {
+    assert.ok(trends[item.code].length <= 50);
+    assert.equal(trends[item.code][0], item.open);
+    assert.equal(trends[item.code].at(-1), item.price);
+    assert.ok(item.low <= item.open && item.open <= item.high);
+  }
   const price = snapshot.symbols[7].price;
   await market.initMarket(clock);
   assert.equal((await market.marketSnapshot(session(players[0]), {})).symbols[7].price, price);
