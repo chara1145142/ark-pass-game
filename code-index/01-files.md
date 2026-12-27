@@ -1,0 +1,201 @@
+# 文件清单
+
+全部 3,151 个文件（提交 `7afc7c3f0b`（feat/ui-mobile））。
+
+[← 返回索引首页](README.md)
+
+## 按类别
+
+| 类别 | 文件数 | 字节 | 文本行数 |
+|---|---|---|---|
+| 后端 app/ | 23 | 168,796 | 4,224 |
+| 前端（不含素材） | 84 | 1,825,114 | 12,648 |
+| 前端图片素材 | 2924 | 348,621,607 | 0 |
+| 运行时数据 data/ | 4 | 320,212 | 4,820 |
+| 数据库 sql/ | 5 | 13,487 | 356 |
+| 部署 deploy/ | 3 | 4,252 | 156 |
+| 设计脚本与数据 design/ | 38 | 178,610,050 | 80,687 |
+| 设计用图片 | 43 | 69,123,939 | 0 |
+| 仓库根元文件 | 27 | 145,089 | 3,131 |
+| **合计** | **3151** | **598,832,546** | **106,022** |
+
+## 非图片文件（逐个）
+
+| 文件 | 类型 | 行数 | 字节 | 单元 | 小结 |
+|---|---|---|---|---|---|
+| [`.env.example`](10-deploy-meta.md#f-d4dae00d11) | env | 14 | 555 | 10 | 环境变量样例文件，对应服务器上的 `/etc/ark-game.env`（root 属主、权限 600，由 systemd 的 `EnvironmentFile` 加载）；共 10 个变量，前 7 个与 `deploy… |
+| [`.gitignore`](10-deploy-meta.md#f-a5cc2925ca) | gitignore | 18 | 221 | 18 | Git 忽略规则，核心目的是不让线上数据和密钥进仓库：忽略 `node_modules/`、`*.log`、系统垃圾文件（`.DS_Store`、`Thumbs.db`）、`.env`、`*.pw`、所有 SQLite… |
+| [`CLAUDE.md`](10-deploy-meta.md#f-2d5d10cfc5) | markdown | 34 | 2,522 | 3 | 给 Claude Code 的项目规则，每次会话自动加载。规定两件事：找代码、加功能之前先读 `code-index/` 索引再按位置核实源码，不凭印象；改了 `code-index/` 以外的任何文件，都要在同一次任… |
+| [`NOTICE.md`](10-deploy-meta.md#f-392074a183) | markdown | 6 | 553 | 1 | 权利声明文件，共四条：本项目是非商业同人作品，与 Hypergryph / 鹰角网络及《明日方舟》官方无隶属关系；角色名称、形象与素材权利归原权利方，权利方要求时应下架或删除；代码不附带商业使用授权，二次分发或部署需遵… |
+| [`README.md`](10-deploy-meta.md#f-8ec9a00bfd) | markdown | 236 | 13,763 | 17 | 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 张通行证、两个卡池的固定品质概率、仓库、图鉴、3D 卡面检视与四种一组的卡面工艺（含按深度图分前后的立体卡与光栅卡）、单抽… |
+| [`android/AndroidManifest.xml`](10-deploy-meta.md#f-b6e80bbb65) | other | 30 | 1,336 | 1 | 安卓 APP 的清单：包名、权限、主题、网络安全规则、唯一的界面 `MainActivity` 和分享图片用的 `ShareProvider`。 |
+| [`android/assets/offline.html`](10-deploy-meta.md#f-80750b0a06) | html | 21 | 1,162 | 22 | APP 内置的断网页，明暗跟随系统：主页面加载失败或服务器返回 5xx 时显示，「重新连接」按钮调用 `ArkApp.retry()` 重新打开首页。 |
+| [`android/build.mjs`](10-deploy-meta.md#f-d790f97635) | js | 81 | 5,553 | 47 | 安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本名>.apk` 和发布用的 `relea… |
+| [`android/res/drawable/icon_back.xml`](10-deploy-meta.md#f-18ee9117c0) | other | 15 | 883 | 1 | 安卓自适应桌面图标的背景层：铺满整个画布的朱红渐变，前景是 `icon_card.xml` 的通行证。 |
+| [`android/res/drawable/icon_card.xml`](10-deploy-meta.md#f-7310c85b4a) | other | 57 | 7,208 | 1 | 桌面图标的前景：挂着织带的「缘」字通行证和露出一角的镭射卡，启动底图也用它。 |
+| [`android/res/drawable/icon_mono.xml`](10-deploy-meta.md#f-cc2f4c56a1) | other | 7 | 3,864 | 1 | 安卓 13 起主题图标用的单色剪影。 |
+| [`android/res/drawable/splash.xml`](10-deploy-meta.md#f-0fd546d69a) | other | 5 | 290 | 1 | 安卓 11 及以下的启动底图，底色随系统明暗。 |
+| [`android/res/mipmap-anydpi-v26/icon.xml`](10-deploy-meta.md#f-26bffa6725) | other | 6 | 305 | 1 | 自适应桌面图标，由朱红渐变底、通行证前景和单色剪影组成。 |
+| [`android/res/values-night/app.xml`](10-deploy-meta.md#f-342f13911d) | other | 6 | 215 | 1 | 系统为深色时替换的底色、状态栏图标深浅和基础主题。 |
+| [`android/res/values-v31/app.xml`](10-deploy-meta.md#f-6787c25368) | other | 11 | 526 | 1 | 安卓 12 及以上使用的主题，启动图交给系统显示。 |
+| [`android/res/values/app.xml`](10-deploy-meta.md#f-4df54152c2) | other | 17 | 910 | 1 | APP 的文字、浅色配色和默认主题。 |
+| [`android/src/app/arkpass/MainActivity.java`](10-deploy-meta.md#f-ce7a1418fa) | other | 265 | 10,256 | 1 | 安卓外壳的唯一界面：用 WebView 打开打包时写入的游戏网址，处理系统栏留空与明暗、返回键、外部链接、断网页、登录 Cookie 保存、网页选图、图片分享与存相册，并把在线更新交给 `Updater`。 |
+| [`android/src/app/arkpass/ShareProvider.java`](10-deploy-meta.md#f-ab6fbcb9a8) | other | 98 | 3,878 | 1 | 把网页传来的分享图交给系统分享面板，或存进相册。 |
+| [`android/src/app/arkpass/Updater.java`](10-deploy-meta.md#f-bf98112844) | other | 152 | 5,888 | 1 | APP 的在线更新：引导授权、下载安装包、调起系统安装并回报结果。 |
+| [`app/admin.js`](02-backend.md#f-fefad14ecf) | js | 91 | 3,405 | 9 | 运维用的命令行脚本（`node app/admin.js <子命令> [邮箱]`，也可用 `npm run admin --`），直接读写与服务端同一个 SQLite 库。六个子命令：`clear-profile` 清… |
+| [`app/auth.js`](02-backend.md#f-e8a50a699f) | js | 414 | 15,481 | 30 | 服务端的账号与会话层：负责会话 Cookie 的写入/清除、按 Cookie 令牌查会话、游客存档与设备（`X-RI-Device` 头）的绑定校验，以及游客入场、登录、绑定邮箱注册、游客注销、登出、恢复码重置密码、签… |
+| [`app/catalog.js`](02-backend.md#f-46d4d69acf) | js | 88 | 2,807 | 20 | 卡池目录模块：模块加载时把 `data/catalog.json`（期 → 干员）展开成以 `<干员id>:<stage>` 为 key 的卡片元数据并推算稀有度，同时合并可选的 `data/card-assets.j… |
+| [`app/config.js`](02-backend.md#f-ac5176d362) | js | 36 | 1,685 | 6 | 集中读取环境变量并导出唯一的 `config` 对象（监听地址、Cookie 名、会话时长、数据目录与各数据文件路径、请求体上限、日志级别、限流参数、恢复码有效期、每日刷新小时、安装包发布目录、模拟股市与汇率开关）。模… |
+| [`app/db.js`](02-backend.md#f-c18ecdc614) | js | 91 | 2,815 | 28 | SQLite 数据访问层：模块加载时用 `better-sqlite3` 打开 `config.sqlitePath`，设置 WAL、外键、`busy_timeout`，并执行 `sql/sqlite-schema.s… |
+| [`app/draw.js`](02-backend.md#f-4d730287a9) | js | 332 | 12,761 | 33 | 抽卡与自动回收的服务端逻辑。导出 `draw`（`POST /api/draw`）和 `setAutoSell`（`POST /api/set_auto_sell`），两者都经内部的 `runIdempotent` 在… |
+| [`app/errors.js`](02-backend.md#f-e9332ddcda) | js | 7 | 153 | 2 | 只定义并导出 `HttpError`：一个带 HTTP 状态码 `status` 的 `Error` 子类，是后端表达「可预期的业务错误」的唯一方式。`auth.js`、`draw.js`、`showcase.js`、… |
+| [`app/farm-engine.js`](02-backend.md#f-59335ec287) | js | 540 | 23,125 | 115 | 农庄规则引擎（农场、牧场、鱼塘、客栈、仓库、每日庄务和好友摘菜），只做计算不碰数据库。导出 `catalog`、`createFarm`、`normalizeFarm`、`advance`、`pilfer`、`ACTI… |
+| [`app/farm.js`](02-backend.md#f-91f4013c4d) | js | 184 | 8,104 | 39 | 农庄的数据库存取和好友串门：在事务里读写 `players.state_json` 的 `farm` 字段和 `follows` 表。导出 `farmState`、`farmAction`、`farmSocial`、`… |
+| [`app/limits.js`](02-backend.md#f-5a5c51a8c6) | js | 30 | 992 | 3 | 进程内的固定窗口限流器，导出 `checkRate`，按「桶名 + 客户端 IP」在内存 `Map` 里计数，超限抛 `HttpError(429)`。只被 `server.js` 的 `/api/login`、`/a… |
+| [`app/market-engine.js`](02-backend.md#f-f47d7fe5fa) | js | 250 | 10,731 | 33 | 模拟股市的纯计算模块，不碰数据库和网络：标的与剧本定义、每跳行情生成、K 线聚合、拆股换算、杠杆与囤股估值、强平价和量化盯盘等级。文件开头列出三条防印钞前提（涨跌期望为 0、单跳上限小于维持保证金率、盈利封顶并锁定赔付… |
+| [`app/market-macro.js`](02-backend.md#f-eb4b31f808) | js | 49 | 2,401 | 11 | 每天从 Frankfurter 取美元兑日元、人民币、欧元的公开汇率，换算成全市场波动系数和一句宏观文案。汇率只影响波动大小，不影响方向。由 `app/market.js` 的 `refreshMacro` 调用。 |
+| [`app/market-story.js`](02-backend.md#f-d7244098bc) | js | 159 | 7,016 | 32 | 模拟股市的氛围层：NPC 大户、快讯文案、剧本复盘、散户多空比和财报夜日程。只能依据已经发生的价格，不能读取未收场的剧本，否则会泄露方向。由 `app/market.js` 在行情循环和快照接口里调用。 |
+| [`app/market.js`](02-backend.md#f-e2b32bc91f) | js | 983 | 42,778 | 122 | 模拟股市的运行时：首次启动补历史 K 线，每 2 秒推进行情并在一个事务里完成成交、强平、结算和落库，提供杠杆下单、平仓、止盈止损、囤股买卖、快照、周榜和账目查询。资金池先锁定最高赔付再接单，每周结算收割款，账目恒等式… |
+| [`app/password.js`](02-backend.md#f-f02d9e2d0f) | js | 69 | 1,986 | 14 | 密码与恢复码的密码学工具，只依赖 Node 内置模块 `node:crypto` 和 `node:util`（仅用其 `promisify` 包装 `crypto.scrypt`），不碰数据库。导出 `hashPass… |
+| [`app/profile.js`](02-backend.md#f-cac0d9f37d) | js | 87 | 4,710 | 16 | 玩家资料：昵称和头像。昵称、头像编号存在存档的 `profile` 字段，图片存在 `avatars` 表。导出 `saveProfile`、`sendAvatar`、`clearProfile`，以及全站统一的显示名… |
+| [`app/release.js`](02-backend.md#f-39429b437c) | js | 38 | 1,547 | 7 | 安卓安装包的发布信息与下载。读取 `releaseDir` 里的 `release.json` 和安装包，每次请求现读，换文件就算发布，不用重启。由 `server.js` 的两条 GET 路由使用。 |
+| [`app/server.js`](02-backend.md#f-75230ab44c) | js | 359 | 11,925 | 122 | 后端进程入口（`npm start`、systemd 的 `ark-game.service` 都执行 `node app/server.js`）：创建 Fastify 实例，装上自定义 JSON 解析器和统一响应头，… |
+| [`app/showcase.js`](02-backend.md#f-0bc54b6e4c) | js | 114 | 4,131 | 17 | 「展示通行证」功能：从玩家存档里选出要展示的一张实例（手动指定的 `state.showcase.instance_id`，否则自动取磨损最低的一张）并拼出对外展示数据。导出 `showcasePayload`、`se… |
+| [`app/state.js`](02-backend.md#f-607e749407) | js | 46 | 1,550 | 9 | 玩家存档（`players.state_json`）的辅助模块：加载 `data/seed-state.json` 作为新存档模板，导出 `newGuestState`、`applyDynamicState`（补上服务… |
+| [`app/stubs.js`](02-backend.md#f-1b08db705e) | js | 70 | 1,541 | 6 | 为旧版客户端启动时会请求、但本服务尚未实现的只读功能（广播、系统库存、持仓脉冲、编号查询）提供结构完整的空响应，让界面能渲染空状态而不是因缺字段报错。导出 `emptyOverview`、`serialLookupRe… |
+| [`app/util.js`](02-backend.md#f-232b5e880d) | js | 92 | 2,816 | 16 | 后端通用小工具集合，无状态、无数据库依赖：Unix 秒时间、随机玩家编号/令牌、SHA-256、Cookie 解析、邮箱与密码格式校验、邮箱打码，以及按 Asia/Shanghai（固定 UTC+8）计算日期串和下一次… |
+| [`app/welfare.js`](02-backend.md#f-3d3e3342a2) | js | 95 | 4,336 | 17 | 福利模块：每日签到（50 缘元，加返还基金最多 20 的加成）和每周破产低保（100 缘元）。领取标记 `checkin_day`、`relief_week` 与入账在同一条语句写进玩家存档，同时记到设备表 `devi… |
+| [`data/card-assets.json`](08-data.md#f-38644af639) | json | 4,706 | 159,640 | 7 | 卡片 key（`<干员id>:<stage>`）到卡面资源的映射，共 784 条、多行格式化 JSON，为每张卡补上成品卡面 `face`、立绘 `art`、立绘类型 `artKind` 和预览序号 `previewS… |
+| [`data/catalog.json`](08-data.md#f-1ae6b22425) | json | 1 | 71,307 | 17 | 卡池目录的静态数据源：一个单行 JSON 数组，共 56 期、每期 7~9 名干员（合计 407 名，`id` 全局唯一），每名干员按 `editions` 展开成 1~2 张通行证，总计 784 张。`app/cat… |
+| [`data/farm-catalog.json`](08-data.md#f-06002241b1) | json | 112 | 6,449 | 172 | 农庄数值表：货品、作物、动物、鱼种、菜品、顾客、评级、等级门槛、庄务、通用配置和好友规则；由 `app/farm-engine.js` 读取为 `catalog`，并经接口下发给前端。 |
+| [`data/seed-state.json`](08-data.md#f-8b7f2f70cc) | json | 1 | 82,816 | 730 | 新游客存档的模板（单行 JSON，约 83 KB，57 个顶层字段）：`app/state.js` 启动时读入为 `seedState`，`newGuestState()` 用 `structuredClone` 深拷… |
+| [`deploy/ark-game.nginx.conf`](10-deploy-meta.md#f-7899303cbe) | nginx | 78 | 2,249 | 11 | 生产环境的 nginx 站点配置，由 `deploy/bootstrap.sh` 安装为 `/etc/nginx/conf.d/ark-game.conf`。只有一个 `server` 块：监听 80 端口，以 `/o… |
+| [`deploy/ark-game.service`](10-deploy-meta.md#f-d0262d13f3) | ini | 20 | 382 | 3 | API 进程的 systemd 单元文件，由 `deploy/bootstrap.sh` 安装为 `/etc/systemd/system/ark-game.service` 并 `enable`。以 `arkgame… |
+| [`deploy/bootstrap.sh`](10-deploy-meta.md#f-f6fa93b13c) | shell | 58 | 1,621 | 11 | 一键部署脚本（可重复执行），在目标 Linux 服务器上以 root 运行 `sudo bash deploy/bootstrap.sh`，前提是完整仓库已放在 `/opt/ark-game`，且 Node.js、np… |
+| [`design/card3d-all/PREVIEW-README.txt`](07-design-data.md#f-f311b32ff3) | text | 32 | 1,456 | 1 | 随预览 ZIP `ark-pass-card-v6.1-previews.zip` 一起分发的简版中文说明（32 行纯文本），面向拿到压缩包的人而不是开发者。说明包内有什么（`cards/` 784 张 700×140… |
+| [`design/card3d-all/README.md`](07-design-data.md#f-f173d66589) | markdown | 66 | 3,775 | 7 | `design/card3d-all/` 目录的开发者说明，标题为「v6.1 全卡面导出源文件（居中/全身修复）」，开头声明只是预览导出、未改动线上 `server/ui`、未部署。内容包括导出范围（784 张 = 5… |
+| [`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00`](07-design-data.md#f-39f2b7eb54) | binary | — | 94,371,840 | 1 | 预览合集 `ark-pass-card-v6.1-previews.zip` 按字节硬切出的第 1 分卷（94,371,840 字节 = 90 MiB），因为完整 ZIP 超过 GitHub 单文件 100 MB 限制… |
+| [`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-01`](07-design-data.md#f-c2cf671d37) | binary | — | 81,275,265 | 1 | 同一预览 ZIP 的第 2（最后）分卷，81,275,265 字节，包含后半部分卡面 JPEG 以及 ZIP 的中央目录和结尾记录，单独无法解压。与 `.part-00` 拼接后得到 175,647,105 字节的完整… |
+| [`design/card3d-all/art-list.txt`](07-design-data.md#f-7ff3a37f97) | text | 535 | 12,242 | 1 | 卡面 2D 立绘文件名清单：535 行、每行一个 `{id}_{stage}.webp`，无重复，是 784 张卡去重后实际用到的素材文件集合。它与线上 `public/_v024/minigames/pass/med… |
+| [`design/card3d-all/build-cards.mjs`](06-design-code.md#f-9302ab176e) | js | 22 | 931 | 15 | v6.1 全卡面导出流水线的第一步（一次性 Node ESM 脚本，顶层 await）。从运行中的通行证服务端 `${ARK_PASS_API_BASE}/api/catalog` 拉取图鉴，按 `issues` 的期… |
+| [`design/card3d-all/card-assets.json`](07-design-data.md#f-0189182de6) | json | 4,706 | 159,640 | 7 | （与 `data/card-assets.json` 内容完全相同的副本。）卡片 key（`<干员id>:<stage>`）到卡面资源的映射，共 784 条、多行格式化 JSON，为每张卡补上成品卡面 `face`、立… |
+| [`design/card3d-all/cards-print.json`](07-design-data.md#f-95590cf659) | json | 16,466 | 457,394 | 22 | 印刷图解析的遗留中间数据：784 项，前 17 个字段与 `cards-resolved.json` 逐项相同（`art`/`artKind` 仍是 full/portrait 原值），另加 `printArt`/`p… |
+| [`design/card3d-all/cards-resolved-print.js`](07-design-data.md#f-c5a9674f84) | js（数据） | 1 | 368,133 | 22 | v6.1 当前使用的数据型 JS：单行把 784 张卡的数组赋给全局 `window.CARDS`，内容与 `cards-resolved-print.json` 相同，结构比 `cards-resolved.js` … |
+| [`design/card3d-all/cards-resolved-print.json`](07-design-data.md#f-c98537b68b) | json | 16,466 | 462,197 | 22 | 当前（v6.1）实际使用的卡面数据：在 `cards-resolved.json` 基础上把 `art`/`artKind` 换成源站 1:2 印刷图（`print` 534、`print-e2-fallback` 2… |
+| [`design/card3d-all/cards-resolved.js`](07-design-data.md#f-452fde6c62) | js（数据） | 1 | 274,960 | 20 | v6 历史素材方案的数据型 JS：单行把 784 张卡（56 期 × 14 张）的数组赋给全局 `window.CARDS`，内容与 `cards-resolved.json` 完全相同，由 `resolve-art.… |
+| [`design/card3d-all/cards-resolved.json`](07-design-data.md#f-eac0e4846e) | json | 14,898 | 359,616 | 20 | 管线第二步产物：`resolve-art.mjs` 读 `cards.json`，对源站 `https://ark.rainfall.asia` 做 HEAD 探测，为每张卡补上 `serial`（数组下标 + 1）、… |
+| [`design/card3d-all/cards.json`](07-design-data.md#f-51a3e31ac8) | json | 12,546 | 257,341 | 17 | 卡面导出管线的第一步产物：`build-cards.mjs` 请求服务端 `GET /api/catalog`（基址取 `ARK_PASS_API_BASE`，默认 `http://127.0.0.1:3010`），按… |
+| [`design/card3d-all/crop-print-sheets.py`](06-design-code.md#f-464fe36cd2) | python | 22 | 1,087 | 9 | Python（Pillow）后处理脚本：把 `render-print-sheets.mjs` 截出的整期长图 `sheets/issue-NN.png` 按同名 `issue-NN.json` 里记录的卡片矩形（CS… |
+| [`design/card3d-all/download-print-art.mjs`](06-design-code.md#f-c276006639) | js | 32 | 1,899 | 23 | 把 `cards-resolved-print.json` 里引用的远程立绘批量下载到本地 `art-print/` 的一次性脚本：按 `art` URL 去重后用 32 个并发 worker 下载（120 秒超时、小… |
+| [`design/card3d-all/gallery.css`](06-design-code.md#f-f86a247b9a) | css | 70 | 2,398 | 27 | 预览画廊页 `gallery.html` 的全部样式：深色主题变量、页头与筛选控件、自适应列数的卡面缩略图网格（1:2 比例图、hover 上浮描金边）、空状态，以及 `max-width: 700px` 的移动端断点… |
+| [`design/card3d-all/gallery.html`](06-design-code.md#f-e963d66534) | html | 37 | 1,302 | 20 | 「通行证 v6 · 全卡面预览」页面骨架：页头（标题、计数行 `#countLabel`、搜索框 `#search` 与 `#issue`/`#stage`/`#rarity` 三个筛选下拉）加一个空的 `main#g… |
+| [`design/card3d-all/gallery.js`](06-design-code.md#f-c7e09e310e) | js | 64 | 2,715 | 24 | 本地全卡面预览页 `gallery.html` 的脚本（普通 `<script>`，无导出）。从 `window.CARDS` 读取 784 张卡的数据，动态填充期数下拉，按搜索词/期数/阶段/品质筛选后把缩略图链接整… |
+| [`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb) | python | 96 | 4,853 | 19 | 离线脚本：用 Depth Anything V2 Small 给稀有及以上的卡面生成 196×392 的深度图，写到 `media/card-depth/`，文件名与立绘相同，可分几份同时跑；人物保持高度、旁边的背景缓… |
+| [`design/card3d-all/manifest.csv`](07-design-data.md#f-8804eb764f) | csv | 785 | 169,413 | 13 | `manifest.json` 的 CSV 版本，由 `render-cards.mjs` 同时写出：带 UTF-8 BOM，1 行表头加 784 行数据，12 列（`serial,issue,key,id,title… |
+| [`design/card3d-all/manifest.json`](07-design-data.md#f-561339371f) | json | 10,978 | 318,284 | 15 | 784 张导出卡面的映射清单（2 空格缩进的 JSON 数组，每条 12 个字段：编号、期数、卡片 key、英文名、阶段、品质、图片文件名、素材 URL 与类型）。写出它的是 `render-cards.mjs` 的收… |
+| [`design/card3d-all/render-cards-fast.mjs`](06-design-code.md#f-1567f6a653) | js | 73 | 2,896 | 32 | `render-cards.mjs` 的并发「快速」变体：同样用 Playwright 逐期打开 `render.html?issue=N` 并把 `.render-card` 截成 JPEG 写入 `cards/`，… |
+| [`design/card3d-all/render-cards-print.mjs`](06-design-code.md#f-6456f9a6ca) | js | 46 | 2,665 | 31 | v6.1 印刷版（1:2 print 素材、人物居中修复）卡面的并发导出脚本：读取 `cards-resolved-print.json`，按期打开 `render-print.html?issue=N`，把每期 14… |
+| [`design/card3d-all/render-cards-skip.mjs`](06-design-code.md#f-8ab3360f2f) | js | 49 | 2,870 | 34 | v6 卡面批量导出的「断点续跑」版：读取 `cards-resolved.json`（784 张，full/portrait 素材），按 `fileName` 逐张检查 `cards/` 下对应 JPEG 是否存在且大… |
+| [`design/card3d-all/render-cards.mjs`](06-design-code.md#f-7ce67e8e54) | js | 93 | 3,990 | 37 | 「标准」全量卡面导出脚本（README 里的 `node render-cards.mjs`）：用 Playwright 无头 Chromium 按期顺序串行打开 `file://…/render.html?issue… |
+| [`design/card3d-all/render-local.html`](06-design-code.md#f-c2a2bda315) | html | 15 | 515 | 15 | 「本地缓存渲染」变体导出页，结构与 `render.html` 相同，唯一区别是数据脚本换成 `./cards-render-local.js`。该数据文件在仓库中不存在，直接打开时 `window.CARDS` 未定… |
+| [`design/card3d-all/render-print-sheet.html`](06-design-code.md#f-957bb1a459) | html | 18 | 577 | 18 | v6.1「单行批量渲染」导出页：在 `render-print.html` 的基础上多一段内联样式把 `.render-grid` 改为 `flex-wrap: nowrap`，让一期 14 张卡排成一条横向长图。由 … |
+| [`design/card3d-all/render-print-sheets.mjs`](06-design-code.md#f-d590e967f6) | js | 26 | 1,486 | 20 | 印刷版卡面的「整期拼版」导出脚本：对 `cards-resolved-print.json` 中的每一期打开 `render-print-sheet.html?issue=N`（14 张卡单行不换行），整页截图为 `s… |
+| [`design/card3d-all/render-print.html`](06-design-code.md#f-b1acc66935) | html | 15 | 510 | 15 | v6.1「居中修复」卡面导出页，结构与 `render.html` 相同，但数据脚本改为 `cards-resolved-print.js`：主图用源站 1:2 print 卡面图，`artKind` 为 `print… |
+| [`design/card3d-all/render.css`](06-design-code.md#f-dc122beb8d) | css | 66 | 1,440 | 14 | 叠加在 `viewer.css`（v6 3D 查看器卡面样式）之上的平面导出覆盖样式，被四个 `render*.html` 页面引用。它解除查看器的全屏与溢出隐藏，把每张卡固定为 350×700px 的无 3D 变换卡… |
+| [`design/card3d-all/render.html`](06-design-code.md#f-7783149c18) | html | 15 | 487 | 15 | 基础卡面导出页（标题「通行证 v6 · 全部卡面」）：`body.card-render` 内只有一个空的 `main#grid.render-grid`，加载 `viewer.css` + `render.css` … |
+| [`design/card3d-all/render.js`](06-design-code.md#f-105e9c53ee) | js | 83 | 3,464 | 18 | 卡面导出渲染页的共享脚本，被 `render.html`、`render-local.html`、`render-print.html`、`render-print-sheet.html` 四个页面引用（普通 `<sc… |
+| [`design/card3d-all/resolve-art.mjs`](06-design-code.md#f-4a03fda990) | js | 56 | 1,966 | 19 | 流水线第二步（README 称为“历史数据”）：读 `cards.json`，对每张卡用 HEAD 请求探测源站 `https://ark.rainfall.asia` 上的 full 立绘 / 精一 portrait… |
+| [`design/card3d-all/resolve-print.mjs`](06-design-code.md#f-2fdc0e1480) | js | 44 | 1,720 | 18 | 流水线第三步、v6.1“居中/全身修复”的核心：读 `cards-resolved.json`，把每张卡的主图换成源站 1:2 卡面印刷图 `print/<id>_<stage>.webp`；精一缺图时回退到同干员精二… |
+| [`design/card3d-all/viewer.css`](06-design-code.md#f-5f1175c25a) | css | 1,021 | 33,463 | 268 | 3D 检视原型的全部样式（与 `design/card3d/viewer.css` 内容完全相同，是从那里复制来的 v6 卡面 CSS 源）：定义配色变量、虚化背景、顶栏、3D 舞台装饰、卡体 `.rig`/`.pas… |
+| [`design/card3d/README.md`](07-design-data.md#f-dad68a20dc) | markdown | 54 | 3,897 | 6 | 3D 检视视觉提案的说明文档，开头声明状态为「仅设计稿 / mockup，未修改线上前端、未部署」。内容包括 v6 修订要点（主名改官方英文 `AMIYA`、卡面删除 `.front-wear`、纯黑 `#03070c… |
+| [`design/card3d/index.html`](06-design-code.md#f-2820f42f84) | html | 169 | 7,900 | 29 | 「通行证 3D 检视」v6 视觉提案的静态原型页，只引用同目录 `./viewer.css` 和 `./assets/` 下的样例图（`backdrop-desktop.png`、`backdrop-mobile.pn… |
+| [`design/card3d/viewer.css`](06-design-code.md#f-2e05c654fb) | css | 1,021 | 33,463 | 268 | （与 `design/card3d-all/viewer.css` 内容完全相同的副本。）3D 检视原型的全部样式（与 `design/card3d/viewer.css` 内容完全相同，是从那里复制来的 v6 卡面 … |
+| [`package-lock.json`](10-deploy-meta.md#f-fa288d1472) | json | 1,080 | 38,887 | 120 | npm 自动生成的依赖锁文件（`lockfileVersion` 3，1080 行），把 `package.json` 的两个直接依赖连同全部传递依赖锁定到确定版本和完整性哈希，共 85 个包条目，全部来自 `regi… |
+| [`package.json`](10-deploy-meta.md#f-7030d0b2f7) | json | 18 | 346 | 15 | 服务端的 npm 清单：包名 `ark-game-server`、版本 `0.1.0`、`private`、ES Module（`type` 为 `module`）、要求 Node `>=20`。有三个脚本 `star… |
+| [`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608) | js | 2,302 | 89,228 | 283 | 「缘缘庄通行证」抽卡小游戏的前端主脚本（ES module），由 `public/_v024/minigames/pass/index.html` 末尾的 `<script type="module" src="./a… |
+| [`public/_v024/minigames/pass/avatar.js`](03-frontend-js.md#f-b0f5c85047) | js | 25 | 868 | 4 | 头像组件：有上传就用图片，否则显示一个字。导出 `avatarElement` 和 `avatarHtml`，被 `app.js`、`profile-edit.js`、`farm.js`、`market.js`、`sh… |
+| [`public/_v024/minigames/pass/box-art.js`](03-frontend-js.md#f-d0ed9ca401) | js | 782 | 32,618 | 88 | 盒子、挂带、布标和通行证两面的印刷面，全部用 canvas 现画（通行证正面用卡面图）。导出盒子尺寸 `PACK`/`CASE`/`TEAR`、盒色 `coatOf`、各盒面与盒墙图、`strapArt`/`label… |
+| [`public/_v024/minigames/pass/card-viewer.css`](05-frontend-css.md#f-1199764fdd) | css | 116 | 8,650 | 92 | 通行证检视器样式表（`.cv` 前缀），由 `index.html` 和 `showcase.html` 用 `<link>` 引入。全屏深色展台、圆形按钮、工具条、信息面板和磨损刻度、分享面板、无 WebGL 的平面… |
+| [`public/_v024/minigames/pass/card-viewer.js`](03-frontend-js.md#f-c95f212e72) | js | 245 | 10,991 | 43 | 通行证检视器：仓库、图鉴、抽卡结果和公开展示页共用。检视舞台在 `pass-inspect.js`、立体模型在 `pass-model.js`（都按需加载），失败时用平面版；分享面板在 `share-card.js`。… |
+| [`public/_v024/minigames/pass/copy.js`](03-frontend-js.md#f-38d015bce4) | js | 28 | 912 | 1 | 复制文字的公用函数 `copyText`，http 网页和安卓外壳里没有剪贴板接口时用老办法。`app.js`、`farm.js`、`share-card.js`、`showcase.js` 都用它。 |
+| [`public/_v024/minigames/pass/draw-stage.js`](03-frontend-js.md#f-ee77c81558) | js | 56 | 1,821 | 5 | 抽卡页待机盒子的脚本（ES module），导出 `createDrawStage`，由 `app.js` 在 `boot()` 中用 `#drawBox` 创建。先垫一张 `box-art.js` 画的平面盒面，再按… |
+| [`public/_v024/minigames/pass/draw.css`](05-frontend-css.md#f-900fc6774e) | css | 172 | 10,188 | 119 | 抽卡页的样式，由 `index.html` 在 `ui.css` 之后、`reveal.css` 之前加载：卡池按钮、待机盒子与说明、本池卡面、次要入口、抽卡按钮、结果面板和抽卡确认框，以及平板、手机、矮屏和横屏的布局… |
+| [`public/_v024/minigames/pass/farm-art.js`](03-frontend-js.md#f-c5d71731a4) | js | 67 | 7,557 | 20 | 农庄画面素材模块：导出图标路径 `artUrl`/`art`、内联图标 `icon`、秧苗 `SPROUTS`、远景 `SCENE`、牧场场景 `yard` 和鱼塘场景 `pool`；由 `farm.js` 引用。 |
+| [`public/_v024/minigames/pass/farm.css`](05-frontend-css.md#f-64792203d4) | css | 301 | 21,151 | 258 | 农庄页样式表，由 `index.html` 引入：场景配色（亮暗两套）、三列菜畦、牧场/鱼塘/客栈卡片、仓房与好友、今日庄务，以及手机端布局和动画。 |
+| [`public/_v024/minigames/pass/farm.js`](03-frontend-js.md#f-0a49d755a6) | js | 686 | 35,623 | 124 | 农庄页前端模块：导出 `createFarmView`，渲染田地、牧场、鱼塘、客栈、仓房、好友六个页签，通过 `farm/*` 接口发动作并按服务器时间走倒计时，到点的状态由 `settle` 先在本地推进；规则与数值… |
+| [`public/_v024/minigames/pass/farm/bee.svg`](04-frontend-html.md#f-c52e45fae2) | svg | 1 | 1,992 | 1 | 蜂箱的 SVG 图标，经 `farm-art.js` 的 `art('bee')` 用在牧场卡片和挑选弹窗。 |
+| [`public/_v024/minigames/pass/farm/carp.svg`](04-frontend-html.md#f-703c0c0de7) | svg | 1 | 1,424 | 1 | 青鲤的 SVG 图标，经 `art('carp')` 用作鱼塘里的游鱼和投苗弹窗图标。 |
+| [`public/_v024/minigames/pass/farm/corn.svg`](04-frontend-html.md#f-a12c4377e3) | svg | 1 | 3,861 | 1 | 玉米的 SVG 图标，用于种子栏、成熟田块、仓房、客栈食材清单和牧场的玉米库存。 |
+| [`public/_v024/minigames/pass/farm/cow.svg`](04-frontend-html.md#f-011a1d0a11) | svg | 1 | 2,015 | 1 | 奶牛的 SVG 图标，用于牧场卡片和挑选弹窗。 |
+| [`public/_v024/minigames/pass/farm/hen.svg`](04-frontend-html.md#f-5e47a61ebc) | svg | 1 | 1,583 | 1 | 芦花鸡的 SVG 图标，用于牧场卡片和挑选弹窗。 |
+| [`public/_v024/minigames/pass/farm/koi.svg`](04-frontend-html.md#f-90988dfe44) | svg | 1 | 1,641 | 1 | 锦鲤的 SVG 图标，用作鱼塘游鱼和投苗弹窗图标。 |
+| [`public/_v024/minigames/pass/farm/nuomi.svg`](04-frontend-html.md#f-06b6f870e8) | svg | 1 | 2,302 | 1 | 糯米的 SVG 图标，用于种子栏、成熟田块、仓房和客栈食材清单。 |
+| [`public/_v024/minigames/pass/farm/nuomituanzi.svg`](04-frontend-html.md#f-ace97e9139) | svg | 1 | 2,010 | 1 | 菜品「糯米团子」的手绘图标，200×200 的 SVG，由 `farm-art.js` 按菜品 id 引用。 |
+| [`public/_v024/minigames/pass/farm/pearl.svg`](04-frontend-html.md#f-29d15a5fb5) | svg | 1 | 1,464 | 1 | 珍珠的 SVG 图标，用于仓房和客栈食材清单。 |
+| [`public/_v024/minigames/pass/farm/perch.svg`](04-frontend-html.md#f-e42396219e) | svg | 1 | 1,589 | 1 | 河鲈的 SVG 图标，用作鱼塘游鱼和投苗弹窗图标。 |
+| [`public/_v024/minigames/pass/farm/sheep.svg`](04-frontend-html.md#f-021c63edad) | svg | 1 | 1,976 | 1 | 湖羊的 SVG 图标，用于牧场卡片和挑选弹窗。 |
+| [`public/_v024/minigames/pass/farm/tangzifanqie.svg`](04-frontend-html.md#f-528adfb6f1) | svg | 1 | 1,873 | 1 | 菜品「糖渍番茄」的手绘图标，200×200 的 SVG，由 `farm-art.js` 按菜品 id 引用。 |
+| [`public/_v024/minigames/pass/farm/wool.svg`](04-frontend-html.md#f-b098b6ae7c) | svg | 1 | 1,010 | 1 | 羊毛的 SVG 图标，用于牧场的可收取气泡和仓房。 |
+| [`public/_v024/minigames/pass/farm/zhenzhulianggao.svg`](04-frontend-html.md#f-cf577b93f2) | svg | 1 | 2,033 | 1 | 菜品「珍珠糯米糕」的 SVG 图标，用在客栈客人点单卡片上。 |
+| [`public/_v024/minigames/pass/favicon.svg`](04-frontend-html.md#f-6aa6de3e21) | svg | 17 | 5,854 | 1 | 站点图标：挂着织带的「缘」字通行证，朱红渐变底。被 `index.html`、`showcase.html` 的 `<link rel="icon">`、页面里的品牌图标和 `manifest.webmanifest`… |
+| [`public/_v024/minigames/pass/foley.js`](03-frontend-js.md#f-dd3658b1c8) | js | 249 | 9,166 | 28 | 开盒音效（ES module）：用 WebAudio 现场合成全部声音，没有音频文件，导出 `foley`。包括拿起、撕条、弹开、滑出、翻面等动作音和四档品质的揭晓音。静音设置存在 `localStorage`，由 `… |
+| [`public/_v024/minigames/pass/fonts/OFL.txt`](04-frontend-html.md#f-15f4e6ff82) | text | 100 | 4,819 | 1 | 本目录四个字体（Outfit、Bebas Neue、Noto Sans SC、Noto Serif SC）的版权声明与 SIL Open Font License 1.1 授权文本。 |
+| [`public/_v024/minigames/pass/fonts/print-latin.woff2`](04-frontend-html.md#f-2b6f18994a) | other | 51 | 14,456 | 1 | 盒面与界面数字用的拉丁印刷体：Outfit 的可变字重子集，在 `ui.css` 里叫 `Pass Print`。 |
+| [`public/_v024/minigames/pass/fonts/print-narrow.woff2`](04-frontend-html.md#f-4dd4c61e8b) | other | 22 | 4,100 | 1 | 盒面与挂绳用的窄体英文：Bebas Neue 的子集，在 `ui.css` 里叫 `Pass Narrow`。 |
+| [`public/_v024/minigames/pass/fonts/print-sc.woff2`](04-frontend-html.md#f-81ecbd5067) | other | 125 | 28,044 | 1 | 盒面汉字用的黑体：Noto Sans SC 的可变字重子集，在 `ui.css` 里叫 `Pass Print SC`。 |
+| [`public/_v024/minigames/pass/fonts/yyz-serif.woff2`](04-frontend-html.md#f-7398ebf86a) | other | 5 | 2,552 | 1 | 品牌名、登录标题和印章用的宋体：思源宋体粗体的子集，在 `ui.css` 里叫 `YYZ Serif`。 |
+| [`public/_v024/minigames/pass/home.js`](03-frontend-js.md#f-bb7b01695a) | js | 177 | 7,404 | 35 | 首页卡片脚本（ES module），由 `app.js` 导入 `createHomeView` 并注入接口与跳转能力。负责黄历、签到与低保、图鉴进度、行情摘要（每 15 秒刷新）和最近抽到的卡；轮播、公告和活动仍由 … |
+| [`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed) | html | 506 | 29,884 | 206 | 主应用的单页骨架，线上由 nginx 在 `/_v024/minigames/pass/` 以 `Cache-Control: no-store` 提供。它静态声明了全部顶层区域：启动屏 `#boot`、登录入口 `#… |
+| [`public/_v024/minigames/pass/manifest.webmanifest`](04-frontend-html.md#f-496277817a) | json | 13 | 438 | 14 | Web App Manifest（PWA 清单），由 `index.html` 的 `<link rel="manifest" href="./manifest.webmanifest?v=<版本>">` 引用，让浏览… |
+| [`public/_v024/minigames/pass/market-chart.js`](03-frontend-js.md#f-c4e3dc4c2d) | js | 700 | 26,448 | 84 | 看盘图表模块（ES module），由 `market.js` 导入 `createChart` 和几个格式化函数。用一张 canvas 画分时或 K 线主图、均线或布林带、成交量，以及 MACD、RSI、KDJ 之一… |
+| [`public/_v024/minigames/pass/market.css`](05-frontend-css.md#f-dfdbc2d1e1) | css | 475 | 23,270 | 274 | 模拟股市页面的样式，由 `index.html` 在 `style.css` 之后加载，桌面、中屏和手机三种布局都在这里。类名以 `mk-` 开头，沿用 `style.css` 的主题变量，另在 `.market-vi… |
+| [`public/_v024/minigames/pass/market.js`](03-frontend-js.md#f-010ff28e7d) | js | 914 | 41,906 | 162 | 模拟股市页面脚本（ES module），由 `app.js` 导入 `createMarketView` 并注入 `api`、提示和弹窗等能力。负责每 2 秒轮询行情、行情列表（筛选、排序、自选、当日走势）、个股报价与… |
+| [`public/_v024/minigames/pass/motion.js`](03-frontend-js.md#f-eb085def8e) | js | 82 | 2,764 | 16 | 页面切换过渡 `glide`、导航滑块 `createTabGlide`，以及系统栏颜色 `setSystemBars`、`coverSystemBars`。 |
+| [`public/_v024/minigames/pass/pass-glow.js`](03-frontend-js.md#f-cbf964e954) | js | 140 | 7,385 | 10 | 通行证背后的光晕和飘动的光点，以及亮相时的一闪；稀有只有柔光，史诗、传说按工艺各有四种。导出 `makeGlow`，检视（`pass-inspect.js`）和开盒（`unbox.js`）共用。 |
+| [`public/_v024/minigames/pass/pass-inspect.js`](03-frontend-js.md#f-796b92f88c) | js | 193 | 6,766 | 24 | 检视用的 3D 舞台：`Inspect` 在 `Stage` 上实现拖动旋转、翻面、缩放平移、对光和分享用的拍照，背景光来自 `pass-glow.js`。导出 `createInspect`，只由 `card-vie… |
+| [`public/_v024/minigames/pass/pass-model.js`](03-frontend-js.md#f-176f0e65b8) | js | 512 | 27,060 | 41 | 通行证立体模型与公共 3D 工具：外形、正反印刷着色器（十二种工艺、按深度图分层的立体、光栅翻图和磨损）、挂带、资源释放和画布舞台基类 `Stage`。导出 `passArt`、`makePass`、`release`… |
+| [`public/_v024/minigames/pass/pass-traits.js`](03-frontend-js.md#f-ecaf34567e) | js | 126 | 5,701 | 24 | 通行证品质与磨损的纯数据和绘制，不依赖 three.js：品质名称/颜色/序号、各品质的卡面工艺、磨损等级、固定种子和划痕图。由 `app.js`、`card-viewer.js`、`pass-model.js`、`r… |
+| [`public/_v024/minigames/pass/profile-edit.js`](03-frontend-js.md#f-8dabb4dc91) | js | 162 | 6,481 | 23 | 「编辑资料」弹窗：在本机把图片裁成 256 像素的正方形再上传，并修改昵称。导出 `openProfileEditor`，由 `app.js` 在「我的」页调用；头像显示用 `avatar.js`，样式在 `ui.cs… |
+| [`public/_v024/minigames/pass/reveal.css`](05-frontend-css.md#f-b22b48b1ea) | css | 168 | 11,228 | 120 | 开盒动画的样式，由 `index.html` 在 `draw.css` 之后加载：全屏外壳、连抽进度、3D 画布的光晕与撕条提示、摊开全部结果的卡墙、放大亮相和关键帧，并为横屏手机压缩上下两条。类名以 `rv-`、`h… |
+| [`public/_v024/minigames/pass/reveal.js`](03-frontend-js.md#f-64eba894c7) | js | 442 | 17,074 | 78 | 开盒演出：撕一次封条后自动播放，单抽亮出一张，连抽一张张翻开，翻完或点跳过后在卡墙摊开全部结果；3D 部分按需加载 `unbox.js`，不可用时用平面版。只做展示。导出 `playReveal`、`preloadRe… |
+| [`public/_v024/minigames/pass/share-card.js`](03-frontend-js.md#f-584053fb2b) | js | 104 | 4,662 | 15 | 分享通行证：把当前这张画成图片，再走系统分享、保存或复制文字。只由 `card-viewer.js` 使用。 |
+| [`public/_v024/minigames/pass/showcase.css`](05-frontend-css.md#f-3ebf5c792a) | css | 36 | 3,834 | 33 | 公开展示页 `showcase.html` 的样式表，含字体声明、跟随系统的明暗配色和居中的展示布局。检视器样式另在 `card-viewer.css`。 |
+| [`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906) | html | 25 | 1,115 | 19 | 公开展示页骨架：打开 `showcase.html?u=<玩家号>` 查看某玩家的展示通行证，链接由 `app.js` 的 `copyShowcaseLink` 生成。引入 `showcase.css`、`card-v… |
+| [`public/_v024/minigames/pass/showcase.js`](03-frontend-js.md#f-eebb43dc84) | js | 82 | 3,740 | 17 | 展示页入口脚本：按地址参数 `u` 请求 `./api/public_showcase/<u>`，渲染展示卡片，支持复制链接，并调用 `card-viewer.js` 的 `openCardViewer` 打开 3D … |
+| [`public/_v024/minigames/pass/style.css`](05-frontend-css.md#f-a56c69a095) | css | 1,003 | 32,186 | 339 | 「缘缘庄通行证」主界面的基础样式表，只被 `index.html` 引入，其后由 `market.css`、`ui.css`、`draw.css` 等补充或覆盖；公开展示页和 3D 检视器各有自己的样式文件。前半部分定… |
+| [`public/_v024/minigames/pass/ui.css`](05-frontend-css.md#f-bcb1fd8276) | css | 462 | 26,767 | 321 | 界面层样式，在 `style.css` 和 `market.css` 之后加载并覆盖它们。包含四个本地字体、品牌图标与铜钱、登录页、导航栏与滑块、页面切换过渡、盒面风格的首页轮播与首页各卡片、「我的」页、头像与编辑资料… |
+| [`public/_v024/minigames/pass/unbox.js`](03-frontend-js.md#f-6db4a31dcd) | js | 775 | 31,320 | 83 | 3D 盒子：单盒撕易撕条、自动开盖出卡，整盒撕开后逐张发卡翻面，以及抽卡页的待机盒子（`Showcase`）；舞台基类和通行证模型来自 `pass-model.js`，背景光来自 `pass-glow.js`。导出 `… |
+| [`public/_v024/minigames/pass/update.js`](03-frontend-js.md#f-3998f3fd8c) | js | 155 | 6,094 | 22 | 在线更新脚本（ES module），由 `app.js` 导入 `createUpdater`。负责安卓安装包的下载入口与新版提示、旧页面的刷新提示，以及和安卓外壳（`window.ArkApp`、`window.ar… |
+| [`public/_v024/minigames/pass/vendor/three.LICENSE.txt`](04-frontend-html.md#f-fceed44257) | text | 21 | 1,081 | 1 | three.js 的 MIT 许可证，分发库文件时需要保留。 |
+| [`public/_v024/minigames/pass/vendor/three.core.min.js`](04-frontend-html.md#f-35a5a5bf60) | other | 6 | 381,124 | 1 | three.js 0.180.0 的核心压缩文件，供 `three.module.min.js` 导入，由 `unbox.js` 间接使用。 |
+| [`public/_v024/minigames/pass/vendor/three.module.min.js`](04-frontend-html.md#f-dca4886b94) | other | 6 | 338,908 | 1 | three.js 0.180.0 的主模块压缩文件，由 `unbox.js` 按需导入，用于单抽的 3D 开盒。 |
+| [`sql/001_init.sql`](09-sql.md#f-1bf4e21b16) | sql | 78 | 3,468 | 61 | 历史 MySQL/MariaDB 迁移脚本的第 0 阶段（文件头注明 `ark-game, phase 0 (accounts + save storage)`，原用法 `mysql -uarkgame -p ark_… |
+| [`sql/002_draw.sql`](09-sql.md#f-8398799e54) | sql | 16 | 668 | 10 | 历史 MySQL/MariaDB 迁移脚本第 2 步：为抽卡层增加两张全局计数表 `pass_serials`（按卡面 key 的序号）和 `pass_counters`（命名计数器），预置 `instance` 计数… |
+| [`sql/003_device_guest.sql`](09-sql.md#f-e04b197218) | sql | 19 | 999 | 11 | 历史 MariaDB 迁移脚本第 3 步：实现「每个浏览器设备只有一份游客存档」——给 `sessions` 加 `device_hash` 列、新建 `guest_devices` 映射表，并登记版本 `003_de… |
+| [`sql/README.md`](09-sql.md#f-fca6a46d45) | markdown | 8 | 344 | 1 | `sql/` 目录的简短英文说明（8 行）：声明当前生效的数据库是 SQLite，由 `sqlite-schema.sql` 在 `ARK_DB_PATH`（默认 `data/ark-game.sqlite`）初始化；… |
+| [`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563) | sql | 235 | 8,008 | 182 | 线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 21 张表（`accounts`、`players`、`sessions`、`guest_devices`、`device_perks`、`avatar… |
+| [`test/account.test.mjs`](10-deploy-meta.md#f-1c8d3be68c) | js | 118 | 6,151 | 42 | 账号测试：用临时数据库核对绑定和重开存档不会多出缘元、签到低保不能靠换存档重复领，以及昵称头像的校验和磨损分布；`npm test` 运行。 |
+| [`test/farm.test.mjs`](10-deploy-meta.md#f-2992658507) | js | 291 | 13,510 | 81 | 农庄测试：用固定时钟和随机源直接测引擎规则，用临时数据库测 `app/farm.js` 的存取与串门，`npm test` 运行。 |
+| [`test/market-engine.test.mjs`](10-deploy-meta.md#f-ee7c61ab26) | js | 156 | 6,852 | 35 | 行情引擎的性质测试，不用数据库：单跳上限、涨跌对称、不穿仓、强平价一致、盯盘等级单调、汇率系数有界、散户一边倒时仍无正期望、囤股估值和财报夜日程。 |
+| [`test/market.test.mjs`](10-deploy-meta.md#f-0e40c5d9ad) | js | 320 | 16,761 | 59 | 股市流程测试：在系统临时目录建库，跑初始化与当日走势、下单、撤单、容量限制、随机交易守恒、囤股买卖、自动卖出、匿名、注销、拆股、每周结算、签到与低保，结束后删除临时目录。 |
+| [`test/release.test.mjs`](10-deploy-meta.md#f-bf40e70210) | js | 59 | 2,389 | 30 | `app/release.js` 的测试：未发布、缺文件、正常发布、下载、越界路径和损坏的发布信息。 |
+| [`test/seeded.mjs`](10-deploy-meta.md#f-c3eaed9d23) | js | 10 | 305 | 2 | 测试共用的可复现随机源，不用于线上行情。 |
+
+## 图片目录
+
+| 目录 | 数量 | 字节 | 说明 |
+|---|---|---|---|
+| [`design/card3d-all`](11-assets.md#g-eddf8d8231) | 3 | 799,030 | v6.1 全卡面导出流程留下的 3 张人工核对图，没有任何代码或数据引用，也不在 `public/` 下、不会被线上提供。两张 `_verify-{serial}_issue-{期}_{slug}_e{stage}.j… |
+| [`design/card3d/assets`](11-assets.md#g-77aa487ae1) | 10 | 4,631,811 | 3D 检视视觉稿 `design/card3d/index.html` 的素材目录，共 10 张，只有 3 张被该页 `<img>` 引用：`backdrop-desktop.png`（1600×1000）与 `bac… |
+| [`design/card3d`](11-assets.md#g-59ef245e54) | 30 | 63,693,098 | 「通行证 3D 检视」视觉提案的 30 张 PNG 效果截图（约 63.7 MB），只在 `design/card3d/README.md` 的「预览文件」一节被列出，没有代码引用、不随线上发布；按 6 个迭代版本各 … |
+| [`public/_v024/minigames/pass/farm`](11-assets.md#g-f7fb94183c) | 25 | 312,780 | 农庄图标素材：12 个手绘 SVG（牲畜、鱼、玉米、糯米、羊毛、珍珠、珍珠糯米糕）和 25 张 webp（其余作物与产物、其余菜品、三位客人的半身像），文件名即数值表里的 id，由 `farm-art.js` 的 `a… |
+| [`public/_v024/minigames/pass`](11-assets.md#g-e6f970a1ef) | 2 | 152,323 | 应用图标的两张 PNG，图案与 `favicon.svg` 相同：`icon-180.png` 供苹果设备添加到主屏幕（`apple-touch-icon`），`icon-512.png` 供 manifest 使用，… |
+| [`public/_v024/minigames/pass/media/card-art`](11-assets.md#g-e13e9665c7) | 535 | 123,326,412 | 卡面主图（不带任何边框文字的干员立绘）目录，535 张 WebP 约 123 MB，命名 `{干员id}_{stage}.webp`（158 张精一 + 377 张精二）：534 张是源站 1:2 印刷取景图 768×… |
+| [`public/_v024/minigames/pass/media/card-depth`](11-assets.md#g-c3dc03e02e) | 378 | 4,343,190 | 稀有及以上卡面的深度图，灰度无损 WebP，人物轮廓外是有上限的缓坡，196×392，文件名与 `media/card-art/` 里的立绘相同，越亮越靠前；由 `design/card3d-all/make-dept… |
+| [`public/_v024/minigames/pass/media/card-faces`](11-assets.md#g-3e819efeb5) | 784 | 174,623,902 | 预渲染好的成品卡面目录：784 张 700×1400 JPEG（350×700 CSS 的 2x，约 174.6 MB），每个卡牌 key 一张（56 期 × 14 张），画面是 v6.1 版式——立绘加 `RHODE… |
+| [`public/_v024/minigames/pass/media/cards`](11-assets.md#g-ed7c37d9c0) | 407 | 15,797,832 | 按干员（不分阶段）存放的原始低清卡面，407 张 JPEG、命名 `{干员id}.jpg`，与 `data/catalog.json` 的 407 个干员一一对应：400 张是 187×375 的源站通行证小图（带 `… |
+| [`public/_v024/minigames/pass/media/showcase`](11-assets.md#g-a7128e5d40) | 36 | 7,074,380 | 旧版抽卡页横幅用的高清立绘：36 张 WebP，全部是精二（`{干员id}_2.webp`），透明底全身立绘、长边 900px。抽卡页重做后改用 `media/card-faces` 的成品卡面，当前代码里已经没有任何… |
+| [`public/_v024/minigames/pass/media/thumbs`](11-assets.md#g-3b47fcdf48) | 784 | 23,455,891 | 每个卡牌 key 一张的小缩略图，784 张 JPEG、命名 `{干员id}_{stage}.jpg`（407 张精一 + 377 张精二，约 23.5 MB）：535 张是 180×360 的源站带边框通行证小卡（`… |
+
+逐张图片见 [素材清单](12-assets-list.md)。
+

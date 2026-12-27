@@ -1,0 +1,680 @@
+{
+ "note": "首次建索引时第二方复核的改正记录（编号里的行号是当时的），仅作留档",
+ "commit": "1b934ce4a598f9509965af80c338528e75b95fbb",
+ "corrections": [
+  {
+   "id": "app/config.js#const:config@12",
+   "chunk": "be-server",
+   "before": "全局配置对象，模块加载时由环境变量一次性求值，括号内为默认值：`host`←`ARK_HOST`（`127.0.0.1`）、`port`←`ARK_PORT`（3010）、`cookieName`←`ARK_COOKIE_NAME`（`ark_sid`）、`sessionDays`←`ARK_SESSION_DAYS`（30）及其换算的 `sessionTtlSec`（天数×86400）、`sqlitePath`←`ARK_DB_PATH`（`<dataDir>/ark-game.sqlite`）、`trustProxy`←`ARK_TRUST_PROXY`（仅当值为字符串 `false` 时关闭）、`bodyLimit`←`ARK_BODY_LIMIT`（2 MiB）、`logLevel`←`ARK_LOG_LEVEL`（`info`）、`loginRateLimit`/`loginRateWindowSec`←`ARK_LOGIN_RATE_LIMIT`/`ARK_LOGIN_RATE_WINDOW_SEC`（300 秒内 60 次）、`recoveryCodeTtlSec`←`ARK_RECOVERY_TTL_HOURS`（2 小时，换算成秒）、`dailyResetHour`←`ARK_DAILY_RESET_HOUR`（4）、`nodeEnv`←`NODE_ENV`（`production`）。另含固定拼出的 `dataDir`、`seedPath`（`seed-state.json`）、`catalogPath`（`catalog.json`）。`nodeEnv` 和 `sessionDays` 目前在 `app/` 内没有任何读取方；其余字段分别被 `server.js`、`auth.js`、`db.js`、`catalog.js`、`state.js` 使用。",
+   "after": "全局配置对象，模块加载时由环境变量一次性求值，括号内为默认值：`host`←`ARK_HOST`（`127.0.0.1`）、`port`←`ARK_PORT`（3010）、`cookieName`←`ARK_COOKIE_NAME`（`ark_sid`）、`sessionDays`←`ARK_SESSION_DAYS`（30）及其换算的 `sessionTtlSec`（天数×86400）、`dataDir`←`ARK_DATA_DIR`（`<仓库根>/data`）、`sqlitePath`←`ARK_DB_PATH`（`<dataDir>/ark-game.sqlite`）、`trustProxy`←`ARK_TRUST_PROXY`（仅当值为字符串 `false` 时关闭）、`bodyLimit`←`ARK_BODY_LIMIT`（2 MiB）、`logLevel`←`ARK_LOG_LEVEL`（`info`）、`loginRateLimit`/`loginRateWindowSec`←`ARK_LOGIN_RATE_LIMIT`/`ARK_LOGIN_RATE_WINDOW_SEC`（300 秒内 60 次）、`recoveryCodeTtlSec`←`ARK_RECOVERY_TTL_HOURS`（2 小时，换算成秒）、`dailyResetHour`←`ARK_DAILY_RESET_HOUR`（4）、`nodeEnv`←`NODE_ENV`（`production`）。`seedPath` 和 `catalogPath` 没有独立的环境变量，固定为 `<dataDir>/seed-state.json` 和 `<dataDir>/catalog.json`，因此只随 `ARK_DATA_DIR` 变动。`nodeEnv` 和 `sessionDays` 目前在 `app/` 内没有任何读取方；其余字段分别被 `server.js`、`auth.js`、`db.js`、`catalog.js`、`state.js` 使用。",
+   "why": "把 `dataDir` 说成“固定拼出”不对：它来自环境变量 `ARK_DATA_DIR`（app/config.js:5，经第 19 行放进 `config`），只有 `seedPath`/`catalogPath`（第 20-21 行）才是在 `dataDir` 下拼固定文件名，原描述因此漏掉了 `ARK_DATA_DIR` 这个可配置项。"
+  },
+  {
+   "id": "app/auth.js#fn:setSessionCookie@28",
+   "chunk": "be-auth",
+   "before": "给响应写 `Set-Cookie` 头下发会话令牌：Cookie 名取 `config.cookieName`（默认 `ark_sid`），值经 `encodeURIComponent`，属性为 `Path=/; HttpOnly; SameSite=Lax; Max-Age=config.sessionTtlSec`（默认 30 天），HTTPS 请求时追加 `Secure`。被 `app/server.js` 的 `/api/guest` 和 `/api/login` 在拿到新令牌后调用；注意是直接 `reply.header` 覆盖式设置，不是追加。",
+   "after": "给响应写 `Set-Cookie` 头下发会话令牌：Cookie 名取 `config.cookieName`（默认 `ark_sid`），值经 `encodeURIComponent`，属性为 `Path=/; HttpOnly; SameSite=Lax; Max-Age=config.sessionTtlSec`（默认 30 天），`isSecureRequest` 判定为 HTTPS 时追加 `Secure`。被 `app/server.js` 的 `/api/guest` 和 `/api/login` 在拿到新令牌后调用。写入方式是 `reply.header('Set-Cookie', …)`，Fastify 对这个头是追加而非覆盖（同一响应若已有 `Set-Cookie` 会并存多条），目前每个路由只写一次所以只有一条。",
+   "why": "末句“`reply.header` 覆盖式设置，不是追加”说反了：app/auth.js:37 只是调用 `reply.header('Set-Cookie', …)`，而 Fastify 5 的 `reply.header` 对 `set-cookie` 键在已有值时是 push 追加（fastify/lib/reply.js:292-302，锁定版本 5.12.10）。"
+  },
+  {
+   "id": "app/auth.js#fn:createGuest@176",
+   "chunk": "be-auth",
+   "before": "游客入场（`POST /api/guest`）：要求请求带合法设备头，否则抛 `HttpError(400, '无法识别当前设备，请刷新页面后重试。')`；一台设备只对应一个游客存档，已有未绑定存档则复用，否则新建。事务遇到 `ER_DUP_ENTRY`（玩家编号或设备映射撞唯一约束）最多重试 5 次，仍失败抛普通 `Error('无法生成唯一的玩家编号')`。返回 `{ playerId, token, stateJson, expiresAt, resumed }`，由调用方 `setSessionCookie` 下发令牌。",
+   "after": "游客入场（`POST /api/guest`）：要求请求带合法设备头（`requestDeviceHash` 非空），否则抛 `HttpError(400, '无法识别当前设备，请刷新页面后重试。')`；一台设备只对应一个游客存档，已有未绑定存档则复用，否则新建。事务遇到 `ER_DUP_ENTRY`（玩家编号或设备映射撞唯一约束）就整体重跑，含首次在内总共最多尝试 5 次，仍失败抛普通 `Error('无法生成唯一的玩家编号')`（不是 `HttpError`），其它错误直接上抛。返回 `{ playerId, token, stateJson, expiresAt, resumed }`，由调用方 `setSessionCookie` 下发令牌。",
+   "why": "次数说错：循环是 `for (let attempt = 0; attempt < 5; attempt++)`（app/auth.js:181），含首次共 5 次尝试，即最多重试 4 次，不是“最多重试 5 次”。"
+  },
+  {
+   "id": "app/util.js#fn:nowSec@3",
+   "chunk": "be-auth",
+   "before": "返回当前 Unix 时间（秒，向下取整）。后端所有时间戳字段（会话/恢复码过期、`server_time`、状态中的 `now`）都用秒，被 `auth.js`、`draw.js`、`server.js`、`admin.js` 使用。",
+   "after": "返回当前 Unix 时间（秒，向下取整）。会话与恢复码的 `expires_at`、`sessions.last_seen`、`recovery_codes.used_at`、响应里的 `server_time` 以及传给 `applyDynamicState` 的 `now` 都取自它（单位秒）；但各表的 `created_at`/`updated_at` 和 `guest_devices.last_seen_at` 是 SQL `CURRENT_TIMESTAMP` 文本，不经过它。被 `auth.js`、`draw.js`、`server.js`、`admin.js` 使用。",
+   "why": "“后端所有时间戳字段都用秒”不成立：`created_at`/`updated_at`/`last_seen_at` 列是 `CURRENT_TIMESTAMP` 文本（sql/sqlite-schema.sql:8-9、17-18、30、39-40、50），app/auth.js:197 和 :400 写的也是 `NOW()` 而非 app/util.js:3-5 的 `nowSec()`。"
+  },
+  {
+   "id": "app/util.js#fn:isValidEmail@47",
+   "chunk": "be-auth",
+   "before": "邮箱格式校验（与前端同一规则）：必须是字符串、长度不超过 254、匹配 `/^[\\x21-\\x7e]+@[a-zA-Z0-9.-]+$/`（本地部分为可见 ASCII，域名只含字母数字点和连字符）且恰好只有一个 `@`。返回布尔值，被 `login`、`registerAccount`、`resetPassword`、`issueRecoveryCode` 使用。",
+   "after": "邮箱格式校验：必须是字符串、长度不超过 254、匹配 `/^[\\x21-\\x7e]+@[a-zA-Z0-9.-]+$/`（本地部分为可见 ASCII，域名只含字母数字点和连字符，不要求含点）且恰好只有一个 `@`。返回布尔值，被 `login`、`registerAccount`、`resetPassword`、`issueRecoveryCode` 使用。源码注释称与客户端规则一致，但当前前端 `public/_v024/minigames/pass/app.js` 的表单都是 `novalidate`、提交时只判邮箱非空（输入框仅有 `maxlength=\"254\"`），邮箱格式实际只由这里把关。",
+   "why": "“与前端同一规则”在前端源码里找不到证据：三个表单都带 `novalidate`（public/_v024/minigames/pass/app.js:1365、1724，index.html:30），提交时只检查邮箱非空（app.js:1393、1427、1747），没有这条正则；该说法只是照搬 app/util.js:46 的注释。"
+  },
+  {
+   "file": "app/password.js",
+   "chunk": "be-auth",
+   "before": "密码与恢复码的密码学工具，只依赖 `node:crypto`。导出 `hashPassword`/`verifyPassword`（scrypt，存储格式 `scrypt$N$r$p$salt$hash`）以及恢复码的生成、规范化和 SHA-256 散列（`makeRecoveryCode`、`normalizeRecoveryCode`、`recoveryCodeHash`）。全部导出仅被 `app/auth.js` 使用（登录、注册、重置密码、签发恢复码）。",
+   "after": "密码与恢复码的密码学工具，只依赖 Node 内置模块 `node:crypto` 和 `node:util`（仅用其 `promisify` 包装 `crypto.scrypt`），不碰数据库。导出 `hashPassword`/`verifyPassword`（scrypt，存储格式 `scrypt$N$r$p$salt$hash`，盐和散列为 base64）以及恢复码的生成、规范化和 SHA-256 散列（`makeRecoveryCode`、`normalizeRecoveryCode`、`recoveryCodeHash`）。全部导出仅被 `app/auth.js` 使用（登录、注册、重置密码、签发恢复码）。",
+   "why": "“只依赖 `node:crypto`”不准确：app/password.js 第 2 行还 `import { promisify } from 'node:util'`，并在第 4 行用它包装 `crypto.scrypt`。"
+  },
+  {
+   "id": "app/draw.js#fn:drawCore@206",
+   "chunk": "be-data",
+   "before": "抽卡核心逻辑，在 `runIdempotent` 的事务里直接修改 `state`。校验失败抛 400：`series` 须为非负整数（「卡池参数错误。」）且非 0 时须在 `state.featured` 中（「这个卡池暂未开放。」），`mode` 只能是 `single`/`many`，`many` 的 `count` 为 1~1000，余额不足（「缘元不足…」），混池累计超过 `state.mixed_max_draws`；单价取 `state.costs.mixed`（默认 10）或 `state.costs.series`（默认 25），总价非法抛 500。通过后扣 `balance`，逐张取卡并生成实例 `{ instance_id, key, rarity, serial_number, wear_float, resale, protected, locked, pinned, auto_sold }`：命中自动回收则把 `resale` 加回余额且不入库，否则写入 `state.instances` 和 `state.counts`；同时更新 `unlocked`、`draws`、`mixed_draws`，返回 `{ results, new_unlocked, first_reward: 0, cost }`。",
+   "after": "抽卡核心逻辑，在 `runIdempotent` 的事务里就地修改 `state`，并经 `conn` 写库：`allocateInstanceIds` 在 `pass_counters` 预留 `count` 个实例号，每张卡由 `nextSerial` 递增 `pass_serials` 里的全服编号。校验失败抛 400：`series` 须为非负整数（「卡池参数错误。」）且非 0 时须在 `state.featured` 中（「这个卡池暂未开放。」），`mode`（缺省 `single`）只能是 `single`/`many`，`many` 的 `count` 为 1~1000，余额不足（「缘元不足…」），混池累计超过 `state.mixed_max_draws`（大于 0 才限制）；单价取 `state.costs.mixed`（默认 10）或 `state.costs.series`（默认 25），总价非法抛 500，`buildPool` 也可能抛 400/500。通过后扣 `balance`、把规范化后的 `state.auto_sell_cfg` 写回，逐张 `pickFromPool` 取卡并生成实例 `{ instance_id, key, rarity, serial_number, wear_float, resale, protected, locked, pinned, auto_sold }`：命中自动回收则把 `resale` 加回余额且不放进 `state.instances`，否则写入 `state.instances` 和 `state.counts`；同时更新 `unlocked`、`draws`、`mixed_draws`，返回 `{ results, new_unlocked, first_reward: 0, cost }`，`results` 每项为 `{ draw_number, key, new, auto_sold, drawn }`。",
+   "why": "漏掉写库副作用：第 242 行 `allocateInstanceIds` 更新 `pass_counters`、第 259 行每张卡 `nextSerial` 写 `pass_serials`，原描述只说修改 `state`；另漏了 `buildPool` 的抛错（241 行）、`auto_sell_cfg` 写回（249-250 行）和 `results` 的元素结构（292-298 行）。"
+  },
+  {
+   "id": "app/showcase.js#fn:showcasePayload@45",
+   "chunk": "be-data",
+   "before": "由存档生成展示数据 `{ owner: { id, label }, custom, empty, item, card }`。没有可展示实例时 `empty: true` 且 `item`/`card` 为 `null`；否则 `item` 为 `{ instance_id, key, rarity, serial_number, wear_float }`，`card` 是目录元数据的子集 `{ key, id, name, title, number, stage, rarity, issue, face, art, artKind }`（目录里查不到则为 `null`）。导出，被 `setShowcase` 和 `getPublicShowcase` 使用；注意 `owner.id` 是完整的 `player_id`，会随公开接口返回。",
+   "after": "由存档生成展示数据 `{ owner: { id, label }, custom, empty, item, card }`。没有可展示实例时 `custom: false`、`empty: true` 且 `item`/`card` 为 `null`；否则 `item` 为 `{ instance_id, key, rarity, serial_number, wear_float }`（`rarity` 依次回退到目录稀有度、`common`，编号和磨损缺省为 0），`card` 取目录元数据里的 `{ key, id, name, title, number, stage, rarity, face, art, artKind }` 并另加一个与 `number` 同值的 `issue`（目录里查不到则为 `null`）。导出，被 `setShowcase` 和 `getPublicShowcase` 使用；注意 `owner.id` 是完整的 `player_id`，会随公开接口返回。",
+   "why": "`issue` 不是目录元数据的字段，而是第 72 行用 `card.number` 另外生成的别名，原描述把它列在「目录元数据的子集」里不准确；顺带补上第 60-62 行 `item` 字段的回退规则。"
+  },
+  {
+   "id": "public/_v024/minigames/pass/app.js#fn:esc@257",
+   "chunk": "fe-app-1",
+   "before": "HTML 转义工具：把值转成字符串（`null`/`undefined` 变空串）并转义 `&`、`<`、`>`、`\"`、`'` 五个字符。所有拼进 `innerHTML` 模板的文本和属性值（卡名、公告、图片地址等）都先经过它。",
+   "after": "HTML 转义工具：把值转成字符串（`null`/`undefined` 变空串）并转义 `&`、`<`、`>`、`\"`、`'` 五个字符。拼进 `innerHTML` 模板的文本和属性值（卡名、公告、`cardArtHtml`/`cardFaceHtml` 的图片地址等）大多先经过它，但并非全部：`renderDrawShowcase` 里由 `card.id`、`card.stage` 拼出的展示图地址及其 `onerror` 兜底地址，以及期号 `issue.number`、下标等数值是不转义直接插入的。",
+   "why": "「所有拼进 innerHTML 的文本和属性值都先经过它」不成立：`renderDrawShowcase` 的 `hd`/`fallback` 图片地址（L728–732）和 `issue.number`（L886、L1102–1105）未经 `esc` 直接拼进 `innerHTML`。"
+  },
+  {
+   "id": "public/_v024/minigames/pass/app.js#fn:showToast@367",
+   "chunk": "fe-app-1",
+   "before": "在 `#toast` 显示一条提示：写入 `message`，把 `className` 重置为 `toast` 加可选的 `tone`（代码中用到 `success`、`error` 或留空），这一步同时去掉了 `hidden`；并重置 3800ms 后自动隐藏的定时器 `toastTimer`。全文件的成功/失败提示（余额不足、规则已保存、全屏降级、启动时连不上服务器等）都走它。",
+   "after": "在 `#toast` 显示一条提示：写入 `message`，把 `className` 重置为 `toast` 加可选的 `tone`（代码中用到 `success`、`error` 或留空），这一步同时去掉了 `hidden`；并重置 3800ms 后自动隐藏的定时器 `toastTimer`。全局性的成功/失败提示（余额不足、规则已保存、全屏降级、启动时连不上服务器、`handleApiError` 的通用报错等）走它。登录/注册、找回密码、绑定账号、注销游客、自动售卖等表单内的校验和提交失败不经过它，而是写到各自的内联错误节点（`#authError`、`#recoverError`、`#bindError`、`#deleteGuestError`、`#autoSellError`）。",
+   "why": "「全文件的成功/失败提示都走它」说过头：表单类失败写入内联错误节点而不是 toast（L1325、L1416、L1457、L1474、L1524、L1669/L1685、L1769）。"
+  },
+  {
+   "id": "public/_v024/minigames/pass/app.js#fn:renderHeader@623",
+   "chunk": "fe-app-2",
+   "before": "用 `S.state` 刷新顶栏和菜单抽屉的账户信息：`#balance`（紧凑）与 `#balanceExact`（精确）余额、`#playerLine`（`玩家 {player} · 账号存档` 或 `游客存档（仅本机）`）、`#accountStatus`（`已绑定 {account.email_hint}`），已注册账号时隐藏 `#bindButton` 和 `#deleteGuestButton`，`#avatarGlyph` 取邮箱提示首字符大写，游客显示 `缘`。`S.state` 为空时不做事；每次状态更新（`refreshState`、`performDraw`、绑定、自动售卖保存等）后调用。",
+   "after": "用 `S.state` 刷新顶栏和菜单抽屉的账户信息：`#balance`（紧凑）与 `#balanceExact`（精确）余额；`#playerLine` 写 `玩家 {player} · 账号存档`（已注册）或 `玩家 {player} · 游客存档（仅本机）`（游客）；`#accountStatus` 写 `已绑定 {account.email_hint}`，游客时写 `游客存档（仅本机）`。已注册账号时隐藏 `#bindButton` 和 `#deleteGuestButton`，`#avatarGlyph` 取邮箱提示首字符大写，游客或没有邮箱提示时显示 `缘`。`S.state` 为空时不做事；`showGame`、`refreshState`、`performDraw`、绑定、自动售卖保存等状态更新后调用。",
+   "why": "L629 游客时 `#playerLine` 仍带 `玩家 {player} · ` 前缀（原描述写成只有 `游客存档（仅本机）`），且 L630-632 游客分支把 `#accountStatus` 写成 `游客存档（仅本机）` 未被提及。"
+  },
+  {
+   "id": "public/_v024/minigames/pass/app.js#cb:[...ownedInstances()].sort(fn) callback@963",
+   "chunk": "fe-app-2",
+   "before": "展示选择器的排序比较器：`wear_float` 小者在前，相同再按卡片稀有度 `TIER_RANK` 降序。比 `bestInstanceFor` 的比较器少了 `instance_id` 这一级，但首项的选取规则一致。",
+   "after": "展示选择器的排序比较器：`wear_float` 小者在前，相同再按卡片稀有度 `TIER_RANK` 降序（`S.cardMap` 查不到的卡记 -1）。比 `bestInstanceFor` 的比较器少了 `instance_id` 这一级，磨损与稀有度都相同时保持 `ownedInstances()` 的原有顺序，所以并列时列表首项不一定是 `bestInstanceFor()` 选出的那一张。",
+   "why": "L963-970 没有 `instance_id` 决胜（`bestInstanceFor` 在 L503 才有），磨损和稀有度并列时首项取决于原数组顺序，原描述「首项的选取规则一致」不成立。"
+  },
+  {
+   "id": "public/_v024/minigames/pass/app.js#fn:closeMenu@1238",
+   "chunk": "fe-app-3",
+   "before": "关闭抽屉菜单。`immediate` 为真时立即给遮罩和抽屉加 `hidden`；否则加 `closing` 类播放退场动画，并用 `menuCloseTimer` 在 200ms 后再隐藏，已隐藏或正在关闭时不重复执行。两条路径都会把 `aria-hidden` 设为 `true` 并移除 `body` 的 `menu-open`；`showEntry` 用立即模式，其余调用（关闭按钮、遮罩、导航链接、Esc）走动画。",
+   "after": "关闭抽屉菜单：入口先无条件清掉未触发的 `menuCloseTimer`；`immediate` 为真时立即给遮罩和抽屉加 `hidden`，否则加 `closing` 类播放退场动画并用 `menuCloseTimer` 在 200ms 后再隐藏，两条路径都把 `aria-hidden` 设为 `true` 并移除 `body` 的 `menu-open`。非立即模式下抽屉已 `hidden` 或已带 `closing` 时直接返回，但此时计时器已被清掉——退场期间重复调用（如 `#bindButton` 点击先 `closeMenu()`、`openBindModal` 里又调一次）会取消收尾，抽屉停在 `closing` 而不再加 `hidden`，直到 `openMenu` 或立即模式复位。`showEntry` 用立即模式，其余调用（关闭按钮、遮罩、导航链接、Esc、`showGame`、`openDrawConfirm`、`openBindModal`）走动画。",
+   "why": "L1240-1243 在判断前就无条件 `clearTimeout`，L1253 才因 `closing` 返回，所以退场中重复调用不是无副作用的「不重复执行」而是取消了 200ms 收尾（L2112-2113 加 L1721 的绑定流程即触发），原描述漏了这个边界。"
+  },
+  {
+   "id": "public/_v024/minigames/pass/app.js#fn:showEntry@1304",
+   "chunk": "fe-app-3",
+   "before": "回到登录入口页并清空会话态：`S.state = null`，清 `S.lastResults`/`S.lastCost`/`S.resultsOpen`/`S.pendingDraw`，关闭抽卡确认框、退出全屏（`leaveFullscreenForEntry`），立即关闭菜单与弹窗，显示 `#entry`、隐藏 `#game`，移除 `game-open`/`view-draw`/`game-locked` 类并把 `theme-color` 设为 `#000000`。认证模式重置为登录、清空密码框并恢复按钮；`error` 非空时显示在 `#authError`，为空则聚焦邮箱输入框。被 `handleApiError` 的 401 分支、`logout`、注销游客和 `boot` 调用。",
+   "after": "回到登录入口页并清空会话态：`S.state = null`、`S.busy = false`，清 `S.lastResults`/`S.lastCost`/`S.resultsOpen`/`S.pendingDraw`，`S.collectionReturnView` 复位为 `'guide'`，关闭抽卡确认框、退出全屏（`leaveFullscreenForEntry`），立即关闭菜单与弹窗，显示 `#entry`、隐藏 `#boot`/`#game`，移除 `game-open`/`view-draw`/`game-locked` 类并把 `theme-color` 设为 `#000000`。认证模式重置为登录、清空密码与确认密码框并恢复提交/游客按钮；`error` 非空时显示在 `#authError`，为空则聚焦邮箱输入框。被 `handleApiError` 的 401 分支、`performDraw` 的 401 分支、`logout`、注销游客成功后和 `boot` 调用。",
+   "why": "调用方列表漏了 `performDraw`：L1595-1596 在 401 时直接 `showEntry('登录已过期，请重新登录。')`；另外 L1306、L1311 对 `S.busy` 和 `S.collectionReturnView` 的复位也未提。"
+  },
+  {
+   "id": "public/_v024/minigames/pass/app.js#fn:submitAuth@1422",
+   "chunk": "fe-app-3",
+   "before": "登录/注册表单 `#authForm` 的 `submit` 处理：校验邮箱和密码非空，注册态还要求两次密码一致且不少于 8 个字符。登录走 `api('login', { email, password })` 后 `loadSession()`；注册则先 `api('guest', {})` 建游客存档并 `applyServerState`，再 `api('register', { email, password, player: guest.player })` 绑定，然后 `loadSession()`。期间 `S.busy = true` 并禁用提交按钮，失败信息写入 `#authError`（登录失败还会把 `S.state` 清空，注册失败则保留已建的游客状态）。",
+   "after": "登录/注册表单 `#authForm` 的 `submit` 处理：校验邮箱和密码非空，注册态还要求两次密码一致且不少于 8 个字符。登录走 `api('login', { email, password })` 后 `loadSession()`；注册则先 `api('guest', {})` 取得本机游客存档（服务端对该设备已有的未绑定游客存档直接复用，没有才新建）并 `applyServerState`，再 `api('register', { email, password, player: guest.player })` 把这份存档绑定为账号，然后 `loadSession()`。期间 `S.busy = true` 并禁用提交按钮，失败信息写入 `#authError`（登录失败还会把 `S.state` 清空，注册失败则 `S.state` 仍是已取得的游客状态），`finally` 复位 `S.busy` 与按钮。",
+   "why": "L1450 的 `api('guest')` 并非总是「建」存档：`app/auth.js` L184-207 的 `createGuest` 对同设备已有的未绑定游客会复用原存档，所以登录页注册实际可能把本机现有游客存档绑定成账号，原描述「建游客存档」不准确。"
+  },
+  {
+   "id": "public/_v024/minigames/pass/app.js#stmt:boot()@2196",
+   "chunk": "fe-app-4",
+   "before": "模块顶层语句：脚本加载后立即调用 `boot()` 启动整个前端，未 `await`，也没有额外的错误兜底（错误都在 `boot` 内部处理）。",
+   "after": "模块顶层语句：脚本加载后立即调用 `boot()` 启动整个前端，未 `await` 也没有 `.catch`。`boot` 内只有会话探测 `api('session')` / `loadSession()` 包在 try/catch 里；`readStoredTheme()`、`ensureDeviceId()`、`initEvents()`、`cleanupLegacyWorkers()` 在 try 之外，其中 `initEvents()` 若同步抛错（例如某个 `refs` 元素缺失）会成为未处理的 Promise 拒绝，页面停在启动画面。",
+   "why": "原描述称「错误都在 `boot` 内部处理」不成立：L2173–2176 的四个前置调用在 L2177 的 try 之外，L2196 又没有 `.catch`，`initEvents()` 抛错不会被任何地方兜住。"
+  },
+  {
+   "id": "public/_v024/minigames/pass/showcase.js#fn:fallbackCopy@22",
+   "chunk": "fe-viewer",
+   "before": "剪贴板降级方案：创建一个移出屏幕的只读 `textarea`，填入 `text`、选中后执行 `document.execCommand('copy')`，随后移除该节点。返回是否复制成功的布尔值（异常视为 `false`）；在 Clipboard API 不可用或非安全上下文时被复制链接按钮调用。",
+   "after": "剪贴板降级方案：创建一个移出屏幕（`position:fixed;left:-9999px`、`opacity:0`）的只读 `textarea` 挂到 `document.body`，填入 `text`、选中后执行 `document.execCommand('copy')`，随后移除该节点，返回是否复制成功的布尔值（抛异常视为 `false`）。只被「复制展示链接」按钮的回调调用：只要 Clipboard 路径没成功——`navigator.clipboard` 不存在、非安全上下文，或 `writeText` 抛错/被拒——都会走到这里。",
+   "why": "调用条件说漏了一种：showcase.js 第 100-106 行里 `writeText` 抛错时 `catch` 把 `copied` 置回 `false`，同样会调用 `fallbackCopy`，不只是 Clipboard API 不可用或非安全上下文。"
+  },
+  {
+   "file": "public/_v024/minigames/pass/card-viewer.js",
+   "chunk": "fe-viewer",
+   "before": "通行证 3D 卡面检视器的前端 ES 模块：`openCardViewer` 在 `document.body` 上挂一个全屏 Shadow DOM 弹层（样式来自 `./card-viewer.css?v=20261225-34`），渲染可拖拽旋转、可翻面、可「对光」的卡片正反面和右侧档案面板（稀有度、阶段、钢印号、磨损值），并提供分享按钮与键盘快捷键。导出 `openCardViewer` 和 `closeCardViewer`，模块内用 `activeViewer` 保证同一时刻只有一个检视器。被主页面脚本 `app.js` 的 `openItemViewer` 和公开展示页脚本 `showcase.js` 的 `openShowcase` 调用；不发任何网络请求，数据全部由调用方传入。",
+   "after": "通行证 3D 卡面检视器的前端 ES 模块：`openCardViewer` 在 `document.body` 上挂一个全屏 Shadow DOM 弹层，渲染可拖拽旋转、可翻面、可「对光」的卡片正反面和档案面板（稀有度、阶段、钢印号、磨损值），并提供分享按钮与键盘快捷键（`Esc`/`F`/`Z`）。导出 `openCardViewer` 和 `closeCardViewer`，模块内用 `activeViewer` 保证同一时刻只有一个检视器；被主页面脚本 `app.js` 的 `openItemViewer` 和公开展示页脚本 `showcase.js` 的 `openShowcase` 调用。它不调用任何后端接口（没有 `fetch`/XHR），卡片数据全部由调用方传入，但每次打开都会让浏览器通过模板里的 `<link>` 加载 `./card-viewer.css?v=20261225-34`、通过 `<img id=\"cvArt\">` 加载 `card.art || card.face` 卡图。",
+   "why": "「不发任何网络请求」不准确：模板第 78 行的 `<link rel=\"stylesheet\">` 和第 118 行的 `<img src>` 都会触发资源请求，准确的说法是不调用后端接口；其余内容核对无误。"
+  },
+  {
+   "id": "public/_v024/minigames/pass/style.css#section:light main shell · 第1部分@217",
+   "chunk": "fe-css-main-1",
+   "before": "进入游戏后的主壳上半部分：`.game`（`#game` 容器，`min-height: 100vh`）和粘性顶栏 `.topbar`（`position: sticky; z-index: 20`，左右分区 `.topbar-left`/`.topbar-right`）。包含品牌区 `.brand-lockup`/`.brand-logo`（44px 圆角方块「缘」字）/`.brand-sub`，余额胶囊 `.balance-wrap` > `.balance-pill`（`#balanceButton`，`toggleBalancePopover()` 展开时加 `.open` 改边框色）、粉色 `.coin-mark` 圆币标和 `#balance`（18px 等宽数字）。`.menu-pill` 是旧的菜单胶囊按钮样式，当前 `index.html` 里已没有该元素（菜单改由头像按钮打开）。",
+   "after": "进入游戏后的主壳上半部分：`.game`（`#game` 容器）和顶栏 `.topbar`（`z-index: 20`，左右分区 `.topbar-left`/`.topbar-right`）；这里写的 `min-height: 100vh` 与 `position: sticky` 在后半 L1892–1904 被 `body.game-open .game`（`height: 100%; min-height: 0` 的纵向 flex）和 `body.game-open .topbar`（`position: relative`）无条件覆盖，实际是顶栏固定占位、`.content` 内部滚动。包含品牌区 `.brand-lockup`/`.brand-logo`（44px 圆角方块「缘」字）/`.brand-sub`，余额胶囊 `.balance-wrap` > `.balance-pill`（`#balanceButton`，`toggleBalancePopover()` 展开时加 `.open` 改边框色）、粉色 `.coin-mark` 圆币标和 `#balance`（18px 等宽数字）。`.menu-pill` 是旧的菜单胶囊按钮样式，当前 `index.html` 里已没有该元素（菜单改由头像按钮打开）。",
+   "why": "L220 的 `min-height: 100vh` 和 L226 的 `position: sticky` 在游戏态被后半 L1892–1904 的 `body.game-open .game` / `.topbar` 无条件覆盖为 `min-height: 0`、`position: relative`，“粘性顶栏”与实际生效样式不符。"
+  },
+  {
+   "id": "public/_v024/minigames/pass/style.css#section:hero banner@393",
+   "chunk": "fe-css-main-1",
+   "before": "旧版首页横幅 `.hero` 系列样式：薄荷绿渐变卡片（`min-height: 228px`、圆角 22px），`::after` 在右上角画 360px 白色径向光斑，内含 `.hero-copy`、`.hero-badge` 白色胶囊、`h1`（34px）、`.hero-sub`、`.hero-btn` 胶囊按钮，以及 `.hero-meta`/`.hero-dots`/`.hero-dot`（`.active` 时拉长为 22px 胶囊并变 `--gold`）/`.hero-index` 页码。当前 `index.html` 与 `app.js` 不再输出这些类（首页改用 `.guide-carousel`，抽卡页的 `#hero` 用的是 `.draw-hero`），属遗留样式，仅在 760px 断点和暗色主题里还有配套覆盖。",
+   "after": "旧版首页横幅 `.hero` 系列样式：薄荷绿渐变卡片（`min-height: 228px`、圆角 22px），`::after` 在右上角画 360px 白色径向光斑，内含 `.hero-copy`、`.hero-badge` 白色胶囊、`h1`（34px）、`.hero-sub`、`.hero-btn` 胶囊按钮，以及 `.hero-meta`/`.hero-dots`/`.hero-dot`（`.active` 时拉长为 22px 胶囊并变 `--gold`）/`.hero-index` 页码。当前 `index.html` 与 `app.js` 不再输出这些类（首页改用 `.guide-carousel`，抽卡页的 `#hero` 用的是 `.draw-hero`），属遗留样式；配套规则还散落在 L998 的主题过渡选择器列表、760px 断点（L1122–1126）和暗色主题（L1186、L1199–1215）里。",
+   "why": "“仅在 760px 断点和暗色主题里还有配套覆盖”不准确：L998 的主题过渡选择器列表里也有 `body.game-open .hero`，清理遗留样式时会漏掉。"
+  },
+  {
+   "id": "public/_v024/minigames/pass/style.css#section:results@738",
+   "chunk": "fe-css-main-1",
+   "before": "抽卡结果卡片样式：`.result-grid`（`#results`，`repeat(auto-fill, minmax(128px, 1fr))`）里的 `.result-card`，上方 `.art` 为 `aspect-ratio: 3 / 4` 的图片区（`img` 用 `object-fit: cover`），左上角 `.tag-new`「新」角标，下方 `.result-body` 含 `.result-name`（单行省略）、`.result-sub`、`.result-sold`（自动回收提示，橙色），均由 `app.js` 的 `renderResults()` 输出。`.badge` 是描边胶囊标签，配 `.rarity.common|rare|epic|legendary` 四档颜色（`rarityBadge()` 生成，仓库卡和概率表也用）；`.overview`/`.overview-stat`（3 列统计块）和 `.result-empty` 当前没有对应 DOM。",
+   "after": "抽卡结果卡片样式：`.result-grid`（`#results`，`repeat(auto-fill, minmax(128px, 1fr))`）里的 `.result-card`，上方 `.art` 图片区在这里写的是 `aspect-ratio: 3 / 4`（`img` 用 `object-fit: cover`），但被后半 L2604 的 `.art { aspect-ratio: 1 / 2 }` 无条件覆盖，实际是 1:2 竖图；左上角 `.tag-new`「新」角标，下方 `.result-body` 含 `.result-name`（单行省略）、`.result-sub`、`.result-sold`（自动回收提示，橙色），均由 `app.js` 的 `renderResults()` 输出。`.badge` 是描边胶囊标签，配 `.rarity.common|rare|epic|legendary` 四档颜色（`rarityBadge()` 生成，仓库卡和概率表也用）；`.overview`/`.overview-stat`（3 列统计块）和 `.result-empty` 当前没有对应 DOM。",
+   "why": "L778 的 `.art { aspect-ratio: 3 / 4 }` 被后半 L2604 的 `.art { aspect-ratio: 1 / 2; … }` 无条件覆盖，描述把已失效的 3:4 当成结果卡图的现状。"
+  },
+  {
+   "id": "public/_v024/minigames/pass/style.css#section:inventory@813",
+   "chunk": "fe-css-main-1",
+   "before": "通行证仓库视图（`#view-inventory`）样式：`.inventory-list`（`#inventoryList`）为 `repeat(auto-fill, minmax(230px, 1fr))` 栅格，`.inv-card` 是横向卡片（左侧 64px 宽、`3 / 4` 比例的 `.inv-art` 缩略图，右侧 `.inv-info` 内 `.inv-name` 单行省略和 `.inv-sub` 小字），由 `renderInventoryView()` 渲染并可点击打开 3D 查看器。`.empty` 是列表为空时的居中占位文字（仓库和图鉴都用）。",
+   "after": "通行证仓库视图（`#view-inventory`）样式：`.inventory-list`（`#inventoryList`）为 `repeat(auto-fill, minmax(230px, 1fr))` 栅格，`.inv-card` 是横向卡片（左侧 `.inv-art` 缩略图，右侧 `.inv-info` 内 `.inv-name` 单行省略和 `.inv-sub` 小字），由 `renderInventoryView()` 渲染并可点击打开 3D 查看器。`.inv-art` 在这里写的是 64px 宽、`3 / 4` 比例，但被后半 L2605 无条件覆盖为 72px 宽、`aspect-ratio: 1 / 2`。`.empty` 是列表为空时的居中占位文字（仓库和图鉴都用）。",
+   "why": "L829 的 `.inv-art`（64px、`3 / 4`）被后半 L2605 的 `.inv-art { width: 72px; flex-basis: 72px; aspect-ratio: 1 / 2 }` 无条件覆盖，描述给出的缩略图尺寸不是实际生效值。"
+  },
+  {
+   "id": "public/_v024/minigames/pass/style.css#section:collection@836",
+   "chunk": "fe-css-main-1",
+   "before": "图鉴视图的基础样式与页脚：`.select-label`（图鉴右上角「源文件」下拉 `#collectionIssue` 的标签，最小宽 150px）、`.collection-grid`（`#collectionGrid`，`auto-fill minmax(105px, 1fr)` 栅格，但在文件后半 L2610 被改成 `display: block`）。`.dex-card`（`.locked` 时 `opacity: .48` + `grayscale(.55)`）、`.dex-art`、`.dex-info`、`.dex-name`、`.dex-meta`、`.dex-owned` 是旧版图鉴小卡样式，现在 `app.js` 渲染的是 `.dex-source`/`.dex-pair`/`.dex-form`（样式在第 2 部分），这些类已无 DOM。`.footer` 页脚文字（左右内边距 `max(24px, calc((100vw - 1560px) / 2))`）同样没有对应元素。",
+   "after": "图鉴视图的基础样式与页脚：`.select-label`（图鉴右上角「源文件」下拉 `#collectionIssue` 的标签，最小宽 150px）、`.collection-grid`（`#collectionGrid`，此处为 `auto-fill minmax(105px, 1fr)` 栅格；文件后半 L2610 先改成 `display: block`，L2802–2805 又以 `#collectionGrid.collection-grid` 设回 `display: grid`、`gap: 12px`、单列 `minmax(0, 1fr)`，实际生效的是单列栅格）。`.dex-card`（`.locked` 时 `opacity: .48` + `grayscale(.55)`）、`.dex-art`、`.dex-info`、`.dex-name`、`.dex-meta`、`.dex-owned` 是旧版图鉴小卡样式，现在 `app.js` 渲染的是 `.dex-source`/`.dex-pair`/`.dex-form`（样式在第 2 部分），这些类已无 DOM。`.footer` 页脚文字（左右内边距 `max(24px, calc((100vw - 1560px) / 2))`）同样没有对应元素。",
+   "why": "说 `.collection-grid` 在 L2610 被改成 `display: block` 只对了一半：L2802–2805 的 `#collectionGrid.collection-grid { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr) }` 优先级更高，最终是单列栅格而不是 block。"
+  },
+  {
+   "id": "public/_v024/minigames/pass/style.css#section:draw pass interface · 第2部分@1436",
+   "chunk": "fe-css-main-1",
+   "before": "抽卡主视觉上半区：`.draw-hero::after` 在左下画 850px 金色光晕；`.draw-hero-top` 为 `minmax(320px, 440px) minmax(0, 1fr)` 两列栅格，`min-height: clamp(470px, 35vw, 560px)`。左列文案 `.draw-copy`：`.draw-kicker`（`::before` 发光小圆点）、两行大标题 `.draw-title`（`clamp(52px, 4.1vw, 65px)`，第二个 `span` 透明度 .82）、`.draw-lede`（宽 350px）、`.draw-count`（42px 金色总卡数 `#drawTotalCount`）以及带圆圈图标的 `.draw-pool-info` 文字链接（当前 HTML 没有该元素）。右列 `.draw-fan`（`#drawShowcase`）把精选卡面靠右下对齐，`::before` 是一块模糊的椭圆投影。",
+   "after": "抽卡主视觉上半区：`.draw-hero::after` 在左下画 850px 金色光晕；`.draw-hero-top` 为 `minmax(320px, 440px) minmax(0, 1fr)` 两列栅格，这里写的 `min-height: clamp(470px, 35vw, 560px)` 在各宽度都被后面的规则归零（L1809、L2029、L2354）。左列文案 `.draw-copy`：`.draw-kicker`（`::before` 发光小圆点）、两行大标题 `.draw-title`（`clamp(52px, 4.1vw, 65px)`，第二个 `span` 透明度 .82）、`.draw-lede`（宽 350px）、`.draw-count`（42px 金色总卡数 `#drawTotalCount`）以及带圆圈图标的 `.draw-pool-info` 文字链接（当前 HTML 没有该元素）。右列 `.draw-fan`（`#drawShowcase`）的基础规则把精选卡面靠右下对齐、`::before` 画模糊椭圆投影，但后半 L2872–2888 在宽 ≥521px 且高 ≥561px 时用 `!important` 把它改成居中网格并隐藏 `::before`，≤520px 也由 L1951–1960 改成两列网格。",
+   "why": "`.draw-hero-top` 的 `min-height`（L1447）被 L1809/L2029/L2354 在所有宽度归零，`.draw-fan` 的右下对齐与 `::before` 投影（L1522–1538）被后半 L2872–2888 的 `!important` 网格规则和 L1951–1960 覆盖，描述漏了这一关键边界。"
+  },
+  {
+   "id": "public/_v024/minigames/pass/style.css#section:draw pass interface · 第3部分@1539",
+   "chunk": "fe-css-main-1",
+   "before": "抽卡主视觉的斜切卡面与底栏：`.draw-slat` 由 `renderDrawShowcase()` 生成（桌面 6 张、`max-width: 1300px` 时只渲染 2 张），尺寸取自定义属性 `--slat-w: clamp(150px, 11.5vw, 184px)`、`--slat-h: clamp(430px, 33.5vw, 535px)`，用负的 `--slat-overlap` 左外边距相互叠压，并以 `clip-path: polygon(8% 0, 100% 1.6%, 92% 100%, 0 98.4%)` 裁成平行四边形；`nth-child(2n/3n)` 交替三种深色径向底，`img` 铺满并加饱和/投影滤镜，`::after` 做底部压暗渐变，`.draw-slat-edge` 画左侧高光，`.draw-slat-name` 为带金色短线前缀的干员名。`.draw-hero-bottom` 是 `1fr auto` 的底部操作条，左侧 `.draw-stats`（两列、最宽 500px）里的 `.draw-stat-card` 统计卡用 `color-mix()` 混出淡金底，`.draw-stat-link`（`#drawCodexBtn`「图鉴点亮」可点击卡）有 hover 和 `:focus-visible` 样式。",
+   "after": "抽卡主视觉的卡面条与底栏：`.draw-slat` 由 `renderDrawShowcase()` 生成（桌面 6 张、`max-width: 1300px` 时只渲染 2 张），基础规则用 `--slat-w: clamp(150px, 11.5vw, 184px)`、`--slat-h: clamp(430px, 33.5vw, 535px)` 定尺寸、负的 `--slat-overlap` 左外边距相互叠压，并以 `clip-path: polygon(8% 0, 100% 1.6%, 92% 100%, 0 98.4%)` 裁成平行四边形；`nth-child(2n/3n)` 交替三种深色径向底，`img` 铺满并加饱和/投影滤镜，`::after` 做底部压暗渐变，`.draw-slat-edge` 画左侧高光，`.draw-slat-name` 为带金色短线前缀的干员名。注意尺寸与叠压基本不生效：后半 L2871–2911 在宽 ≥521px 且高 ≥561px 时用 `!important` 把卡面改成 `--grid-card: clamp(150px, 28vh, 270px)` 的正方形网格（`margin-left: 0`、`img` 改 `object-fit: contain`，≥1301px 为 3×2、否则 2×1），手机宽度则由 L1961–1972、L2861–2868 改成两列按 `--art-ratio` 自适应。`.draw-hero-bottom` 是 `1fr auto` 的底部操作条，左侧 `.draw-stats`（两列、最宽 500px）里的 `.draw-stat-card` 统计卡用 `color-mix()` 混出淡金底，`.draw-stat-link`（`#drawCodexBtn`「图鉴点亮」可点击卡）有 hover 和 `:focus-visible` 样式。",
+   "why": "`--slat-w`/`--slat-h` 尺寸和负外边距叠压（L1540–1547）被后半 L2871–2911 的 `!important` 方形网格规则及 L1961–1972、L2861–2868 覆盖，桌面实际是 3×2 方形网格而非叠压卡面，描述未提这一关键覆盖。"
+  },
+  {
+   "id": "public/_v024/minigames/pass/style.css#section:draw pass interface · 第5部分@1746",
+   "chunk": "fe-css-main-1",
+   "before": "抽卡结果面板、抽卡页暗色主题与主要断点。`.draw-results-panel`（`#drawResultsPanel`）是固定在屏幕底部居中的浮层：`bottom: 18px`、`z-index: 66`、宽 `min(1120px, calc(100vw - 32px))`、`max-height: min(72dvh, 720px)`，内部纵向滚动并 `overscroll-behavior: contain`，显示/隐藏由 `app.js` 切换 `.hidden`。L1766–1806 以 `body.game-open.theme-dark` 覆盖整套 `.draw-*`：深蓝黑渐变的 `.draw-hero` 与蓝/金光晕、半透明统计卡、`.draw-cta.primary` 的 `#f4d35c → #d7a52b` 金色渐变、暗金描边的次按钮和工具按钮等。断点：`max-width: 1300px` 主视觉改单列且 `.draw-fan` 可横向滚动（卡面固定 160×470）；`max-width: 1000px` 隐藏 `.top-nav`；`max-width: 900px` 卡池栏换行、标题 50px、底栏改单列且 `.draw-cta` 等分宽度；`max-width: 760px` 标题 42px、卡面 136×396。",
+   "after": "`.draw-results-panel`（`#drawResultsPanel`）是固定在屏幕底部居中的抽卡结果浮层：`bottom: 18px`、`z-index: 66`、宽 `min(1120px, calc(100vw - 32px))`、`max-height: min(72dvh, 720px)`，内部纵向滚动并 `overscroll-behavior: contain`，显示/隐藏由 `app.js` 切换 `.hidden`。L1766–1806 以 `body.game-open.theme-dark` 覆盖整套 `.draw-*`：深蓝黑渐变的 `.draw-hero` 与蓝/金光晕、半透明统计卡、`.draw-cta.primary` 的 `#f4d35c → #d7a52b` 金色渐变、暗金描边的次按钮和工具按钮等。断点：`max-width: 1300px` 主视觉改单列且 `.draw-fan` 可横向滚动（卡面固定 160×470）；`max-width: 1000px` 隐藏 `.top-nav`；`max-width: 900px` 卡池栏换行、标题 50px、底栏改单列且 `.draw-cta` 等分宽度；`max-width: 760px` 标题 42px、卡面 136×396——但主视觉部分（`.draw-hero-top`/`.draw-copy`/`.draw-title`/`.draw-fan`/`.draw-slat`）的这些断点值随后被后半覆盖：L2028–2053 在 521–1300px 改回左右两栏并把 `.draw-fan` 变成只显示两张卡的网格、标题改 `clamp(34px, 4.2vw, 50px)`，L1938–1984 在 ≤520px 再改成两列网格，横向滚动与固定卡面尺寸实际不生效。",
+   "why": "L1808–1852 里主视觉的断点值（单列、横向滚动、160×470 / 136×396 卡面、标题 50px/42px）被后半 L2028–2053（521–1300px 改回两栏 + 两卡网格）和 L1938–1984（≤520px）覆盖，描述把已失效的断点布局当成现状。"
+  },
+  {
+   "id": "public/_v024/minigames/pass/style.css#section:compact phone draw page: two main operator cards@1930",
+   "chunk": "fe-css-main-2",
+   "before": "手机端抽卡页紧凑布局：`≤1300px` 时 `.draw-fan` 只允许横向触摸平移；`≤760px` 时锁屏态 `.topbar` 顶部内边距收为 `max(2px, env(safe-area-inset-top))`（`html.expanded-view` 全屏态为 `max(8px, …)`）。`≤520px` 时卡池标签高 40px、标题 36px、隐藏 `.draw-lede`，`.draw-fan` 改为两列 grid 并隐藏 `::before`，只显示前两张 `.draw-slat`（`:nth-child(-n+2)`，`aspect-ratio: .58`、高 220–340px），同时压缩统计数字、`.draw-cta`（高 50px）和工具行的间距字号。",
+   "after": "手机端抽卡页紧凑布局：`≤760px` 时锁屏态 `.topbar` 顶部内边距收为 `max(2px, env(safe-area-inset-top))`（`html.expanded-view` 全屏态为 `max(8px, …)`）；`≤520px` 时卡池标签高 40px、标题 36px、隐藏 `.draw-lede`，`.draw-fan` 改为两列 grid（`touch-action: pan-y`）并隐藏 `::before`，只显示前两张 `.draw-slat`（`:nth-child(-n+2)`），同时压缩统计数字、`.draw-cta`（高 50px）和工具行的间距字号。注意两处声明实际不生效：`≤1300px` 的 `.draw-fan { touch-action: pan-x }` 在 `≤520px`（L1958）和 `521–1300px`（L2046）都被 `pan-y` 覆盖；`.draw-slat` 的 `aspect-ratio: .58`、高 220–340px 被文件末尾同为 `≤520px` 的 `!important` 规则（L2861–2867，改用 `--art-ratio` 自然比例、不限高）覆盖。",
+   "why": "L1932 的 `pan-x` 在 `≤520px`（L1958）与 `521–1300px`（L2046）均被 `pan-y` 覆盖，L1966–1968 的 `aspect-ratio: .58`/高 220–340px 也被 L2861–2867 同为 `≤520px` 的 `!important` 规则覆盖，原描述把这些从不生效的声明写成了实际行为。"
+  },
+  {
+   "id": "public/_v024/minigames/pass/style.css#section:short phones: keep the full draw action area inside the locked screen@1986",
+   "chunk": "fe-css-main-2",
+   "before": "矮屏手机（`max-width: 520px` 且 `max-height: 700px`）的抽卡页再压缩：隐藏 `.draw-kicker`，标题降到 30px 且两个 `span` 改为 `display: inline` 排成一行，`.draw-slat` 改为 `aspect-ratio: .72`、`min-height: 180px`，`.draw-hero-bottom` 内边距收紧、`.draw-cta` 高 46px，保证底部抽卡按钮区留在锁定的屏幕内。",
+   "after": "矮屏手机（`max-width: 520px` 且 `max-height: 700px`）的抽卡页再压缩：隐藏 `.draw-kicker`，标题降到 30px 且两个 `span` 改为 `display: inline` 排成一行，`.draw-hero-bottom` 内边距收紧、`.draw-cta` 高 46px，保证底部抽卡按钮区留在锁定的屏幕内。此处还给 `.draw-slat` 写了 `aspect-ratio: .72`、`min-height: 180px`，但这两项被文件末尾 `≤520px` 的 `!important` 规则（L2861–2867，`min-height: 0`、`aspect-ratio: var(--art-ratio, 1 / 1)`）覆盖，实际不生效。",
+   "why": "L1994 的 `aspect-ratio: .72`、`min-height: 180px` 被 L2861–2867（`≤520px`、`!important`）完全覆盖，原描述漏掉这一点，会让人误以为矮屏手机卡面按 .72 比例显示。"
+  },
+  {
+   "id": "public/_v024/minigames/pass/style.css#section:two main operator cards on tablets / small laptops, copy and cards si…@2027",
+   "chunk": "fe-css-main-2",
+   "before": "平板/小笔记本（`521px–1300px`）抽卡页：`.draw-hero-top` 为左文案右卡面的两列 grid（`minmax(240px, 340px) minmax(0, 1fr)`），标题字号 `clamp(34px, 4.2vw, 50px)`。`.draw-fan` 改为两列 grid、隐藏 `::before`，只显示前两张 `.draw-slat`（高 `clamp(300px, 36vw, 380px)`），与 `app.js` 的 `renderDrawShowcase()` 在 `(max-width: 1300px)` 下只渲染 2 张卡相对应。",
+   "after": "平板/小笔记本（`521px–1300px`）抽卡页：`.draw-hero-top` 为左文案右卡面的两列 grid（`minmax(240px, 340px) minmax(0, 1fr)`），标题字号 `clamp(34px, 4.2vw, 50px)`；`.draw-fan` 改为两列 grid、隐藏 `::before`，并用 `:nth-child` 只显示前两张 `.draw-slat`，与 `app.js` 的 `renderDrawShowcase()` 在 `(max-width: 1300px)` 下只渲染 2 张卡相对应。这里给 `.draw-slat` 声明的高度 `clamp(300px, 36vw, 380px)` 实际不生效：视口高 ≥561px 时被文件末尾方格网格规则（L2889–2899，`!important`，同时接管列宽与显隐）覆盖，高 ≤560px 时被 L2468–2473 的 `height: auto` 覆盖。",
+   "why": "L2049 的 `.draw-slat` 高度在视口高 ≥561px 时被 L2889–2899 的 `!important` 规则覆盖、≤560px 时被 L2468–2473 的 `height: auto` 覆盖，任何情况下都不生效，原描述未说明。"
+  },
+  {
+   "id": "public/_v024/minigames/pass/style.css#section:shorter desktop screens for the 6-card layout@2055",
+   "chunk": "fe-css-main-2",
+   "before": "桌面 6 卡布局在矮屏（`min-width: 1301px` 且 `max-height: 900px`）下的压缩：抽卡页 `.content` 上/下内边距改为 14px/18px，卡池栏与标签高 44px，`.draw-fan` 最小高 360px，`.draw-slat` 高 `clamp(340px, 48vh, 500px)`，并收紧 `.draw-title`、`.draw-count`、`.draw-pool-info`、`.draw-hero-bottom` 的间距。",
+   "after": "桌面 6 卡布局在矮屏（`min-width: 1301px` 且 `max-height: 900px`）下的压缩：抽卡页 `.content` 上内边距 14px，卡池栏与标签高 44px，并收紧 `.draw-copy`、`.draw-title`、`.draw-count`、`.draw-pool-info`、`.draw-hero-bottom` 的间距。此处另写的 `.content` 下内边距 18px、`.draw-fan` 最小高 360px、`.draw-slat` 高 `clamp(340px, 48vh, 500px)` 实际不生效：都被后面 `min-width: 1301px` 的 `body.game-open.view-draw` 规则（L2337–2368：下内边距 14px、`min-height: 0`、`height: calc(100% - 16px)`）覆盖，卡面尺寸在高 ≥561px 时再由文件末尾的 `!important` 方格网格决定。",
+   "why": "L2057 的 `padding-bottom: 18px` 被 L2340 同选择器的 14px 覆盖，L2063/L2064 的 `.draw-fan` 最小高与 `.draw-slat` 高度被 L2356–2368 更高优先级的 `body.game-open.view-draw` 规则覆盖，原描述把这三项写成生效值。"
+  },
+  {
+   "id": "public/_v024/minigames/pass/style.css#section:smallest legacy phones (320x568) keep the action row on screen@2324",
+   "chunk": "fe-css-main-2",
+   "before": "最小的老款手机（`max-width: 340px` 且 `max-height: 600px`，如 320×568）抽卡页兜底：标题 28px，`.draw-fan` 内边距与间距缩小，`.draw-slat` 改为 `min-height: 160px`、`aspect-ratio: .8`，`.draw-cta` 与 `.draw-many-btn` 高 44px（百连按钮宽 50px），确保操作行留在屏内。",
+   "after": "最小的老款手机（`max-width: 340px` 且 `max-height: 600px`，如 320×568）抽卡页兜底：标题 28px，`.draw-fan` 内边距与间距缩小，`.draw-cta` 与 `.draw-many-btn` 高 44px（百连按钮宽 50px），确保操作行留在屏内。其中 `.draw-slat` 的 `min-height: 160px`、`aspect-ratio: .8` 被文件末尾 `≤520px` 的 `!important` 规则（L2861–2867）覆盖，实际不生效。",
+   "why": "L2329 的 `.draw-slat` `min-height: 160px`、`aspect-ratio: .8` 被 L2861–2867（`≤520px`、`!important`）完全覆盖，原描述未说明其不生效。"
+  },
+  {
+   "id": "public/_v024/minigames/pass/style.css#section:portrait phones: the draw page flexes to the fullscreen/safe-area hei…@2503",
+   "chunk": "fe-css-main-2",
+   "before": "竖屏手机（`max-width: 520px` 且 `min-height: 561px`）抽卡页按全屏/安全区高度弹性伸缩：`.content`→`.view`→`.draw-hero` 为纵向 flex 链，`.draw-pool-bar`、`.draw-copy`、`.draw-hero-bottom` 固定为 `flex: 0 0 auto`，`.draw-hero-top` 为单列 grid、行高 `auto minmax(0, 1fr)`，`.draw-slat` 取消固定比例（`aspect-ratio: auto`）并限高 340px 随剩余空间拉伸，使底部操作行不会被挤出视口。段尾另有一条 `max-width: 950px` 且 `max-height: 560px` 的规则：`html` 没有 `expanded-view` 类时隐藏 `.draw-pool-info`。",
+   "after": "竖屏手机（`max-width: 520px` 且 `min-height: 561px`）抽卡页按全屏/安全区高度弹性伸缩：`.content`→`.view`→`.draw-hero` 为纵向 flex 链，`.draw-pool-bar`、`.draw-copy`、`.draw-hero-bottom` 固定为 `flex: 0 0 auto`，`.draw-hero-top` 为单列 grid、行高 `auto minmax(0, 1fr)`，使底部操作行不会被挤出视口。这里给 `.draw-slat` 写的 `aspect-ratio: auto`、`max-height: 340px`、`align-self: stretch`（及 `.draw-fan` 的 `align-content: stretch`）被文件末尾 `≤520px` 的 `!important` 规则（L2860–2867：自然比例 `--art-ratio`、不限高、顶对齐）覆盖，实际不生效。段尾另有一条 `max-width: 950px` 且 `max-height: 560px` 的规则：`html` 没有 `expanded-view` 类时隐藏 `.draw-pool-info`。",
+   "why": "L2533、L2535–2541 的 `.draw-fan`/`.draw-slat` 拉伸与限高声明被 L2860–2867 的 `≤520px` `!important` 规则覆盖（实际为自然比例、顶对齐、不限高），原描述称卡面“限高 340px 随剩余空间拉伸”与实际不符。"
+  },
+  {
+   "id": "public/_v024/minigames/pass/card-viewer.css#section:card rig · 第1部分@228",
+   "chunk": "fe-css-viewer",
+   "before": "3D 卡片骨架：`.rig` 宽 350px、`aspect-ratio: .5`、`preserve-3d`，默认姿态 `translateY(20px) rotateX(6deg) rotateY(-14deg) rotateZ(-1.2deg)`，`.48s` 缓动过渡；`.viewer[data-mode=\"back\"]` 让 `.pass-card` 绕 Y 轴翻 180°，`data-mode=\"holo\"` 把 `.rig` 转到 `rotateY(-27deg)` 并放大 `1.035`（数值与 `card-viewer.js` 的 `BASE_TILT` 对应，拖动时 JS 会写内联 `transform` 覆盖）。`.card-face` 是正反两面的公共样式（圆角 10px、`backface-visibility: hidden`），`.card-edge` 在模板中已无对应元素。正面底层依次为 `.front-bg` 蓝色渐变、`.front-grid` 29px 网格（向下 mask 淡出）、水印 `.front-emblem`、立绘容器 `.front-hero`（默认 215% 宽的正方形）和底部 24% 高的毛玻璃渐隐遮罩 `.front-veil`。",
+   "after": "3D 卡片骨架：`.rig` 宽 350px、`aspect-ratio: .5`、`preserve-3d`，默认姿态 `translateY(20px) rotateX(6deg) rotateY(-14deg) rotateZ(-1.2deg)`、`.48s` 缓动过渡；`.viewer[data-mode=\"back\"]` 让 `.pass-card` 绕 Y 轴翻 180°（`.rig` 姿态与默认相同），`data-mode=\"holo\"` 把 `.rig` 转到 `rotateX(7deg) rotateY(-27deg) rotateZ(-2deg)` 并 `scale(1.035)`。这些角度要和 `card-viewer.js` 的 `BASE_TILT` 一起维护：`front`/`holo` 两档一致，但 `back` 在 CSS 里是 `rotateX(6deg)` 而 `BASE_TILT.back.x` 为 5；拖动时 `setTilt` 会写内联 `transform`（固定 `translateY(20px)`、不带 `scale`）覆盖这些规则。`.card-face` 是正反两面的公共样式（圆角 10px、`backface-visibility: hidden`），`.card-edge` 在模板中已无对应元素；正面底层依次为 `.front-bg` 蓝色渐变、`.front-grid` 29px 网格（向下 mask 淡出）、水印 `.front-emblem`、立绘容器 `.front-hero`（默认 215% 宽的正方形）和底部 24% 高的毛玻璃渐隐遮罩 `.front-veil`。",
+   "why": "「数值与 `BASE_TILT` 对应」不完全成立：CSS 第 239 行 back 模式是 `rotateX(6deg)`，而 `card-viewer.js` 第 15 行 `BASE_TILT.back.x` 为 5；且 JS 第 263 行 `setTilt` 写的内联 transform 固定 `translateY(20px)`、不含 CSS 第 241 行 holo 的 `translateY(16px)`/`scale(1.035)`。"
+  },
+  {
+   "id": "public/_v024/minigames/pass/card-viewer.css#section:bottom view controls · 第1部分@846",
+   "chunk": "fe-css-viewer",
+   "before": "底部控制坞 `.control-dock`：绝对定位 `left:28px; right:438px; bottom:22px`（右侧让出信息面板的宽度，使按钮组在舞台正下方居中），`z-index:14`。`.dock-actions` 是毛玻璃圆角容器，`.dock-btn` 对应翻转/对光检视/分享三个按钮（15px 描边 SVG 图标加 `kbd` 快捷键标）；`.dock-btn.active` 的金色高亮由 `card-viewer.js` 的 `applyMode` 按当前模式切换。",
+   "after": "底部控制坞 `.control-dock`：绝对定位 `left:28px; right:438px; bottom:22px`（右侧让出信息面板的宽度，使按钮组在舞台正下方居中），`z-index:14`。`.dock-actions` 是毛玻璃圆角容器，`.dock-btn` 对应翻转/对光检视/分享三个按钮（各带 15px 描边 SVG 图标；`kbd` 快捷键标的样式在模板里只有翻转按钮的 `F` 用到）。`.dock-btn.active` 的金色高亮由 `card-viewer.js` 的 `applyMode` 按当前模式切换（`back` 时点亮翻转、`holo` 时点亮对光检视，分享按钮不会高亮）。",
+   "why": "`kbd` 并非三个按钮都有：`card-viewer.js` 模板里只有翻转按钮带 `<kbd>F</kbd>`（第 196 行），对光检视和分享按钮（第 198-205 行）没有，CSS 第 883-890 行的 `.dock-btn kbd` 只作用于这一个元素。"
+  },
+  {
+   "id": "public/_v024/minigames/pass/card-viewer.css#section:make the card stock edge visibly three-dimensional@1141",
+   "chunk": "fe-css-viewer",
+   "before": "强化卡片侧壁质感：把 `--card-t` 提到 `10px`（移动端 `6px`），`.card-side` 去掉边框，改用 `#e9d6a4`/`#8f794a`/`#171f2d`/`#0c121c` 四色的 1px 循环条纹模拟纸板叠层（左右侧壁条纹方向 `90deg`、上下侧壁 `0deg`），并加金色内描边与内阴影。",
+   "after": "强化卡片侧壁质感：把 `--card-t` 提到 `10px`（移动端 `6px`），`.card-side` 去掉边框，改用 `#e9d6a4`/`#8f794a`/`#171f2d`/`#0c121c` 四色、5px 一个周期的循环条纹（前三色各 1px、末色 2px）模拟纸板叠层（左右侧壁条纹方向 `90deg`、上下侧壁 `0deg`），并加金色内描边与内阴影。",
+   "why": "条纹不是四色各 1px：第 1147/1153/1159 行的色标是 `0 1px`、`1px 2px`、`2px 3px`、`3px 5px`，末色带宽 2px、周期 5px。"
+  },
+  {
+   "id": "design/card3d-all/viewer.css#section:card rig · 第3部分@436",
+   "chunk": "design-card3d",
+   "before": "卡面边框与反光材质：`.front-rim` 是内缩 7px 的金色细内框（z-index 8），`.front-mark` 被 `display: none` 停用。`.foil, .back-foil` 是线性+锥形渐变的全息箔层（`mix-blend-mode: screen`，默认 opacity .42），`.glare, .back-glare` 是斜向高光带（默认 .46）；`body[data-mode=\"holo\"]` 时分别提到 .92 和 .96，并给 `.stage-halo` 加 `brightness(1.3)`。`.front .glare` 额外加遮罩，使高光在卡高 62%–80% 处渐隐，不盖住底部标字区。",
+   "after": "卡面边框与反光材质：`.front-rim` 是内缩 7px 的金色细内框（z-index 8），`.front-mark` 被 `display: none` 停用；`.foil, .back-foil` 是线性+锥形渐变的全息箔层（`mix-blend-mode: screen`，默认 opacity .42），`.glare, .back-glare` 是 `inset: -15% -25%`、比卡面大一圈的斜向高光带（默认 .46）。`body[data-mode=\"holo\"]` 时两者分别提到 .92 和 .96，并给 `.stage-halo` 加 `brightness(1.3)`。`.front .glare` 额外加遮罩，在高光层自身高度的 62%–80% 处渐隐（该层上下各外扩 15%，折算约为卡高 66%–89%），作用是减弱而不是完全避开底部标字区（从卡高 80% 起）上的高光。",
+   "why": "遮罩的 62%/80% 是相对 `.glare` 自身盒子（viewer.css:460 `inset: -15% -25%`，高为卡高的 130%）而非卡高，折算后渐隐区约为卡高 66%–89%，仍会压到 80% 起的标字区顶部（viewer.css:471-474）。"
+  },
+  {
+   "id": "design/card3d-all/viewer.css#section:bottom view controls · 第2部分@894",
+   "chunk": "design-card3d",
+   "before": "手机版主断点 `@media (max-width: 700px)`：背景换成 `.backdrop-mobile`，顶栏降到 62px 并隐藏 `.result-count`；`.viewer-body` 改为纵向 flex（内边距 `62px 12px 70px`），`.stage` 固定高 476px，卡体 `.rig` 缩到宽 210px 并为默认/`back`/`holo` 三种模式各给一组更小的旋转角度。同时等比缩小舞台装饰、挂绳、背面各元素与信息面板的字号和间距，隐藏 `.drag-hint`、`.info-panel::after`、`.info-foot`、`.info-note` 和按钮上的 `kbd`；`.control-dock` 改为左右各 12px 的通栏，`.dock-btn` 以 `flex: 1 1 0` 三等分、最小高度 38px。",
+   "after": "手机版主断点 `@media (max-width: 700px)`：背景换成 `.backdrop-mobile`，顶栏降到 62px 并隐藏 `.result-count`；`.viewer-body` 改为纵向 flex（内边距 `62px 12px 70px`），`.stage` 固定高 476px，卡体 `.rig` 缩到宽 210px 并重设三种模式的姿态——默认与 `back` 同为 `rotateX(5deg) rotateY(-12deg) rotateZ(-1.5deg)`（X/Y 比桌面小，Z 反而比桌面的 -1.2deg 大），`holo` 为 `rotateX(6deg) rotateY(-24deg) rotateZ(-2deg) scale(1.025)`。同时缩小舞台装饰、挂绳、背面各元素与信息面板的字号和间距，隐藏 `.drag-hint`、`.info-panel::after`、`.info-foot`、`.info-note` 和按钮上的 `kbd`。`.control-dock` 改为左右各 12px 的通栏，`.dock-btn` 以 `flex: 1 1 0` 三等分、最小高度 38px。",
+   "why": "「三种模式各给一组更小的旋转角度」不准确：手机默认/`back` 的 `rotateZ` 是 -1.5deg，比桌面 -1.2deg 更大，`holo` 的 `rotateZ(-2deg)` 与桌面相同，且 `back` 与默认姿态完全一样（viewer.css:926-929 对比 235-241）。"
+  },
+  {
+   "id": "design/card3d-all/render-cards-fast.mjs#const:RENDER_HTML@11",
+   "chunk": "design-render-a",
+   "before": "渲染页文件名，取环境变量 `RENDER_HTML`，默认 `render.html`；必须是脚本同目录下的页面，可换成 `render-print.html`（加载 `cards-resolved-print.js`）或 `render-local.html` 来改用别的素材数据。",
+   "after": "渲染页文件名，取环境变量 `RENDER_HTML`，默认 `render.html`；被直接拼进 `file://${root}/${RENDER_HTML}?issue=N`，所以是相对脚本目录的路径。可换成 `render-print.html`（加载 `cards-resolved-print.js`）改用 print 素材数据；`render-local.html` 引用的 `cards-render-local.js` 目前不在仓库里，直接换用会因 `window.CARDS` 未定义而渲染不出卡、截图超时报错。",
+   "why": "`render-local.html` 第 12 行加载的是 `./cards-render-local.js`，仓库里既没有这个文件也没有生成它的脚本，所以“可换成 `render-local.html` 来改用别的素材数据”在现状下不成立；`render-cards-fast.mjs` 第 11、51 行只是把文件名拼进 URL，不做任何存在性检查。"
+  },
+  {
+   "id": "design/card3d-all/render-cards-print.mjs#fn:fileName@14",
+   "chunk": "design-render-b",
+   "before": "由卡片生成输出文件名 `{4位serial}_issue-{2位issue}_{slug}_e{stage}.jpg`，例如 `0001_issue-01_amiya_e1.jpg`。`slug` 来自英文 `card.title`：NFKD 归一化后去掉组合变音符（U+0300–U+036F）和撇号，非字母数字的连续字符替换成 `_`，去掉首尾 `_` 并转小写。规则与 `render-cards.mjs`/`manifest.json` 的 `filename` 完全一致，`crop-print-sheets.py` 依赖这一点。",
+   "after": "由卡片生成输出文件名 `{4位serial}_issue-{2位issue}_{slug}_e{stage}.jpg`，例如 `0001_issue-01_amiya_e1.jpg`。`slug` 取 `card.title`：NFKD 归一化后去掉组合变音符（U+0300–U+036F）和撇号（`'`/`’`），其余不属于 `a-zA-Z0-9` 的连续字符换成 `_`，去首尾 `_` 并转小写；所以非 ASCII 字母也会被吃掉，14 个西里尔文名（如 `Роса`，共 28 张）的 `slug` 为空，文件名形如 `0029_issue-03__e1.jpg`，`Młynar` 变成 `m_ynar`，唯一性靠 `serial` 保证。规则与 `render-cards.mjs` 及 `manifest.json` 的 `filename` 一致（784 条逐条吻合），而 `crop-print-sheets.py` 并不调用它，是直接取 `manifest.json` 的 `filename` 写入同一目录，规则一致只是让两条路径落到同名文件。",
+   "why": "第 15 行的 `[^a-zA-Z0-9]+` 只保留 ASCII 字母数字，`title` 并非全是英文（数据里有 14 个西里尔文名，slug 为空），原文「英文 title / 非字母数字」漏了这个边界；另外 `crop-print-sheets.py` 第 21 行用的是 `manifest.json` 的 `filename`，并不依赖本函数。"
+  },
+  {
+   "id": "design/card3d-all/render-cards-skip.mjs#const:RENDER_HTML@11",
+   "chunk": "design-render-b",
+   "before": "渲染页文件名，取自环境变量 `RENDER_HTML`，缺省 `render.html`（加载 `cards-resolved.js` + `render.js`）。可指定为同目录的 `render-local.html`、`render-print.html` 等页面，但缺失判定仍按 `cards-resolved.json` 和 `cards/` 目录进行。",
+   "after": "渲染页文件名，取自环境变量 `RENDER_HTML`，缺省 `render.html`（加载 `cards-resolved.js` + `render.js`），`worker` 用它拼出 `file://${root}/${RENDER_HTML}?issue=N`。可改成同目录其它页面如 `render-print.html`，但缺失判定和输出位置仍按 `cards-resolved.json` 与 `cards/` 进行。`render-local.html` 引用的 `cards-render-local.js` 在仓库里不存在，按现状指向它会因 `window.CARDS` 未定义而渲染不出卡片。",
+   "why": "原文把 `render-local.html` 当作可直接指定的页面，但它第 12 行加载的 `cards-render-local.js` 全仓库都没有，页面无法渲染；源码第 11 行只定义了默认值 `render.html`。"
+  },
+  {
+   "id": "design/card3d-all/render-cards-skip.mjs#fn:fileName@14",
+   "chunk": "design-render-b",
+   "before": "由卡片生成输出文件名 `{4位serial}_issue-{2位issue}_{slug}_e{stage}.jpg`（如 `0036_issue-03_eyjafjalla_e2.jpg`）。`slug` 取英文 `card.title`：NFKD 归一化、去组合变音符和撇号、非字母数字连续段换成 `_`、去首尾 `_`、转小写。既用于检查文件是否已存在，也用于截图落盘，必须与 `render-cards.mjs` 的同名函数保持一致才能正确跳过。",
+   "after": "由卡片生成输出文件名 `{4位serial}_issue-{2位issue}_{slug}_e{stage}.jpg`（如 `0036_issue-03_eyjafjalla_e2.jpg`）。`slug` 取 `card.title`：NFKD 归一化、去组合变音符和撇号、其余不属于 `a-zA-Z0-9` 的连续字符换成 `_`、去首尾 `_`、转小写；非 ASCII 字母同样被替换，14 个西里尔文名（如 `Роса`，共 28 张）的 `slug` 为空，得到 `0029_issue-03__e1.jpg` 这类文件名。既用于检查文件是否已存在，也用于截图落盘，必须与 `render-cards.mjs` 的同名函数保持一致才能正确跳过。",
+   "why": "第 15 行的 `[^a-zA-Z0-9]+` 只保留 ASCII 字母数字，而 `cards-resolved.json` 的 `title` 并非全是英文（有 14 个西里尔文名），原文「英文 title / 非字母数字」漏掉了 slug 为空的边界情况。"
+  },
+  {
+   "id": "design/card3d-all/render-print-sheets.mjs#const:context@8",
+   "chunk": "design-render-b",
+   "before": "两个 worker 共用的浏览器上下文：视口 5200×800、`deviceScaleFactor: 2`、`ignoreHTTPSErrors: true`。超宽视口是为了配合 `render-print-sheet.html` 的 `.render-grid { flex-wrap: nowrap }`，让一期 14 张 350×700 的卡排成单行；2 倍像素比意味着截图坐标是 CSS 坐标的 2 倍，`crop-print-sheets.py` 据此把矩形 ×2。",
+   "after": "两个 worker 共用的浏览器上下文：视口 5200×800、`deviceScaleFactor: 2`、`ignoreHTTPSErrors: true`。单行排布其实由 `render-print-sheet.html` 的 `.render-grid { flex-wrap: nowrap }` 加 `render.css` 的 `.render-card { flex: 0 0 350px }` 保证，与视口宽度无关：14 张 350px 的卡加 13 个 28px 间距和 28px 左内边距，最右一张的右边缘在 5292px，比 5200 的视口还宽 92px，超出部分靠 `worker` 里的 `fullPage` 截图收进来。2 倍像素比使截图像素坐标是 CSS 坐标的 2 倍，`crop-print-sheets.py` 据此把矩形 ×2。",
+   "why": "原文说超宽视口让 14 张卡排成单行，但按第 8 行的 5200 与 `render.css` 的尺寸算（28+14×350+13×28=5292）视口并装不下整行，单行来自 `nowrap` 且卡片不收缩，完整入图靠第 19 行的 `fullPage:true`。"
+  },
+  {
+   "file": "design/card3d-all/render-cards-skip.mjs",
+   "chunk": "design-render-b",
+   "before": "v6 卡面批量导出的「断点续跑」版：读取 `cards-resolved.json`（784 张，full/portrait 素材），先扫描 `cards/` 目录找出缺失或小于等于 1000 字节的 JPEG，只对有缺口的期用 Playwright 无头 Chromium 打开 `render.html?issue=N` 并逐张截取 `.render-card`（700×1400、JPEG 质量 90）。与全量脚本 `render-cards.mjs` 不同，它不清空输出目录、不重写 `manifest.csv`/`manifest.json`，并用 `WORKERS` 个并发页面加速。无导出，属手动 `node` 运行的一次性设计脚本（环境变量 `START_ISSUE`、`WORKERS`、`RENDER_HTML`），仓库内没有其它代码或文档引用它，`package.json` 也未声明 `playwright` 依赖。",
+   "after": "v6 卡面批量导出的「断点续跑」版：读取 `cards-resolved.json`（784 张，full/portrait 素材），按 `fileName` 逐张检查 `cards/` 下对应 JPEG 是否存在且大于 1000 字节，只对有缺口的期用 Playwright 无头 Chromium 打开 `render.html?issue=N`，并且只补截缺失的那几张 `.render-card`（700×1400、JPEG 质量 90），同期已有的文件不重截。与全量脚本 `render-cards.mjs` 不同，它不清空输出目录、不重写 `manifest.csv`/`manifest.json`，并用 `WORKERS` 个并发页面加速。无导出，属手动 `node` 运行的一次性设计脚本（环境变量 `START_ISSUE`、`WORKERS`、`RENDER_HTML`），仓库内没有其它代码或文档引用它，`package.json` 也未声明 `playwright` 依赖。",
+   "why": "原文「只对有缺口的期…逐张截取 `.render-card`」会被读成整期 14 张全部重截，而源码第 38 行 `for (const card of missing)` 只截缺失的卡；第 22 行也是按文件名 `existsSync`/`statSync` 逐张检查，并非扫描目录。"
+  },
+  {
+   "id": "design/card3d-all/resolve-print.mjs#const:counts@40",
+   "chunk": "design-build",
+   "before": "`artKind` 到张数的统计对象，用于最后的日志；仓库现存产物的分布是 `print` 534、`print-e2-fallback` 249、`full` 1（Bellone 精二，源站缺 print）。",
+   "after": "`artKind` 到张数的统计对象，用于最后的日志；仓库现存产物的分布是 `print` 534、`print-e2-fallback` 249、`full` 1。唯一的 `full` 是 Bellone 精二 `char_4037_demetr:2`：README 称源站缺 print，但同干员精一卡 `char_4037_demetr:1` 的回退图正是 `print/char_4037_demetr_2.webp`，两者矛盾，更像是当次 HEAD 探测失败而非源站真的缺图。",
+   "why": "“源站缺 print”只是 README 第 23 行的说法，与仓库数据矛盾：`cards-resolved-print.json` 里 `char_4037_demetr:1` 的 `art` 就是 `print/char_4037_demetr_2.webp`（`print-e2-fallback`），按 `resolve-print.mjs` 第 25–28 行的逻辑，这要求精二卡探测的同一个 URL 返回过 200。"
+  },
+  {
+   "file": "design/card3d-all/download-print-art.mjs",
+   "chunk": "design-build",
+   "before": "把 `cards-resolved-print.json` 里引用的远程立绘批量下载到本地 `art-print/` 的一次性脚本：按 `art` URL 去重后用 32 个并发 worker 下载（120 秒超时、小于 1000 字节视为失败、已有文件跳过）。下载完后把已落盘图片对应卡片的 `art` 改写成 `./art-print/<文件名>`，并原地覆盖 `cards-resolved-print.json` 与 `cards-resolved-print.js`，让渲染页和 `gallery.html` 可以离线用本地图。仓库现存的 `cards-resolved-print.json` 仍全是远程 URL，且 `art-print/` 目录不在仓库中。",
+   "after": "把 `cards-resolved-print.json` 里引用的远程立绘批量下载到本地 `art-print/` 的一次性脚本：按 `art` URL 去重后用 32 个并发 worker 下载（120 秒超时、小于 1000 字节视为失败、本地已有且大于 1000 字节的文件跳过）。下载完后把已落盘图片对应卡片的 `art` 改写成 `./art-print/<文件名>`，并原地覆盖 `cards-resolved-print.json` 与 `cards-resolved-print.js`，使 `render-print.html` / `render-print-sheet.html`（`render.js` 把 `card.art` 用作 `<img src>`）改用本地图渲染；`gallery.html` 虽也加载该 JS，但 `gallery.js` 只显示 `./cards/<文件名>` 成品图、不读 `art`，不受影响。`new URL(art)` 不接受相对路径，对已本地化的数据重跑会抛 `Invalid URL`；仓库现存的 `cards-resolved-print.json` 仍全是远程 URL，且 `art-print/` 目录不在仓库中。",
+   "why": "“让 `gallery.html` 可以离线用本地图”不成立：`gallery.js` 第 50–51 行只用 `./cards/${fileName(card)}` 成品图，全文不读 `card.art`；真正把 `art` 当图片地址的只有 `render.js` 第 23 行（`render-print.html` / `render-print-sheet.html`）。另外“已有文件跳过”漏了第 15 行的 `size>1000` 条件。"
+  },
+  {
+   "file": "design/card3d-all/resolve-art.mjs",
+   "chunk": "design-build",
+   "before": "流水线第二步（README 称为“历史数据”）：读 `cards.json`，对每张卡用 HEAD 请求探测源站 `https://ark.rainfall.asia` 上的 full 立绘 / 精一 portrait，选出主图 `art` 与来源类型 `artKind`，并编上预览序号 `serial`（1 起）。以 18 并发执行，输出 `cards-resolved.json` 和供 `render.html` 加载的 `cards-resolved.js`（`window.CARDS`）。产物同时是 `resolve-print.mjs` 与 `render-cards*.mjs` 的输入；当前结果为 `full` 535 张、`portrait` 249 张。",
+   "after": "流水线第二步（README 称为“历史数据”）：读 `cards.json`，对每张卡用 HEAD 请求探测源站 `https://ark.rainfall.asia` 上的 full 立绘 / 精一 portrait，选出主图 `art` 与来源类型 `artKind`（都探测不到时兜底为 `${ARK_PASS_PUBLIC_BASE}/media/cards/<id>.jpg`，记 `print`），并编上预览序号 `serial`（1 起）。以 18 并发执行，输出 `cards-resolved.json` 和供 `render.html` 加载的 `cards-resolved.js`（`window.CARDS`）。`cards-resolved.json` 是 `resolve-print.mjs` 以及 `render-cards.mjs`、`render-cards-fast.mjs`、`render-cards-skip.mjs` 的输入（`render-cards-print.mjs` 读的是 `cards-resolved-print.json`）；当前结果为 `full` 535 张、`portrait` 249 张。",
+   "why": "“产物是 `render-cards*.mjs` 的输入”把 `render-cards-print.mjs` 也算了进去，而它第 8 行读的是 `cards-resolved-print.json`；读 `cards-resolved.json` 的只有 `render-cards.mjs`、`render-cards-fast.mjs`、`render-cards-skip.mjs`（各自第 8 行）和 `resolve-print.mjs` 第 8 行。"
+  },
+  {
+   "id": "design/card3d-all/gallery.js#fn:fileName@7",
+   "chunk": "design-pages",
+   "before": "根据卡数据算出导出图片文件名 `{serial 补4位}_issue-{issue 补2位}_{slug}_e{stage}.jpg`（如 `0003_issue-01_w_e1.jpg`）。`slug` 由 `card.title` 经 NFKD 分解去变音符、去掉撇号、非字母数字连成 `_`、去首尾 `_` 并转小写得到。规则与 `render-cards.mjs`、`render-cards-print.mjs` 等导出脚本里的同名函数一致，画廊靠它定位 `./cards/` 下的图片。",
+   "after": "根据卡数据算出导出图片文件名 `{serial 补4位}_issue-{issue 补2位}_{slug}_e{stage}.jpg`（如 `0003_issue-01_w_e1.jpg`）。`slug` 由 `card.title` 经 NFKD 分解去变音符、去掉撇号、把 `[a-zA-Z0-9]` 以外的字符连成 `_`、去首尾 `_` 并转小写得到；因为只保留 ASCII 字母数字，西里尔文标题（现有数据里 28 张，如 `Роса`）的 slug 为空，文件名形如 `0029_issue-03__e1.jpg`，`Młynar` 则变成 `m_ynar`。规则与 `render-cards.mjs`、`render-cards-print.mjs` 等导出脚本里的同名函数一致，画廊靠它定位 `./cards/` 下的图片。",
+   "why": "第 12 行正则是 `[^a-zA-Z0-9]+`，只保留 ASCII 字母数字；原描述写「非字母数字」漏掉了非 ASCII 字母同样被替换的边界，实际数据里 28 张西里尔文标题的卡 slug 为空（预览 ZIP 中确有 `0029_issue-03__e1.jpg` 这类文件名）。"
+  },
+  {
+   "id": "design/card3d-all/render-print-sheet.html#style:style (inline)@9",
+   "chunk": "design-pages",
+   "before": "该页唯一的内联 `<style>`：把 `render.css` 里 `.render-grid` 的 `flex-wrap: wrap` 覆盖为 `nowrap`，使一期的全部卡面排成单行。这是它与 `render-print.html` 的唯一差别，便于 `render-print-sheets.mjs` 整页截图后按矩形裁切。",
+   "after": "该页唯一的内联 `<style>`：把 `render.css` 里 `.render-grid` 的 `flex-wrap: wrap` 覆盖为 `nowrap`，使一期的全部卡面排成单行。除 `<title>` 文案外，这是它与 `render-print.html` 的唯一差别；`render-print-sheets.mjs` 据此整页截图并记录各卡矩形，再由 `crop-print-sheets.py` 按矩形裁成单张。",
+   "why": "第 6 行 `<title>`（「单行批量渲染」对「居中修复」）也与 `render-print.html` 不同，并非「唯一差别」；且按矩形裁切是 `crop-print-sheets.py` 第 17-18 行做的，`render-print-sheets.mjs` 第 17-20 行只整页截图并写矩形 JSON。"
+  },
+  {
+   "file": "design/card3d-all/render.js",
+   "chunk": "design-pages",
+   "before": "卡面导出渲染页的共享脚本，被 `render.html`、`render-local.html`、`render-print.html`、`render-print-sheet.html` 四个页面引用（普通 `<script>`，无导出）。它读取 `window.CARDS`，按 URL 参数 `?issue=` 过滤后用 `cardMarkup` 生成平面卡正面写入 `#grid`，等字体和图片就绪后用 `fitNames` 自动缩小英文名字号，并通过全局 Promise `window.__cardsReady`（解析为卡数）向外发出就绪信号。Playwright 导出脚本 `render-cards*.mjs`、`render-print-sheets.mjs` 等待该信号后对 `.render-card` 截图。",
+   "after": "卡面导出渲染页的共享脚本，被 `render.html`、`render-local.html`、`render-print.html`、`render-print-sheet.html` 四个页面引用（普通 `<script>`，无导出）。它读取 `window.CARDS`，按 URL 参数 `?issue=` 过滤后用 `cardMarkup` 生成平面卡正面写入 `#grid`（主图 `card.art` 在现有数据里都是 `https://ark.rainfall.asia/…` 的远程地址，需联网加载），等字体和图片就绪后用 `fitNames` 自动缩小英文名字号，并通过全局 Promise `window.__cardsReady`（解析为卡数）向外发出就绪信号。Playwright 导出脚本 `render-cards*.mjs` 等待该信号后逐个对 `.render-card` 截图，`render-print-sheets.mjs` 则是整页截图并记录各 `.render-card` 的矩形。",
+   "why": "`render-print-sheets.mjs` 第 17-19 行是读取 `.render-card` 的矩形并 `page.screenshot({fullPage:true})` 整页截图，并不对 `.render-card` 逐个截图；另补上主图来自远程 URL（`render.js` 第 23 行 `src` 取 `card.art`，数据里全部是 ark.rainfall.asia 的 https 地址）这一网络依赖。"
+  },
+  {
+   "file": "design/card3d-all/render-print.html",
+   "chunk": "design-pages",
+   "before": "v6.1「居中修复」卡面导出页，结构与 `render.html` 相同，但数据脚本改为 `cards-resolved-print.js`（主图用源站 1:2 print 卡面图，`artKind` 为 `print`/`print-e2-fallback`）。是 `render-cards-print.mjs` 默认打开的页面，逐期截图输出到 `cards-print/`。",
+   "after": "v6.1「居中修复」卡面导出页，结构与 `render.html` 相同，但数据脚本改为 `cards-resolved-print.js`：主图用源站 1:2 print 卡面图，`artKind` 为 `print`（534 张）或 `print-e2-fallback`（249 张精英一借用精英二图），另有 1 张 Bellone E2 源站缺 print 而保留 `full`。是 `render-cards-print.mjs` 默认打开的页面，逐期截图输出到 `cards-print/`。",
+   "why": "`cards-resolved-print.js` 里 `artKind` 实际有三种取值（print 534 / print-e2-fallback 249 / full 1，即 `char_4037_demetr:2`），原描述漏了 `full`；这张卡在 `render.js` 第 15 行走 `art-full` 分支，不吃 `render.css` 第 35-48 行的铺满覆盖。"
+  },
+  {
+   "id": "design/card3d-all/cards-print.json#path:$[].printKind@1",
+   "chunk": "design-data-a",
+   "before": "`printArt` 的来源类别：`print`（534，同阶段印刷图）、`print-e2-fallback`（249，精一借用精二印刷图）、`full`（1，Bellone E2 源站缺 print 而保留 full 图）。取值与 `cards-resolved-print.json` 的 `artKind` 逐行一致。",
+   "after": "`printArt` 的来源类别：`print`（534，同阶段印刷图）、`print-e2-fallback`（249，全部是 `stage` 1，借用同干员精二印刷图）、`full`（1，即 `char_4037_demetr:2` Bellone E2，沿用 full 图）。README 称这 1 张是源站缺 print，但同文件 `char_4037_demetr:1` 的 `print-e2-fallback` 正指向 `print/char_4037_demetr_2.webp`，两者矛盾，更可能是探测该 URL 时偶发失败（脚本把超时/非 200 一律当缺失）。取值与 `cards-resolved-print.json` 的 `artKind` 逐行一致。",
+   "why": "照搬 README「Bellone E2 源站缺 print」，但 cards-print.json 第 15350–15351 行 `char_4037_demetr:1` 的回退图就是 `print/char_4037_demetr_2.webp`，与第 15371–15372 行 E2 记为 `full` 相矛盾，描述未指出这一数据异常。"
+  },
+  {
+   "id": "design/card3d-all/cards-resolved-print.json#path:$[].artKind@1",
+   "chunk": "design-data-a",
+   "before": "`art` 的来源类别：`print` 534（同阶段印刷图）、`print-e2-fallback` 249（全部是 `stage` 1，借用同干员 E2 印刷图）、`full` 1（Bellone E2 缺 print）。`render.js` 把前两者映射为 `art-print` class、`full` 映射为 `art-full`；现存 `manifest.csv`/`manifest.json` 的 `art_kind` 列与它逐行一致。",
+   "after": "`art` 的来源类别：`print` 534（同阶段印刷图）、`print-e2-fallback` 249（全部是 `stage` 1，借用同干员 E2 印刷图）、`full` 1（`char_4037_demetr:2`，README 称 Bellone E2 源站缺 print；但 `char_4037_demetr:1` 的回退图正是 `print/char_4037_demetr_2.webp`，更可能是 `resolve-print.mjs` 探测偶发失败后原样保留了 full 图）。`render.js` 把前两者映射为 `art-print` class、`full` 映射为 `art-full`；现存 `manifest.csv`/`manifest.json` 的 `art_kind` 列与它逐行一致。",
+   "why": "「Bellone E2 缺 print」只是 README 的说法，cards-resolved-print.json 第 15348–15349 行 `char_4037_demetr:1` 以 `print-e2-fallback` 指向 `print/char_4037_demetr_2.webp`，与第 15369–15370 行 E2 为 `full` 矛盾；resolve-print.mjs 第 11–18、30 行把超时/非 200 都当缺失并原样返回。"
+  },
+  {
+   "id": "design/card3d-all/cards-resolved.json#path:$[].art@1",
+   "chunk": "design-data-a",
+   "before": "`resolve-art.mjs` 用 HEAD 请求（15 秒超时）探测出的主图 URL，探测顺序为同阶段 `full/{id}_{stage}.webp` → 精二时的 `full/{id}_1.webp` → `assets/char/portrait/{id}_1.webp` → `${ARK_PASS_PUBLIC_BASE}/media/cards/{id}.jpg`。实际结果是 535 张 full（精一 158、精二 377）加 249 张精一 portrait，784 个值互不重复，后两种兜底未出现。`render.js` 把它作为 `.front-hero img` 的 `src`。",
+   "after": "`resolve-art.mjs` 用 HEAD 请求（15 秒超时，仅状态 200 算命中）解析出的主图 URL：先试同阶段 `full/{id}_{stage}.webp`，精二再试 `full/{id}_1.webp`，然后试 `assets/char/portrait/{id}_1.webp`，都失败则不再探测、直接写 `${ARK_PASS_PUBLIC_BASE}/media/cards/{id}.jpg`（`artKind` 记为 `print`）。实际结果是 535 张同阶段 full（精一 158、精二 377）加 249 张精一 portrait，784 个值互不重复；精二回退 `{id}_1` 与最终 `media/cards` 兜底这两种都没有出现。`render.js` 把它作为 `.front-hero img` 的 `src`。",
+   "why": "「后两种兜底未出现」与事实不符：回退链后两步是 portrait 和 `media/cards`，而 portrait 出现了 249 行；真正没出现的是 resolve-art.mjs 第 26–28 行的精二回退和第 35–36 行的最终兜底（后者不做 HEAD 探测）。"
+  },
+  {
+   "id": "design/card3d-all/cards-resolved.json#path:$[].artKind@1",
+   "chunk": "design-data-a",
+   "before": "`art` 的类别：`full` 535 或 `portrait` 249（都是 `stage` 1；README 说明 portrait 是 180×360 的半身图，v6.1 已弃用）。`render.js` 把 `portrait` 映射为 `art-portrait` class、其余映射为 `art-full`；`resolve-art.mjs` 的最终兜底会写 `print`，但本数据中没有出现。",
+   "after": "`art` 的类别：`full` 535 或 `portrait` 249（都是 `stage` 1；README 说明 portrait 是 180×360 的半身图，v6.1 已弃用）。`render.js` 把 `portrait` 映射为 `art-portrait` class、`print`/`print-e2-fallback` 映射为 `art-print`、其余（本文件即 `full`）映射为 `art-full`；`resolve-art.mjs` 的最终兜底会写 `print`（渲染时落到 `art-print`），但本数据中没有出现。",
+   "why": "render.js 第 15 行是三分支：`print`/`print-e2-fallback` 映射为 `art-print`，并非「portrait 以外都映射为 art-full」；原文同句提到的兜底值 `print` 恰好不走 `art-full`。"
+  },
+  {
+   "id": "design/card3d-all/manifest.csv#column:serial@1",
+   "chunk": "design-data-b",
+   "before": "第 1 列：4 位补零的预览流水号 `0001`–`0784`，784 行各不相同并按行递增，对应卡面底部 `NO.` 与导出文件名前缀。由 `render-cards.mjs` 的 `pad(card.serial, 4)` 生成；整个文件带 UTF-8 BOM，且所有单元格都用双引号包裹。",
+   "after": "第 1 列：4 位补零的预览流水号 `0001`–`0784`，784 行各不相同并按行递增，对应卡面底部 `NO.` 与导出文件名前缀。由 `render-cards.mjs` 的 `pad(card.serial, 4)` 生成；整个文件带 UTF-8 BOM，表头行是不带引号的裸列名，只有 784 行数据的单元格用双引号包裹。",
+   "why": "「所有单元格都用双引号包裹」不对：`manifest.csv` 第 1 行表头是裸的 `serial,issue,…`，`render-cards.mjs` 第 89 行用 `header.join(\",\")` 写表头，只有数据行的单元格加了引号。"
+  },
+  {
+   "id": "design/card3d-all/manifest.csv#column:art@1",
+   "chunk": "design-data-b",
+   "before": "该卡面所用主图的源站 URL，共 536 个不同值：535 个 `https://ark.rainfall.asia/_v024/minigames/pass/print/{id}_{n}.webp` 加 1 个 `…/pass/full/char_4037_demetr_2.webp`；249 张精一卡与对应精二卡填的是同一个 `_2` 地址。逐行与 `cards-resolved-print.js` 的 `art` 相同。",
+   "after": "该卡面所用主图的源站 URL，共 536 个不同值：535 个 `https://ark.rainfall.asia/_v024/minigames/pass/print/{id}_{n}.webp` 加 1 个 `…/pass/full/char_4037_demetr_2.webp`。249 张精一卡填的是同干员的 `_2` 印刷图地址，其中 248 张与对应精二卡的地址完全相同，例外是 `0731` Bellone 精一：它指向 `print/char_4037_demetr_2.webp`，而它的精二 `0732` 用的是 full 图。逐行与 `cards-resolved-print.js` 的 `art` 相同。",
+   "why": "「249 张精一卡与对应精二卡填的是同一个 `_2` 地址」多算了 1 张：`manifest.csv` 第 732 行（serial `0731`，Bellone 精一）是 `print/char_4037_demetr_2.webp`，第 733 行它的精二却是 `full/char_4037_demetr_2.webp`，地址真正相同的只有 248 对。"
+  },
+  {
+   "file": "design/card3d-all/manifest.csv",
+   "chunk": "design-data-b",
+   "before": "`manifest.json` 的 CSV 版本，由 `render-cards.mjs` 同时写出：带 UTF-8 BOM，1 行表头加 784 行数据，12 列（`serial,issue,key,id,title,display_title,stage,rarity,rarity_label,filename,art,art_kind`），所有单元格用双引号包裹，逐行逐字段与 JSON 版相同。没有代码读取它，用途是随预览 ZIP 给人用表格软件查阅卡面编号、文件名和素材来源。",
+   "after": "`manifest.json` 的 CSV 版本，由 `render-cards.mjs` 同时写出：带 UTF-8 BOM，1 行表头加 784 行数据，12 列（`serial,issue,key,id,title,display_title,stage,rarity,rarity_label,filename,art,art_kind`）。表头行是不带引号的裸列名，784 行数据的每个单元格都用双引号包裹（所以 `stage` 在这里是文本），逐行逐字段与 JSON 版取值相同。没有代码读取它，用途是随预览 ZIP 给人用表格软件查阅卡面编号、文件名和素材来源。",
+   "why": "「所有单元格用双引号包裹」不成立：`manifest.csv` 第 1 行表头是裸的 `serial,issue,…`，`render-cards.mjs` 第 89 行用 `header.join(\",\")` 写表头，只给数据行的单元格加引号。"
+  },
+  {
+   "id": "data/card-assets.json#path:$.*.art@1",
+   "chunk": "data",
+   "before": "干员立绘原图（带透明通道的 WebP，抽样为 768×1536）的路径，形如 `./media/card-art/<干员id>_<stage>.webp`；784 条只指向 535 个不同文件，因为 `artKind` 为 `print-e2-fallback` 的 249 张精一卡指向同干员的 `_2.webp`。前端 `app.js` 的 `cardArtSrc()`/`cardArtHtml()` 用于抽卡结果卡片和仓库卡片，`card-viewer.js` 的 3D 检视正面（`#cvArt`）与公开展示页 `showcase.js` 也读它；缺失时回退 `./media/thumbs/<id>_<stage>.jpg`。",
+   "after": "不带卡框和文字的立绘图路径，形如 `./media/card-art/<干员id>_<stage>.webp`（源站 1:2 印刷图，534 个文件为 768×1536、多数带透明通道，唯一 `artKind` 为 `full` 的 `char_4037_demetr_2.webp` 是 2048×2048）；784 条只指向 535 个不同文件，因为 `print-e2-fallback` 的 249 张精一卡指向同干员的 `_2.webp`。前端 `app.js` 的 `cardArtSrc()`/`cardArtHtml()` 用于抽卡结果卡片和仓库卡片，缺失时回退 `./media/thumbs/<id>_<stage>.jpg`、加载失败再换 `./media/cards/<id>.jpg`。`card-viewer.js` 的 3D 检视正面（`#cvArt`）缺失时回退的是 `face`，公开展示页 `showcase.js` 缺失时 `src` 为空串，`app/showcase.js` 的 `showcasePayload` 原样透传它。",
+   "why": "“缺失时回退 thumbs”只对 app.js 第 450 行的 `cardArtSrc()` 成立：card-viewer.js 第 118 行回退的是 `card.face`，showcase.js 第 95 行回退为空串；另外唯一的 `full` 立绘 `char_4037_demetr_2.webp` 实测是 2048×2048 而非 768×1536。"
+  },
+  {
+   "id": "data/catalog.json#path:$[].operators[].editions@1",
+   "chunk": "data",
+   "before": "该干员的通行证版本数，取值 1（30 人，全部是 1~3 星、没有精二阶段的干员）或 2（377 人）。`app/catalog.js` 用 `Math.min(2, Math.max(1, Number(editions) || 1))` 钳制后循环生成 `stage` 1（精一）和 `stage` 2（精二）两张卡，所以 784 张卡等于各干员 `editions` 之和。",
+   "after": "该干员的通行证版本数，取值 1（30 人，全部是 1~3 星、没有精二阶段的干员）或 2（377 人）。`app/catalog.js` 用 `Math.min(2, Math.max(1, Number(operator.editions) || 1))` 钳制到 1~2 后让 `stage` 从 1 循环到该值：为 1 时只生成 `<id>:1`（精一）一张卡，为 2 时生成 `<id>:1` 和 `<id>:2`（精二）两张，所以 784 张卡等于各干员 `editions` 之和。",
+   "why": "“循环生成 stage 1 和 stage 2 两张卡”对 `editions` 为 1 的 30 名干员不成立：app/catalog.js 第 25 行 `for (let stage = 1; stage <= editions; stage++)` 只生成 `editions` 张。"
+  },
+  {
+   "id": "data/seed-state.json#path:$.player@1",
+   "chunk": "data",
+   "before": "玩家编号占位，种子里是空串。`applyDynamicState` 每次下发状态都用会话的 `player_id`（`RI-` 加 10 位大写十六进制）覆盖它；前端 `api()` 把它放进请求头 `X-RI-Player`，`renderHeader` 显示在页头，分享展示时拼进 `showcase.html?u=`，注册时作为 `player` 参数回传校验；`app/showcase.js` 用它生成展示者标签 `PASS-XXXX`。",
+   "after": "玩家编号占位，种子里是空串。`applyDynamicState` 每次下发状态都用会话的 `player_id`（`RI-` 加 10 位大写十六进制）覆盖它；前端 `api()` 把它放进请求头 `X-RI-Player`，`renderHeader` 把它写进主菜单抽屉账号区的 `#playerLine`（并不在页头），`openDeleteGuestModal` 在注销确认里显示它，分享展示时拼进 `showcase.html?u=`，注册／绑定时作为 `player` 参数回传给 `registerAccount` 校验（与会话不符抛 412）。`app/showcase.js` 的 `ownerLabel` 取它末 4 位字母数字生成展示者标签 `PASS-XXXX`。",
+   "why": "`renderHeader`（app.js 第 629 行）写入的 `#playerLine` 位于主菜单抽屉 `#menuDrawer` 的 `.drawer-account`（index.html 第 240-242 行），不在页头 `<header>`（第 67-88 行只有余额和头像），“显示在页头”不成立。"
+  },
+  {
+   "id": "data/seed-state.json#path:$.farm@1",
+   "chunk": "data",
+   "before": "原版农场／行情玩法的整块快照，约 30 KB，是种子文件里最大的字段：周期参数（`step: 600`、`grow_sec: 7200`、`period` 等时间戳停在 2026-12-24）、15 个标的的 `prices[]`（期货 `NM-01`~`NM-07`、股票 `RHINE`、`PENGUIN`、`KARLAN` 等 7 只、指数 `TERRA-ETF`，各带价格序列和资金流）、`news_feed`、`event`、`shareholders` 等。当前代码完全不读写；注意 `shareholders[].top[]` 里带有原服其他玩家的编号和昵称，会被复制进每个新存档并下发。",
+   "after": "原版农场／行情玩法的整块快照，约 33 KB（32,688 字节），是种子文件里最大的字段：周期参数（`step: 600`、`grow_sec: 7200`、`period` 等时间戳停在 2026-12-24）、15 个标的的 `prices[]`（期货 `NM-01`~`NM-07`、股票 `RHINE`、`PENGUIN`、`KARLAN` 等 7 只、指数 `TERRA-ETF`，各带价格序列和资金流）、`news_feed`、`event`、`shareholders` 等。当前代码完全不读写；注意 `shareholders[].top[]` 里带有原服其他玩家的编号和昵称（45 条、33 个不同玩家），会被复制进每个新存档并下发。",
+   "why": "体积数字不准：`farm` 在文件中占 32,688 字节（约 33 KB），“约 30 KB”是按字符数 30,550 算的，与文件小结 83 KB 的字节口径不一致（data/seed-state.json 第 1 行）。"
+  },
+  {
+   "id": "data/seed-state.json#path:$.hideout@1",
+   "chunk": "data",
+   "before": "原版基建玩法快照，约 27 KB：6 个模块 `modules[]`（`power` 源石发电站、`mine` 源石铸币矿场、`dispatch` 外勤寻访派遣箱、`scanner`、`terminal`、`workshop`），每个带 5 级的造价 `all_levels` 和升级所需卡片 `upgrade.slots`，另有 `levels`（全 0）、`perks`、`reroll`、`market_intel` 等。当前代码不读写。",
+   "after": "原版基建玩法快照，约 29 KB（29,235 字节）：6 个模块 `modules[]`（`power` 源石发电站、`mine` 源石铸币矿场、`dispatch` 外勤寻访派遣箱、`scanner`、`terminal`、`workshop`），每个带 5 级的造价 `all_levels` 和升级所需卡片 `upgrade.slots`，另有 `levels`（全 0）、`perks`、`reroll`、`market_intel` 等。当前代码不读写。",
+   "why": "体积数字不准：`hideout` 在文件中占 29,235 字节（约 29 KB），“约 27 KB”是按字符数 27,191 算的，与文件小结的字节口径不一致（data/seed-state.json 第 1 行）。"
+  },
+  {
+   "id": "sql/sqlite-schema.sql#table:accounts@4",
+   "chunk": "sql-live",
+   "before": "正式账号表：一行是一个用邮箱加密码注册的账号。行只在 `app/auth.js` 的 `registerAccount`（`POST /api/register`，游客存档绑定邮箱）里插入；`login`、`resetPassword`、`issueRecoveryCode` 以及 `app/admin.js` 的 `findAccount`、`list-accounts` 按 `email` 或 `id` 读取。代码里没有删除账号的语句；账号与存档的一对一关系记在 `players.account_id` 上。",
+   "after": "正式账号表：一行是一个用邮箱加密码注册的账号，只在 `app/auth.js` 的 `registerAccount`（`POST /api/register`，游客存档绑定邮箱）里插入，代码里没有删除账号的语句，唯一的更新是 `resetPassword` 改 `password_hash`。读取方有：`login`、`resetPassword`、`issueRecoveryCode`、`registerAccount`（查重）和 `app/admin.js` 的 `findAccount` 按 `email` 查找，`sessionByToken` 在每次鉴权时 `LEFT JOIN` 本表按 `id` 取出 `email`，`list-accounts` 列出最近 100 个账号。账号与存档的一对一关系记在 `players.account_id` 上。",
+   "why": "读写方列举不全：漏了 `resetPassword` 对本表的 `UPDATE accounts SET password_hash`（app/auth.js:373，原文只把它算作读取方）和 `sessionByToken` 每次鉴权的 `LEFT JOIN accounts`（app/auth.js:76）。"
+  },
+  {
+   "id": "sql/sqlite-schema.sql#table:players@12",
+   "chunk": "sql-live",
+   "before": "玩家存档表：一行是一个存档（游客或已绑定账号），整份游戏状态以 JSON 文本放在 `state_json`。行只在 `createGuest`（`POST /api/guest`）里插入，只在 `deleteGuestAccount`（`POST /api/delete_guest`，仅限游客）里删除；`app/draw.js` 的 `runIdempotent` 和 `app/showcase.js` 的 `setShowcase` 在事务里读出、修改并回写 `state_json`。`sessions`、`guest_devices` 通过外键指向它并随它级联删除。",
+   "after": "玩家存档表：一行是一个存档（游客或已绑定账号），整份游戏状态以 JSON 文本放在 `state_json`。行只在 `createGuest`（`POST /api/guest`）里插入，只在 `deleteGuestAccount`（`POST /api/delete_guest`，仅限游客）里删除；更新有两类：`registerAccount` 绑定邮箱时写 `account_id`，`app/draw.js` 的 `runIdempotent` 和 `app/showcase.js` 的 `setShowcase` 在事务里读出、修改并回写 `state_json`（同时 `version + 1`）。`sessions`、`guest_devices` 通过外键指向它并随它级联删除，`sessionByToken` 每次鉴权都联表读它。",
+   "why": "更新方只列了回写 `state_json` 的两处，漏掉 `registerAccount` 的 `UPDATE players SET account_id = ?`（app/auth.js:305-308）这条写库路径。"
+  },
+  {
+   "id": "sql/sqlite-schema.sql#column:players.player_id@13",
+   "chunk": "sql-live",
+   "before": "存档主键，也是前后端通用的玩家编号。由 `app/util.js` 的 `randomPlayerId` 生成：`RI-` 加 10 位大写十六进制，共 13 个字符；主键撞号会变成 `ER_DUP_ENTRY`，`createGuest` 最多重试 5 次。它会写进状态的 `player` 字段，前端用 `X-RI-Player` 请求头回传做存档切换校验（不一致返回 412），`GET /api/public_showcase/:player` 也按它查询。",
+   "after": "存档主键，也是前后端通用的玩家编号。由 `app/util.js` 的 `randomPlayerId` 生成：`RI-` 加 10 位大写十六进制，共 13 个字符；主键撞号会变成 `ER_DUP_ENTRY`，`createGuest` 的循环 `attempt < 5` 含首次在内最多尝试 5 次，仍失败则抛普通 `Error`「无法生成唯一的玩家编号」。它会写进状态的 `player` 字段，前端用 `X-RI-Player` 请求头回传做存档切换校验（不一致返回 412），`GET /api/public_showcase/:player` 也按它查询。",
+   "why": "app/auth.js:181 的循环是 `attempt < 5`，含首次共尝试 5 次（即最多重试 4 次），原文写成「最多重试 5 次」，也没提耗尽后在 app/auth.js:229 抛错。"
+  },
+  {
+   "id": "sql/sqlite-schema.sql#table:sessions@21",
+   "chunk": "sql-live",
+   "before": "登录会话表：一行对应浏览器里的一个会话 Cookie（名字取 `config.cookieName`，默认 `ark_sid`），库里只存令牌的 SHA-256。由 `app/auth.js` 的 `createSession` 插入（`createGuest` 游客入场、`login` 登录）；`sessionByToken` 按 `token_hash` 且 `expires_at` 大于当前秒查找，并联出 `players`、`accounts`，是所有 `requireSession` 鉴权的数据来源。`logout`、`login`（替换旧 Cookie 的会话）、`resetPassword`、`deleteGuestAccount` 和 `admin.js revoke-sessions` 会删行；过期的行没有定时清理。",
+   "after": "登录会话表：一行对应浏览器里的一个会话 Cookie（名字取 `config.cookieName`，默认 `ark_sid`），库里只存令牌的 SHA-256。由 `app/auth.js` 的 `createSession` 插入（`createGuest` 游客入场、`login` 登录）；`sessionByToken` 按 `token_hash` 且 `expires_at` 大于当前秒查找，并联出 `players`、`accounts`，是所有 `requireSession` 鉴权的数据来源；行建好后只有两处更新：`registerAccount` 把该存档所有会话的 `account_id` 改成新账号，`getSessionDetailed` 给 `device_hash` 为空的游客会话回填设备散列。`logout`、`login`（替换旧 Cookie 的会话）、`resetPassword`、`deleteGuestAccount` 和 `admin.js revoke-sessions` 会删行（删除 `players` 行也会级联删除）；过期的行没有定时清理。",
+   "why": "漏掉对本表的两条 UPDATE 写库路径：`registerAccount` 的 `UPDATE sessions SET account_id`（app/auth.js:309-312）和 `getSessionDetailed` 回填 `device_hash`（app/auth.js:123-126）。"
+  },
+  {
+   "id": "sql/sqlite-schema.sql#column:idempotency.action@59",
+   "chunk": "sql-live",
+   "before": "动作名，目前只有 `'draw'` 和 `'set_auto_sell'` 两个取值（`runIdempotent` 的第三个参数）。只写不读：命中判断只看 `player_id` 加 `request_id`，不同动作复用同一个请求编号会因请求体散列不同而得到 409。",
+   "after": "动作名，目前只有 `'draw'` 和 `'set_auto_sell'` 两个取值（`runIdempotent` 的第三个参数）。只写不读：命中判断只看 `player_id` 加 `request_id`，`action` 也不参与 `request_hash` 的计算。因此不同动作复用同一个请求编号时，请求体不同会得到 409「请求编号与内容不一致，请刷新后重试。」，请求体若完全相同则直接返回先前那个动作保存的响应、不执行新动作。",
+   "why": "409 只在 `request_hash` 不一致时抛出（app/draw.js:179-181），`action` 既不在查询条件里也不进散列（app/draw.js:164、174-177），请求体相同时会走 app/draw.js:183 返回旧响应，原文说成必然 409。"
+  },
+  {
+   "id": "sql/sqlite-schema.sql#column:pass_serials.last_serial@69",
+   "chunk": "sql-live",
+   "before": "该卡已发出的最大序号；下一张的序号是它加一，首张为 1。`app/draw.js` 的 `valuation` 把 `serial_number <= 10` 视为低序号（加价并标记受保护），自动回收规则 `protect_serial_lte`（默认 10）也按序号豁免，所以这个计数直接影响卡的估值和是否被回收。",
+   "after": "该卡已发出的最大序号；下一张的序号是它加一，首张为 1。`app/draw.js` 的 `valuation` 对 `serial_number <= 10` 的实例一律记 `low_serial` 并标记受保护，但回收价只有在磨损 `< 0.65` 或 `> 0.85` 时才加 `max(1, floor(base / 10))`，磨损在 0.65~0.85 之间不加。自动回收规则 `protect_serial_lte`（默认 10）也按序号豁免，所以这个计数直接影响卡的估值和是否被回收。",
+   "why": "低序号加价并非无条件：app/draw.js:82 的 `stamp` 还要求 `wear < 0.65 || heavy`，磨损 0.65~0.85 时 app/draw.js:83-85 走折价公式不含加成；无条件的只有 app/draw.js:91 的 `low_serial` 保护标记。"
+  },
+  {
+   "id": "sql/001_init.sql#table:players@15",
+   "chunk": "sql-legacy",
+   "before": "玩家存档表：一行一份存档，主键 `player_id`，整份游戏状态放在 `state_json`。唯一键 `uniq_players_account (account_id)` 限制一个账号最多绑定一份存档，索引 `idx_players_updated (updated_at)`，外键 `fk_players_account` 指向 `accounts(id)` 且 `ON DELETE SET NULL`（删账号后存档退回游客态）。由 `createGuest` 插入，`app/draw.js` 的 `runIdempotent` 与 `app/showcase.js` 的 `setShowcase` 更新，`deleteGuestAccount` 删除。",
+   "after": "玩家存档表：一行一份存档，主键 `player_id`，整份游戏状态放在 `state_json`。唯一键 `uniq_players_account (account_id)` 限制一个账号最多绑定一份存档，索引 `idx_players_updated (updated_at)`，外键 `fk_players_account` 指向 `accounts(id)` 且 `ON DELETE SET NULL`（删账号后存档退回游客态）。由 `app/auth.js` 的 `createGuest` 插入、`registerAccount` 写入 `account_id`、`deleteGuestAccount` 删除，`app/draw.js` 的 `runIdempotent` 与 `app/showcase.js` 的 `setShowcase` 覆盖 `state_json` 并令 `version + 1`。",
+   "why": "「更新」方只列了 `runIdempotent` 和 `setShowcase`，漏掉 `registerAccount` 的 `UPDATE players SET account_id = ?`（app/auth.js:305-308）；表结构部分与 sql/001_init.sql:15-26 一致。"
+  },
+  {
+   "id": "sql/001_init.sql#column:players.player_id@16",
+   "chunk": "sql-legacy",
+   "before": "玩家编号主键，`CHAR(13)` 对应 `app/util.js` 的 `randomPlayerId()`：`RI-` 加 10 位大写十六进制。客户端通过请求头 `x-ri-player` 回传，与会话不一致时 `checkPlayerHeader` 抛 412「当前存档已切换。」；主键冲突时 `createGuest` 最多重试 5 次。",
+   "after": "玩家编号主键，`CHAR(13)` 对应 `app/util.js` 的 `randomPlayerId()`：`RI-` 加 10 位大写十六进制。客户端通过请求头 `x-ri-player` 回传，与会话不一致时 `checkPlayerHeader` 抛 412「当前存档已切换。」。`createGuest` 遇到 `ER_DUP_ENTRY`（如主键冲突）会换新编号重跑事务，循环条件 `attempt < 5` 即总共最多尝试 5 次，仍失败则抛普通 `Error`「无法生成唯一的玩家编号」。",
+   "why": "app/auth.js:181 的循环是 `attempt < 5`，含首次在内一共 5 次尝试（最多重试 4 次），原文写成「最多重试 5 次」，且没提耗尽后在 app/auth.js:229 抛错。"
+  },
+  {
+   "id": "sql/001_init.sql#table:sessions@28",
+   "chunk": "sql-legacy",
+   "before": "登录会话表：一行一个 Cookie 会话，主键 `token_hash`，索引 `idx_sessions_player (player_id)` 与 `idx_sessions_expires (expires_at)`。外键 `fk_sessions_player` 指向 `players(player_id)` 且 `ON DELETE CASCADE`，`fk_sessions_account` 指向 `accounts(id)` 且 `ON DELETE SET NULL`。由 `app/auth.js` 的 `createSession` 插入，`sessionByToken` 查询，`logout` / `login`（换掉旧令牌）/ `resetPassword` / `admin.js revoke-sessions` 删除；`003_device_guest.sql` 后又加了 `device_hash` 列。",
+   "after": "登录会话表：一行一个 Cookie 会话，主键 `token_hash`，索引 `idx_sessions_player (player_id)` 与 `idx_sessions_expires (expires_at)`；外键 `fk_sessions_player` 指向 `players(player_id)` 且 `ON DELETE CASCADE`，`fk_sessions_account` 指向 `accounts(id)` 且 `ON DELETE SET NULL`。由 `app/auth.js` 的 `createSession` 插入、`sessionByToken` 查询，`registerAccount` 更新 `account_id`、`getSessionDetailed` 给旧游客会话补写 `device_hash`；删除发生在 `logout`、`login`（换掉旧令牌）、`resetPassword`、`deleteGuestAccount` 和 `admin.js revoke-sessions`。`003_device_guest.sql` 后又加了 `device_hash` 列。",
+   "why": "删除方漏了 `deleteGuestAccount` 的 `DELETE FROM sessions WHERE player_id = ?`（app/auth.js:338），也没提 `registerAccount`（app/auth.js:309-312）和 `getSessionDetailed`（app/auth.js:123-126）对本表的 UPDATE。"
+  },
+  {
+   "id": "sql/002_draw.sql#column:pass_serials.last_serial@5",
+   "chunk": "sql-legacy",
+   "before": "该卡面已发出的最大序号（无符号），首次抽到时为 1，之后每抽出一张加 1。序号全服共享，不分玩家；`serial_number <= 10` 的实例在 `app/draw.js` 的估值里算低序号加成。",
+   "after": "该卡面已发出的最大序号（无符号），首次抽到时为 1，之后每抽出一张加 1；序号全服共享，不分玩家。`app/draw.js` 的 `valuation` 对 `serial_number <= 10` 的实例一律记 `low_serial` 并标 `protected: true`，但回收价只有在磨损 `< 0.65` 或 `> 0.85` 时才加一档 `max(1, floor(base / 10))`，磨损在 0.65~0.85 之间不加。",
+   "why": "「低序号加成」并非无条件：app/draw.js:82-85 的 `stamp` 还要求 `wear < 0.65 || heavy`，中度磨损时回收价走折价公式不含加成；无条件的只有 app/draw.js:91 的 `low_serial` 保护标记。"
+  },
+  {
+   "id": "sql/003_device_guest.sql#table:guest_devices@9",
+   "chunk": "sql-legacy",
+   "before": "设备到游客存档的一对一映射表：主键 `device_hash`，唯一键 `uniq_guest_devices_player (player_id)`，外键 `fk_guest_devices_player` 指向 `players(player_id)` 且 `ON DELETE CASCADE`。`createGuest` 命中映射且存档仍是游客时直接续用（返回 `resumed: true`），若该存档已绑定账号则删掉映射并新建游客存档；`registerAccount` 绑定账号后删除映射，`deleteGuestAccount` 注销时也删除。",
+   "after": "设备到游客存档的一对一映射表：主键 `device_hash`，唯一键 `uniq_guest_devices_player (player_id)`，外键 `fk_guest_devices_player` 指向 `players(player_id)` 且 `ON DELETE CASCADE`。`app/auth.js` 的 `createGuest` 命中映射且存档仍是游客时直接续用（返回 `resumed: true`），若该存档已绑定账号则删掉映射并新建游客存档和映射；`getSessionDetailed` 遇到 `device_hash` 为空的旧游客会话且该设备尚无映射时也会惰性插入一行（撞 `ER_DUP_ENTRY` 则回查，映射到别的存档即判 `guest_device`）。`registerAccount` 绑定账号后删除映射，`deleteGuestAccount` 注销时也删除。",
+   "why": "漏掉一条写库路径：`getSessionDetailed` 会为没有 `device_hash` 的旧游客会话 `INSERT INTO guest_devices`（app/auth.js:98-122），本工作包其它单元也都没提到。"
+  },
+  {
+   "file": ".env.example",
+   "chunk": "deploy-meta",
+   "before": "环境变量样例文件，对应服务器上的 `/etc/ark-game.env`（root 属主、权限 600，由 systemd 的 `EnvironmentFile` 加载）；内容与 `deploy/bootstrap.sh` 首次生成的那份完全一致。列出的 7 个变量都由 `app/config.js` 读取，样例值与代码里的默认值等价，所以不设也能启动；代码本身不会自动加载 `.env` 文件（没有 dotenv），本地开发要在命令行内联或自行 `set -a; . 文件`。`app/config.js` 还支持没有列在这里的 `ARK_DATA_DIR`、`ARK_COOKIE_NAME`、`ARK_TRUST_PROXY`、`ARK_BODY_LIMIT`、`ARK_LOGIN_RATE_LIMIT`、`ARK_LOGIN_RATE_WINDOW_SEC`、`ARK_RECOVERY_TTL_HOURS`。",
+   "after": "环境变量样例文件，对应服务器上的 `/etc/ark-game.env`（root 属主、权限 600，由 systemd 的 `EnvironmentFile` 加载）；7 个变量及取值与 `deploy/bootstrap.sh` 首次生成的那份相同，只是多了开头两行注释。这 7 个变量都由 `app/config.js` 读取，其中 6 个的样例值就是代码默认值，`ARK_DB_PATH` 的代码默认值则是 `<仓库根>/data/ark-game.sqlite`（设了 `ARK_DATA_DIR` 时在该目录下），只有仓库放在 `/opt/ark-game` 时才与样例相同，所以全都不设也能启动；代码本身不会自动加载 `.env` 文件（没有 dotenv），本地开发要在命令行内联或自行 `set -a; . 文件`。`app/config.js` 还支持没有列在这里的 `ARK_DATA_DIR`、`ARK_COOKIE_NAME`、`ARK_TRUST_PROXY`、`ARK_BODY_LIMIT`、`ARK_LOGIN_RATE_LIMIT`、`ARK_LOGIN_RATE_WINDOW_SEC`、`ARK_RECOVERY_TTL_HOURS`。",
+   "why": "“样例值与代码默认值等价”对 `ARK_DB_PATH` 不成立：代码默认是 `path.join(dataDir, 'ark-game.sqlite')`、随仓库位置和 `ARK_DATA_DIR` 变化（app/config.js:4-5、22），不是样例第 5 行的绝对路径；另外样例比 bootstrap 生成的文件多两行注释（.env.example:1-2 对 deploy/bootstrap.sh:21-27），并非“完全一致”。"
+  },
+  {
+   "id": "design/card3d/#assets",
+   "chunk": "assets",
+   "before": "「通行证 3D 检视」视觉提案的 30 张 PNG 效果截图（约 63.7 MB），仅在 `design/card3d/README.md` 的「预览文件」一节被列出，没有代码引用、不随线上发布。按 6 个迭代版本各 5 张组织：无版本后缀的是第一版，`v2`~`v6` 依次是后续修订（`v6` 为当前方案）；每版含 `desktop-front`/`desktop-back`/`desktop-holo`（3200×2000，即 1600×1000 的 2x：正面、翻面、对光检视）和 `mobile-front`/`mobile-back`（780×1688，即 390×844 的 2x）。画面内容是挂绳悬吊的 1:2 通行证卡、右侧/下方的「CARD FILE / 通行证档案」信息面板（品质、阶段、钢印号、磨损值）和底部「翻转 / 对光检视 / 分享」控制条；`card3d-v2`~`v5-desktop-back.png` 四张字节完全相同。",
+   "after": "「通行证 3D 检视」视觉提案的 30 张 PNG 效果截图（约 63.7 MB），只在 `design/card3d/README.md` 的「预览文件」一节被列出，没有代码引用、不随线上发布；按 6 个迭代版本各 5 张组织（无版本后缀为第一版，`v2`~`v6` 为后续修订，`v6` 是当前方案），每版含 `desktop-front`/`desktop-back`/`desktop-holo`（3200×2000，即 1600×1000 的 2x：正面、翻面、对光检视）和 `mobile-front`/`mobile-back`（780×1688，即 390×844 的 2x）。画面是挂绳悬吊的 1:2 通行证卡、右侧（手机为下方）的「CARD FILE / 通行证档案」信息面板（品质、阶段、钢印号、磨损值）和底部「翻转 / 对光检视 / 分享」控制条。背面截图在 `v2`~`v5` 之间没有变化：`card3d-v2`~`v5-desktop-back.png` 四张字节完全相同，`card3d-v2`~`v5-mobile-back.png` 四张也字节完全相同，30 个文件实际只有 24 份不同内容。",
+   "why": "只说了 `v2`~`v5-desktop-back.png` 四张相同，漏掉 `card3d-v2`~`v5-mobile-back.png` 四张同样逐字节相同（均 790436 字节，SHA-1 同为 f474573f…），会让人误以为手机背面图各版不同；素材目录无源码行号，依据为文件哈希比对，版本列表见 `design/card3d/README.md` 第 36-45 行。"
+  }
+ ],
+ "gaps": [
+  {
+   "file": "public/_v024/minigames/pass/index.html",
+   "line": 3,
+   "what": "`<head>`（第 3-12 行）不在任何单元的行范围内：`viewport` 禁止缩放并设 `viewport-fit=cover`、`color-scheme`、会被 `applyTheme()`/`showEntry()` 改写的 `theme-color` meta，以及带版本戳 `?v=20261225-34` 的 manifest 和 `style.css` 链接。",
+   "chunk": "fe-html",
+   "stage": "describe"
+  },
+  {
+   "file": "public/_v024/minigames/pass/index.html",
+   "line": 305,
+   "what": "`<script type=\"module\" src=\"./app.js?v=20261225-34\">` 是主应用唯一的脚本入口，没有对应单元。",
+   "chunk": "fe-html",
+   "stage": "describe"
+  },
+  {
+   "file": "public/_v024/minigames/pass/showcase.html",
+   "line": 21,
+   "what": "展示页的脚本入口 `<script type=\"module\" src=\"./showcase.js?v=20261225-34\">` 和第 8 行的 `./showcase.css` 样式链接（同样带版本戳）没有对应单元。",
+   "chunk": "fe-html",
+   "stage": "describe"
+  },
+  {
+   "file": "public/_v024/minigames/pass/index.html",
+   "line": 7,
+   "what": "`<head>`（第 3-12 行）没有任何单元覆盖：`<meta name=\"theme-color\">` 被 `app.js` 的 `refs.themeColor` 抓取，并由 `applyTheme()`（第 570 行）和 `showEntry()`（第 1319 行）改写；第 5 行的 `viewport` 禁止缩放并设 `viewport-fit=cover`（顶栏/内容区的 `env(safe-area-inset-*)` 依赖它）；第 10-11 行的 manifest 与 `style.css` 链接带版本戳 `?v=20261225-34`。",
+   "chunk": "fe-html",
+   "stage": "verify"
+  },
+  {
+   "file": "public/_v024/minigames/pass/index.html",
+   "line": 305,
+   "what": "主应用唯一的脚本入口 `<script type=\"module\" src=\"./app.js?v=20261225-34\">` 没有对应单元（版本戳需与 `app.js` 内对 `card-viewer.js` 的 import 及第 10-11 行保持一致）。",
+   "chunk": "fe-html",
+   "stage": "verify"
+  },
+  {
+   "file": "public/_v024/minigames/pass/showcase.html",
+   "line": 21,
+   "what": "展示页的 `<head>`（第 3-9 行：`theme-color` 为 `#05070c`、标题「缘缘庄通行证 · 展示」、`./showcase.css?v=20261225-34`）和脚本入口 `<script type=\"module\" src=\"./showcase.js?v=20261225-34\">` 没有对应单元。",
+   "chunk": "fe-html",
+   "stage": "verify"
+  },
+  {
+   "file": "design/card3d/README.md",
+   "line": 1,
+   "what": "README 的五个章节（v6 修订要点、提案流程、参考源代码的对应点、预览文件清单、与现有界面的边界）没有任何 heading 单元，工作包里该文件只有文件小结。",
+   "chunk": "design-card3d",
+   "stage": "describe"
+  },
+  {
+   "file": "design/card3d/README.md",
+   "line": 5,
+   "what": "README 的五个章节（第 5 行 v6 修订要点、18 行提案流程、26 行参考源代码的对应点、34 行预览文件清单、48 行与现有界面的边界）没有任何单元，只靠文件小结覆盖；其中第 32、53 行关于「卡面用 900px HD 立绘重制、原始 `media/cards` 仅 187×375、正式实现需对接 900px `media/showcase` 素材」的实现约束在小结里也没有提到。",
+   "chunk": "design-card3d",
+   "stage": "verify"
+  },
+  {
+   "file": "design/card3d-all/README.md",
+   "line": 5,
+   "what": "README 全文 66 行没有任何单元，只靠文件小结覆盖；小结没提到的内容有：第 10 行的卡面版式约束（标字从 80% 高度开始、模糊层从 76% 开始、纯黑只留底部约 5%）、第 15 行导出尺寸的由来（350×700 CSS 以 2x 输出）、第 62–66 行「设计来源」（视觉来自 `design/card3d/` v6、参考站的 `#stage`/`.flat`/`.rear`/`#flip`/`#zoom`、线上版本仍为 `20261225-21`）。另外 README 自身有两处与实物不符、值得在索引里点明：第 44–47 行列的 ZIP 结构漏了包内实际存在的 `gallery.css`、`gallery.js`、`cards-resolved-print.js`；第 52–54 行的复现命令里 `render-cards.mjs` 默认读 `cards-resolved.json` 和 `render.html`（脚本第 8、10 行），照做得到的是 full/portrait 版卡面和清单，而不是现有的 print 版。",
+   "chunk": "design-data-b",
+   "stage": "verify"
+  },
+  {
+   "file": "data/seed-state.json",
+   "line": 1,
+   "what": "`farm.shareholders[].top[]`（33 个不同玩家）和 `polish.leaderboard[]`（20 条、15 个不同玩家）内嵌了原服其他玩家的编号 `RI-…` 与昵称，没有对应的索引单元；这些数据会被复制进每个新游客存档并经 `/api/state` 下发，是需要清理的隐私风险点。",
+   "chunk": "data",
+   "stage": "describe"
+  },
+  {
+   "file": "data/seed-state.json",
+   "line": 1,
+   "what": "索引单元只覆盖到顶层字段；实际被代码读写的二级字段没有独立单元：`account.registered`、`account.email_hint`、`account.guest_buy_draws`、`costs.mixed`、`costs.series`、`base_odds.mixed`、`base_odds.series`、`auto_sell_cfg.tiers.*`、`auto_sell_cfg.protect_serial_lte`、`battlegrounds.now`。",
+   "chunk": "data",
+   "stage": "describe"
+  },
+  {
+   "file": "data/seed-state.json",
+   "line": 1,
+   "what": "种子存档只索引到顶层字段，被代码实际读写的二级字段没有独立单元、按字段名检索不到：`account.registered`／`email_hint`／`guest_buy_draws`（app/state.js 第 10-13 行）、`costs.mixed`／`costs.series`（app/draw.js 第 226 行）、`base_odds.mixed`／`base_odds.series`（app/draw.js 第 27 行）、`auto_sell_cfg.tiers.*.enabled`／`keep_wear_lt`、`protect_serial_lte`、`protect_heavy`、`keep_last`（app/draw.js 第 95-137 行）、`battlegrounds.now`（app/state.js 第 25 行）。",
+   "chunk": "data",
+   "stage": "verify"
+  },
+  {
+   "file": "data/seed-state.json",
+   "line": 1,
+   "what": "`farm.shareholders[].top[]`（45 条、33 个不同 `player`）和 `polish.leaderboard[]`（20 条、15 个不同 `owner`）内嵌原服其他玩家的编号 `RI-…` 与昵称，没有对应单元；它们随 `structuredClone(seedState)` 进入每个新游客存档并经 `/api/state` 下发，属于需要清理的第三方个人数据。",
+   "chunk": "data",
+   "stage": "verify"
+  },
+  {
+   "file": "README.md",
+   "line": 7,
+   "what": "「功能」一节没有对应单元：其中写明了产品规则，如 56 期 / 784 张通行证、混盒池品质概率 73.3/21/4.5/1.2、每日池 70/27/2.75/0.25、无 8 盒托盘、单抽/十连/百连、设备绑定游客与正式账号多设备在线、每日 04:00 刷新等。",
+   "chunk": "deploy-meta",
+   "stage": "describe"
+  },
+  {
+   "file": "README.md",
+   "line": 49,
+   "what": "「快速搭建」及「首次运行行为」没有对应单元：克隆到 `/opt/ark-game`、删除 nginx 默认站点、用 `sed` 替换 `server_name _;`、执行 `sudo bash deploy/bootstrap.sh`，以及首次启动时数据库自动初始化、种子与卡池数据来源、`ARK_DAILY_RESET_HOUR` 的说明。",
+   "chunk": "deploy-meta",
+   "stage": "describe"
+  },
+  {
+   "file": "README.md",
+   "line": 90,
+   "what": "「手动运行（开发）」没有对应单元：`npm ci` 后用内联环境变量 `ARK_HOST=127.0.0.1 ARK_PORT=3010 ARK_DB_PATH=./data/dev.sqlite node app/server.js` 启动，并说明 API 前缀 `/api` 与 nginx 反代关系。",
+   "chunk": "deploy-meta",
+   "stage": "describe"
+  },
+  {
+   "file": "README.md",
+   "line": 99,
+   "what": "「管理命令」没有对应单元：先加载 `/etc/ark-game.env`，再运行 `node app/admin.js issue-recovery-code|revoke-sessions|revoke-recovery-codes <email>` 和 `list-accounts`。",
+   "chunk": "deploy-meta",
+   "stage": "describe"
+  },
+  {
+   "file": "README.md",
+   "line": 111,
+   "what": "「设计/卡面脚本」没有对应单元：预览包 `ark-pass-card-v6.1-previews.zip` 两个分卷的字节数、合并后 SHA-256、Linux/Windows 合并与校验命令，以及设计脚本使用的环境变量 `ARK_PASS_API_BASE`（默认 `http://127.0.0.1:3010`）和 `ARK_PASS_PUBLIC_BASE`（默认 `http://127.0.0.1/_v024/minigames/pass`）。",
+   "chunk": "deploy-meta",
+   "stage": "describe"
+  },
+  {
+   "file": "README.md",
+   "line": 137,
+   "what": "「数据与隐私」和「权利声明」没有对应单元：仓库不含线上数据库与密钥、密码用 scrypt 哈希、会话 Cookie 为 HttpOnly + SameSite、`your-domain.example` 是占位符，以及非商业同人声明。",
+   "chunk": "deploy-meta",
+   "stage": "describe"
+  },
+  {
+   "file": ".gitignore",
+   "line": 1,
+   "what": "整份忽略规则没有任何单元：`.env`、`*.pw`、`*.sqlite`、`*.sqlite-*`、`data/*.sqlite*`、`backups/`、`reference/`、`.tools/`、`node_modules/`，以及第 14 行忽略合并后的 `design/card3d-all/ark-pass-card-v6.1-previews.zip`。",
+   "chunk": "deploy-meta",
+   "stage": "describe"
+  },
+  {
+   "file": "README.md",
+   "line": 24,
+   "what": "「技术栈」（第 24-30 行）和「仓库结构」（第 32-47 行）两节没有对应单元，描述阶段记下的 README gaps 也没包含它们：其中写明 SQLite 用 WAL 且启动时自动建表、Playwright 只用于设计/卡面脚本、`data/` 不含线上数据库、`sql/` 里的 MySQL 文件仅作历史参考、`design/card3d-all/` 是 784 张卡面的生成脚本与数据。README 其余各节和 `.gitignore` 同样没有单元，已在描述阶段的 gaps 里记录，此处不重复。",
+   "chunk": "deploy-meta",
+   "stage": "verify"
+  }
+ ]
+}

@@ -1,0 +1,536 @@
+{
+ "generatedAt": "2026-12-27T08:52:23.904Z",
+ "commit": "7afc7c3f0bb2a40f137c404c64dad34aa1bc6350",
+ "pass": true,
+ "mutationsDetected": true,
+ "results": [
+  {
+   "id": "A1",
+   "title": "文件清点：git 看得见的文件 ⇄ 索引",
+   "method": "git ls-files --cached --others --exclude-standard 去掉已从磁盘删除的，得到的路径集合与 index.files 逐一比对（没有 git add 的新文件也算）",
+   "pass": true,
+   "numbers": {
+    "git可见": 3151,
+    "索引": 3151,
+    "仅git": 0,
+    "仅索引": 0
+   },
+   "problems": [],
+   "problemCount": 0
+  },
+  {
+   "id": "A2",
+   "title": "文件清点：磁盘遍历 ⇄ 索引",
+   "method": "用 fs.readdirSync 递归遍历仓库目录（排除 .git、node_modules、code-index/ 与 .gitignore 忽略的文件），与 index.files 比对",
+   "pass": true,
+   "numbers": {
+    "磁盘": 3151,
+    "索引": 3151,
+    "仅磁盘": 0,
+    "仅索引": 0
+   },
+   "problems": [],
+   "problemCount": 0
+  },
+  {
+   "id": "A3",
+   "title": "内容一致：索引与 HEAD 的差异 ⇄ git 报告的未提交改动",
+   "method": "git ls-tree -r HEAD 的每个 blob 与 index.files[].oid 比对得出差异清单，再与 git diff HEAD + 未跟踪文件清单逐一比对；没有未提交改动时，等于要求与 HEAD 完全一致",
+   "pass": true,
+   "numbers": {
+    "HEAD文件": 3151,
+    "索引": 3151,
+    "与HEAD一致": 3151,
+    "未提交改动": 0,
+    "commit": "7afc7c3"
+   },
+   "problems": [],
+   "problemCount": 0
+  },
+  {
+   "id": "A4",
+   "title": "内容一致：磁盘文件重新哈希 ⇄ 索引",
+   "method": "逐个读取磁盘文件，按 git blob 的定义（sha1(\"blob <长度>\\0\" + 内容)）自行计算哈希：先按原始字节算，不一致时再把 CRLF 归一成 LF 算；任一与 index.files[].oid 相同即视为内容一致",
+   "pass": true,
+   "numbers": {
+    "已哈希": 3151,
+    "原始字节一致": 3094,
+    "仅换行符不同": 57,
+    "不一致": 0
+   },
+   "problems": [],
+   "problemCount": 0
+  },
+  {
+   "id": "B",
+   "title": "行覆盖：每个文本文件的每个非空行都落在某个索引单元内",
+   "method": "独立读取每个文本文件，标记所有顶层单元的 [docStart|start, end] 行区间，统计未被覆盖的非空行",
+   "pass": true,
+   "numbers": {
+    "文本文件": 155,
+    "总行数": 106022,
+    "非空行": 104459,
+    "未覆盖": 0
+   },
+   "problems": [],
+   "problemCount": 0
+  },
+  {
+   "id": "C1",
+   "title": "JS 函数/类/顶层语句：第二解析器(meriyah)清点 ⇄ 索引",
+   "method": "用 meriyah（与提取器所用的 acorn 无关的另一个解析器）解析每个 JS 文件与内联脚本，取每个函数体、类体的 行:列 位置，与索引中 fn/method/cb/class 单元逐个比对；并比对顶层语句数、import 数、导出名",
+   "pass": true,
+   "numbers": {
+    "JS文件(含内联脚本所在HTML)": 68,
+    "函数": 1727,
+    "类": 5,
+    "顶层语句": 1367
+   },
+   "problems": [],
+   "problemCount": 0
+  },
+  {
+   "id": "C2",
+   "title": "JS 声明：正则逐行扫描 ⇄ 索引",
+   "method": "不经过任何解析器，直接用正则逐行匹配 function 声明、函数赋值、class、顶格变量声明、addEventListener、process.env，再到索引里按「文件+行号+名字」查找",
+   "pass": true,
+   "numbers": {
+    "function声明": 608,
+    "函数赋值": 229,
+    "class": 5,
+    "顶格变量": 443,
+    "addEventListener": 139,
+    "process.env": 33
+   },
+   "problems": [],
+   "problemCount": 0
+  },
+  {
+   "id": "C3",
+   "title": "后端路由：运行时路由表 ⇄ 索引",
+   "method": "真实加载 app/server.js（Fastify 照常注册路由，不监听端口；数据库在系统临时目录），用 onRoute 钩子收集实际注册的路由，与索引的路由表比对",
+   "pass": true,
+   "numbers": {
+    "运行时路由": 47,
+    "其中 Fastify 自动补的 HEAD": 6,
+    "索引路由": 41
+   },
+   "problems": [],
+   "problemCount": 0
+  },
+  {
+   "id": "C4",
+   "title": "后端导出：运行时模块导出名 ⇄ 索引",
+   "method": "对 app/ 下每个模块执行动态 import()，取 Object.keys(模块命名空间)，与索引中标记为导出的单元比对（admin.js 是命令行入口，不加载）",
+   "pass": true,
+   "numbers": {
+    "模块": 22,
+    "导出名": 142
+   },
+   "problems": [],
+   "problemCount": 0
+  },
+  {
+   "id": "D1",
+   "title": "CSS 规则：第二解析器(css-tree)清点 ⇄ 索引",
+   "method": "用 css-tree（与提取器所用的 postcss 无关）解析每个样式表与内联 <style>，取每条规则、每个 at 规则的起始行，与索引中 rule/atrule 单元比对",
+   "pass": true,
+   "numbers": {
+    "样式表": 14,
+    "规则": 1939,
+    "at规则": 88
+   },
+   "problems": [],
+   "problemCount": 0
+  },
+  {
+   "id": "D2",
+   "title": "CSS 规则：数花括号 ⇄ 索引",
+   "method": "不解析，去掉注释和字符串后直接数 \"{\" 的个数，应等于索引中 规则数 + 带块的 at 规则数",
+   "pass": true,
+   "numbers": {
+    "花括号": 2027
+   },
+   "problems": [],
+   "problemCount": 0
+  },
+  {
+   "id": "E1",
+   "title": "HTML id/class/data-*：第二解析器(htmlparser2)清点 ⇄ 索引",
+   "method": "用 htmlparser2（与提取器所用的 parse5 无关）流式解析每个 HTML，收集所有 id、class、data-* 及其行号，与索引交叉表比对",
+   "pass": true,
+   "numbers": {
+    "HTML文件": 9,
+    "元素": 744,
+    "id": 178,
+    "class": 427,
+    "data-*": 54
+   },
+   "problems": [],
+   "problemCount": 0
+  },
+  {
+   "id": "E2",
+   "title": "HTML id：正则扫描 ⇄ 索引",
+   "method": "把 <script>/<style>/注释内容挖空后，用正则匹配 id=\"…\"，与索引中的 id 集合比对",
+   "pass": true,
+   "numbers": {
+    "id": 178
+   },
+   "problems": [],
+   "problemCount": 0
+  },
+  {
+   "id": "F1",
+   "title": "SQLite schema：真实执行后查询系统表 ⇄ 索引",
+   "method": "把 sql/sqlite-schema.sql 在内存 SQLite（node:sqlite）里真实执行，再查 sqlite_master 与 PRAGMA table_info，得到实际的表、列、索引，与索引中该文件的单元比对",
+   "pass": true,
+   "numbers": {
+    "表": 21,
+    "列": 134,
+    "索引": 9
+   },
+   "problems": [],
+   "problemCount": 0
+  },
+  {
+   "id": "F2",
+   "title": "SQL 语句：正则清点 ⇄ 索引",
+   "method": "去掉注释后数 CREATE TABLE、CREATE INDEX 与分号结尾的语句数，与每个 .sql 文件的索引单元数比对",
+   "pass": true,
+   "numbers": {
+    "CREATE TABLE": 30,
+    "CREATE INDEX": 9,
+    "语句": 52
+   },
+   "problems": [],
+   "problemCount": 0
+  },
+  {
+   "id": "H1",
+   "title": "图片素材：磁盘图片 ⇄ 索引条目 ⇄ 分组合计",
+   "method": "磁盘上按扩展名数出的图片文件，与索引中 type=image 的条目、各目录分组的 count 之和三方比对；并检查每张图都读到了宽高",
+   "pass": true,
+   "numbers": {
+    "磁盘图片": 2994,
+    "索引图片": 2994,
+    "分组": 11,
+    "分组合计": 2994
+   },
+   "problems": [],
+   "problemCount": 0
+  },
+  {
+   "id": "H2",
+   "title": "卡面资源映射：data/card-assets.json ⇄ 磁盘（双向）",
+   "method": "独立读取 data/card-assets.json，逐条检查 face/art 指向的文件是否存在；再反向检查 card-faces、card-art 目录里的每个文件是否都被该映射引用",
+   "pass": true,
+   "numbers": {
+    "映射条目": 784,
+    "引用的卡面": 784,
+    "卡面文件": 784,
+    "引用的立绘": 535,
+    "立绘文件": 535
+   },
+   "problems": [],
+   "problemCount": 0
+  },
+  {
+   "id": "I1",
+   "title": "说明齐全：每个应描述的单元 / 文件 / 素材目录都有说明",
+   "method": "读取合并后的 data/semantic.json，逐个核对 describe=true 的单元、全部非图片文件、全部素材分组",
+   "pass": true,
+   "numbers": {
+    "应描述单元": 2543,
+    "建索引时经第二方复核": 898,
+    "随改动更新": 1645,
+    "文件小结": 157,
+    "素材目录": 11
+   },
+   "problems": [],
+   "problemCount": 0
+  },
+  {
+   "id": "I2",
+   "title": "说明没过期：每条说明的内容指纹 ⇄ 磁盘上的源码",
+   "method": "每条说明都存着写下或核对它时那段源码的指纹；这里从磁盘重新读源码算指纹逐条比对，源码变了而说明没有重新核对的都会报出来。同时检查说明里没有写死行号",
+   "pass": true,
+   "numbers": {
+    "对得上": 2711,
+    "待核对": 0
+   },
+   "problems": [],
+   "problemCount": 0
+  },
+  {
+   "id": "K",
+   "title": "总览没漏模块：每个后端模块、前端脚本 / 样式 / 页面都在总览里提到",
+   "method": "取 app/ 与前端目录下的每个 .js / .css / .html，按文件名在 data/overview.md 里查找",
+   "pass": true,
+   "numbers": {
+    "应提到": 56
+   },
+   "problems": [],
+   "problemCount": 0
+  },
+  {
+   "id": "J",
+   "title": "文档完整：每个文件、每个单元都出现在 Markdown 索引里",
+   "method": "给每个文件/单元算出确定性的锚点（sha1 前 10 位），在 code-index/*.md 中查找 <a id=\"…\">；要求每个锚点恰好出现一次，且没有来历不明的锚点",
+   "pass": true,
+   "numbers": {
+    "文档": 15,
+    "应有锚点": 9810,
+    "实有锚点": 9810,
+    "文件": 3151,
+    "单元": 6648
+   },
+   "problems": [],
+   "problemCount": 0
+  }
+ ],
+ "mutations": [
+  {
+   "title": "从索引里删掉一个文件条目：.env.example",
+   "checks": [
+    {
+     "id": "A1",
+     "detected": true,
+     "sample": "git 有而索引没有：.env.example"
+    },
+    {
+     "id": "A2",
+     "detected": true,
+     "sample": "磁盘有而索引没有：.env.example"
+    },
+    {
+     "id": "A3",
+     "detected": true,
+     "sample": "索引与 HEAD 不同，但 git 没报告它有改动：.env.example"
+    }
+   ],
+   "detected": true
+  },
+  {
+   "title": "磁盘上多出一个未索引的文件（真实创建后删除）：__index_selftest__.tmp",
+   "checks": [
+    {
+     "id": "A1",
+     "detected": true,
+     "sample": "git 有而索引没有：__index_selftest__.tmp"
+    },
+    {
+     "id": "A2",
+     "detected": true,
+     "sample": "磁盘有而索引没有：__index_selftest__.tmp"
+    },
+    {
+     "id": "A3",
+     "detected": true,
+     "sample": "git 报告有改动，但索引记录的仍是 HEAD 的内容：__index_selftest__.tmp"
+    }
+   ],
+   "detected": true
+  },
+  {
+   "title": "把一个文件的 blob 记录改掉：.env.example",
+   "checks": [
+    {
+     "id": "A3",
+     "detected": true,
+     "sample": "索引与 HEAD 不同，但 git 没报告它有改动：.env.example"
+    },
+    {
+     "id": "A4",
+     "detected": true,
+     "sample": "磁盘内容与索引记录的 blob 不同：.env.example"
+    }
+   ],
+   "detected": true
+  },
+  {
+   "title": "在源码里追加一个新函数（只在内存中修改）：app/auth.js",
+   "checks": [
+    {
+     "id": "C1",
+     "detected": true,
+     "sample": "app/auth.js：源码中位于 416:37 的函数没有对应的索引单元"
+    },
+    {
+     "id": "C2",
+     "detected": true,
+     "sample": "app/auth.js:416 function __injected_for_selftest__ 不在索引中"
+    }
+   ],
+   "detected": true
+  },
+  {
+   "title": "从索引里删掉一个后端导出函数的单元：app/auth.js#fn:setSessionCookie@29",
+   "checks": [
+    {
+     "id": "C1",
+     "detected": true,
+     "sample": "app/auth.js：源码中位于 29:52 的函数没有对应的索引单元"
+    },
+    {
+     "id": "C2",
+     "detected": true,
+     "sample": "app/auth.js:29 function setSessionCookie 不在索引中"
+    },
+    {
+     "id": "C4",
+     "detected": true,
+     "sample": "app/auth.js：运行时导出 setSessionCookie，索引未标记"
+    }
+   ],
+   "detected": true
+  },
+  {
+   "title": "从索引里删掉一个 2 行以内的小回调单元：android/build.mjs#cb:text.replace(/[&<>\"']/g) callback@40",
+   "checks": [
+    {
+     "id": "C1",
+     "detected": true,
+     "sample": "android/build.mjs：源码中位于 40:57 的函数没有对应的索引单元"
+    }
+   ],
+   "detected": true
+  },
+  {
+   "title": "从索引里删掉一条路由：GET /healthz",
+   "checks": [
+    {
+     "id": "C3",
+     "detected": true,
+     "sample": "运行时存在而索引没有的路由：GET /healthz"
+    }
+   ],
+   "detected": true
+  },
+  {
+   "title": "从索引里删掉一条 CSS 规则单元：design/card3d-all/gallery.css#rule::root@1",
+   "checks": [
+    {
+     "id": "D1",
+     "detected": true,
+     "sample": "design/card3d-all/gallery.css：第 1 行的 rule 不在索引中"
+    },
+    {
+     "id": "D2",
+     "detected": true,
+     "sample": "design/card3d-all/gallery.css：数到 26 个 \"{\"，索引中带块的规则共 25"
+    }
+   ],
+   "detected": true
+  },
+  {
+   "title": "从索引里删掉一个 HTML id：design/card3d-all/gallery.html #countLabel",
+   "checks": [
+    {
+     "id": "E1",
+     "detected": true,
+     "sample": "design/card3d-all/gallery.html：id countLabel@14 不在索引中"
+    },
+    {
+     "id": "E2",
+     "detected": true,
+     "sample": "design/card3d-all/gallery.html：id=\"countLabel\" 不在索引中"
+    }
+   ],
+   "detected": true
+  },
+  {
+   "title": "从索引里删掉一个数据库列：sql/sqlite-schema.sql#column:accounts.id@5",
+   "checks": [
+    {
+     "id": "F1",
+     "detected": true,
+     "sample": "数据库里实际存在的列 accounts.id 不在索引中"
+    }
+   ],
+   "detected": true
+  },
+  {
+   "title": "从索引里删掉一条 CREATE INDEX 单元：sql/sqlite-schema.sql#index:idx_sessions_player@33",
+   "checks": [
+    {
+     "id": "F1",
+     "detected": true,
+     "sample": "数据库里实际存在的索引 idx_sessions_player 不在索引中"
+    },
+    {
+     "id": "F2",
+     "detected": true,
+     "sample": "sql/sqlite-schema.sql：CREATE INDEX 9 条，索引 8 条"
+    }
+   ],
+   "detected": true
+  },
+  {
+   "title": "把一个顶层函数的行范围截短 3 行：app/auth.js#fn:setSessionCookie@29",
+   "checks": [
+    {
+     "id": "B",
+     "detected": true,
+     "sample": "app/auth.js：3 个非空行未被任何单元覆盖（如 L37, L38, L39）"
+    }
+   ],
+   "detected": true
+  },
+  {
+   "title": "从索引里删掉一张图片条目：design/card3d-all/_verify-0003_issue-01_w_e1.jpg",
+   "checks": [
+    {
+     "id": "H1",
+     "detected": true,
+     "sample": "磁盘图片不在索引中：design/card3d-all/_verify-0003_issue-01_w_e1.jpg"
+    }
+   ],
+   "detected": true
+  },
+  {
+   "title": "改掉一个函数的内容但不核对说明（只在内存中修改）：app/auth.js#fn:setSessionCookie@29",
+   "checks": [
+    {
+     "id": "I2",
+     "detected": true,
+     "sample": "app/auth.js#fn:setSessionCookie@29：源码已改，说明没有重新核对"
+    }
+   ],
+   "detected": true
+  },
+  {
+   "title": "总览里漏提一个后端模块：auth.js",
+   "checks": [
+    {
+     "id": "K",
+     "detected": true,
+     "sample": "data/overview.md 没有提到 app/auth.js"
+    }
+   ],
+   "detected": true
+  },
+  {
+   "title": "删掉一条说明：app/auth.js#fn:setSessionCookie@29",
+   "checks": [
+    {
+     "id": "I1",
+     "detected": true,
+     "sample": "缺少描述：app/auth.js#fn:setSessionCookie@29"
+    }
+   ],
+   "detected": true
+  },
+  {
+   "title": "从 Markdown 里删掉一个单元的锚点：02-backend.md",
+   "checks": [
+    {
+     "id": "J",
+     "detected": true,
+     "sample": "文档中找不到：单元 app/admin.js#import:./db.js@2"
+    }
+   ],
+   "detected": true
+  }
+ ]
+}

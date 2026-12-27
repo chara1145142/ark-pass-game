@@ -1,0 +1,42 @@
+## 项目总览
+
+非商业同人网页抽卡游戏。浏览器或安卓 APP（网页外壳）↔ nginx（静态前端 + 反向代理）↔ Node.js / Fastify 单进程 ↔ SQLite 单文件库。前端是原生 JS / CSS / HTML，没有构建步骤。
+
+```text
+浏览器 / 安卓 APP
+  │  /_v024/minigames/pass/              静态文件：index.html · style.css · market.css · ui.css · draw.css · reveal.css · app.js · motion.js · copy.js · avatar.js · profile-edit.js · home.js · market.js · market-chart.js · farm.js · farm-art.js · farm.css · farm/ · draw-stage.js · reveal.js · unbox.js · box-art.js · foley.js · update.js · card-viewer.js/.css · share-card.js · pass-inspect.js · pass-model.js · pass-glow.js · pass-traits.js · fonts/ · vendor/（three.js） · media/
+  │  /_v024/minigames/pass/api/*   ──►   nginx 反代到 127.0.0.1:3010/api/*
+  ▼
+app/server.js（Fastify，{{routes}} 条路由）
+  ├─ auth.js       会话 Cookie、游客设备绑定、登录 / 注册 / 游客注销 / 恢复码重置密码
+  ├─ draw.js       抽卡、自动回收、按 request_id 幂等
+  ├─ showcase.js   展示位（含免登录的公开展示）
+  ├─ profile.js    昵称、头像和对外显示名
+  ├─ market.js     模拟股市运行时：行情循环、下单、结算、资金池；计算在 market-engine.js，NPC 与快讯在 market-story.js，每日汇率在 market-macro.js
+  ├─ farm.js       农庄接口：读写存档、好友关注、串门和来访记录；规则与数值计算在 farm-engine.js，数值表在 data/farm-catalog.json
+  ├─ welfare.js    每日签到与每周低保：签到加成取自股市返还基金
+  ├─ release.js    安卓安装包的版本信息与下载：读 data/app/ 里的 release.json 和 APK
+  ├─ catalog.js    data/catalog.json + data/card-assets.json → {{cards}} 张卡的元数据
+  ├─ state.js      data/seed-state.json → 新存档模板；补动态字段
+  ├─ stubs.js      尚未实现的功能返回结构完整的空响应
+  ├─ limits.js / password.js / util.js / errors.js / config.js   限流、scrypt、工具、HttpError、环境变量
+  └─ db.js         better-sqlite3；启动时执行 sql/sqlite-schema.sql（{{tables}} 张表）
+```
+
+| 主题 | 要点 | 详见 |
+|---|---|---|
+| 入口 | 服务端 `app/server.js`（`npm start`、systemd）；运维命令行 `app/admin.js`；主页面 `index.html` → `app.js` 末尾的 `boot()`；公开展示页 `showcase.html` → `showcase.js`（样式 `showcase.css`） | [后端](02-backend.md)、[前端脚本](03-frontend-js.md) |
+| 存档模型 | 每个玩家一行 `players`，整份存档是一段 JSON，存在 `state_json` 列；改存档的接口在事务里「读 → 改 → 写回」，并用 `idempotency` 表按 `request_id` 去重 | [数据库结构](09-sql.md)、[运行时数据](08-data.md) |
+| 身份 | 游客按设备绑定（请求头 `X-RI-Device` → `guest_devices` 表）；正式账号在 `accounts` 表（scrypt 哈希）；会话在 `sessions` 表 + HttpOnly Cookie。新手缘元、当天签到和当周低保在 `device_perks` 表按设备记账，绑定或注销后再开新存档不会重复领。昵称和头像编号在存档的 `profile` 字段，图片在 `avatars` 表，由 `profile.js` 读写，前端用 `avatar.js` 显示、`profile-edit.js` 裁剪上传 | [后端 · auth.js](02-backend.md) |
+| 卡池数据 | {{issues}} 期 / {{operators}} 名干员 / {{cards}} 张通行证，卡的 key 是 `<干员id>:<stage>`；稀有度由 `core` 与阶段推算 | [运行时数据](08-data.md) |
+| 前端结构 | `index.html` 静态声明全部区域，`app.js` 按 id 取节点后填充，首页卡片交给 `home.js`，抽卡页的待机盒子交给 `draw-stage.js`（先放平面盒面，再换成 `unbox.js` 的 3D 盒子），开盒动画交给 `reveal.js`：按需加载 `unbox.js`（three.js 画的 3D 纸盒），玩家只撕一次盒顶的易撕条，之后自动播放；单抽拆单盒出通行证，十连和百连拆整盒后一张张翻开（`playBox` 的 `dealAll`），全部翻完或点跳过才在卡墙摊开全部结果。盒面由 `box-art.js` 对照实物照用 canvas 现画，不含素材图片文件，开盒里的立体通行证来自 `pass-model.js`，音效由 `foley.js` 合成，样式在 `reveal.css`；没有 WebGL2 或加载失败时改用平面盒面，仍可划开，按顺序一盒盒拆。切换页面的过渡、导航滑块和系统栏颜色在 `motion.js`；主题没选过时跟随系统明暗。导航栏有首页、抽卡、农庄、股市、我的五项（手机在底部，宽屏在顶栏中间），仓库和图鉴是「我的」下的二级页。基础样式在 `style.css`，界面层外观和手机布局在 `ui.css`，抽卡页在 `draw.css`；配色是冷灰中性底加镭射渐变 `--foil`，彩色主要来自卡面和盒子 | [前端页面](04-frontend-html.md)、[前端样式](05-frontend-css.md) |
+| 模拟股市 | `startMarket()` 每 2 秒调一次 `tickMarket()`：推进价格 → 聚合 K 线 → 杠杆与囤股的成交、强平和结算 → 跨周时结算资金池 → 一个事务内落库，成功后才替换内存状态。玩法有杠杆（`market_positions`）和囤股（`market_holdings`，订单在 `market_spot_orders`）。下单和平仓只登记，按下一跳价格成交。余额仍在 `players.state_json`，用 `json_set` 增减；账目恒等式是 余额 + 零头 + 押金 + 资金池 + 已销毁 + 返还基金 不变。前端 `market.js` 每 2 秒轮询 `POST /api/market_snapshot`，图表和技术指标在 `market-chart.js`，样式在 `market.css`；宽屏三栏，手机分列表和详情两级 | [后端](02-backend.md)、[前端脚本](03-frontend-js.md) |
+| 通行证检视 | 仓库、图鉴、抽卡结果和公开展示页共用 `card-viewer.js`（样式 `card-viewer.css`），按需加载 `pass-inspect.js` 的检视舞台；立体模型与着色器在 `pass-model.js`，与开盒动画共用。品质分级、磨损等级和伤痕生成是 `pass-traits.js` 里的纯函数：磨损值决定磨边、掉漆和划痕的程度，卡号加钢印号决定位置，所以同一张在哪里看都一样。普通卡没有特效；稀有、史诗、传说各有四种卡面工艺（`FINISHES`），由种子决定，同一张永远不变。有特效的卡由 `box-art.js` 的 `passLayers` 拆成底、没印字的立绘和不动的前景（边框、品质标、文字栏），着色器按 `media/card-depth/` 的深度图让整幅立绘各处错开（深度图里人物保持高度，旁边的背景从轮廓往外按有上限的坡降下去，侧看不会扯开；明暗和影子也按它算；循环和分叉里取图一律写明层级，否则部分手机显卡会画出虚线），特效避开靠前的部分；光栅卡倾斜时翻到同一位干员另一阶段的卡面（目录里的 `pair`）。背景光和亮相闪光在 `pass-glow.js`。分享由 `share-card.js` 把当前这张画成图片，再走系统分享、保存或复制文字。没有 WebGL 时改用可翻面的平面版 | [前端脚本](03-frontend-js.md) |
+| 农庄 | 存档是 `players.state_json` 里的 `farm`（只认 `version: 1`），与抽卡、股市共用 `balance`；`farm-engine.js` 是纯规则，每次读取或动作先用 `advance` 把进度推到当前时间，不需要后台任务。收入没有每日上限，靠生长、产出和用餐的时间限制，时间不走就赚不到钱（有测试守着）。好友关系在 `follows` 表，互相关注才能串门。客栈的客人由 `takeOrder` 只点现有条件做得出来的菜。农庄数据只由 `/api/farm/*` 下发，其他接口用 `publicState` 去掉。前端 `farm.js` 按格更新画面，图形在 `farm-art.js` 和 `farm/` 目录，样式在 `farm.css` | [后端](02-backend.md)、[前端脚本](03-frontend-js.md) |
+| 安卓 APP | `android/` 是 WebView 外壳，界面仍从服务器加载，所以网页更新后不用重装。网页通过 `window.ArkApp` 调 APP（状态栏颜色、断网重试、读系统明暗、分享图片、存进相册；分享的文件由 `ShareProvider.java` 提供），APP 的返回键调网页的 `window.arkBack()`。用 `android/build.mjs` 打包，网址和签名文件由参数传入，不进仓库。在线更新：`update.js` 查 `GET /api/app_release`，有新版就提示，确认后由 `Updater.java` 下载 `/api/app_download` 并调起系统安装；`update.js` 同时检查页面自身是否过期 | [部署与元文件](10-deploy-meta.md) |
+| 测试 | `npm test` 运行 `test/` 下的股市测试（引擎性质 + 临时库流程）、农庄规则与接口测试和安装包发布测试 | [部署与元文件](10-deploy-meta.md) |
+| 素材 | `media/` 下 {{mediaDirs}} 个目录共 {{mediaImages}} 张（卡面 {{faces}}、立绘 {{arts}}、缩略图 {{thumbs}}、小卡图 {{smallCards}}、展示图 {{showcases}}，以及稀有以上卡面的深度图 `card-depth/`）；另有设计用图 {{otherImages}} 张 | [图片素材](11-assets.md) |
+| 设计流水线（离线） | `build-cards.mjs` → `resolve-art.mjs` → `resolve-print.mjs` → `render-cards*.mjs`（Playwright 截图）→ `manifest.csv/json`；产出的文件名与 `media/card-faces/` 一一同名；`make-depth.py` 用立绘生成 `media/card-depth/` | [设计脚本](06-design-code.md)、[设计数据](07-design-data.md) |
+| 部署 | `deploy/bootstrap.sh` 安装 systemd 单元与 nginx 配置，环境变量放 `/etc/ark-game.env` | [部署与元文件](10-deploy-meta.md) |
+
+一次典型的访问：`boot()` → `POST /api/session` 探测会话 →（未登录则走登录或游客入口）→ `POST /api/state` 取存档、`GET /api/catalog` 取卡池 → `POST /api/draw` 抽卡 → 点开卡片进入 3D 检视器。完整的「前端调用 ↔ 后端路由」对照见 [交叉引用 · HTTP 路由](13-xref.md#http-路由)。

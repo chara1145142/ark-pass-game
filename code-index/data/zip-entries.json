@@ -1,0 +1,4748 @@
+[
+ {
+  "name": "ark-pass-card-v6.1-previews/gallery.html",
+  "method": 0,
+  "csize": 1302,
+  "usize": 1302
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/gallery.css",
+  "method": 0,
+  "csize": 2398,
+  "usize": 2398
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/gallery.js",
+  "method": 0,
+  "csize": 2715,
+  "usize": 2715
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards-resolved-print.js",
+  "method": 0,
+  "csize": 368133,
+  "usize": 368133
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/manifest.csv",
+  "method": 0,
+  "csize": 169413,
+  "usize": 169413
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/manifest.json",
+  "method": 0,
+  "csize": 318284,
+  "usize": 318284
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/PREVIEW-README.txt",
+  "method": 0,
+  "csize": 1456,
+  "usize": 1456
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0001_issue-01_amiya_e1.jpg",
+  "method": 0,
+  "csize": 169752,
+  "usize": 169752
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0002_issue-01_amiya_e2.jpg",
+  "method": 0,
+  "csize": 197810,
+  "usize": 197810
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0003_issue-01_w_e1.jpg",
+  "method": 0,
+  "csize": 312167,
+  "usize": 312167
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0004_issue-01_w_e2.jpg",
+  "method": 0,
+  "csize": 312266,
+  "usize": 312266
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0005_issue-01_weedy_e1.jpg",
+  "method": 0,
+  "csize": 249431,
+  "usize": 249431
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0006_issue-01_weedy_e2.jpg",
+  "method": 0,
+  "csize": 249780,
+  "usize": 249780
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0007_issue-01_shamare_e1.jpg",
+  "method": 0,
+  "csize": 207362,
+  "usize": 207362
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0008_issue-01_shamare_e2.jpg",
+  "method": 0,
+  "csize": 207647,
+  "usize": 207647
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0009_issue-01_sideroca_e1.jpg",
+  "method": 0,
+  "csize": 242647,
+  "usize": 242647
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0010_issue-01_sideroca_e2.jpg",
+  "method": 0,
+  "csize": 242838,
+  "usize": 242838
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0011_issue-01_sussurro_e1.jpg",
+  "method": 0,
+  "csize": 173632,
+  "usize": 173632
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0012_issue-01_sussurro_e2.jpg",
+  "method": 0,
+  "csize": 217313,
+  "usize": 217313
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0013_issue-01_vanilla_e1.jpg",
+  "method": 0,
+  "csize": 135903,
+  "usize": 135903
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0014_issue-01_plume_e1.jpg",
+  "method": 0,
+  "csize": 146707,
+  "usize": 146707
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0015_issue-02_phantom_e1.jpg",
+  "method": 0,
+  "csize": 193108,
+  "usize": 193108
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0016_issue-02_phantom_e2.jpg",
+  "method": 0,
+  "csize": 193430,
+  "usize": 193430
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0017_issue-02_ethan_e1.jpg",
+  "method": 0,
+  "csize": 182366,
+  "usize": 182366
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0018_issue-02_ethan_e2.jpg",
+  "method": 0,
+  "csize": 182634,
+  "usize": 182634
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0019_issue-02_flamebringer_e1.jpg",
+  "method": 0,
+  "csize": 136544,
+  "usize": 136544
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0020_issue-02_flamebringer_e2.jpg",
+  "method": 0,
+  "csize": 223861,
+  "usize": 223861
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0021_issue-02_executor_e1.jpg",
+  "method": 0,
+  "csize": 225385,
+  "usize": 225385
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0022_issue-02_executor_e2.jpg",
+  "method": 0,
+  "csize": 225843,
+  "usize": 225843
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0023_issue-02_elysium_e1.jpg",
+  "method": 0,
+  "csize": 211903,
+  "usize": 211903
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0024_issue-02_elysium_e2.jpg",
+  "method": 0,
+  "csize": 240487,
+  "usize": 240487
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0025_issue-02_rangers_e1.jpg",
+  "method": 0,
+  "csize": 155901,
+  "usize": 155901
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0026_issue-02_noir_corne_e1.jpg",
+  "method": 0,
+  "csize": 167949,
+  "usize": 167949
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0027_issue-02_12f_e1.jpg",
+  "method": 0,
+  "csize": 144267,
+  "usize": 144267
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0028_issue-02_thermal_ex_e1.jpg",
+  "method": 0,
+  "csize": 128596,
+  "usize": 128596
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0029_issue-03__e1.jpg",
+  "method": 0,
+  "csize": 228690,
+  "usize": 228690
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0030_issue-03__e2.jpg",
+  "method": 0,
+  "csize": 229185,
+  "usize": 229185
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0031_issue-03_platinum_e1.jpg",
+  "method": 0,
+  "csize": 199465,
+  "usize": 199465
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0032_issue-03_platinum_e2.jpg",
+  "method": 0,
+  "csize": 211618,
+  "usize": 211618
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0033_issue-03__e1.jpg",
+  "method": 0,
+  "csize": 246960,
+  "usize": 246960
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0034_issue-03__e2.jpg",
+  "method": 0,
+  "csize": 247201,
+  "usize": 247201
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0035_issue-03_eyjafjalla_e1.jpg",
+  "method": 0,
+  "csize": 226486,
+  "usize": 226486
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0036_issue-03_eyjafjalla_e2.jpg",
+  "method": 0,
+  "csize": 226945,
+  "usize": 226945
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0037_issue-03__e1.jpg",
+  "method": 0,
+  "csize": 216926,
+  "usize": 216926
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0038_issue-03__e2.jpg",
+  "method": 0,
+  "csize": 217178,
+  "usize": 217178
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0039_issue-03__e1.jpg",
+  "method": 0,
+  "csize": 173466,
+  "usize": 173466
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0040_issue-03__e2.jpg",
+  "method": 0,
+  "csize": 208804,
+  "usize": 208804
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0041_issue-03_absinthe_e1.jpg",
+  "method": 0,
+  "csize": 148954,
+  "usize": 148954
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0042_issue-03_absinthe_e2.jpg",
+  "method": 0,
+  "csize": 193366,
+  "usize": 193366
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0043_issue-04_eunectes_e1.jpg",
+  "method": 0,
+  "csize": 241053,
+  "usize": 241053
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0044_issue-04_eunectes_e2.jpg",
+  "method": 0,
+  "csize": 241256,
+  "usize": 241256
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0045_issue-04_flint_e1.jpg",
+  "method": 0,
+  "csize": 186314,
+  "usize": 186314
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0046_issue-04_flint_e2.jpg",
+  "method": 0,
+  "csize": 229400,
+  "usize": 229400
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0047_issue-04_hellagur_e1.jpg",
+  "method": 0,
+  "csize": 226793,
+  "usize": 226793
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0048_issue-04_hellagur_e2.jpg",
+  "method": 0,
+  "csize": 227145,
+  "usize": 227145
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0049_issue-04_schwarz_e1.jpg",
+  "method": 0,
+  "csize": 289582,
+  "usize": 289582
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0050_issue-04_schwarz_e2.jpg",
+  "method": 0,
+  "csize": 289918,
+  "usize": 289918
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0051_issue-04_ceylon_e1.jpg",
+  "method": 0,
+  "csize": 240248,
+  "usize": 240248
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0052_issue-04_ceylon_e2.jpg",
+  "method": 0,
+  "csize": 240528,
+  "usize": 240528
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0053_issue-04_tomimi_e1.jpg",
+  "method": 0,
+  "csize": 221646,
+  "usize": 221646
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0054_issue-04_tomimi_e2.jpg",
+  "method": 0,
+  "csize": 223145,
+  "usize": 223145
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0055_issue-04_aciddrop_e1.jpg",
+  "method": 0,
+  "csize": 163402,
+  "usize": 163402
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0056_issue-04_aciddrop_e2.jpg",
+  "method": 0,
+  "csize": 202985,
+  "usize": 202985
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0057_issue-05_rosmontis_e1.jpg",
+  "method": 0,
+  "csize": 230386,
+  "usize": 230386
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0058_issue-05_rosmontis_e2.jpg",
+  "method": 0,
+  "csize": 230873,
+  "usize": 230873
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0059_issue-05_mudrock_e1.jpg",
+  "method": 0,
+  "csize": 227350,
+  "usize": 227350
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0060_issue-05_mudrock_e2.jpg",
+  "method": 0,
+  "csize": 227689,
+  "usize": 227689
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0061_issue-05_whisperain_e1.jpg",
+  "method": 0,
+  "csize": 212645,
+  "usize": 212645
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0062_issue-05_whisperain_e2.jpg",
+  "method": 0,
+  "csize": 245384,
+  "usize": 245384
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0063_issue-05_franka_e1.jpg",
+  "method": 0,
+  "csize": 157992,
+  "usize": 157992
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0064_issue-05_franka_e2.jpg",
+  "method": 0,
+  "csize": 186986,
+  "usize": 186986
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0065_issue-05_liskarm_e1.jpg",
+  "method": 0,
+  "csize": 180666,
+  "usize": 180666
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0066_issue-05_liskarm_e2.jpg",
+  "method": 0,
+  "csize": 180915,
+  "usize": 180915
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0067_issue-05_conviction_e1.jpg",
+  "method": 0,
+  "csize": 188189,
+  "usize": 188189
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0068_issue-05_conviction_e2.jpg",
+  "method": 0,
+  "csize": 263394,
+  "usize": 263394
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0069_issue-05_jackie_e1.jpg",
+  "method": 0,
+  "csize": 215788,
+  "usize": 215788
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0070_issue-05_jackie_e2.jpg",
+  "method": 0,
+  "csize": 216080,
+  "usize": 216080
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0071_issue-06_leonhardt_e1.jpg",
+  "method": 0,
+  "csize": 297961,
+  "usize": 297961
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0072_issue-06_leonhardt_e2.jpg",
+  "method": 0,
+  "csize": 298042,
+  "usize": 298042
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0073_issue-06_chiave_e1.jpg",
+  "method": 0,
+  "csize": 174360,
+  "usize": 174360
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0074_issue-06_chiave_e2.jpg",
+  "method": 0,
+  "csize": 231424,
+  "usize": 231424
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0075_issue-06_broca_e1.jpg",
+  "method": 0,
+  "csize": 159389,
+  "usize": 159389
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0076_issue-06_broca_e2.jpg",
+  "method": 0,
+  "csize": 262989,
+  "usize": 262989
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0077_issue-06_aosta_e1.jpg",
+  "method": 0,
+  "csize": 198777,
+  "usize": 198777
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0078_issue-06_aosta_e2.jpg",
+  "method": 0,
+  "csize": 199222,
+  "usize": 199222
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0079_issue-06_sesa_e1.jpg",
+  "method": 0,
+  "csize": 199947,
+  "usize": 199947
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0080_issue-06_sesa_e2.jpg",
+  "method": 0,
+  "csize": 243152,
+  "usize": 243152
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0081_issue-06_ayerscarpe_e1.jpg",
+  "method": 0,
+  "csize": 236419,
+  "usize": 236419
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0082_issue-06_ayerscarpe_e2.jpg",
+  "method": 0,
+  "csize": 236721,
+  "usize": 236721
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0083_issue-06_spot_e1.jpg",
+  "method": 0,
+  "csize": 163615,
+  "usize": 163615
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0084_issue-06_midnight_e1.jpg",
+  "method": 0,
+  "csize": 184274,
+  "usize": 184274
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0085_issue-07_silverash_e1.jpg",
+  "method": 0,
+  "csize": 229679,
+  "usize": 229679
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0086_issue-07_silverash_e2.jpg",
+  "method": 0,
+  "csize": 230149,
+  "usize": 230149
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0087_issue-07_pramanix_e1.jpg",
+  "method": 0,
+  "csize": 238787,
+  "usize": 238787
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0088_issue-07_pramanix_e2.jpg",
+  "method": 0,
+  "csize": 239269,
+  "usize": 239269
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0089_issue-07_cliffheart_e1.jpg",
+  "method": 0,
+  "csize": 247174,
+  "usize": 247174
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0090_issue-07_cliffheart_e2.jpg",
+  "method": 0,
+  "csize": 247398,
+  "usize": 247398
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0091_issue-07_matterhorn_e1.jpg",
+  "method": 0,
+  "csize": 217937,
+  "usize": 217937
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0092_issue-07_matterhorn_e2.jpg",
+  "method": 0,
+  "csize": 218280,
+  "usize": 218280
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0093_issue-07_catapult_e1.jpg",
+  "method": 0,
+  "csize": 149827,
+  "usize": 149827
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0094_issue-07_lancet_2_e1.jpg",
+  "method": 0,
+  "csize": 130051,
+  "usize": 130051
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0095_issue-07_courier_e1.jpg",
+  "method": 0,
+  "csize": 181681,
+  "usize": 181681
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0096_issue-07_courier_e2.jpg",
+  "method": 0,
+  "csize": 181912,
+  "usize": 181912
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0097_issue-07_popukar_e1.jpg",
+  "method": 0,
+  "csize": 166259,
+  "usize": 166259
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0098_issue-07_orchid_e1.jpg",
+  "method": 0,
+  "csize": 170310,
+  "usize": 170310
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0099_issue-08_siege_e1.jpg",
+  "method": 0,
+  "csize": 218483,
+  "usize": 218483
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0100_issue-08_siege_e2.jpg",
+  "method": 0,
+  "csize": 218811,
+  "usize": 218811
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0101_issue-08_saileach_e1.jpg",
+  "method": 0,
+  "csize": 223236,
+  "usize": 223236
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0102_issue-08_saileach_e2.jpg",
+  "method": 0,
+  "csize": 223823,
+  "usize": 223823
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0103_issue-08_bagpipe_e1.jpg",
+  "method": 0,
+  "csize": 235478,
+  "usize": 235478
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0104_issue-08_bagpipe_e2.jpg",
+  "method": 0,
+  "csize": 235899,
+  "usize": 235899
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0105_issue-08_mulberry_e1.jpg",
+  "method": 0,
+  "csize": 217168,
+  "usize": 217168
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0106_issue-08_mulberry_e2.jpg",
+  "method": 0,
+  "csize": 217443,
+  "usize": 217443
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0107_issue-08_roberta_e1.jpg",
+  "method": 0,
+  "csize": 179771,
+  "usize": 179771
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0108_issue-08_roberta_e2.jpg",
+  "method": 0,
+  "csize": 180164,
+  "usize": 180164
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0109_issue-08_reed_e1.jpg",
+  "method": 0,
+  "csize": 195331,
+  "usize": 195331
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0110_issue-08_reed_e2.jpg",
+  "method": 0,
+  "csize": 191056,
+  "usize": 191056
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0111_issue-08_hibiscus_e1.jpg",
+  "method": 0,
+  "csize": 151146,
+  "usize": 151146
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0112_issue-08_lava_e1.jpg",
+  "method": 0,
+  "csize": 146779,
+  "usize": 146779
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0113_issue-09_blemishine_e1.jpg",
+  "method": 0,
+  "csize": 263778,
+  "usize": 263778
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0114_issue-09_blemishine_e2.jpg",
+  "method": 0,
+  "csize": 264115,
+  "usize": 264115
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0115_issue-09_whislash_e1.jpg",
+  "method": 0,
+  "csize": 174965,
+  "usize": 174965
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0116_issue-09_whislash_e2.jpg",
+  "method": 0,
+  "csize": 240361,
+  "usize": 240361
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0117_issue-09_nearl_e1.jpg",
+  "method": 0,
+  "csize": 181884,
+  "usize": 181884
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0118_issue-09_nearl_e2.jpg",
+  "method": 0,
+  "csize": 217754,
+  "usize": 217754
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0119_issue-09_astesia_e1.jpg",
+  "method": 0,
+  "csize": 238887,
+  "usize": 238887
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0120_issue-09_astesia_e2.jpg",
+  "method": 0,
+  "csize": 239121,
+  "usize": 239121
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0121_issue-09_bubble_e1.jpg",
+  "method": 0,
+  "csize": 214204,
+  "usize": 214204
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0122_issue-09_bubble_e2.jpg",
+  "method": 0,
+  "csize": 214426,
+  "usize": 214426
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0123_issue-09_fang_e1.jpg",
+  "method": 0,
+  "csize": 153653,
+  "usize": 153653
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0124_issue-09_kroos_e1.jpg",
+  "method": 0,
+  "csize": 160203,
+  "usize": 160203
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0125_issue-09_beagle_e1.jpg",
+  "method": 0,
+  "csize": 152547,
+  "usize": 152547
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0126_issue-09_castle_3_e1.jpg",
+  "method": 0,
+  "csize": 125852,
+  "usize": 125852
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0127_issue-10_fiammetta_e1.jpg",
+  "method": 0,
+  "csize": 213084,
+  "usize": 213084
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0128_issue-10_fiammetta_e2.jpg",
+  "method": 0,
+  "csize": 213429,
+  "usize": 213429
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0129_issue-10_passenger_e1.jpg",
+  "method": 0,
+  "csize": 241566,
+  "usize": 241566
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0130_issue-10_passenger_e2.jpg",
+  "method": 0,
+  "csize": 241963,
+  "usize": 241963
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0131_issue-10_enforcer_e1.jpg",
+  "method": 0,
+  "csize": 204791,
+  "usize": 204791
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0132_issue-10_enforcer_e2.jpg",
+  "method": 0,
+  "csize": 205189,
+  "usize": 205189
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0133_issue-10_toddifons_e1.jpg",
+  "method": 0,
+  "csize": 192411,
+  "usize": 192411
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0134_issue-10_toddifons_e2.jpg",
+  "method": 0,
+  "csize": 247824,
+  "usize": 247824
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0135_issue-10_kazemaru_e1.jpg",
+  "method": 0,
+  "csize": 234700,
+  "usize": 234700
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0136_issue-10_kazemaru_e2.jpg",
+  "method": 0,
+  "csize": 234967,
+  "usize": 234967
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0137_issue-10_ambriel_e1.jpg",
+  "method": 0,
+  "csize": 180371,
+  "usize": 180371
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0138_issue-10_ambriel_e2.jpg",
+  "method": 0,
+  "csize": 151837,
+  "usize": 151837
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0139_issue-10_adnachiel_e1.jpg",
+  "method": 0,
+  "csize": 154122,
+  "usize": 154122
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0140_issue-10_steward_e1.jpg",
+  "method": 0,
+  "csize": 155627,
+  "usize": 155627
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0141_issue-11_exusiai_e1.jpg",
+  "method": 0,
+  "csize": 238321,
+  "usize": 238321
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0142_issue-11_exusiai_e2.jpg",
+  "method": 0,
+  "csize": 238738,
+  "usize": 238738
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0143_issue-11_mostima_e1.jpg",
+  "method": 0,
+  "csize": 208873,
+  "usize": 208873
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0144_issue-11_mostima_e2.jpg",
+  "method": 0,
+  "csize": 209134,
+  "usize": 209134
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0145_issue-11_texas_e1.jpg",
+  "method": 0,
+  "csize": 219635,
+  "usize": 219635
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0146_issue-11_texas_e2.jpg",
+  "method": 0,
+  "csize": 219971,
+  "usize": 219971
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0147_issue-11_sora_e1.jpg",
+  "method": 0,
+  "csize": 171375,
+  "usize": 171375
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0148_issue-11_sora_e2.jpg",
+  "method": 0,
+  "csize": 205962,
+  "usize": 205962
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0149_issue-11_croissant_e1.jpg",
+  "method": 0,
+  "csize": 186667,
+  "usize": 186667
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0150_issue-11_croissant_e2.jpg",
+  "method": 0,
+  "csize": 202064,
+  "usize": 202064
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0151_issue-11_bison_e1.jpg",
+  "method": 0,
+  "csize": 217211,
+  "usize": 217211
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0152_issue-11_bison_e2.jpg",
+  "method": 0,
+  "csize": 217520,
+  "usize": 217520
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0153_issue-11_heavyrain_e1.jpg",
+  "method": 0,
+  "csize": 200222,
+  "usize": 200222
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0154_issue-11_heavyrain_e2.jpg",
+  "method": 0,
+  "csize": 200433,
+  "usize": 200433
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0155_issue-12_skadi_e1.jpg",
+  "method": 0,
+  "csize": 232495,
+  "usize": 232495
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0156_issue-12_skadi_e2.jpg",
+  "method": 0,
+  "csize": 232948,
+  "usize": 232948
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0157_issue-12_gladiia_e1.jpg",
+  "method": 0,
+  "csize": 235152,
+  "usize": 235152
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0158_issue-12_gladiia_e2.jpg",
+  "method": 0,
+  "csize": 235438,
+  "usize": 235438
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0159_issue-12_specter_e1.jpg",
+  "method": 0,
+  "csize": 216135,
+  "usize": 216135
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0160_issue-12_specter_e2.jpg",
+  "method": 0,
+  "csize": 216353,
+  "usize": 216353
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0161_issue-12_grani_e1.jpg",
+  "method": 0,
+  "csize": 173230,
+  "usize": 173230
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0162_issue-12_grani_e2.jpg",
+  "method": 0,
+  "csize": 216599,
+  "usize": 216599
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0163_issue-12_deepcolor_e1.jpg",
+  "method": 0,
+  "csize": 188015,
+  "usize": 188015
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0164_issue-12_deepcolor_e2.jpg",
+  "method": 0,
+  "csize": 196138,
+  "usize": 196138
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0165_issue-12_greyy_e1.jpg",
+  "method": 0,
+  "csize": 233763,
+  "usize": 233763
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0166_issue-12_greyy_e2.jpg",
+  "method": 0,
+  "csize": 234086,
+  "usize": 234086
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0167_issue-12_beehunter_e1.jpg",
+  "method": 0,
+  "csize": 160962,
+  "usize": 160962
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0168_issue-12_beehunter_e2.jpg",
+  "method": 0,
+  "csize": 246333,
+  "usize": 246333
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0169_issue-13_ebenholz_e1.jpg",
+  "method": 0,
+  "csize": 253560,
+  "usize": 253560
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0170_issue-13_ebenholz_e2.jpg",
+  "method": 0,
+  "csize": 253844,
+  "usize": 253844
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0171_issue-13_goldenglow_e1.jpg",
+  "method": 0,
+  "csize": 308228,
+  "usize": 308228
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0172_issue-13_goldenglow_e2.jpg",
+  "method": 0,
+  "csize": 308431,
+  "usize": 308431
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0173_issue-13_hibiscus_the_purifier_e1.jpg",
+  "method": 0,
+  "csize": 190200,
+  "usize": 190200
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0174_issue-13_hibiscus_the_purifier_e2.jpg",
+  "method": 0,
+  "csize": 232832,
+  "usize": 232832
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0175_issue-13_czerny_e1.jpg",
+  "method": 0,
+  "csize": 215839,
+  "usize": 215839
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0176_issue-13_czerny_e2.jpg",
+  "method": 0,
+  "csize": 216035,
+  "usize": 216035
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0177_issue-13_erato_e1.jpg",
+  "method": 0,
+  "csize": 236618,
+  "usize": 236618
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0178_issue-13_erato_e2.jpg",
+  "method": 0,
+  "csize": 274930,
+  "usize": 274930
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0179_issue-13_earthspirit_e1.jpg",
+  "method": 0,
+  "csize": 216145,
+  "usize": 216145
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0180_issue-13_earthspirit_e2.jpg",
+  "method": 0,
+  "csize": 216476,
+  "usize": 216476
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0181_issue-13_quercus_e1.jpg",
+  "method": 0,
+  "csize": 252002,
+  "usize": 252002
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0182_issue-13_quercus_e2.jpg",
+  "method": 0,
+  "csize": 252514,
+  "usize": 252514
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0183_issue-14_saria_e1.jpg",
+  "method": 0,
+  "csize": 213900,
+  "usize": 213900
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0184_issue-14_saria_e2.jpg",
+  "method": 0,
+  "csize": 214071,
+  "usize": 214071
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0185_issue-14_ifrit_e1.jpg",
+  "method": 0,
+  "csize": 252248,
+  "usize": 252248
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0186_issue-14_ifrit_e2.jpg",
+  "method": 0,
+  "csize": 252493,
+  "usize": 252493
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0187_issue-14_magallan_e1.jpg",
+  "method": 0,
+  "csize": 222311,
+  "usize": 222311
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0188_issue-14_magallan_e2.jpg",
+  "method": 0,
+  "csize": 222927,
+  "usize": 222927
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0189_issue-14_silence_e1.jpg",
+  "method": 0,
+  "csize": 234695,
+  "usize": 234695
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0190_issue-14_silence_e2.jpg",
+  "method": 0,
+  "csize": 234889,
+  "usize": 234889
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0191_issue-14_ptilopsis_e1.jpg",
+  "method": 0,
+  "csize": 228193,
+  "usize": 228193
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0192_issue-14_ptilopsis_e2.jpg",
+  "method": 0,
+  "csize": 228437,
+  "usize": 228437
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0193_issue-14_mayer_e1.jpg",
+  "method": 0,
+  "csize": 184145,
+  "usize": 184145
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0194_issue-14_mayer_e2.jpg",
+  "method": 0,
+  "csize": 217070,
+  "usize": 217070
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0195_issue-14_myrrh_e1.jpg",
+  "method": 0,
+  "csize": 172034,
+  "usize": 172034
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0196_issue-14_myrrh_e2.jpg",
+  "method": 0,
+  "csize": 234183,
+  "usize": 234183
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0197_issue-15_dorothy_e1.jpg",
+  "method": 0,
+  "csize": 239816,
+  "usize": 239816
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0198_issue-15_dorothy_e2.jpg",
+  "method": 0,
+  "csize": 240058,
+  "usize": 240058
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0199_issue-15_mountain_e1.jpg",
+  "method": 0,
+  "csize": 199300,
+  "usize": 199300
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0200_issue-15_mountain_e2.jpg",
+  "method": 0,
+  "csize": 199680,
+  "usize": 199680
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0201_issue-15_greyy_the_lightningbearer_e1.jpg",
+  "method": 0,
+  "csize": 228772,
+  "usize": 228772
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0202_issue-15_greyy_the_lightningbearer_e2.jpg",
+  "method": 0,
+  "csize": 229226,
+  "usize": 229226
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0203_issue-15_astgenne_e1.jpg",
+  "method": 0,
+  "csize": 260398,
+  "usize": 260398
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0204_issue-15_astgenne_e2.jpg",
+  "method": 0,
+  "csize": 260645,
+  "usize": 260645
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0205_issue-15_kafka_e1.jpg",
+  "method": 0,
+  "csize": 185165,
+  "usize": 185165
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0206_issue-15_kafka_e2.jpg",
+  "method": 0,
+  "csize": 228854,
+  "usize": 228854
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0207_issue-15_robin_e1.jpg",
+  "method": 0,
+  "csize": 180664,
+  "usize": 180664
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0208_issue-15_robin_e2.jpg",
+  "method": 0,
+  "csize": 195276,
+  "usize": 195276
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0209_issue-15_pinecone_e1.jpg",
+  "method": 0,
+  "csize": 236661,
+  "usize": 236661
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0210_issue-15_pinecone_e2.jpg",
+  "method": 0,
+  "csize": 236978,
+  "usize": 236978
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0211_issue-16_gavial_the_invincible_e1.jpg",
+  "method": 0,
+  "csize": 211166,
+  "usize": 211166
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0212_issue-16_gavial_the_invincible_e2.jpg",
+  "method": 0,
+  "csize": 211819,
+  "usize": 211819
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0213_issue-16__e1.jpg",
+  "method": 0,
+  "csize": 230297,
+  "usize": 230297
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0214_issue-16__e2.jpg",
+  "method": 0,
+  "csize": 230770,
+  "usize": 230770
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0215_issue-16_carnelian_e1.jpg",
+  "method": 0,
+  "csize": 216225,
+  "usize": 216225
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0216_issue-16_carnelian_e2.jpg",
+  "method": 0,
+  "csize": 216595,
+  "usize": 216595
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0217_issue-16_cantabile_e1.jpg",
+  "method": 0,
+  "csize": 200069,
+  "usize": 200069
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0218_issue-16_cantabile_e2.jpg",
+  "method": 0,
+  "csize": 231599,
+  "usize": 231599
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0219_issue-16_minimalist_e1.jpg",
+  "method": 0,
+  "csize": 191658,
+  "usize": 191658
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0220_issue-16_minimalist_e2.jpg",
+  "method": 0,
+  "csize": 192084,
+  "usize": 192084
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0221_issue-16_meteorite_e1.jpg",
+  "method": 0,
+  "csize": 188700,
+  "usize": 188700
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0222_issue-16_meteorite_e2.jpg",
+  "method": 0,
+  "csize": 189025,
+  "usize": 189025
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0223_issue-16_skyfire_e1.jpg",
+  "method": 0,
+  "csize": 156799,
+  "usize": 156799
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0224_issue-16_skyfire_e2.jpg",
+  "method": 0,
+  "csize": 213843,
+  "usize": 213843
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0225_issue-17_m_ynar_e1.jpg",
+  "method": 0,
+  "csize": 292212,
+  "usize": 292212
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0226_issue-17_m_ynar_e2.jpg",
+  "method": 0,
+  "csize": 292250,
+  "usize": 292250
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0227_issue-17_thorns_e1.jpg",
+  "method": 0,
+  "csize": 192563,
+  "usize": 192563
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0228_issue-17_thorns_e2.jpg",
+  "method": 0,
+  "csize": 193092,
+  "usize": 193092
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0229_issue-17_proviso_e1.jpg",
+  "method": 0,
+  "csize": 200097,
+  "usize": 200097
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0230_issue-17_proviso_e2.jpg",
+  "method": 0,
+  "csize": 291015,
+  "usize": 291015
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0231_issue-17_cuora_e1.jpg",
+  "method": 0,
+  "csize": 223426,
+  "usize": 223426
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0232_issue-17_cuora_e2.jpg",
+  "method": 0,
+  "csize": 223754,
+  "usize": 223754
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0233_issue-17_manticore_e1.jpg",
+  "method": 0,
+  "csize": 246291,
+  "usize": 246291
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0234_issue-17_manticore_e2.jpg",
+  "method": 0,
+  "csize": 246506,
+  "usize": 246506
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0235_issue-17_gravel_e1.jpg",
+  "method": 0,
+  "csize": 215716,
+  "usize": 215716
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0236_issue-17_gravel_e2.jpg",
+  "method": 0,
+  "csize": 216016,
+  "usize": 216016
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0237_issue-17_haze_e1.jpg",
+  "method": 0,
+  "csize": 172083,
+  "usize": 172083
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0238_issue-17_haze_e2.jpg",
+  "method": 0,
+  "csize": 211652,
+  "usize": 211652
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0239_issue-18_stainless_e1.jpg",
+  "method": 0,
+  "csize": 261489,
+  "usize": 261489
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0240_issue-18_stainless_e2.jpg",
+  "method": 0,
+  "csize": 261664,
+  "usize": 261664
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0241_issue-18_horn_e1.jpg",
+  "method": 0,
+  "csize": 217192,
+  "usize": 217192
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0242_issue-18_horn_e2.jpg",
+  "method": 0,
+  "csize": 217781,
+  "usize": 217781
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0243_issue-18_paprika_e1.jpg",
+  "method": 0,
+  "csize": 199306,
+  "usize": 199306
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0244_issue-18_paprika_e2.jpg",
+  "method": 0,
+  "csize": 246714,
+  "usize": 246714
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0245_issue-18_dagda_e1.jpg",
+  "method": 0,
+  "csize": 204943,
+  "usize": 204943
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0246_issue-18_dagda_e2.jpg",
+  "method": 0,
+  "csize": 234938,
+  "usize": 234938
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0247_issue-18_totter_e1.jpg",
+  "method": 0,
+  "csize": 202969,
+  "usize": 202969
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0248_issue-18_totter_e2.jpg",
+  "method": 0,
+  "csize": 207766,
+  "usize": 207766
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0249_issue-18_rockrock_e1.jpg",
+  "method": 0,
+  "csize": 214453,
+  "usize": 214453
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0250_issue-18_rockrock_e2.jpg",
+  "method": 0,
+  "csize": 214807,
+  "usize": 214807
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0251_issue-18_indra_e1.jpg",
+  "method": 0,
+  "csize": 181475,
+  "usize": 181475
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0252_issue-18_indra_e2.jpg",
+  "method": 0,
+  "csize": 209760,
+  "usize": 209760
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0253_issue-19_texas_the_omertosa_e1.jpg",
+  "method": 0,
+  "csize": 203090,
+  "usize": 203090
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0254_issue-19_texas_the_omertosa_e2.jpg",
+  "method": 0,
+  "csize": 203414,
+  "usize": 203414
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0255_issue-19_vigil_e1.jpg",
+  "method": 0,
+  "csize": 240220,
+  "usize": 240220
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0256_issue-19_vigil_e2.jpg",
+  "method": 0,
+  "csize": 240282,
+  "usize": 240282
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0257_issue-19_penance_e1.jpg",
+  "method": 0,
+  "csize": 204408,
+  "usize": 204408
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0258_issue-19_penance_e2.jpg",
+  "method": 0,
+  "csize": 204786,
+  "usize": 204786
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0259_issue-19_qanipalaat_e1.jpg",
+  "method": 0,
+  "csize": 194758,
+  "usize": 194758
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0260_issue-19_qanipalaat_e2.jpg",
+  "method": 0,
+  "csize": 206449,
+  "usize": 206449
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0261_issue-19_lunacub_e1.jpg",
+  "method": 0,
+  "csize": 196498,
+  "usize": 196498
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0262_issue-19_lunacub_e2.jpg",
+  "method": 0,
+  "csize": 170398,
+  "usize": 170398
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0263_issue-19_quartz_e1.jpg",
+  "method": 0,
+  "csize": 186197,
+  "usize": 186197
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0264_issue-19_quartz_e2.jpg",
+  "method": 0,
+  "csize": 199091,
+  "usize": 199091
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0265_issue-19_lappland_e1.jpg",
+  "method": 0,
+  "csize": 198883,
+  "usize": 198883
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0266_issue-19_lappland_e2.jpg",
+  "method": 0,
+  "csize": 199294,
+  "usize": 199294
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0267_issue-20_reed_the_flame_shadow_e1.jpg",
+  "method": 0,
+  "csize": 231517,
+  "usize": 231517
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0268_issue-20_reed_the_flame_shadow_e2.jpg",
+  "method": 0,
+  "csize": 231831,
+  "usize": 231831
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0269_issue-20_ceobe_e1.jpg",
+  "method": 0,
+  "csize": 256214,
+  "usize": 256214
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0270_issue-20_ceobe_e2.jpg",
+  "method": 0,
+  "csize": 256358,
+  "usize": 256358
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0271_issue-20_harmonie_e1.jpg",
+  "method": 0,
+  "csize": 205469,
+  "usize": 205469
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0272_issue-20_harmonie_e2.jpg",
+  "method": 0,
+  "csize": 240968,
+  "usize": 240968
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0273_issue-20_puzzle_e1.jpg",
+  "method": 0,
+  "csize": 201573,
+  "usize": 201573
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0274_issue-20_puzzle_e2.jpg",
+  "method": 0,
+  "csize": 202871,
+  "usize": 202871
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0275_issue-20_highmore_e1.jpg",
+  "method": 0,
+  "csize": 221258,
+  "usize": 221258
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0276_issue-20_highmore_e2.jpg",
+  "method": 0,
+  "csize": 221473,
+  "usize": 221473
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0277_issue-20_pudding_e1.jpg",
+  "method": 0,
+  "csize": 212868,
+  "usize": 212868
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0278_issue-20_pudding_e2.jpg",
+  "method": 0,
+  "csize": 213113,
+  "usize": 213113
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0279_issue-20_kirara_e1.jpg",
+  "method": 0,
+  "csize": 170344,
+  "usize": 170344
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0280_issue-20_kirara_e2.jpg",
+  "method": 0,
+  "csize": 250473,
+  "usize": 250473
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0281_issue-21_nian_e1.jpg",
+  "method": 0,
+  "csize": 191980,
+  "usize": 191980
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0282_issue-21_nian_e2.jpg",
+  "method": 0,
+  "csize": 192361,
+  "usize": 192361
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0283_issue-21_dusk_e1.jpg",
+  "method": 0,
+  "csize": 210413,
+  "usize": 210413
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0284_issue-21_dusk_e2.jpg",
+  "method": 0,
+  "csize": 210908,
+  "usize": 210908
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0285_issue-21_ling_e1.jpg",
+  "method": 0,
+  "csize": 224120,
+  "usize": 224120
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0286_issue-21_ling_e2.jpg",
+  "method": 0,
+  "csize": 224482,
+  "usize": 224482
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0287_issue-21_mr_nothing_e1.jpg",
+  "method": 0,
+  "csize": 244961,
+  "usize": 244961
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0288_issue-21_mr_nothing_e2.jpg",
+  "method": 0,
+  "csize": 245371,
+  "usize": 245371
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0289_issue-21_glaucus_e1.jpg",
+  "method": 0,
+  "csize": 167811,
+  "usize": 167811
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0290_issue-21_glaucus_e2.jpg",
+  "method": 0,
+  "csize": 191902,
+  "usize": 191902
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0291_issue-21_lava_the_purgatory_e1.jpg",
+  "method": 0,
+  "csize": 171696,
+  "usize": 171696
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0292_issue-21_lava_the_purgatory_e2.jpg",
+  "method": 0,
+  "csize": 195682,
+  "usize": 195682
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0293_issue-21_blacknight_e1.jpg",
+  "method": 0,
+  "csize": 211939,
+  "usize": 211939
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0294_issue-21_blacknight_e2.jpg",
+  "method": 0,
+  "csize": 280742,
+  "usize": 280742
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0295_issue-22_lin_e1.jpg",
+  "method": 0,
+  "csize": 309346,
+  "usize": 309346
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0296_issue-22_lin_e2.jpg",
+  "method": 0,
+  "csize": 309695,
+  "usize": 309695
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0297_issue-22_chongyue_e1.jpg",
+  "method": 0,
+  "csize": 263143,
+  "usize": 263143
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0298_issue-22_chongyue_e2.jpg",
+  "method": 0,
+  "csize": 263309,
+  "usize": 263309
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0299_issue-22_jieyun_e1.jpg",
+  "method": 0,
+  "csize": 184789,
+  "usize": 184789
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0300_issue-22_jieyun_e2.jpg",
+  "method": 0,
+  "csize": 241924,
+  "usize": 241924
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0301_issue-22_firewhistle_e1.jpg",
+  "method": 0,
+  "csize": 192616,
+  "usize": 192616
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0302_issue-22_firewhistle_e2.jpg",
+  "method": 0,
+  "csize": 231504,
+  "usize": 231504
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0303_issue-22_kroos_the_keen_glint_e1.jpg",
+  "method": 0,
+  "csize": 197180,
+  "usize": 197180
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0304_issue-22_kroos_the_keen_glint_e2.jpg",
+  "method": 0,
+  "csize": 197457,
+  "usize": 197457
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0305_issue-22_vulcan_e1.jpg",
+  "method": 0,
+  "csize": 142696,
+  "usize": 142696
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0306_issue-22_vulcan_e2.jpg",
+  "method": 0,
+  "csize": 197614,
+  "usize": 197614
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0307_issue-22_breeze_e1.jpg",
+  "method": 0,
+  "csize": 186465,
+  "usize": 186465
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0308_issue-22_breeze_e2.jpg",
+  "method": 0,
+  "csize": 248100,
+  "usize": 248100
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0309_issue-23_lee_e1.jpg",
+  "method": 0,
+  "csize": 268681,
+  "usize": 268681
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0310_issue-23_lee_e2.jpg",
+  "method": 0,
+  "csize": 269030,
+  "usize": 269030
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0311_issue-23_aak_e1.jpg",
+  "method": 0,
+  "csize": 212501,
+  "usize": 212501
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0312_issue-23_aak_e2.jpg",
+  "method": 0,
+  "csize": 212945,
+  "usize": 212945
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0313_issue-23_hung_e1.jpg",
+  "method": 0,
+  "csize": 170907,
+  "usize": 170907
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0314_issue-23_hung_e2.jpg",
+  "method": 0,
+  "csize": 242280,
+  "usize": 242280
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0315_issue-23_waai_fu_e1.jpg",
+  "method": 0,
+  "csize": 265973,
+  "usize": 265973
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0316_issue-23_waai_fu_e2.jpg",
+  "method": 0,
+  "csize": 266262,
+  "usize": 266262
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0317_issue-23_leizi_e1.jpg",
+  "method": 0,
+  "csize": 295122,
+  "usize": 295122
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0318_issue-23_leizi_e2.jpg",
+  "method": 0,
+  "csize": 295414,
+  "usize": 295414
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0319_issue-23_jaye_e1.jpg",
+  "method": 0,
+  "csize": 166182,
+  "usize": 166182
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0320_issue-23_jaye_e2.jpg",
+  "method": 0,
+  "csize": 157396,
+  "usize": 157396
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0321_issue-23_snowsant_e1.jpg",
+  "method": 0,
+  "csize": 217681,
+  "usize": 217681
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0322_issue-23_snowsant_e2.jpg",
+  "method": 0,
+  "csize": 245023,
+  "usize": 245023
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0323_issue-24_chen_e1.jpg",
+  "method": 0,
+  "csize": 227636,
+  "usize": 227636
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0324_issue-24_chen_e2.jpg",
+  "method": 0,
+  "csize": 227998,
+  "usize": 227998
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0325_issue-24_hoshiguma_e1.jpg",
+  "method": 0,
+  "csize": 253751,
+  "usize": 253751
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0326_issue-24_hoshiguma_e2.jpg",
+  "method": 0,
+  "csize": 254097,
+  "usize": 254097
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0327_issue-24_qiubai_e1.jpg",
+  "method": 0,
+  "csize": 248827,
+  "usize": 248827
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0328_issue-24_qiubai_e2.jpg",
+  "method": 0,
+  "csize": 249299,
+  "usize": 249299
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0329_issue-24_swire_e1.jpg",
+  "method": 0,
+  "csize": 197122,
+  "usize": 197122
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0330_issue-24_swire_e2.jpg",
+  "method": 0,
+  "csize": 197542,
+  "usize": 197542
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0331_issue-24_wind_chimes_e1.jpg",
+  "method": 0,
+  "csize": 215800,
+  "usize": 215800
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0332_issue-24_wind_chimes_e2.jpg",
+  "method": 0,
+  "csize": 231518,
+  "usize": 231518
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0333_issue-24_shaw_e1.jpg",
+  "method": 0,
+  "csize": 177688,
+  "usize": 177688
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0334_issue-24_shaw_e2.jpg",
+  "method": 0,
+  "csize": 179093,
+  "usize": 179093
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0335_issue-24_shirayuki_e1.jpg",
+  "method": 0,
+  "csize": 129811,
+  "usize": 129811
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0336_issue-24_shirayuki_e2.jpg",
+  "method": 0,
+  "csize": 160898,
+  "usize": 160898
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0337_issue-25_ines_e1.jpg",
+  "method": 0,
+  "csize": 259518,
+  "usize": 259518
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0338_issue-25_ines_e2.jpg",
+  "method": 0,
+  "csize": 259836,
+  "usize": 259836
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0339_issue-25_blaze_e1.jpg",
+  "method": 0,
+  "csize": 250795,
+  "usize": 250795
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0340_issue-25_blaze_e2.jpg",
+  "method": 0,
+  "csize": 250895,
+  "usize": 250895
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0341_issue-25_greythroat_e1.jpg",
+  "method": 0,
+  "csize": 212092,
+  "usize": 212092
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0342_issue-25_greythroat_e2.jpg",
+  "method": 0,
+  "csize": 212381,
+  "usize": 212381
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0343_issue-25_cement_e1.jpg",
+  "method": 0,
+  "csize": 205289,
+  "usize": 205289
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0344_issue-25_cement_e2.jpg",
+  "method": 0,
+  "csize": 209504,
+  "usize": 209504
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0345_issue-25_u_official_e1.jpg",
+  "method": 0,
+  "csize": 227829,
+  "usize": 227829
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0346_issue-25_ansel_e1.jpg",
+  "method": 0,
+  "csize": 154434,
+  "usize": 154434
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0347_issue-25_humus_e1.jpg",
+  "method": 0,
+  "csize": 204367,
+  "usize": 204367
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0348_issue-25_humus_e2.jpg",
+  "method": 0,
+  "csize": 204672,
+  "usize": 204672
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0349_issue-25_morgan_e1.jpg",
+  "method": 0,
+  "csize": 163638,
+  "usize": 163638
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0350_issue-25_morgan_e2.jpg",
+  "method": 0,
+  "csize": 245740,
+  "usize": 245740
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0351_issue-26_skadi_the_corrupting_heart_e1.jpg",
+  "method": 0,
+  "csize": 231644,
+  "usize": 231644
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0352_issue-26_skadi_the_corrupting_heart_e2.jpg",
+  "method": 0,
+  "csize": 232199,
+  "usize": 232199
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0353_issue-26_kaltsit_e1.jpg",
+  "method": 0,
+  "csize": 184471,
+  "usize": 184471
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0354_issue-26_kaltsit_e2.jpg",
+  "method": 0,
+  "csize": 184730,
+  "usize": 184730
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0355_issue-26_estelle_e1.jpg",
+  "method": 0,
+  "csize": 209889,
+  "usize": 209889
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0356_issue-26_estelle_e2.jpg",
+  "method": 0,
+  "csize": 210125,
+  "usize": 210125
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0357_issue-26_akafuyu_e1.jpg",
+  "method": 0,
+  "csize": 222788,
+  "usize": 222788
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0358_issue-26_akafuyu_e2.jpg",
+  "method": 0,
+  "csize": 240565,
+  "usize": 240565
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0359_issue-26_heidi_e1.jpg",
+  "method": 0,
+  "csize": 241334,
+  "usize": 241334
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0360_issue-26_heidi_e2.jpg",
+  "method": 0,
+  "csize": 241618,
+  "usize": 241618
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0361_issue-26_andreana_e1.jpg",
+  "method": 0,
+  "csize": 196006,
+  "usize": 196006
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0362_issue-26_andreana_e2.jpg",
+  "method": 0,
+  "csize": 196401,
+  "usize": 196401
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0363_issue-26_gavial_e1.jpg",
+  "method": 0,
+  "csize": 165026,
+  "usize": 165026
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0364_issue-26_gavial_e2.jpg",
+  "method": 0,
+  "csize": 211270,
+  "usize": 211270
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0365_issue-27_muelsyse_e1.jpg",
+  "method": 0,
+  "csize": 243447,
+  "usize": 243447
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0366_issue-27_muelsyse_e2.jpg",
+  "method": 0,
+  "csize": 243715,
+  "usize": 243715
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0367_issue-27_hoolheyak_e1.jpg",
+  "method": 0,
+  "csize": 255665,
+  "usize": 255665
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0368_issue-27_hoolheyak_e2.jpg",
+  "method": 0,
+  "csize": 255895,
+  "usize": 255895
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0369_issue-27_silence_the_paradigmatic_e1.jpg",
+  "method": 0,
+  "csize": 245617,
+  "usize": 245617
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0370_issue-27_silence_the_paradigmatic_e2.jpg",
+  "method": 0,
+  "csize": 246120,
+  "usize": 246120
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0371_issue-27_chestnut_e1.jpg",
+  "method": 0,
+  "csize": 233075,
+  "usize": 233075
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0372_issue-27_chestnut_e2.jpg",
+  "method": 0,
+  "csize": 233317,
+  "usize": 233317
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0373_issue-27_vigna_e1.jpg",
+  "method": 0,
+  "csize": 214096,
+  "usize": 214096
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0374_issue-27_vigna_e2.jpg",
+  "method": 0,
+  "csize": 214417,
+  "usize": 214417
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0375_issue-27_melanite_e1.jpg",
+  "method": 0,
+  "csize": 219475,
+  "usize": 219475
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0376_issue-27_melanite_e2.jpg",
+  "method": 0,
+  "csize": 231515,
+  "usize": 231515
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0377_issue-27_friston_3_e1.jpg",
+  "method": 0,
+  "csize": 141634,
+  "usize": 141634
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0378_issue-27_yato_e1.jpg",
+  "method": 0,
+  "csize": 139511,
+  "usize": 139511
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0379_issue-28_executor_the_ex_foedere_e1.jpg",
+  "method": 0,
+  "csize": 268123,
+  "usize": 268123
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0380_issue-28_executor_the_ex_foedere_e2.jpg",
+  "method": 0,
+  "csize": 268501,
+  "usize": 268501
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0381_issue-28_gnosis_e1.jpg",
+  "method": 0,
+  "csize": 194725,
+  "usize": 194725
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0382_issue-28_gnosis_e2.jpg",
+  "method": 0,
+  "csize": 195274,
+  "usize": 195274
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0383_issue-28_aurora_e1.jpg",
+  "method": 0,
+  "csize": 212986,
+  "usize": 212986
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0384_issue-28_aurora_e2.jpg",
+  "method": 0,
+  "csize": 213080,
+  "usize": 213080
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0385_issue-28_kjera_e1.jpg",
+  "method": 0,
+  "csize": 229502,
+  "usize": 229502
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0386_issue-28_kjera_e2.jpg",
+  "method": 0,
+  "csize": 229815,
+  "usize": 229815
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0387_issue-28_spuria_e1.jpg",
+  "method": 0,
+  "csize": 169532,
+  "usize": 169532
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0388_issue-28_spuria_e2.jpg",
+  "method": 0,
+  "csize": 201825,
+  "usize": 201825
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0389_issue-28_vermeil_e1.jpg",
+  "method": 0,
+  "csize": 180826,
+  "usize": 180826
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0390_issue-28_vermeil_e2.jpg",
+  "method": 0,
+  "csize": 211678,
+  "usize": 211678
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0391_issue-28_insider_e1.jpg",
+  "method": 0,
+  "csize": 223300,
+  "usize": 223300
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0392_issue-28_insider_e2.jpg",
+  "method": 0,
+  "csize": 223677,
+  "usize": 223677
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0393_issue-29_typhon_e1.jpg",
+  "method": 0,
+  "csize": 266983,
+  "usize": 266983
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0394_issue-29_typhon_e2.jpg",
+  "method": 0,
+  "csize": 267398,
+  "usize": 267398
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0395_issue-29_saga_e1.jpg",
+  "method": 0,
+  "csize": 221611,
+  "usize": 221611
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0396_issue-29_saga_e2.jpg",
+  "method": 0,
+  "csize": 222019,
+  "usize": 222019
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0397_issue-29_angelina_e1.jpg",
+  "method": 0,
+  "csize": 238441,
+  "usize": 238441
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0398_issue-29_angelina_e2.jpg",
+  "method": 0,
+  "csize": 238734,
+  "usize": 238734
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0399_issue-29_santalla_e1.jpg",
+  "method": 0,
+  "csize": 234623,
+  "usize": 234623
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0400_issue-29_santalla_e2.jpg",
+  "method": 0,
+  "csize": 234731,
+  "usize": 234731
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0401_issue-29_valarqvin_e1.jpg",
+  "method": 0,
+  "csize": 206551,
+  "usize": 206551
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0402_issue-29_valarqvin_e2.jpg",
+  "method": 0,
+  "csize": 243665,
+  "usize": 243665
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0403_issue-29_scene_e1.jpg",
+  "method": 0,
+  "csize": 174927,
+  "usize": 174927
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0404_issue-29_scene_e2.jpg",
+  "method": 0,
+  "csize": 207026,
+  "usize": 207026
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0405_issue-29_cardigan_e1.jpg",
+  "method": 0,
+  "csize": 179939,
+  "usize": 179939
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0406_issue-29_melantha_e1.jpg",
+  "method": 0,
+  "csize": 150746,
+  "usize": 150746
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0407_issue-30_eyjafjalla_the_hvit_aska_e1.jpg",
+  "method": 0,
+  "csize": 246883,
+  "usize": 246883
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0408_issue-30_eyjafjalla_the_hvit_aska_e2.jpg",
+  "method": 0,
+  "csize": 247295,
+  "usize": 247295
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0409_issue-30_swire_the_elegant_wit_e1.jpg",
+  "method": 0,
+  "csize": 284124,
+  "usize": 284124
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0410_issue-30_swire_the_elegant_wit_e2.jpg",
+  "method": 0,
+  "csize": 284424,
+  "usize": 284424
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0411_issue-30_bryophyta_e1.jpg",
+  "method": 0,
+  "csize": 223958,
+  "usize": 223958
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0412_issue-30_bryophyta_e2.jpg",
+  "method": 0,
+  "csize": 250106,
+  "usize": 250106
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0413_issue-30_poncirus_e1.jpg",
+  "method": 0,
+  "csize": 208544,
+  "usize": 208544
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0414_issue-30_poncirus_e2.jpg",
+  "method": 0,
+  "csize": 208907,
+  "usize": 208907
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0415_issue-30_shalem_e1.jpg",
+  "method": 0,
+  "csize": 180125,
+  "usize": 180125
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0416_issue-30_shalem_e2.jpg",
+  "method": 0,
+  "csize": 176986,
+  "usize": 176986
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0417_issue-30_meteor_e1.jpg",
+  "method": 0,
+  "csize": 198376,
+  "usize": 198376
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0418_issue-30_meteor_e2.jpg",
+  "method": 0,
+  "csize": 198681,
+  "usize": 198681
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0419_issue-30_rope_e1.jpg",
+  "method": 0,
+  "csize": 158842,
+  "usize": 158842
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0420_issue-30_rope_e2.jpg",
+  "method": 0,
+  "csize": 174196,
+  "usize": 174196
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0421_issue-31_chen_the_holungday_e1.jpg",
+  "method": 0,
+  "csize": 273911,
+  "usize": 273911
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0422_issue-31_chen_the_holungday_e2.jpg",
+  "method": 0,
+  "csize": 274321,
+  "usize": 274321
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0423_issue-31_mizuki_e1.jpg",
+  "method": 0,
+  "csize": 275138,
+  "usize": 275138
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0424_issue-31_mizuki_e2.jpg",
+  "method": 0,
+  "csize": 275336,
+  "usize": 275336
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0425_issue-31_tequila_e1.jpg",
+  "method": 0,
+  "csize": 216213,
+  "usize": 216213
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0426_issue-31_tequila_e2.jpg",
+  "method": 0,
+  "csize": 202044,
+  "usize": 202044
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0427_issue-31_la_pluma_e1.jpg",
+  "method": 0,
+  "csize": 182040,
+  "usize": 182040
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0428_issue-31_la_pluma_e2.jpg",
+  "method": 0,
+  "csize": 258368,
+  "usize": 258368
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0429_issue-31_blue_poison_e1.jpg",
+  "method": 0,
+  "csize": 188624,
+  "usize": 188624
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0430_issue-31_blue_poison_e2.jpg",
+  "method": 0,
+  "csize": 188854,
+  "usize": 188854
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0431_issue-31_gitano_e1.jpg",
+  "method": 0,
+  "csize": 221053,
+  "usize": 221053
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0432_issue-31_gitano_e2.jpg",
+  "method": 0,
+  "csize": 221398,
+  "usize": 221398
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0433_issue-31_jessica_e1.jpg",
+  "method": 0,
+  "csize": 150400,
+  "usize": 150400
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0434_issue-31_jessica_e2.jpg",
+  "method": 0,
+  "csize": 180324,
+  "usize": 180324
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0435_issue-32_jessica_the_liberated_e1.jpg",
+  "method": 0,
+  "csize": 208161,
+  "usize": 208161
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0436_issue-32_jessica_the_liberated_e2.jpg",
+  "method": 0,
+  "csize": 208455,
+  "usize": 208455
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0437_issue-32_hoederer_e1.jpg",
+  "method": 0,
+  "csize": 262221,
+  "usize": 262221
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0438_issue-32_hoederer_e2.jpg",
+  "method": 0,
+  "csize": 262442,
+  "usize": 262442
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0439_issue-32_coldshot_e1.jpg",
+  "method": 0,
+  "csize": 217726,
+  "usize": 217726
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0440_issue-32_coldshot_e2.jpg",
+  "method": 0,
+  "csize": 235901,
+  "usize": 235901
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0441_issue-32_almond_e1.jpg",
+  "method": 0,
+  "csize": 205310,
+  "usize": 205310
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0442_issue-32_almond_e2.jpg",
+  "method": 0,
+  "csize": 274110,
+  "usize": 274110
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0443_issue-32_vendela_e1.jpg",
+  "method": 0,
+  "csize": 244902,
+  "usize": 244902
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0444_issue-32_vendela_e2.jpg",
+  "method": 0,
+  "csize": 245059,
+  "usize": 245059
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0445_issue-32_delphine_e1.jpg",
+  "method": 0,
+  "csize": 211244,
+  "usize": 211244
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0446_issue-32_delphine_e2.jpg",
+  "method": 0,
+  "csize": 240256,
+  "usize": 240256
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0447_issue-32_verdant_e1.jpg",
+  "method": 0,
+  "csize": 199951,
+  "usize": 199951
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0448_issue-32_verdant_e2.jpg",
+  "method": 0,
+  "csize": 220309,
+  "usize": 220309
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0449_issue-33_viviana_e1.jpg",
+  "method": 0,
+  "csize": 266082,
+  "usize": 266082
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0450_issue-33_viviana_e2.jpg",
+  "method": 0,
+  "csize": 266445,
+  "usize": 266445
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0451_issue-33_virtuosa_e1.jpg",
+  "method": 0,
+  "csize": 267639,
+  "usize": 267639
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0452_issue-33_virtuosa_e2.jpg",
+  "method": 0,
+  "csize": 268029,
+  "usize": 268029
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0453_issue-33_lessing_e1.jpg",
+  "method": 0,
+  "csize": 222045,
+  "usize": 222045
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0454_issue-33_lessing_e2.jpg",
+  "method": 0,
+  "csize": 222463,
+  "usize": 222463
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0455_issue-33_bassline_e1.jpg",
+  "method": 0,
+  "csize": 207478,
+  "usize": 207478
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0456_issue-33_bassline_e2.jpg",
+  "method": 0,
+  "csize": 268159,
+  "usize": 268159
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0457_issue-33_caper_e1.jpg",
+  "method": 0,
+  "csize": 220278,
+  "usize": 220278
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0458_issue-33_caper_e2.jpg",
+  "method": 0,
+  "csize": 220575,
+  "usize": 220575
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0459_issue-33_arene_e1.jpg",
+  "method": 0,
+  "csize": 193416,
+  "usize": 193416
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0460_issue-33_arene_e2.jpg",
+  "method": 0,
+  "csize": 193674,
+  "usize": 193674
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0461_issue-33_diamante_e1.jpg",
+  "method": 0,
+  "csize": 227351,
+  "usize": 227351
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0462_issue-33_diamante_e2.jpg",
+  "method": 0,
+  "csize": 227848,
+  "usize": 227848
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0463_issue-34_nearl_the_radiant_knight_e1.jpg",
+  "method": 0,
+  "csize": 264546,
+  "usize": 264546
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0464_issue-34_nearl_the_radiant_knight_e2.jpg",
+  "method": 0,
+  "csize": 264585,
+  "usize": 264585
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0465_issue-34_flametail_e1.jpg",
+  "method": 0,
+  "csize": 219943,
+  "usize": 219943
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0466_issue-34_flametail_e2.jpg",
+  "method": 0,
+  "csize": 220314,
+  "usize": 220314
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0467_issue-34_fartooth_e1.jpg",
+  "method": 0,
+  "csize": 230366,
+  "usize": 230366
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0468_issue-34_fartooth_e2.jpg",
+  "method": 0,
+  "csize": 231024,
+  "usize": 231024
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0469_issue-34_wild_mane_e1.jpg",
+  "method": 0,
+  "csize": 232247,
+  "usize": 232247
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0470_issue-34_wild_mane_e2.jpg",
+  "method": 0,
+  "csize": 232641,
+  "usize": 232641
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0471_issue-34_durin_e1.jpg",
+  "method": 0,
+  "csize": 155146,
+  "usize": 155146
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0472_issue-34_corroserum_e1.jpg",
+  "method": 0,
+  "csize": 190938,
+  "usize": 190938
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0473_issue-34_corroserum_e2.jpg",
+  "method": 0,
+  "csize": 203980,
+  "usize": 203980
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0474_issue-34_ashlock_e1.jpg",
+  "method": 0,
+  "csize": 220526,
+  "usize": 220526
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0475_issue-34_ashlock_e2.jpg",
+  "method": 0,
+  "csize": 220919,
+  "usize": 220919
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0476_issue-34_justice_knight_e1.jpg",
+  "method": 0,
+  "csize": 165417,
+  "usize": 165417
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0477_issue-35_degenbrecher_e1.jpg",
+  "method": 0,
+  "csize": 263094,
+  "usize": 263094
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0478_issue-35_degenbrecher_e2.jpg",
+  "method": 0,
+  "csize": 263283,
+  "usize": 263283
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0479_issue-35_ray_e1.jpg",
+  "method": 0,
+  "csize": 221826,
+  "usize": 221826
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0480_issue-35_ray_e2.jpg",
+  "method": 0,
+  "csize": 222216,
+  "usize": 222216
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0481_issue-35__e1.jpg",
+  "method": 0,
+  "csize": 277868,
+  "usize": 277868
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0482_issue-35__e2.jpg",
+  "method": 0,
+  "csize": 278089,
+  "usize": 278089
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0483_issue-35_harold_e1.jpg",
+  "method": 0,
+  "csize": 235667,
+  "usize": 235667
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0484_issue-35_harold_e2.jpg",
+  "method": 0,
+  "csize": 236029,
+  "usize": 236029
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0485_issue-35_warmy_e1.jpg",
+  "method": 0,
+  "csize": 214837,
+  "usize": 214837
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0486_issue-35_warmy_e2.jpg",
+  "method": 0,
+  "csize": 276681,
+  "usize": 276681
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0487_issue-35_tsukinogi_e1.jpg",
+  "method": 0,
+  "csize": 186403,
+  "usize": 186403
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0488_issue-35_tsukinogi_e2.jpg",
+  "method": 0,
+  "csize": 242928,
+  "usize": 242928
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0489_issue-35_mint_e1.jpg",
+  "method": 0,
+  "csize": 239380,
+  "usize": 239380
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0490_issue-35_mint_e2.jpg",
+  "method": 0,
+  "csize": 239760,
+  "usize": 239760
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0491_issue-36_shu_e1.jpg",
+  "method": 0,
+  "csize": 230282,
+  "usize": 230282
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0492_issue-36_shu_e2.jpg",
+  "method": 0,
+  "csize": 230737,
+  "usize": 230737
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0493_issue-36_zuo_le_e1.jpg",
+  "method": 0,
+  "csize": 270025,
+  "usize": 270025
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0494_issue-36_zuo_le_e2.jpg",
+  "method": 0,
+  "csize": 270274,
+  "usize": 270274
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0495_issue-36_grain_buds_e1.jpg",
+  "method": 0,
+  "csize": 260633,
+  "usize": 260633
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0496_issue-36_grain_buds_e2.jpg",
+  "method": 0,
+  "csize": 260812,
+  "usize": 260812
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0497_issue-36_wanqing_e1.jpg",
+  "method": 0,
+  "csize": 264877,
+  "usize": 264877
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0498_issue-36_wanqing_e2.jpg",
+  "method": 0,
+  "csize": 265141,
+  "usize": 265141
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0499_issue-36_honeyberry_e1.jpg",
+  "method": 0,
+  "csize": 278000,
+  "usize": 278000
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0500_issue-36_honeyberry_e2.jpg",
+  "method": 0,
+  "csize": 278327,
+  "usize": 278327
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0501_issue-36_kestrel_e1.jpg",
+  "method": 0,
+  "csize": 169286,
+  "usize": 169286
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0502_issue-36_kestrel_e2.jpg",
+  "method": 0,
+  "csize": 199612,
+  "usize": 199612
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0503_issue-36_indigo_e1.jpg",
+  "method": 0,
+  "csize": 237895,
+  "usize": 237895
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0504_issue-36_indigo_e2.jpg",
+  "method": 0,
+  "csize": 238161,
+  "usize": 238161
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0505_issue-37_pallas_e1.jpg",
+  "method": 0,
+  "csize": 264343,
+  "usize": 264343
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0506_issue-37_pallas_e2.jpg",
+  "method": 0,
+  "csize": 264602,
+  "usize": 264602
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0507_issue-37_surtr_e1.jpg",
+  "method": 0,
+  "csize": 201040,
+  "usize": 201040
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0508_issue-37_surtr_e2.jpg",
+  "method": 0,
+  "csize": 201414,
+  "usize": 201414
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0509_issue-37_archetto_e1.jpg",
+  "method": 0,
+  "csize": 290459,
+  "usize": 290459
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0510_issue-37_archetto_e2.jpg",
+  "method": 0,
+  "csize": 290702,
+  "usize": 290702
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0511_issue-37_savage_e1.jpg",
+  "method": 0,
+  "csize": 148891,
+  "usize": 148891
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0512_issue-37_savage_e2.jpg",
+  "method": 0,
+  "csize": 149371,
+  "usize": 149371
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0513_issue-37_myrtle_e1.jpg",
+  "method": 0,
+  "csize": 169145,
+  "usize": 169145
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0514_issue-37_myrtle_e2.jpg",
+  "method": 0,
+  "csize": 187841,
+  "usize": 187841
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0515_issue-37_dur_nar_e1.jpg",
+  "method": 0,
+  "csize": 170066,
+  "usize": 170066
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0516_issue-37_dur_nar_e2.jpg",
+  "method": 0,
+  "csize": 208024,
+  "usize": 208024
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0517_issue-37_dobermann_e1.jpg",
+  "method": 0,
+  "csize": 137316,
+  "usize": 137316
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0518_issue-37_dobermann_e2.jpg",
+  "method": 0,
+  "csize": 194918,
+  "usize": 194918
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0519_issue-38_ascalon_e1.jpg",
+  "method": 0,
+  "csize": 264701,
+  "usize": 264701
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0520_issue-38_ascalon_e2.jpg",
+  "method": 0,
+  "csize": 265126,
+  "usize": 265126
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0521_issue-38_shining_e1.jpg",
+  "method": 0,
+  "csize": 225740,
+  "usize": 225740
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0522_issue-38_shining_e2.jpg",
+  "method": 0,
+  "csize": 226099,
+  "usize": 226099
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0523_issue-38_nightingale_e1.jpg",
+  "method": 0,
+  "csize": 253109,
+  "usize": 253109
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0524_issue-38_nightingale_e2.jpg",
+  "method": 0,
+  "csize": 253270,
+  "usize": 253270
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0525_issue-38_aroma_e1.jpg",
+  "method": 0,
+  "csize": 217907,
+  "usize": 217907
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0526_issue-38_aroma_e2.jpg",
+  "method": 0,
+  "csize": 217857,
+  "usize": 217857
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0527_issue-38_odda_e1.jpg",
+  "method": 0,
+  "csize": 167035,
+  "usize": 167035
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0528_issue-38_odda_e2.jpg",
+  "method": 0,
+  "csize": 207146,
+  "usize": 207146
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0529_issue-38_lutonada_e1.jpg",
+  "method": 0,
+  "csize": 165793,
+  "usize": 165793
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0530_issue-38_lutonada_e2.jpg",
+  "method": 0,
+  "csize": 188595,
+  "usize": 188595
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0531_issue-38_frostleaf_e1.jpg",
+  "method": 0,
+  "csize": 216582,
+  "usize": 216582
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0532_issue-38_frostleaf_e2.jpg",
+  "method": 0,
+  "csize": 217007,
+  "usize": 217007
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0533_issue-39_wisadel_e1.jpg",
+  "method": 0,
+  "csize": 256985,
+  "usize": 256985
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0534_issue-39_wisadel_e2.jpg",
+  "method": 0,
+  "csize": 257207,
+  "usize": 257207
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0535_issue-39_civilight_eterna_e1.jpg",
+  "method": 0,
+  "csize": 249393,
+  "usize": 249393
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0536_issue-39_civilight_eterna_e2.jpg",
+  "method": 0,
+  "csize": 249682,
+  "usize": 249682
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0537_issue-39_logos_e1.jpg",
+  "method": 0,
+  "csize": 256241,
+  "usize": 256241
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0538_issue-39_logos_e2.jpg",
+  "method": 0,
+  "csize": 256592,
+  "usize": 256592
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0539_issue-39_warfarin_e1.jpg",
+  "method": 0,
+  "csize": 181351,
+  "usize": 181351
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0540_issue-39_warfarin_e2.jpg",
+  "method": 0,
+  "csize": 181531,
+  "usize": 181531
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0541_issue-39_folinic_e1.jpg",
+  "method": 0,
+  "csize": 216508,
+  "usize": 216508
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0542_issue-39_folinic_e2.jpg",
+  "method": 0,
+  "csize": 216771,
+  "usize": 216771
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0543_issue-39_mousse_e1.jpg",
+  "method": 0,
+  "csize": 201105,
+  "usize": 201105
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0544_issue-39_mousse_e2.jpg",
+  "method": 0,
+  "csize": 201220,
+  "usize": 201220
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0545_issue-39_fang_the_fire_sharpened_e1.jpg",
+  "method": 0,
+  "csize": 206730,
+  "usize": 206730
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0546_issue-39_fang_the_fire_sharpened_e2.jpg",
+  "method": 0,
+  "csize": 207174,
+  "usize": 207174
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0547_issue-40_ulpianus_e1.jpg",
+  "method": 0,
+  "csize": 278790,
+  "usize": 278790
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0548_issue-40_ulpianus_e2.jpg",
+  "method": 0,
+  "csize": 279136,
+  "usize": 279136
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0549_issue-40_specter_the_unchained_e1.jpg",
+  "method": 0,
+  "csize": 264054,
+  "usize": 264054
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0550_issue-40_specter_the_unchained_e2.jpg",
+  "method": 0,
+  "csize": 264429,
+  "usize": 264429
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0551_issue-40_underflow_e1.jpg",
+  "method": 0,
+  "csize": 237397,
+  "usize": 237397
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0552_issue-40_underflow_e2.jpg",
+  "method": 0,
+  "csize": 237624,
+  "usize": 237624
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0553_issue-40_lucilla_e1.jpg",
+  "method": 0,
+  "csize": 236645,
+  "usize": 236645
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0554_issue-40_lucilla_e2.jpg",
+  "method": 0,
+  "csize": 236747,
+  "usize": 236747
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0555_issue-40_nightmare_e1.jpg",
+  "method": 0,
+  "csize": 171376,
+  "usize": 171376
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0556_issue-40_nightmare_e2.jpg",
+  "method": 0,
+  "csize": 175676,
+  "usize": 175676
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0557_issue-40_bibeak_e1.jpg",
+  "method": 0,
+  "csize": 190015,
+  "usize": 190015
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0558_issue-40_bibeak_e2.jpg",
+  "method": 0,
+  "csize": 237918,
+  "usize": 237918
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0559_issue-40_beanstalk_e1.jpg",
+  "method": 0,
+  "csize": 207838,
+  "usize": 207838
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0560_issue-40_beanstalk_e2.jpg",
+  "method": 0,
+  "csize": 261396,
+  "usize": 261396
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0561_issue-41_lumen_e1.jpg",
+  "method": 0,
+  "csize": 253468,
+  "usize": 253468
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0562_issue-41_lumen_e2.jpg",
+  "method": 0,
+  "csize": 253904,
+  "usize": 253904
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0563_issue-41_irene_e1.jpg",
+  "method": 0,
+  "csize": 214291,
+  "usize": 214291
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0564_issue-41_irene_e2.jpg",
+  "method": 0,
+  "csize": 214531,
+  "usize": 214531
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0565_issue-41_windflit_e1.jpg",
+  "method": 0,
+  "csize": 163539,
+  "usize": 163539
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0566_issue-41_windflit_e2.jpg",
+  "method": 0,
+  "csize": 242781,
+  "usize": 242781
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0567_issue-41_perfumer_e1.jpg",
+  "method": 0,
+  "csize": 213480,
+  "usize": 213480
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0568_issue-41_perfumer_e2.jpg",
+  "method": 0,
+  "csize": 213783,
+  "usize": 213783
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0569_issue-41_firewatch_e1.jpg",
+  "method": 0,
+  "csize": 185741,
+  "usize": 185741
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0570_issue-41_firewatch_e2.jpg",
+  "method": 0,
+  "csize": 261203,
+  "usize": 261203
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0571_issue-41_beeswax_e1.jpg",
+  "method": 0,
+  "csize": 227338,
+  "usize": 227338
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0572_issue-41_beeswax_e2.jpg",
+  "method": 0,
+  "csize": 227594,
+  "usize": 227594
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0573_issue-41_provence_e1.jpg",
+  "method": 0,
+  "csize": 192506,
+  "usize": 192506
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0574_issue-41_provence_e2.jpg",
+  "method": 0,
+  "csize": 192725,
+  "usize": 192725
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0575_issue-42_pepe_e1.jpg",
+  "method": 0,
+  "csize": 294998,
+  "usize": 294998
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0576_issue-42_pepe_e2.jpg",
+  "method": 0,
+  "csize": 295078,
+  "usize": 295078
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0577_issue-42_narantuya_e1.jpg",
+  "method": 0,
+  "csize": 298200,
+  "usize": 298200
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0578_issue-42_narantuya_e2.jpg",
+  "method": 0,
+  "csize": 298299,
+  "usize": 298299
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0579_issue-42_nymph_e1.jpg",
+  "method": 0,
+  "csize": 272885,
+  "usize": 272885
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0580_issue-42_nymph_e2.jpg",
+  "method": 0,
+  "csize": 273202,
+  "usize": 273202
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0581_issue-42_papyrus_e1.jpg",
+  "method": 0,
+  "csize": 243114,
+  "usize": 243114
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0582_issue-42_papyrus_e2.jpg",
+  "method": 0,
+  "csize": 243406,
+  "usize": 243406
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0583_issue-42_tin_man_e1.jpg",
+  "method": 0,
+  "csize": 268561,
+  "usize": 268561
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0584_issue-42_tin_man_e2.jpg",
+  "method": 0,
+  "csize": 268730,
+  "usize": 268730
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0585_issue-42_mitm_e1.jpg",
+  "method": 0,
+  "csize": 271195,
+  "usize": 271195
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0586_issue-42_mitm_e2.jpg",
+  "method": 0,
+  "csize": 271452,
+  "usize": 271452
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0587_issue-42_sand_reckoner_e1.jpg",
+  "method": 0,
+  "csize": 193083,
+  "usize": 193083
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0588_issue-42_sand_reckoner_e2.jpg",
+  "method": 0,
+  "csize": 256905,
+  "usize": 256905
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0589_issue-43_vina_victoria_e1.jpg",
+  "method": 0,
+  "csize": 277036,
+  "usize": 277036
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0590_issue-43_vina_victoria_e2.jpg",
+  "method": 0,
+  "csize": 277661,
+  "usize": 277661
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0591_issue-43_crownslayer_e1.jpg",
+  "method": 0,
+  "csize": 239562,
+  "usize": 239562
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0592_issue-43_crownslayer_e2.jpg",
+  "method": 0,
+  "csize": 239965,
+  "usize": 239965
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0593_issue-43_bobbing_e1.jpg",
+  "method": 0,
+  "csize": 170888,
+  "usize": 170888
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0594_issue-43_bobbing_e2.jpg",
+  "method": 0,
+  "csize": 192856,
+  "usize": 192856
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0595_issue-43_catherine_e1.jpg",
+  "method": 0,
+  "csize": 226076,
+  "usize": 226076
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0596_issue-43_catherine_e2.jpg",
+  "method": 0,
+  "csize": 226177,
+  "usize": 226177
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0597_issue-43_projekt_red_e1.jpg",
+  "method": 0,
+  "csize": 203288,
+  "usize": 203288
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0598_issue-43_projekt_red_e2.jpg",
+  "method": 0,
+  "csize": 206305,
+  "usize": 206305
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0599_issue-43_iris_e1.jpg",
+  "method": 0,
+  "csize": 210573,
+  "usize": 210573
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0600_issue-43_iris_e2.jpg",
+  "method": 0,
+  "csize": 245734,
+  "usize": 245734
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0601_issue-43_bena_e1.jpg",
+  "method": 0,
+  "csize": 181305,
+  "usize": 181305
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0602_issue-43_bena_e2.jpg",
+  "method": 0,
+  "csize": 251356,
+  "usize": 251356
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0603_issue-44_lappland_the_decadenza_e1.jpg",
+  "method": 0,
+  "csize": 229766,
+  "usize": 229766
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0604_issue-44_lappland_the_decadenza_e2.jpg",
+  "method": 0,
+  "csize": 229949,
+  "usize": 229949
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0605_issue-44_vulpisfoglia_e1.jpg",
+  "method": 0,
+  "csize": 227173,
+  "usize": 227173
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0606_issue-44_vulpisfoglia_e2.jpg",
+  "method": 0,
+  "csize": 227605,
+  "usize": 227605
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0607_issue-44_suzuran_e1.jpg",
+  "method": 0,
+  "csize": 255089,
+  "usize": 255089
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0608_issue-44_suzuran_e2.jpg",
+  "method": 0,
+  "csize": 255580,
+  "usize": 255580
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0609_issue-44_figurino_e1.jpg",
+  "method": 0,
+  "csize": 189638,
+  "usize": 189638
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0610_issue-44_figurino_e2.jpg",
+  "method": 0,
+  "csize": 221107,
+  "usize": 221107
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0611_issue-44_podenco_e1.jpg",
+  "method": 0,
+  "csize": 209116,
+  "usize": 209116
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0612_issue-44_podenco_e2.jpg",
+  "method": 0,
+  "csize": 209320,
+  "usize": 209320
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0613_issue-44_contrail_e1.jpg",
+  "method": 0,
+  "csize": 222302,
+  "usize": 222302
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0614_issue-44_contrail_e2.jpg",
+  "method": 0,
+  "csize": 222531,
+  "usize": 222531
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0615_issue-44_philae_e1.jpg",
+  "method": 0,
+  "csize": 265184,
+  "usize": 265184
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0616_issue-44_philae_e2.jpg",
+  "method": 0,
+  "csize": 265338,
+  "usize": 265338
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0617_issue-45_yu_e1.jpg",
+  "method": 0,
+  "csize": 232092,
+  "usize": 232092
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0618_issue-45_yu_e2.jpg",
+  "method": 0,
+  "csize": 232499,
+  "usize": 232499
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0619_issue-45_blaze_the_igniting_spark_e1.jpg",
+  "method": 0,
+  "csize": 273920,
+  "usize": 273920
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0620_issue-45_blaze_the_igniting_spark_e2.jpg",
+  "method": 0,
+  "csize": 274137,
+  "usize": 274137
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0621_issue-45_surfer_e1.jpg",
+  "method": 0,
+  "csize": 175901,
+  "usize": 175901
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0622_issue-45_surfer_e2.jpg",
+  "method": 0,
+  "csize": 200851,
+  "usize": 200851
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0623_issue-45_xingzhu_e1.jpg",
+  "method": 0,
+  "csize": 197841,
+  "usize": 197841
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0624_issue-45_xingzhu_e2.jpg",
+  "method": 0,
+  "csize": 229068,
+  "usize": 229068
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0625_issue-45_feater_e1.jpg",
+  "method": 0,
+  "csize": 188952,
+  "usize": 188952
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0626_issue-45_feater_e2.jpg",
+  "method": 0,
+  "csize": 240878,
+  "usize": 240878
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0627_issue-45_matoimaru_e1.jpg",
+  "method": 0,
+  "csize": 203071,
+  "usize": 203071
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0628_issue-45_matoimaru_e2.jpg",
+  "method": 0,
+  "csize": 243014,
+  "usize": 243014
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0629_issue-45_tuye_e1.jpg",
+  "method": 0,
+  "csize": 216387,
+  "usize": 216387
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0630_issue-45_tuye_e2.jpg",
+  "method": 0,
+  "csize": 191843,
+  "usize": 191843
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0631_issue-46_thorns_the_lodestar_e1.jpg",
+  "method": 0,
+  "csize": 266166,
+  "usize": 266166
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0632_issue-46_thorns_the_lodestar_e2.jpg",
+  "method": 0,
+  "csize": 266553,
+  "usize": 266553
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0633_issue-46_entelechia_e1.jpg",
+  "method": 0,
+  "csize": 183437,
+  "usize": 183437
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0634_issue-46_entelechia_e2.jpg",
+  "method": 0,
+  "csize": 183535,
+  "usize": 183535
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0635_issue-46_tecno_e1.jpg",
+  "method": 0,
+  "csize": 164351,
+  "usize": 164351
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0636_issue-46_tecno_e2.jpg",
+  "method": 0,
+  "csize": 237111,
+  "usize": 237111
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0637_issue-46_rose_salt_e1.jpg",
+  "method": 0,
+  "csize": 281860,
+  "usize": 281860
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0638_issue-46_rose_salt_e2.jpg",
+  "method": 0,
+  "csize": 282219,
+  "usize": 282219
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0639_issue-46_nowell_e1.jpg",
+  "method": 0,
+  "csize": 179804,
+  "usize": 179804
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0640_issue-46_nowell_e2.jpg",
+  "method": 0,
+  "csize": 247180,
+  "usize": 247180
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0641_issue-46_scavenger_e1.jpg",
+  "method": 0,
+  "csize": 153043,
+  "usize": 153043
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0642_issue-46_scavenger_e2.jpg",
+  "method": 0,
+  "csize": 186012,
+  "usize": 186012
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0643_issue-46_utage_e1.jpg",
+  "method": 0,
+  "csize": 248259,
+  "usize": 248259
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0644_issue-46_utage_e2.jpg",
+  "method": 0,
+  "csize": 248525,
+  "usize": 248525
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0645_issue-47_necrass_e1.jpg",
+  "method": 0,
+  "csize": 269027,
+  "usize": 269027
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0646_issue-47_necrass_e2.jpg",
+  "method": 0,
+  "csize": 269518,
+  "usize": 269518
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0647_issue-47_mon3tr_e1.jpg",
+  "method": 0,
+  "csize": 261816,
+  "usize": 261816
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0648_issue-47_mon3tr_e2.jpg",
+  "method": 0,
+  "csize": 262136,
+  "usize": 262136
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0649_issue-47_wulfenite_e1.jpg",
+  "method": 0,
+  "csize": 219493,
+  "usize": 219493
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0650_issue-47_wulfenite_e2.jpg",
+  "method": 0,
+  "csize": 281413,
+  "usize": 281413
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0651_issue-47_brigid_e1.jpg",
+  "method": 0,
+  "csize": 204592,
+  "usize": 204592
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0652_issue-47_brigid_e2.jpg",
+  "method": 0,
+  "csize": 204979,
+  "usize": 204979
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0653_issue-47_alanna_e1.jpg",
+  "method": 0,
+  "csize": 212859,
+  "usize": 212859
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0654_issue-47_alanna_e2.jpg",
+  "method": 0,
+  "csize": 289653,
+  "usize": 289653
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0655_issue-47_windscoot_e1.jpg",
+  "method": 0,
+  "csize": 211710,
+  "usize": 211710
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0656_issue-47_windscoot_e2.jpg",
+  "method": 0,
+  "csize": 255933,
+  "usize": 255933
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0657_issue-47_asbestos_e1.jpg",
+  "method": 0,
+  "csize": 204021,
+  "usize": 204021
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0658_issue-47_asbestos_e2.jpg",
+  "method": 0,
+  "csize": 220949,
+  "usize": 220949
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0659_issue-48_exusiai_the_new_covenant_e1.jpg",
+  "method": 0,
+  "csize": 246293,
+  "usize": 246293
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0660_issue-48_exusiai_the_new_covenant_e2.jpg",
+  "method": 0,
+  "csize": 246791,
+  "usize": 246791
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0661_issue-48_lemuen_e1.jpg",
+  "method": 0,
+  "csize": 226952,
+  "usize": 226952
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0662_issue-48_lemuen_e2.jpg",
+  "method": 0,
+  "csize": 227357,
+  "usize": 227357
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0663_issue-48_sankta_miksaparato_e1.jpg",
+  "method": 0,
+  "csize": 259844,
+  "usize": 259844
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0664_issue-48_sankta_miksaparato_e2.jpg",
+  "method": 0,
+  "csize": 259987,
+  "usize": 259987
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0665_issue-48_gracebearer_e1.jpg",
+  "method": 0,
+  "csize": 195672,
+  "usize": 195672
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0666_issue-48_gracebearer_e2.jpg",
+  "method": 0,
+  "csize": 263291,
+  "usize": 263291
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0667_issue-48_cutter_e1.jpg",
+  "method": 0,
+  "csize": 148586,
+  "usize": 148586
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0668_issue-48_cutter_e2.jpg",
+  "method": 0,
+  "csize": 181730,
+  "usize": 181730
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0669_issue-48_click_e1.jpg",
+  "method": 0,
+  "csize": 161627,
+  "usize": 161627
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0670_issue-48_click_e2.jpg",
+  "method": 0,
+  "csize": 161861,
+  "usize": 161861
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0671_issue-48_phonor_0_e1.jpg",
+  "method": 0,
+  "csize": 147017,
+  "usize": 147017
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0672_issue-48_confess_47_e1.jpg",
+  "method": 0,
+  "csize": 158755,
+  "usize": 158755
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0673_issue-49_tragodia_e1.jpg",
+  "method": 0,
+  "csize": 266707,
+  "usize": 266707
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0674_issue-49_tragodia_e2.jpg",
+  "method": 0,
+  "csize": 267072,
+  "usize": 267072
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0675_issue-49_leizi_the_thunderbringer_e1.jpg",
+  "method": 0,
+  "csize": 286230,
+  "usize": 286230
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0676_issue-49_leizi_the_thunderbringer_e2.jpg",
+  "method": 0,
+  "csize": 286577,
+  "usize": 286577
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0677_issue-49_miss_christine_e1.jpg",
+  "method": 0,
+  "csize": 189885,
+  "usize": 189885
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0678_issue-49_miss_christine_e2.jpg",
+  "method": 0,
+  "csize": 190179,
+  "usize": 190179
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0679_issue-49_tippi_e1.jpg",
+  "method": 0,
+  "csize": 300131,
+  "usize": 300131
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0680_issue-49_tippi_e2.jpg",
+  "method": 0,
+  "csize": 300335,
+  "usize": 300335
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0681_issue-49_record_keeper_e1.jpg",
+  "method": 0,
+  "csize": 241460,
+  "usize": 241460
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0682_issue-49_record_keeper_e2.jpg",
+  "method": 0,
+  "csize": 241813,
+  "usize": 241813
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0683_issue-49_april_e1.jpg",
+  "method": 0,
+  "csize": 189644,
+  "usize": 189644
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0684_issue-49_april_e2.jpg",
+  "method": 0,
+  "csize": 223078,
+  "usize": 223078
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0685_issue-49_may_e1.jpg",
+  "method": 0,
+  "csize": 175448,
+  "usize": 175448
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0686_issue-49_may_e2.jpg",
+  "method": 0,
+  "csize": 175605,
+  "usize": 175605
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0687_issue-50_hoshiguma_the_breacher_e1.jpg",
+  "method": 0,
+  "csize": 324614,
+  "usize": 324614
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0688_issue-50_hoshiguma_the_breacher_e2.jpg",
+  "method": 0,
+  "csize": 325040,
+  "usize": 325040
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0689_issue-50_haruka_e1.jpg",
+  "method": 0,
+  "csize": 302577,
+  "usize": 302577
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0690_issue-50_haruka_e2.jpg",
+  "method": 0,
+  "csize": 302779,
+  "usize": 302779
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0691_issue-50_mantra_e1.jpg",
+  "method": 0,
+  "csize": 252949,
+  "usize": 252949
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0692_issue-50_mantra_e2.jpg",
+  "method": 0,
+  "csize": 253209,
+  "usize": 253209
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0693_issue-50__e1.jpg",
+  "method": 0,
+  "csize": 215241,
+  "usize": 215241
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0694_issue-50__e2.jpg",
+  "method": 0,
+  "csize": 255669,
+  "usize": 255669
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0695_issue-50__e1.jpg",
+  "method": 0,
+  "csize": 224854,
+  "usize": 224854
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0696_issue-50__e2.jpg",
+  "method": 0,
+  "csize": 225208,
+  "usize": 225208
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0697_issue-50_matsukiri_e1.jpg",
+  "method": 0,
+  "csize": 220967,
+  "usize": 220967
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0698_issue-50_matsukiri_e2.jpg",
+  "method": 0,
+  "csize": 317862,
+  "usize": 317862
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0699_issue-50_kichisei_e1.jpg",
+  "method": 0,
+  "csize": 274688,
+  "usize": 274688
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0700_issue-50_kichisei_e2.jpg",
+  "method": 0,
+  "csize": 275042,
+  "usize": 275042
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0701_issue-51_silverash_the_reignfrost_e1.jpg",
+  "method": 0,
+  "csize": 255950,
+  "usize": 255950
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0702_issue-51_silverash_the_reignfrost_e2.jpg",
+  "method": 0,
+  "csize": 256603,
+  "usize": 256603
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0703_issue-51_pramanix_the_prerita_e1.jpg",
+  "method": 0,
+  "csize": 250081,
+  "usize": 250081
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0704_issue-51_pramanix_the_prerita_e2.jpg",
+  "method": 0,
+  "csize": 250784,
+  "usize": 250784
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0705_issue-51_astgenne_the_lightchaser_e1.jpg",
+  "method": 0,
+  "csize": 251795,
+  "usize": 251795
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0706_issue-51_astgenne_the_lightchaser_e2.jpg",
+  "method": 0,
+  "csize": 252152,
+  "usize": 252152
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0707_issue-51_snow_hunter_e1.jpg",
+  "method": 0,
+  "csize": 233175,
+  "usize": 233175
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0708_issue-51_snow_hunter_e2.jpg",
+  "method": 0,
+  "csize": 233429,
+  "usize": 233429
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0709_issue-51_nasti_e1.jpg",
+  "method": 0,
+  "csize": 283765,
+  "usize": 283765
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0710_issue-51_nasti_e2.jpg",
+  "method": 0,
+  "csize": 283994,
+  "usize": 283994
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0711_issue-51_cairn_e1.jpg",
+  "method": 0,
+  "csize": 209463,
+  "usize": 209463
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0712_issue-51_cairn_e2.jpg",
+  "method": 0,
+  "csize": 236466,
+  "usize": 236466
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0713_issue-51_skybox_e1.jpg",
+  "method": 0,
+  "csize": 220179,
+  "usize": 220179
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0714_issue-51_skybox_e2.jpg",
+  "method": 0,
+  "csize": 263345,
+  "usize": 263345
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0715_issue-52_wang_e1.jpg",
+  "method": 0,
+  "csize": 236280,
+  "usize": 236280
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0716_issue-52_wang_e2.jpg",
+  "method": 0,
+  "csize": 236511,
+  "usize": 236511
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0717_issue-52_chen_the_dawnstreak_e1.jpg",
+  "method": 0,
+  "csize": 235327,
+  "usize": 235327
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0718_issue-52_chen_the_dawnstreak_e2.jpg",
+  "method": 0,
+  "csize": 235759,
+  "usize": 235759
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0719_issue-52_ju_e1.jpg",
+  "method": 0,
+  "csize": 232772,
+  "usize": 232772
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0720_issue-52_ju_e2.jpg",
+  "method": 0,
+  "csize": 232955,
+  "usize": 232955
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0721_issue-52_titi_e1.jpg",
+  "method": 0,
+  "csize": 214088,
+  "usize": 214088
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0722_issue-52_titi_e2.jpg",
+  "method": 0,
+  "csize": 214521,
+  "usize": 214521
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0723_issue-52_perfumer_the_distilled_e1.jpg",
+  "method": 0,
+  "csize": 195919,
+  "usize": 195919
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0724_issue-52_perfumer_the_distilled_e2.jpg",
+  "method": 0,
+  "csize": 189117,
+  "usize": 189117
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0725_issue-52_taraxacum_e1.jpg",
+  "method": 0,
+  "csize": 265487,
+  "usize": 265487
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0726_issue-52_taraxacum_e2.jpg",
+  "method": 0,
+  "csize": 265643,
+  "usize": 265643
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0727_issue-52_varkaris_e1.jpg",
+  "method": 0,
+  "csize": 308515,
+  "usize": 308515
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0728_issue-52_varkaris_e2.jpg",
+  "method": 0,
+  "csize": 308657,
+  "usize": 308657
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0729_issue-53_zima_the_raging_tide_e1.jpg",
+  "method": 0,
+  "csize": 215518,
+  "usize": 215518
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0730_issue-53_zima_the_raging_tide_e2.jpg",
+  "method": 0,
+  "csize": 215908,
+  "usize": 215908
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0731_issue-53_bellone_e1.jpg",
+  "method": 0,
+  "csize": 247432,
+  "usize": 247432
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0732_issue-53_bellone_e2.jpg",
+  "method": 0,
+  "csize": 252605,
+  "usize": 252605
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0733_issue-53_raidian_e1.jpg",
+  "method": 0,
+  "csize": 218167,
+  "usize": 218167
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0734_issue-53_raidian_e2.jpg",
+  "method": 0,
+  "csize": 218476,
+  "usize": 218476
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0735_issue-53__e1.jpg",
+  "method": 0,
+  "csize": 198594,
+  "usize": 198594
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0736_issue-53__e2.jpg",
+  "method": 0,
+  "csize": 233784,
+  "usize": 233784
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0737_issue-53__e1.jpg",
+  "method": 0,
+  "csize": 228073,
+  "usize": 228073
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0738_issue-53__e2.jpg",
+  "method": 0,
+  "csize": 228457,
+  "usize": 228457
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0739_issue-53_ripresa_e1.jpg",
+  "method": 0,
+  "csize": 178073,
+  "usize": 178073
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0740_issue-53_ripresa_e2.jpg",
+  "method": 0,
+  "csize": 178320,
+  "usize": 178320
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0741_issue-53_akkord_e1.jpg",
+  "method": 0,
+  "csize": 213701,
+  "usize": 213701
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0742_issue-53_akkord_e2.jpg",
+  "method": 0,
+  "csize": 213956,
+  "usize": 213956
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0743_issue-54_kaltsit_esperanta_e1.jpg",
+  "method": 0,
+  "csize": 256014,
+  "usize": 256014
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0744_issue-54_kaltsit_esperanta_e2.jpg",
+  "method": 0,
+  "csize": 256281,
+  "usize": 256281
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0745_issue-54_closure_e1.jpg",
+  "method": 0,
+  "csize": 243780,
+  "usize": 243780
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0746_issue-54_closure_e2.jpg",
+  "method": 0,
+  "csize": 244061,
+  "usize": 244061
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0747_issue-54__e1.jpg",
+  "method": 0,
+  "csize": 247034,
+  "usize": 247034
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0748_issue-54__e2.jpg",
+  "method": 0,
+  "csize": 247381,
+  "usize": 247381
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0749_issue-54_aphrissa_e1.jpg",
+  "method": 0,
+  "csize": 232849,
+  "usize": 232849
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0750_issue-54_aphrissa_e2.jpg",
+  "method": 0,
+  "csize": 233308,
+  "usize": 233308
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0751_issue-54_crackborne_e1.jpg",
+  "method": 0,
+  "csize": 179742,
+  "usize": 179742
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0752_issue-54_crackborne_e2.jpg",
+  "method": 0,
+  "csize": 227149,
+  "usize": 227149
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0753_issue-54_pedro_e1.jpg",
+  "method": 0,
+  "csize": 193775,
+  "usize": 193775
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0754_issue-54_pedro_e2.jpg",
+  "method": 0,
+  "csize": 219322,
+  "usize": 219322
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0755_issue-54_hadiya_e1.jpg",
+  "method": 0,
+  "csize": 193422,
+  "usize": 193422
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0756_issue-54_hadiya_e2.jpg",
+  "method": 0,
+  "csize": 205603,
+  "usize": 205603
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0757_issue-55_angelina_the_mellow_wish_e1.jpg",
+  "method": 0,
+  "csize": 259895,
+  "usize": 259895
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0758_issue-55_angelina_the_mellow_wish_e2.jpg",
+  "method": 0,
+  "csize": 260353,
+  "usize": 260353
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0759_issue-55_thumpy_e1.jpg",
+  "method": 0,
+  "csize": 243297,
+  "usize": 243297
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0760_issue-55_thumpy_e2.jpg",
+  "method": 0,
+  "csize": 243665,
+  "usize": 243665
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0761_issue-55_clementia_e1.jpg",
+  "method": 0,
+  "csize": 207612,
+  "usize": 207612
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0762_issue-55_clementia_e2.jpg",
+  "method": 0,
+  "csize": 208014,
+  "usize": 208014
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0763_issue-55_jacinta_e1.jpg",
+  "method": 0,
+  "csize": 196677,
+  "usize": 196677
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0764_issue-55_jacinta_e2.jpg",
+  "method": 0,
+  "csize": 222697,
+  "usize": 222697
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0765_issue-55_timeslot_e1.jpg",
+  "method": 0,
+  "csize": 202322,
+  "usize": 202322
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0766_issue-55_timeslot_e2.jpg",
+  "method": 0,
+  "csize": 244935,
+  "usize": 244935
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0767_issue-55_homebound_e1.jpg",
+  "method": 0,
+  "csize": 223852,
+  "usize": 223852
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0768_issue-55_homebound_e2.jpg",
+  "method": 0,
+  "csize": 224058,
+  "usize": 224058
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0769_issue-55_de_toledo_e1.jpg",
+  "method": 0,
+  "csize": 173584,
+  "usize": 173584
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0770_issue-55_de_toledo_e2.jpg",
+  "method": 0,
+  "csize": 211957,
+  "usize": 211957
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0771_issue-56_talulah_e1.jpg",
+  "method": 0,
+  "csize": 198151,
+  "usize": 198151
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0772_issue-56_talulah_e2.jpg",
+  "method": 0,
+  "csize": 198306,
+  "usize": 198306
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0773_issue-56__e1.jpg",
+  "method": 0,
+  "csize": 260950,
+  "usize": 260950
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0774_issue-56__e2.jpg",
+  "method": 0,
+  "csize": 261372,
+  "usize": 261372
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0775_issue-56__e1.jpg",
+  "method": 0,
+  "csize": 191242,
+  "usize": 191242
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0776_issue-56__e2.jpg",
+  "method": 0,
+  "csize": 191664,
+  "usize": 191664
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0777_issue-56_mechanist_e1.jpg",
+  "method": 0,
+  "csize": 207520,
+  "usize": 207520
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0778_issue-56_mechanist_e2.jpg",
+  "method": 0,
+  "csize": 207969,
+  "usize": 207969
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0779_issue-56__e1.jpg",
+  "method": 0,
+  "csize": 241577,
+  "usize": 241577
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0780_issue-56__e2.jpg",
+  "method": 0,
+  "csize": 241579,
+  "usize": 241579
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0781_issue-56_caleido_e1.jpg",
+  "method": 0,
+  "csize": 179755,
+  "usize": 179755
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0782_issue-56_caleido_e2.jpg",
+  "method": 0,
+  "csize": 217458,
+  "usize": 217458
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0783_issue-56_herdbells_e1.jpg",
+  "method": 0,
+  "csize": 201626,
+  "usize": 201626
+ },
+ {
+  "name": "ark-pass-card-v6.1-previews/cards/0784_issue-56_herdbells_e2.jpg",
+  "method": 0,
+  "csize": 214829,
+  "usize": 214829
+ }
+]

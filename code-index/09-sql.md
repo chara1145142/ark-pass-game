@@ -1,0 +1,331 @@
+# 数据库结构（sql/）
+
+`sqlite-schema.sql` 是实际生效的结构（服务启动时自动执行）；`00x_*.sql` 是历史 MySQL 脚本，仅供参考。表与使用它的代码位置见 [交叉引用 · 数据库](13-xref.md#数据库)。
+
+[← 返回索引首页](README.md)
+
+## 本页文件
+
+| 文件 | 行数 | 单元 | 小结 |
+|---|---|---|---|
+| [`sql/001_init.sql`](#f-1bf4e21b16) | 78 | 61 | 历史 MySQL/MariaDB 迁移脚本的第 0 阶段（文件头注明 `ark-game, phase 0 (accounts + save storage)`，原用法 `mys… |
+| [`sql/002_draw.sql`](#f-8398799e54) | 16 | 10 | 历史 MySQL/MariaDB 迁移脚本第 2 步：为抽卡层增加两张全局计数表 `pass_serials`（按卡面 key 的序号）和 `pass_counters`（命名计… |
+| [`sql/003_device_guest.sql`](#f-e04b197218) | 19 | 11 | 历史 MariaDB 迁移脚本第 3 步：实现「每个浏览器设备只有一份游客存档」——给 `sessions` 加 `device_hash` 列、新建 `guest_device… |
+| [`sql/README.md`](#f-fca6a46d45) | 8 | 1 | `sql/` 目录的简短英文说明（8 行）：声明当前生效的数据库是 SQLite，由 `sqlite-schema.sql` 在 `ARK_DB_PATH`（默认 `data/a… |
+| [`sql/sqlite-schema.sql`](#f-3869af7563) | 235 | 182 | 线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 21 张表（`accounts`、`players`、`sessions`、`guest_devices`、`d… |
+
+## 逐文件索引
+
+### `sql/001_init.sql` <a id="f-1bf4e21b16"></a>
+
+> 历史 MySQL/MariaDB 迁移脚本的第 0 阶段（文件头注明 `ark-game, phase 0 (accounts + save storage)`，原用法 `mysql -uarkgame -p ark_game < sql/001_init.sql`）。建 6 张 InnoDB/`utf8mb4_unicode_ci` 表：`accounts`、`players`、`sessions`、`recovery_codes`、`idempotency`、`schema_migrations`，并登记版本 `001_init`。按 `sql/README.md` 说明它仅作参考，当前服务端由 `app/db.js` 启动时执行 `sql/sqlite-schema.sql` 建库，不会运行本文件；但表名与列名与 SQLite 版一致，`app/auth.js`、`app/draw.js`、`app/admin.js` 的 SQL 仍按这套结构读写。
+
+- 类型 sql · 78 行 · 3,468 字节 · blob `798d201f43` · 解析：手写 SQL 分词 · 索引单元 61
+- 被引用：[`sql/README.md`](#f-fca6a46d45)
+
+| 位置 | 类型 | 对象 | 定义 | 说明 |
+|---|---|---|---|---|
+| <a id="u-ef55a785b3"></a>L1–3 | 注释 | `-- ark-game, phase 0 (accounts + save storage)` |  |  |
+| <a id="u-679a165a88"></a>L5–13 | 表 | `accounts` | `ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci` | 注册账号表（InnoDB，`utf8mb4_unicode_ci`）：主键 `id`，唯一键 `uniq_accounts_email (email)` 保证邮箱不重复。`app/auth.js` 的 `registerAccount` 插入、`login` 按邮箱查询、`resetPassword` 更新 `password_hash`；`players.account_id`、`sessions.account_id`、`recovery_codes.account_id` 都外键指向它。本文件是 MySQL 历史版本，现行定义在 `sql/sqlite-schema.sql`。 |
+| <a id="u-0409d96f7a"></a>L6 | 列 | ↳ `accounts.id` | `BIGINT UNSIGNED NOT NULL AUTO_INCREMENT` | 账号自增主键（`BIGINT UNSIGNED AUTO_INCREMENT`）。`registerAccount` 插入后取 `insertId` 回填到 `players.account_id` 与该玩家全部 `sessions.account_id`；SQLite 版对应 `INTEGER PRIMARY KEY AUTOINCREMENT`。 |
+| <a id="u-3e94966c6f"></a>L7 | 列 | ↳ `accounts.email` | `VARCHAR(254) NOT NULL` | 登录邮箱，长度上限 254 与 `app/util.js` 的 `isValidEmail` 一致，入库前由 `normalizeEmail` 去空白并转小写。受唯一键 `uniq_accounts_email` 约束，重复插入在代码里被转成 409「该邮箱已注册。」；SQLite 版改为 `TEXT COLLATE NOCASE UNIQUE`。 |
+| <a id="u-fdac472065"></a>L8 | 列 | ↳ `accounts.password_hash` | `VARCHAR(255) NOT NULL` | 密码哈希字符串，由 `app/password.js` 的 `hashPassword` 生成，格式 `scrypt$16384$8$1$<salt base64>$<hash base64>`，`verifyPassword` 按 `$` 拆 6 段校验。`resetPassword` 用恢复码改密时覆盖该列。 |
+| <a id="u-ae91fa9b1a"></a>L9 | 列 | ↳ `accounts.created_at` | `TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP` | 账号创建时间，默认 `CURRENT_TIMESTAMP`，插入时不显式赋值。`node app/admin.js list-accounts` 会把它打印在每行末尾。 |
+| <a id="u-88862d9a52"></a>L10 | 列 | ↳ `accounts.updated_at` | `TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | 账号行最后修改时间，MySQL 下靠 `ON UPDATE CURRENT_TIMESTAMP` 自动刷新（如改密时）。`app/` 内没有代码读写它；SQLite 版没有 `ON UPDATE`，因此现行库里该列只保留创建时刻。 |
+| <a id="u-d16a0e7ba5"></a>L11 | 约束 | ↳ `PRIMARY KEY (id)` | `PRIMARY KEY (id)` |  |
+| <a id="u-5711e2d53c"></a>L12 | 约束 | ↳ `UNIQUE KEY uniq_accounts_email (email)` | `UNIQUE KEY uniq_accounts_email (email)` |  |
+| <a id="u-7e1318f783"></a>L15–26 | 表 | `players` | `ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci` | 玩家存档表：一行一份存档，主键 `player_id`，整份游戏状态放在 `state_json`。唯一键 `uniq_players_account (account_id)` 限制一个账号最多绑定一份存档，索引 `idx_players_updated (updated_at)`，外键 `fk_players_account` 指向 `accounts(id)` 且 `ON DELETE SET NULL`（删账号后存档退回游客态）。由 `app/auth.js` 的 `createGuest` 插入、`registerAccount` 写入 `account_id`、`deleteGuestAccount` 删除，`app/draw.js` 的 `runIdempotent` 与 `app/showcase.js` 的 `setShowcase` 覆盖 `state_json` 并令 `version + 1`。 |
+| <a id="u-eece167e80"></a>L16 | 列 | ↳ `players.player_id` | `CHAR(13) NOT NULL` | 玩家编号主键，`CHAR(13)` 对应 `app/util.js` 的 `randomPlayerId()`：`RI-` 加 10 位大写十六进制。客户端通过请求头 `x-ri-player` 回传，与会话不一致时 `checkPlayerHeader` 抛 412「当前存档已切换。」。`createGuest` 遇到 `ER_DUP_ENTRY`（如主键冲突）会换新编号重跑事务，循环条件 `attempt < 5` 即总共最多尝试 5 次，仍失败则抛普通 `Error`「无法生成唯一的玩家编号」。 |
+| <a id="u-d355a18278"></a>L17 | 列 | ↳ `players.account_id` | `BIGINT UNSIGNED NULL` | 绑定的账号 id，游客存档为 `NULL`；`registerAccount` 把游客存档升级为正式账号时写入。`login` 用 `WHERE account_id = ?` 找存档，找不到抛 500「账号没有绑定存档。」；`getSessionDetailed` 据它是否为空决定要不要做设备绑定校验。 |
+| <a id="u-981ff1e3c5"></a>L18 | 列 | ↳ `players.state_json` | `LONGTEXT NOT NULL` | 整份存档状态的 JSON 文本（`LONGTEXT`，SQLite 版为 `TEXT`）。`createGuest` 用 `serializeState(newGuestState(...))` 写入初值，`runIdempotent`（抽卡、自动出售设置）和 `setShowcase` 在事务内读出、修改后 `JSON.stringify` 整体覆盖；`sessionByToken` 连表取出后供 `app/server.js` 的 `parseState` 解析。 |
+| <a id="u-25ffcadde6"></a>L19 | 列 | ↳ `players.version` | `BIGINT UNSIGNED NOT NULL DEFAULT 1` | 存档写入次数计数，初值 1，每次覆盖 `state_json` 时同一条 `UPDATE` 里 `version = version + 1`（`app/draw.js` 的 `runIdempotent`、`app/showcase.js` 的 `setShowcase`）。`sessionByToken` 和 `admin.js list-accounts` 会查出它，但 `app/` 内没有用它做乐观锁比较。 |
+| <a id="u-1211b001d7"></a>L20 | 列 | ↳ `players.created_at` | `TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP` | 存档创建时间，默认 `CURRENT_TIMESTAMP`，`createGuest` 插入时不显式赋值；`app/` 内没有代码读取。 |
+| <a id="u-0a5cae5480"></a>L21 | 列 | ↳ `players.updated_at` | `TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | 存档最后修改时间，MySQL 下每次更新行自动刷新，并建有索引 `idx_players_updated` 便于按活跃度排序/清理。`admin.js list-accounts` 的查询选出了 `p.updated_at` 但没有打印；SQLite 版无 `ON UPDATE`，代码也不显式写该列。 |
+| <a id="u-f0da7dc76c"></a>L22 | 约束 | ↳ `PRIMARY KEY (player_id)` | `PRIMARY KEY (player_id)` |  |
+| <a id="u-347f38a3d1"></a>L23 | 约束 | ↳ `UNIQUE KEY uniq_players_account (account_id)` | `UNIQUE KEY uniq_players_account (account_id)` |  |
+| <a id="u-5b2e0c2b90"></a>L24 | 约束 | ↳ `KEY idx_players_updated (updated_at)` | `KEY idx_players_updated (updated_at)` |  |
+| <a id="u-b777375b32"></a>L25 | 约束 | ↳ `CONSTRAINT fk_players_account FOREIGN KEY (account_id) REFERENCES acc…` | `CONSTRAINT fk_players_account FOREIGN KEY (account_id) REFERENCES accounts (id) ON DELETE SET NULL` |  |
+| <a id="u-caaa5f523d"></a>L28–42 | 表 | `sessions` | `ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci` | 登录会话表：一行一个 Cookie 会话，主键 `token_hash`，索引 `idx_sessions_player (player_id)` 与 `idx_sessions_expires (expires_at)`；外键 `fk_sessions_player` 指向 `players(player_id)` 且 `ON DELETE CASCADE`，`fk_sessions_account` 指向 `accounts(id)` 且 `ON DELETE SET NULL`。由 `app/auth.js` 的 `createSession` 插入、`sessionByToken` 查询，`registerAccount` 更新 `account_id`、`getSessionDetailed` 给旧游客会话补写 `device_hash`；删除发生在 `logout`、`login`（换掉旧令牌）、`resetPassword`、`deleteGuestAccount` 和 `admin.js revoke-sessions`。`003_device_guest.sql` 后又加了 `device_hash` 列。 |
+| <a id="u-ac43d1ae5f"></a>L29 | 列 | ↳ `sessions.token_hash` | `CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL` | 会话令牌的 SHA-256 十六进制摘要（64 位，`ascii_bin` 区分大小写）作主键。明文令牌是 `randomToken(32)` 生成的 base64url 串，只存在于名为 `config.cookieName`（默认 `ark_sid`）的 HttpOnly Cookie 里，库中只存 `sha256Hex(token)`。 |
+| <a id="u-c56928502f"></a>L30 | 列 | ↳ `sessions.player_id` | `CHAR(13) NOT NULL` | 会话所属的玩家编号，外键到 `players.player_id`，存档被删时会话级联删除。`sessionByToken` 用它 `JOIN players` 取存档；`deleteGuestAccount`、`resetPassword`、`admin.js revoke-sessions` 按它批量删会话。 |
+| <a id="u-7e246cacd3"></a>L31 | 列 | ↳ `sessions.account_id` | `BIGINT UNSIGNED NULL` | 创建会话时的账号 id：游客入口 `createGuest` 写 `NULL`，`login` 写账号 id；`registerAccount` 绑定账号后把该玩家所有会话的这一列更新为新账号 id。注意判断是否游客时代码读的是连表得到的 `players.account_id`，不是这一列。 |
+| <a id="u-e25b88b980"></a>L32 | 列 | ↳ `sessions.expires_at` | `BIGINT NOT NULL` | 会话过期时刻，Unix 秒（`BIGINT`），写入值为 `nowSec() + config.sessionTtlSec`（`ARK_SESSION_DAYS`，默认 30 天）。`sessionByToken` 用 `expires_at > nowSec()` 过滤过期会话；`app/` 内未见按该列清理过期行的语句。 |
+| <a id="u-a17c2084fa"></a>L33 | 列 | ↳ `sessions.last_seen` | `BIGINT NOT NULL` | 最近活跃时刻，Unix 秒。`createSession` 插入时写 `nowSec()`，之后 `app/` 内没有代码再更新它，实际等同于会话创建时刻。 |
+| <a id="u-07d13e0d1f"></a>L34 | 列 | ↳ `sessions.ip` | `VARCHAR(64) NULL` | 创建会话时的客户端 IP，取 `req.ip \|\| null`（是否信任代理头由 `config.trustProxy` 决定），仅留痕不参与校验。 |
+| <a id="u-91bf3442ef"></a>L35 | 列 | ↳ `sessions.user_agent` | `VARCHAR(512) NULL` | 创建会话时的 `User-Agent` 请求头，列宽 512，代码先 `slice(0, 500)` 截断再写入；请求头缺失时写入的是空串而非 `NULL`。仅留痕。 |
+| <a id="u-1d8c9b4fa2"></a>L36 | 列 | ↳ `sessions.created_at` | `TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP` | 会话行创建时间，默认 `CURRENT_TIMESTAMP`，`createSession` 不显式赋值，`app/` 内没有代码读取。 |
+| <a id="u-fcdedc6cf3"></a>L37 | 约束 | ↳ `PRIMARY KEY (token_hash)` | `PRIMARY KEY (token_hash)` |  |
+| <a id="u-0935b89888"></a>L38 | 约束 | ↳ `KEY idx_sessions_player (player_id)` | `KEY idx_sessions_player (player_id)` |  |
+| <a id="u-0b28c082cf"></a>L39 | 约束 | ↳ `KEY idx_sessions_expires (expires_at)` | `KEY idx_sessions_expires (expires_at)` |  |
+| <a id="u-dbd1a572b1"></a>L40 | 约束 | ↳ `CONSTRAINT fk_sessions_player FOREIGN KEY (player_id) REFERENCES play…` | `CONSTRAINT fk_sessions_player FOREIGN KEY (player_id) REFERENCES players (player_id) ON DELETE CASCADE` |  |
+| <a id="u-57a06ee5ab"></a>L41 | 约束 | ↳ `CONSTRAINT fk_sessions_account FOREIGN KEY (account_id) REFERENCES ac…` | `CONSTRAINT fk_sessions_account FOREIGN KEY (account_id) REFERENCES accounts (id) ON DELETE SET NULL` |  |
+| <a id="u-7fdf7fb97c"></a>L44–56 | 表 | `recovery_codes` | `ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci` | 一次性密码恢复码表：管理员用 `node app/admin.js issue-recovery-code <email>` 签发，用户在重置密码时消费。索引 `idx_recovery_account (account_id, used_at)`、`idx_recovery_expires (expires_at)`，外键 `fk_recovery_account` 指向 `accounts(id)` 且 `ON DELETE CASCADE`。`issueRecoveryCode` 先把该账号所有未用码标记作废再插入新码；`resetPassword` 校验「未使用且未过期」后写 `used_at`。 |
+| <a id="u-227d3aa12e"></a>L45 | 列 | ↳ `recovery_codes.id` | `BIGINT UNSIGNED NOT NULL AUTO_INCREMENT` | 恢复码行的自增主键；`resetPassword` 查到有效码后按 `id` 把它标记为已用。 |
+| <a id="u-33aeb6e4e4"></a>L46 | 列 | ↳ `recovery_codes.account_id` | `BIGINT UNSIGNED NOT NULL` | 恢复码所属账号 id（非空，账号删除时级联删除）。`resetPassword`、`issueRecoveryCode` 与 `admin.js revoke-recovery-codes` 都按它加 `used_at IS NULL` 条件筛选未用码。 |
+| <a id="u-836e07a974"></a>L47 | 列 | ↳ `recovery_codes.code_hash` | `CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL` | 恢复码的 SHA-256 十六进制摘要，由 `app/password.js` 的 `recoveryCodeHash` 对紧凑形式（`RIPR` 加 28 位字符、去掉连字符和空白并转大写）计算；明文码只在签发时打印一次，库里不存。 |
+| <a id="u-7683524b1c"></a>L48 | 列 | ↳ `recovery_codes.expires_at` | `BIGINT NOT NULL` | 恢复码过期时刻，Unix 秒，写入值为签发时刻加 `config.recoveryCodeTtlSec`（`ARK_RECOVERY_TTL_HOURS`，默认 2 小时）。`resetPassword` 要求 `expires_at > nowSec()`，否则抛 400「恢复码无效或已过期。」。 |
+| <a id="u-9f96b0cc68"></a>L49 | 列 | ↳ `recovery_codes.used_at` | `BIGINT NULL` | 使用/作废时刻，Unix 秒；`NULL` 表示仍可用。`resetPassword` 成功后写入，`issueRecoveryCode` 签发新码前以及 `admin.js revoke-recovery-codes` 会把该账号所有未用码一并写上当前时间使其失效。 |
+| <a id="u-68214ee385"></a>L50 | 列 | ↳ `recovery_codes.created_by` | `VARCHAR(64) NOT NULL DEFAULT 'admin-cli'` | 签发来源标记，默认值 `'admin-cli'`；`issueRecoveryCode` 插入时也显式写 `'admin-cli'`，目前没有其他取值，也没有代码读取。 |
+| <a id="u-5c8da7a03f"></a>L51 | 列 | ↳ `recovery_codes.created_at` | `TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP` | 恢复码签发时间；`issueRecoveryCode` 插入时显式写 `NOW()`（SQLite 下被 `app/db.js` 的 `adaptSql` 改写成 `CURRENT_TIMESTAMP`）。 |
+| <a id="u-d2a0f370bf"></a>L52 | 约束 | ↳ `PRIMARY KEY (id)` | `PRIMARY KEY (id)` |  |
+| <a id="u-513fdacdea"></a>L53 | 约束 | ↳ `KEY idx_recovery_account (account_id, used_at)` | `KEY idx_recovery_account (account_id, used_at)` |  |
+| <a id="u-c2798efbd5"></a>L54 | 约束 | ↳ `KEY idx_recovery_expires (expires_at)` | `KEY idx_recovery_expires (expires_at)` |  |
+| <a id="u-3646f3e7ee"></a>L55 | 约束 | ↳ `CONSTRAINT fk_recovery_account FOREIGN KEY (account_id) REFERENCES ac…` | `CONSTRAINT fk_recovery_account FOREIGN KEY (account_id) REFERENCES accounts (id) ON DELETE CASCADE` |  |
+| <a id="u-e806babc07"></a>L60–70 | 表 | `idempotency` | `ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci` | 写操作幂等表：复合主键 `(player_id, request_id)` 让重试的抽卡等请求只生效一次，另有索引 `idx_idempotency_created (created_at)`；没有到 `players` 的外键。`app/draw.js` 的 `runIdempotent` 先查后写：同一 `request_id` 但 `request_hash` 不同抛 409「请求编号与内容不一致，请刷新后重试。」，`response_json` 为空抛 409「请求正在处理，请稍后重试。」，否则直接返回缓存响应。`deleteGuestAccount` 注销游客时按 `player_id` 手工清掉。 |
+| <a id="u-6c4a571fdf"></a>L61 | 列 | ↳ `idempotency.player_id` | `CHAR(13) NOT NULL` | 发起请求的玩家编号，幂等主键的前半部分，取自会话的 `session.player_id`。因为没有外键级联，`deleteGuestAccount` 需要显式 `DELETE FROM idempotency WHERE player_id = ?`。 |
+| <a id="u-fc3fb55ef5"></a>L62 | 列 | ↳ `idempotency.request_id` | `VARCHAR(64) NOT NULL` | 客户端生成的请求编号，幂等主键的后半部分。`runIdempotent` 取 `body.request_id` 去空白并截到 64 字符，缺失时抛 400「缺少请求编号。」。 |
+| <a id="u-cfe7e5e7ae"></a>L63 | 列 | ↳ `idempotency.action` | `VARCHAR(64) NOT NULL` | 动作名，由 `runIdempotent` 的调用方传入，目前只有 `'draw'`（抽卡）和 `'set_auto_sell'`（自动出售设置）两种；只写不读，供排查用。 |
+| <a id="u-01f3d22f40"></a>L64 | 列 | ↳ `idempotency.request_hash` | `CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL` | 请求体指纹：`sha256Hex(JSON.stringify(body))` 的 64 位十六进制。命中同一 `request_id` 时用它判断是否为同一请求的重放，不一致即 409。 |
+| <a id="u-01bbf290d1"></a>L65 | 列 | ↳ `idempotency.status` | `VARCHAR(16) NOT NULL DEFAULT 'done'` | 处理状态，默认 `'done'`；`runIdempotent` 只在事务末尾以 `'done'` 插入，没有「处理中」等其他取值，也没有代码读取该列。 |
+| <a id="u-95573cb5aa"></a>L66 | 列 | ↳ `idempotency.response_json` | `LONGTEXT NULL` | 首次执行时返回给客户端的完整响应 JSON（`{...extras, state}`，含整份存档状态）。重放请求时 `runIdempotent` 直接 `JSON.parse` 后原样返回；为空时视为仍在处理并抛 409。 |
+| <a id="u-b85be730e1"></a>L67 | 列 | ↳ `idempotency.created_at` | `TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP` | 幂等记录写入时间，默认 `CURRENT_TIMESTAMP`，配有索引 `idx_idempotency_created`，用意是按时间清理旧记录；`app/` 内没有定期清理的代码，SQLite 版也没有建这个索引。 |
+| <a id="u-4b577d4caa"></a>L68 | 约束 | ↳ `PRIMARY KEY (player_id, request_id)` | `PRIMARY KEY (player_id, request_id)` |  |
+| <a id="u-6398a97ba3"></a>L69 | 约束 | ↳ `KEY idx_idempotency_created (created_at)` | `KEY idx_idempotency_created (created_at)` |  |
+| <a id="u-f65fc03cdb"></a>L72–76 | 表 | `schema_migrations` | `ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci` | 手工迁移台账：每个迁移脚本末尾用 `INSERT IGNORE` 写入自己的版本名，主键 `version`。`app/` 内没有代码读取它；`sql/sqlite-schema.sql` 也保留了这张表，并额外登记 `004_sqlite`。 |
+| <a id="u-08b0f32f9f"></a>L73 | 列 | ↳ `schema_migrations.version` | `VARCHAR(64) NOT NULL` | 迁移版本名主键，取值即脚本文件名去掉扩展名：`001_init`、`002_draw`、`003_device_guest`（SQLite 版还有 `004_sqlite`）。 |
+| <a id="u-e7b3b2c00e"></a>L74 | 列 | ↳ `schema_migrations.applied_at` | `TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP` | 该迁移被执行的时间，默认 `CURRENT_TIMESTAMP`，仅供人工核对。 |
+| <a id="u-9ce878744a"></a>L75 | 约束 | ↳ `PRIMARY KEY (version)` | `PRIMARY KEY (version)` |  |
+| <a id="u-84c3ece11e"></a>L78 | 语句 | `INSERT IGNORE INTO schema_migrations (version) VALUES ('001_init')` |  | 在 `schema_migrations` 登记 `001_init` 已执行；`INSERT IGNORE` 使整份脚本连同前面的 `CREATE TABLE IF NOT EXISTS` 可以重复运行而不报错。 |
+
+### `sql/002_draw.sql` <a id="f-8398799e54"></a>
+
+> 历史 MySQL/MariaDB 迁移脚本第 2 步：为抽卡层增加两张全局计数表 `pass_serials`（按卡面 key 的序号）和 `pass_counters`（命名计数器），预置 `instance` 计数行并登记版本 `002_draw`。依赖 `001_init.sql` 已建好的 `schema_migrations`。仅作参考不再执行，等价结构已并入 `sql/sqlite-schema.sql`，由 `app/draw.js` 的 `nextSerial` / `allocateInstanceIds` 使用。
+
+- 类型 sql · 16 行 · 668 字节 · blob `884e10e652` · 解析：手写 SQL 分词 · 索引单元 10
+- 被引用：[`sql/README.md`](#f-fca6a46d45)
+
+| 位置 | 类型 | 对象 | 定义 | 说明 |
+|---|---|---|---|---|
+| <a id="u-964c2201c2"></a>L3–7 | 表 | `pass_serials` | `ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci` | 每种卡面的全局发行序号表（主键 `card_key`），对应客户端卡面上的 `#0001` 编号。`app/draw.js` 的 `nextSerial(conn, cardKey)` 在抽卡事务内 `SELECT ... FOR UPDATE`：无行则插入 `last_serial = 1` 并返回 1，否则加 1 回写，结果写进卡实例的 `serial_number`。 |
+| <a id="u-ef444cd389"></a>L4 | 列 | ↳ `pass_serials.card_key` | `VARCHAR(64) NOT NULL` | 卡面标识主键，即卡表中卡的 `key`（`drawCore` 调用 `nextSerial(conn, card.key)`），最长 64 字符。 |
+| <a id="u-5ef346a72f"></a>L5 | 列 | ↳ `pass_serials.last_serial` | `BIGINT UNSIGNED NOT NULL` | 该卡面已发出的最大序号（无符号），首次抽到时为 1，之后每抽出一张加 1；序号全服共享，不分玩家。`app/draw.js` 的 `valuation` 对 `serial_number <= 10` 的实例一律记 `low_serial` 并标 `protected: true`，但回收价只有在磨损 `< 0.65` 或 `> 0.85` 时才加一档 `max(1, floor(base / 10))`，磨损在 0.65~0.85 之间不加。 |
+| <a id="u-44559ccab7"></a>L6 | 约束 | ↳ `PRIMARY KEY (card_key)` | `PRIMARY KEY (card_key)` |  |
+| <a id="u-303a3146b6"></a>L9–13 | 表 | `pass_counters` | `ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci` | 全局命名计数器表（主键 `name`）。目前只有 `'instance'` 一行，`app/draw.js` 的 `allocateInstanceIds(conn, count)` 用它为一次抽卡批量分配连续的卡实例 `instance_id`：返回 `value + 1` 作为起始号，再把 `value` 加上 `count`。 |
+| <a id="u-22ce8a5c09"></a>L10 | 列 | ↳ `pass_counters.name` | `VARCHAR(32) NOT NULL` | 计数器名称主键（最长 32 字符），当前唯一取值是 `'instance'`。 |
+| <a id="u-41c0e75705"></a>L11 | 列 | ↳ `pass_counters.value` | `BIGINT UNSIGNED NOT NULL` | 计数器当前值（无符号）。对 `'instance'` 行表示全服已分配的最大卡实例 id，初值 0，每次抽卡按抽取张数递增。 |
+| <a id="u-c944f50691"></a>L12 | 约束 | ↳ `PRIMARY KEY (name)` | `PRIMARY KEY (name)` |  |
+| <a id="u-95b52a0ffa"></a>L15 | 语句 | `INSERT IGNORE INTO pass_counters (name, value) VALUES ('instance', 0)` |  | 预置 `pass_counters` 的 `('instance', 0)` 行，`INSERT IGNORE` 保证不覆盖已有计数。`allocateInstanceIds` 每次分配前还会再执行同一条语句兜底，所以即使没跑这行也不会出错。 |
+| <a id="u-43e27b3ab6"></a>L16 | 语句 | `INSERT IGNORE INTO schema_migrations (version) VALUES ('002_draw')` |  | 在 `schema_migrations` 登记 `002_draw` 已执行；要求 `001_init.sql` 已先建好该表。 |
+
+### `sql/003_device_guest.sql` <a id="f-e04b197218"></a>
+
+> 历史 MariaDB 迁移脚本第 3 步：实现「每个浏览器设备只有一份游客存档」——给 `sessions` 加 `device_hash` 列、新建 `guest_devices` 映射表，并登记版本 `003_device_guest`。文件头注释说明游客会话钉在设备哈希上，而已注册账号的会话故意不限制，可多页面/多设备同时在线。仅作参考不再执行（`ADD COLUMN IF NOT EXISTS` 是 MariaDB 语法），对应结构已并入 `sql/sqlite-schema.sql`，由 `app/auth.js` 的 `getSessionDetailed` / `createGuest` 使用。
+
+- 类型 sql · 19 行 · 999 字节 · blob `b99b87eb56` · 解析：手写 SQL 分词 · 索引单元 11
+- 被引用：[`sql/README.md`](#f-fca6a46d45)
+
+| 位置 | 类型 | 对象 | 定义 | 说明 |
+|---|---|---|---|---|
+| <a id="u-7bad6b4c47"></a>L1–4 | 注释 | `-- Device-bound single guest save per browser device.` |  |  |
+| <a id="u-a5390d8c77"></a>L6–7 | 语句 | `ALTER TABLE sessions ADD COLUMN IF NOT EXISTS device_hash CHAR(64) CH…` |  | 给 `sessions` 表在 `account_id` 之后追加可空列 `device_hash`（`CHAR(64)`、`ascii_bin`）；`ADD COLUMN IF NOT EXISTS` 是 MariaDB 语法，可重复执行。取值为 `app/auth.js` 的 `requestDeviceHash`：请求头 `x-ri-device`（32~128 位十六进制，转小写）的 SHA-256。`getSessionDetailed` 对游客会话比对该列，不一致即判 `guest_device`，`requireSession` 抛 401「游客存档仅限原设备使用，请使用账号登录。」；为空的旧会话首次访问时惰性补绑，账号会话写 `NULL` 不受限。 |
+| <a id="u-7c2f87d6ab"></a>L9–17 | 表 | `guest_devices` | `ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci` | 设备到游客存档的一对一映射表：主键 `device_hash`，唯一键 `uniq_guest_devices_player (player_id)`，外键 `fk_guest_devices_player` 指向 `players(player_id)` 且 `ON DELETE CASCADE`。`app/auth.js` 的 `createGuest` 命中映射且存档仍是游客时直接续用（返回 `resumed: true`），若该存档已绑定账号则删掉映射并新建游客存档和映射；`getSessionDetailed` 遇到 `device_hash` 为空的旧游客会话且该设备尚无映射时也会惰性插入一行（撞 `ER_DUP_ENTRY` 则回查，映射到别的存档即判 `guest_device`）。`registerAccount` 绑定账号后删除映射，`deleteGuestAccount` 注销时也删除。 |
+| <a id="u-a3e37c3de9"></a>L10 | 列 | ↳ `guest_devices.device_hash` | `CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL` | 设备标识的 SHA-256 十六进制摘要作主键，算法同 `sessions.device_hash`（`requestDeviceHash(req)`，来源是浏览器保存在 localStorage 与第一方 Cookie 里的设备 id）。请求头缺失或格式不符时 `createGuest` 抛 400「无法识别当前设备，请刷新页面后重试。」。 |
+| <a id="u-d12122fdb0"></a>L11 | 列 | ↳ `guest_devices.player_id` | `CHAR(13) NOT NULL` | 该设备对应的游客存档编号，唯一且外键到 `players.player_id`（存档删除时映射级联删除）。`getSessionDetailed` 发现设备已映射到另一个 `player_id` 时拒绝会话（原因 `guest_device`）。 |
+| <a id="u-7322b518ac"></a>L12 | 列 | ↳ `guest_devices.created_at` | `TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP` | 设备映射建立时间，默认 `CURRENT_TIMESTAMP`，插入时不显式赋值，`app/` 内没有代码读取。 |
+| <a id="u-8175e50c18"></a>L13 | 列 | ↳ `guest_devices.last_seen_at` | `TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | 设备最近一次以游客身份进入的时间。MySQL 下行更新时自动刷新；`createGuest` 续用旧存档时还会显式执行 `UPDATE guest_devices SET last_seen_at = NOW()`，这也是 SQLite 版（无 `ON UPDATE`）下它唯一被更新的地方。 |
+| <a id="u-2837aacf33"></a>L14 | 约束 | ↳ `PRIMARY KEY (device_hash)` | `PRIMARY KEY (device_hash)` |  |
+| <a id="u-2d4b4cc7f3"></a>L15 | 约束 | ↳ `UNIQUE KEY uniq_guest_devices_player (player_id)` | `UNIQUE KEY uniq_guest_devices_player (player_id)` |  |
+| <a id="u-afa094d3e3"></a>L16 | 约束 | ↳ `CONSTRAINT fk_guest_devices_player FOREIGN KEY (player_id) REFERENCES…` | `CONSTRAINT fk_guest_devices_player FOREIGN KEY (player_id) REFERENCES players (player_id) ON DELETE CASCADE` |  |
+| <a id="u-79ebd8dc39"></a>L19 | 语句 | `INSERT IGNORE INTO schema_migrations (version) VALUES ('003_device_gu…` |  | 在 `schema_migrations` 登记 `003_device_guest` 已执行，`INSERT IGNORE` 保证重复运行无副作用。 |
+
+### `sql/README.md` <a id="f-fca6a46d45"></a>
+
+> `sql/` 目录的简短英文说明（8 行）：声明当前生效的数据库是 SQLite，由 `sqlite-schema.sql` 在 `ARK_DB_PATH`（默认 `data/ark-game.sqlite`）初始化；`001_init.sql`、`002_draw.sql`、`003_device_guest.sql` 是历史 MariaDB 迁移脚本，仅留作参考，SQLite 版服务端和当前的 `deploy/bootstrap.sh` 都不会执行它们。纯文档，不被任何代码读取。
+
+- 类型 markdown · 8 行 · 344 字节 · blob `cb789c65c4` · 解析：Markdown 标题 · 索引单元 1
+- 引用：[`sql/001_init.sql`](#f-1bf4e21b16)、[`sql/002_draw.sql`](#f-8398799e54)、[`sql/003_device_guest.sql`](#f-e04b197218)、[`sql/sqlite-schema.sql`](#f-3869af7563)
+
+- <a id="u-ab99b4e3fc"></a>L1–8 `# Database files`
+
+### `sql/sqlite-schema.sql` <a id="f-3869af7563"></a>
+
+> 线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 21 张表（`accounts`、`players`、`sessions`、`guest_devices`、`device_perks`、`avatars`、`recovery_codes`、`idempotency`、`pass_serials`、`pass_counters`、`schema_migrations`，以及模拟股市的 9 张 `market_*` 表）、9 个索引和初始行。`app/db.js` 在模块加载时（`app/server.js` 启动以及每次运行 `app/admin.js`）用 `db.exec` 把整个文件执行一遍，库文件路径取 `ARK_DB_PATH`（默认 `data/ark-game.sqlite`），同时开启 WAL 和 `foreign_keys = ON`，所以文件里的外键级联是真正生效的。所有语句都是 `IF NOT EXISTS` / `INSERT OR IGNORE`，可重复执行；也正因如此，修改已有表的列定义不会作用到现存数据库，项目里没有迁移机制。
+
+- 类型 sql · 235 行 · 8,008 字节 · blob `b7e077b90e` · 解析：手写 SQL 分词 · 索引单元 182
+- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`sql/README.md`](#f-fca6a46d45)
+
+| 位置 | 类型 | 对象 | 定义 | 说明 |
+|---|---|---|---|---|
+| <a id="u-3de62a0cae"></a>L1–2 | 注释 | `-- SQLite schema for the single-file account/save database.` |  |  |
+| <a id="u-81d089fe14"></a>L4–10 | 表 | `accounts` |  | 正式账号表：一行是一个用邮箱加密码注册的账号，只在 `app/auth.js` 的 `registerAccount`（`POST /api/register`，游客存档绑定邮箱）里插入，代码里没有删除账号的语句，唯一的更新是 `resetPassword` 改 `password_hash`。读取方有：`login`、`resetPassword`、`issueRecoveryCode`、`registerAccount`（查重）和 `app/admin.js` 的 `findAccount` 按 `email` 查找，`sessionByToken` 在每次鉴权时 `LEFT JOIN` 本表按 `id` 取出 `email`，`list-accounts` 列出最近 100 个账号。账号与存档的一对一关系记在 `players.account_id` 上。 |
+| <a id="u-31dd214db5"></a>L5 | 列 | ↳ `accounts.id` | `INTEGER PRIMARY KEY AUTOINCREMENT` | 账号的自增整数主键（`AUTOINCREMENT`，用过的值不会复用）。`registerAccount` 从插入结果的 `insertId` 拿到它，再写入 `players.account_id` 和 `sessions.account_id`；`recovery_codes.account_id` 也引用它。 |
+| <a id="u-cf1c6b46e1"></a>L6 | 列 | ↳ `accounts.email` | `TEXT NOT NULL COLLATE NOCASE UNIQUE` | 登录邮箱，`COLLATE NOCASE` 加 `UNIQUE`，即大小写不敏感地全局唯一。写入和查询前都经 `normalizeEmail`（去首尾空格并转小写），格式由 `isValidEmail` 限制为不超过 254 个字符、只含一个 `@` 的 ASCII 邮箱。唯一冲突会被 `app/db.js` 的 `executeNow` 转成 `ER_DUP_ENTRY`，`registerAccount` 据此抛 `HttpError(409, '该邮箱已注册。')`。 |
+| <a id="u-4726f74534"></a>L7 | 列 | ↳ `accounts.password_hash` | `TEXT NOT NULL` | 密码的 scrypt 散列串，由 `app/password.js` 的 `hashPassword` 生成，格式为 `scrypt$16384$8$1$<salt base64>$<hash base64>`（16 字节随机盐、64 字节派生密钥）。`registerAccount` 插入、`resetPassword` 更新；`login` 取出后交给 `verifyPassword` 校验，不通过抛 401「邮箱或密码错误。」。 |
+| <a id="u-b4f0662836"></a>L8 | 列 | ↳ `accounts.created_at` | `TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP` | 账号创建时间，由默认值 `CURRENT_TIMESTAMP` 填入（SQLite 的 UTC 文本，形如 `YYYY-MM-DD HH:MM:SS`），代码从不显式写它。只有 `node app/admin.js list-accounts` 会把它打印出来。 |
+| <a id="u-d6a7195a5d"></a>L9 | 列 | ↳ `accounts.updated_at` | `TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP` | 名义上的账号最后修改时间，但只在插入时取默认值 `CURRENT_TIMESTAMP`：SQLite 版没有旧 MariaDB 表上的 `ON UPDATE CURRENT_TIMESTAMP`，本文件也没有触发器，`resetPassword` 改 `password_hash` 时不会更新它。目前没有任何代码读写该列，它的值恒等于创建时间。 |
+| <a id="u-c0ae05a8f9"></a>L12–19 | 表 | `players` |  | 玩家存档表：一行是一个存档（游客或已绑定账号），整份游戏状态以 JSON 文本放在 `state_json`。行只在 `createGuest`（`POST /api/guest`）里插入，只在 `deleteGuestAccount`（`POST /api/delete_guest`，仅限游客）里删除；更新有两类：`registerAccount` 绑定邮箱时写 `account_id`，`app/draw.js` 的 `runIdempotent` 和 `app/showcase.js` 的 `setShowcase` 在事务里读出、修改并回写 `state_json`（同时 `version + 1`）。`sessions`、`guest_devices` 通过外键指向它并随它级联删除，`sessionByToken` 每次鉴权都联表读它。 |
+| <a id="u-8ceee67869"></a>L13 | 列 | ↳ `players.player_id` | `TEXT NOT NULL PRIMARY KEY` | 存档主键，也是前后端通用的玩家编号。由 `app/util.js` 的 `randomPlayerId` 生成：`RI-` 加 10 位大写十六进制，共 13 个字符；主键撞号会变成 `ER_DUP_ENTRY`，`createGuest` 的循环 `attempt < 5` 含首次在内最多尝试 5 次，仍失败则抛普通 `Error`「无法生成唯一的玩家编号」。它会写进状态的 `player` 字段，前端用 `X-RI-Player` 请求头回传做存档切换校验（不一致返回 412），`GET /api/public_showcase/:player` 也按它查询。 |
+| <a id="u-84d49d4cc9"></a>L14 | 列 | ↳ `players.account_id` | `INTEGER NULL UNIQUE REFERENCES accounts(id) ON DELETE SET NULL` | 存档绑定的账号，`NULL` 表示游客存档；`UNIQUE` 保证一个账号最多绑定一个存档，外键 `accounts(id)` 在账号被删时把它置回 `NULL`。`registerAccount` 绑定邮箱时写入；`login` 按它找到账号的存档（找不到抛 500「账号没有绑定存档。」），`sessionByToken` 读出后用来判断会话是否属于正式账号（正式账号跳过游客设备校验），`deleteGuestAccount` 用它拒绝注销正式账号（409）。 |
+| <a id="u-318a7a96a2"></a>L15 | 列 | ↳ `players.state_json` | `TEXT NOT NULL` | 整份玩家状态的 JSON 文本（`balance`、`instances`、`counts`、`unlocked`、`auto_sell_cfg`、`showcase` 等字段），新游客的初值是 `data/seed-state.json` 的深拷贝经 `applyDynamicState` 处理后序列化的结果，约 7.6 万字符。`POST /api/state` 经 `sessionByToken` 读出后返回；`runIdempotent`（抽卡、设置自动回收）和 `setShowcase` 在 `BEGIN IMMEDIATE` 事务里整体读出、修改、整体覆盖写回；`getPublicShowcase` 只读。 |
+| <a id="u-2293b8478a"></a>L16 | 列 | ↳ `players.version` | `INTEGER NOT NULL DEFAULT 1` | 存档写入次数计数器：建档时为 1，`runIdempotent`（`app/draw.js`）和 `setShowcase`（`app/showcase.js`）每次回写 `state_json` 时执行 `version = version + 1`。`sessionByToken` 和 `list-accounts` 的查询会把它选出来，但目前没有任何地方用它做乐观锁条件或返回给前端，并发安全靠 `app/db.js` 的串行队列和事务保证。 |
+| <a id="u-787c0d3492"></a>L17 | 列 | ↳ `players.created_at` | `TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP` | 存档创建时间，默认值 `CURRENT_TIMESTAMP`（UTC 文本）。`createGuest` 插入时不显式赋值，之后也没有代码读取它。 |
+| <a id="u-31ff9d916b"></a>L18 | 列 | ↳ `players.updated_at` | `TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP` | 名义上的存档最后修改时间，实际只在插入时取默认值：回写 `state_json` 的两条 `UPDATE players` 都没有更新它，本文件也没有触发器（旧 MariaDB 表靠 `ON UPDATE CURRENT_TIMESTAMP`），所以它恒等于建档时间。`app/admin.js` 的 `list-accounts` 查询里选了 `p.updated_at`，但没有打印。 |
+| <a id="u-bc3def1328"></a>L21–31 | 表 | `sessions` |  | 登录会话表：一行对应浏览器里的一个会话 Cookie（名字取 `config.cookieName`，默认 `ark_sid`），库里只存令牌的 SHA-256。由 `app/auth.js` 的 `createSession` 插入（`createGuest` 游客入场、`login` 登录）；`sessionByToken` 按 `token_hash` 且 `expires_at` 大于当前秒查找，并联出 `players`、`accounts`，是所有 `requireSession` 鉴权的数据来源；行建好后只有两处更新：`registerAccount` 把该存档所有会话的 `account_id` 改成新账号，`getSessionDetailed` 给 `device_hash` 为空的游客会话回填设备散列。`logout`、`login`（替换旧 Cookie 的会话）、`resetPassword`、`deleteGuestAccount` 和 `admin.js revoke-sessions` 会删行（删除 `players` 行也会级联删除）；过期的行没有定时清理。 |
+| <a id="u-2ae2085b72"></a>L22 | 列 | ↳ `sessions.token_hash` | `TEXT NOT NULL PRIMARY KEY` | 会话令牌的 SHA-256 十六进制串（64 个字符），主键。明文令牌是 `randomToken(32)` 生成的 32 字节 base64url 串，只存在于 Cookie 里；`sessionByToken`、`logout`、`login` 都是把 Cookie 值经 `sha256Hex` 后按本列查找或删除，所以拿到数据库也得不到可用的令牌。 |
+| <a id="u-217cc83c5c"></a>L23 | 列 | ↳ `sessions.player_id` | `TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE` | 会话所属的存档，外键 `players(player_id)`，存档被删时会话级联删除。`sessionByToken` 用它联表取 `state_json`；按存档批量操作会话的语句都走这一列：`registerAccount` 的 `UPDATE sessions SET account_id`，以及 `deleteGuestAccount`、`resetPassword`、`revoke-sessions` 的 `DELETE`。 |
+| <a id="u-227aff9d67"></a>L24 | 列 | ↳ `sessions.account_id` | `INTEGER NULL REFERENCES accounts(id) ON DELETE SET NULL` | 建会话时账号编号的冗余副本：`login` 写入账号 `id`，游客会话为 `NULL`，`registerAccount` 绑定邮箱后把该存档所有会话的这一列更新为新账号；账号被删时置 `NULL`。注意鉴权并不读它：`sessionByToken` 选的是 `players.account_id`，所以本列目前只写不读。 |
+| <a id="u-0ca305e610"></a>L25 | 列 | ↳ `sessions.device_hash` | `TEXT NULL` | 游客会话绑定的设备指纹：请求头 `X-RI-Device`（转小写后须匹配 `/^[0-9a-f]{32,128}$/`）经 `sha256Hex` 得到的值，由 `requestDeviceHash` 计算。`createGuest` 建会话时写入；`login` 建的正式账号会话为 `NULL` 且不受设备限制。`getSessionDetailed` 对游客会话比对本列与当前设备，不一致返回原因 `guest_device`（`requireSession` 抛 401「游客存档仅限原设备使用，请使用账号登录。」）；本列为 `NULL` 的游客会话会在首次请求时对照 `guest_devices` 后回填。 |
+| <a id="u-abf87669ae"></a>L26 | 列 | ↳ `sessions.expires_at` | `INTEGER NOT NULL` | 会话过期时刻，Unix 秒，建会话时固定写 `nowSec() + config.sessionTtlSec`（默认 30 天，由环境变量 `ARK_SESSION_DAYS` 决定），与 Cookie 的 `Max-Age` 一致。`sessionByToken` 只认 `expires_at` 大于当前秒的行，过期即视为未登录（`POST /api/session` 返回原因 `expired` 并清 Cookie）；会话不会续期，也没有代码删除过期行。 |
+| <a id="u-533934f74f"></a>L27 | 列 | ↳ `sessions.last_seen` | `INTEGER NOT NULL` | 名义上的最近活跃时间（Unix 秒），但只在 `createSession` 插入时写一次 `nowSec()`，之后没有任何语句更新或读取它，实际等同于会话创建时刻。 |
+| <a id="u-27ca742779"></a>L28 | 列 | ↳ `sessions.ip` | `TEXT NULL` | 建会话时的客户端 IP，取 Fastify 的 `req.ip`（`config.trustProxy` 默认开启，所以在 nginx 后面拿到的是转发头里的地址），取不到时为 `NULL`。只用于留痕，代码中没有读取。 |
+| <a id="u-6bd3d8aaef"></a>L29 | 列 | ↳ `sessions.user_agent` | `TEXT NULL` | 建会话时的 `User-Agent` 请求头，截断到前 500 个字符；请求没有该头时写入的是空字符串而不是 `NULL`。只用于留痕，代码中没有读取。 |
+| <a id="u-b017c773f9"></a>L30 | 列 | ↳ `sessions.created_at` | `TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP` | 会话创建时间，默认值 `CURRENT_TIMESTAMP`（UTC 文本）；`createSession` 不显式赋值，也没有代码读取。注意它是文本时间戳，而同表的 `expires_at`、`last_seen` 是 Unix 秒整数。 |
+| <a id="u-05a1344aed"></a>L33 | 索引 | `idx_sessions_player` | ON `sessions(player_id)` | `sessions(player_id)` 上的普通索引，加速按存档操作会话：`DELETE FROM sessions WHERE player_id = ?`（游客注销）、`DELETE ... WHERE player_id IN (SELECT ...)`（重置密码、`revoke-sessions`）、`UPDATE sessions SET account_id = ? WHERE player_id = ?`（绑定邮箱），以及删除 `players` 行时的外键级联。 |
+| <a id="u-c75c4c364f"></a>L34 | 索引 | `idx_sessions_expires` | ON `sessions(expires_at)` | `sessions(expires_at)` 上的普通索引，为按过期时间批量清理会话预留。当前代码里没有只按 `expires_at` 过滤的语句（查会话走主键 `token_hash`），也没有清理过期会话的任务，所以这个索引暂时用不上。 |
+| <a id="u-1992459a5a"></a>L36–41 | 表 | `guest_devices` |  | 游客设备映射表，用来保证一台设备只有一个游客存档：一行把设备指纹散列映射到一个游客存档。`createGuest` 先查映射，存在且存档仍是游客就复用该存档并新建会话，否则新建存档和映射；发现映射指向已绑定账号的存档时会先删掉再重建。存档绑定账号（`registerAccount`）或游客注销（`deleteGuestAccount`）时映射被删除；`getSessionDetailed` 还用它核对或补建 `device_hash` 为空的游客会话的映射。 |
+| <a id="u-09cad9f4c8"></a>L37 | 列 | ↳ `guest_devices.device_hash` | `TEXT NOT NULL PRIMARY KEY` | 设备指纹散列，主键：与 `sessions.device_hash` 同一算法，即 `X-RI-Device` 头转小写后的 SHA-256 十六进制；原始设备号由前端 `ensureDeviceId` 生成并保存在 localStorage 和第一方 Cookie 里。主键冲突被转成 `ER_DUP_ENTRY`，`createGuest` 借此重试、`getSessionDetailed` 借此回查，用来处理并发建档。 |
+| <a id="u-e0b87b3cde"></a>L38 | 列 | ↳ `guest_devices.player_id` | `TEXT NOT NULL UNIQUE REFERENCES players(player_id) ON DELETE CASCADE` | 该设备对应的游客存档，`UNIQUE`（一个存档只能挂在一台设备上）并以外键 `players(player_id)` 级联删除。`createGuest` 联表读出存档的 `account_id`、`state_json` 来决定是否续用；`getSessionDetailed` 比较它与会话的 `player_id`，不一致返回 `guest_device`；`registerAccount`、`deleteGuestAccount` 按它删除映射。 |
+| <a id="u-bf8bfacbf4"></a>L39 | 列 | ↳ `guest_devices.created_at` | `TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP` | 映射创建时间，也就是该设备首次建立这个游客存档的时间，默认值 `CURRENT_TIMESTAMP`。代码不显式写它，也不读取。 |
+| <a id="u-39884fbd8b"></a>L40 | 列 | ↳ `guest_devices.last_seen_at` | `TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP` | 设备最近一次通过 `POST /api/guest` 续用游客存档的时间（UTC 文本）。插入时取默认值；`createGuest` 复用已有存档时执行 `UPDATE guest_devices SET last_seen_at = NOW()`，其中 `NOW()` 由 `app/db.js` 的 `adaptSql` 改写成 `CURRENT_TIMESTAMP`。普通带 Cookie 的请求不会更新它，也没有代码读取。 |
+| <a id="u-d7218571cf"></a>L44–49 | 表 | `device_perks` |  | 每台设备领过的新手福利。绑定或注销游客后，同一台设备再建的新存档照它来：不再发新手缘元，当天签到和当周低保也沿用。 |
+| <a id="u-9f591e8456"></a>L45 | 列 | ↳ `device_perks.device_hash` | `TEXT NOT NULL PRIMARY KEY` | 设备标识的哈希，与 `guest_devices.device_hash` 相同；主键。 |
+| <a id="u-e45496d8c5"></a>L46 | 列 | ↳ `device_perks.checkin_day` | `TEXT NULL` | 这台设备最近一次签到的日期（北京时间），没签过为空。 |
+| <a id="u-3c14b104a8"></a>L47 | 列 | ↳ `device_perks.relief_week` | `TEXT NULL` | 这台设备最近一次领低保的那一周，没领过为空。 |
+| <a id="u-1e79100436"></a>L48 | 列 | ↳ `device_perks.created_at` | `TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP` | 记录创建时间。 |
+| <a id="u-eda4dda6d7"></a>L50 | 语句 | `INSERT OR IGNORE INTO device_perks (device_hash) SELECT device_hash F…` |  | 每次启动补记：已有游客存档的设备都算领过新手缘元。 |
+| <a id="u-0d8f31d337"></a>L51 | 语句 | `INSERT OR IGNORE INTO device_perks (device_hash) SELECT DISTINCT devi…` |  | 每次启动补记：会话里出现过的设备也算领过，覆盖已经绑定过账号的设备。 |
+| <a id="u-dbb43f29e0"></a>L54–58 | 表 | `avatars` |  | 玩家头像图片，每人最多一张；删除玩家时一起删。 |
+| <a id="u-e6cc0f8fb6"></a>L55 | 列 | ↳ `avatars.player_id` | `TEXT NOT NULL PRIMARY KEY REFERENCES players(player_id) ON DELETE CASCADE` | 头像所属玩家，主键，外键级联删除。 |
+| <a id="u-d8e05744aa"></a>L56 | 列 | ↳ `avatars.token` | `TEXT NOT NULL UNIQUE` | 图片的随机编号，出现在图片地址里，换头像就换。 |
+| <a id="u-08bd5353cc"></a>L57 | 列 | ↳ `avatars.data` | `BLOB NOT NULL` | JPEG 图片数据。 |
+| <a id="u-1d24ea1f5e"></a>L60–68 | 表 | `recovery_codes` |  | 密码恢复码表：项目没有邮件找回，管理员用 `node app/admin.js issue-recovery-code <email>` 调 `issueRecoveryCode` 签发一次性恢复码，库里只存散列。签发时先把该账号所有未用的码标记为已用，再插入新码（默认 2 小时有效）；`resetPassword`（`POST /api/reset_password`）要求账号匹配、散列匹配、`used_at IS NULL` 且未过期，通过后改密码、标记已用并删除该账号的全部会话。`admin.js revoke-recovery-codes` 可作废未用的码；除账号被删触发级联外，行不会被删除。 |
+| <a id="u-51c9540423"></a>L61 | 列 | ↳ `recovery_codes.id` | `INTEGER PRIMARY KEY AUTOINCREMENT` | 恢复码行的自增主键。`resetPassword` 先查出匹配行的 `id`，再在事务里用 `UPDATE recovery_codes SET used_at = ? WHERE id = ?` 把这一条标记为已用。 |
+| <a id="u-a7b8dddd68"></a>L62 | 列 | ↳ `recovery_codes.account_id` | `INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE` | 恢复码所属账号，外键 `accounts(id)` 级联删除。签发、作废（对 `used_at IS NULL` 的批量更新）和 `resetPassword` 的查找都以它为首要条件，因此一个码只能用于签发给的那个邮箱。 |
+| <a id="u-ebd45d2740"></a>L63 | 列 | ↳ `recovery_codes.code_hash` | `TEXT NOT NULL` | 恢复码的 SHA-256 十六进制串，由 `recoveryCodeHash` 对紧凑形式计算：`RIPR` 加 28 位取自 `ABCDEFGHJKLMNPQRSTUVWXYZ23456789` 的字符，共 32 位、无连字符、全大写。明文（`RIPR-XXXX-...` 的分组格式）只在签发时由管理 CLI 打印一次；用户提交的码经 `normalizeRecoveryCode` 去掉空白和连字符并转大写后再散列比对。本列没有唯一约束。 |
+| <a id="u-881a90ee33"></a>L64 | 列 | ↳ `recovery_codes.expires_at` | `INTEGER NOT NULL` | 恢复码过期时刻，Unix 秒，签发时写 `now + config.recoveryCodeTtlSec`（默认 2 小时，由环境变量 `ARK_RECOVERY_TTL_HOURS` 决定）。`resetPassword` 只接受 `expires_at` 大于当前秒的码，否则抛 `HttpError(400, '恢复码无效或已过期。')`。 |
+| <a id="u-a9b811b23b"></a>L65 | 列 | ↳ `recovery_codes.used_at` | `INTEGER NULL` | 恢复码失效时刻（Unix 秒），`NULL` 表示仍可用。有三处会写它：`resetPassword` 成功后标记本条、`issueRecoveryCode` 签发新码前作废该账号的所有旧码、`admin.js revoke-recovery-codes` 手动作废；所以非空不一定代表这个码被用来改过密码，也可能是被新码顶替或被撤销。 |
+| <a id="u-c4400e26d0"></a>L66 | 列 | ↳ `recovery_codes.created_by` | `TEXT NOT NULL DEFAULT 'admin-cli'` | 签发来源标记，默认值 `'admin-cli'`；唯一的写入点 `issueRecoveryCode` 也显式写 `'admin-cli'`。目前没有其他取值，也没有代码读取。 |
+| <a id="u-f5fe69d50b"></a>L67 | 列 | ↳ `recovery_codes.created_at` | `TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP` | 恢复码签发时间（UTC 文本）。`issueRecoveryCode` 的 INSERT 里显式写 `NOW()`，由 `adaptSql` 改写为 `CURRENT_TIMESTAMP`，效果与默认值相同；没有代码读取。 |
+| <a id="u-aa2f6b581b"></a>L70 | 索引 | `idx_recovery_account` | ON `recovery_codes(account_id, used_at)` | `recovery_codes(account_id, used_at)` 复合索引，对应「某账号的未用恢复码」这一访问模式：`resetPassword` 的查找（`account_id = ? AND code_hash = ? AND used_at IS NULL AND expires_at > ?`），以及 `issueRecoveryCode`、`revoke-recovery-codes` 的 `UPDATE ... WHERE account_id = ? AND used_at IS NULL`。 |
+| <a id="u-80ba534587"></a>L71 | 索引 | `idx_recovery_expires` | ON `recovery_codes(expires_at)` | `recovery_codes(expires_at)` 上的普通索引，为按过期时间清理恢复码预留。当前没有只按 `expires_at` 过滤的语句，也没有清理任务，过期的码会一直留在表里。 |
+| <a id="u-71e8100237"></a>L73–82 | 表 | `idempotency` |  | 写操作的幂等记录表，主键是表级约束 `PRIMARY KEY (player_id, request_id)`。`app/draw.js` 的 `runIdempotent`（`POST /api/draw` 和 `POST /api/set_auto_sell`）在同一事务里先查这张表：命中且请求散列一致就直接返回保存的响应，不会重复扣费或发卡；未命中则执行变更、回写 `players.state_json` 后插入一行。表对 `players` 没有外键，所以 `deleteGuestAccount` 手动执行 `DELETE FROM idempotency WHERE player_id = ?`；除此之外行不会被清理，表会一直增长。 |
+| <a id="u-d6b6ab1f18"></a>L74 | 列 | ↳ `idempotency.player_id` | `TEXT NOT NULL` | 发起请求的存档编号（`session.player_id`），联合主键的第一列，使请求编号只需在单个玩家范围内唯一。没有外键约束，存档删除时靠 `deleteGuestAccount` 手动清理对应的行。 |
+| <a id="u-7ef65256c8"></a>L75 | 列 | ↳ `idempotency.request_id` | `TEXT NOT NULL` | 客户端生成的请求编号（前端 `requestId()` 产生 UUID 或 32 位十六进制），服务端取请求体 `request_id` 字符串去首尾空格后截断到 64 个字符；缺失或为空时 `runIdempotent` 抛 `HttpError(400, '缺少请求编号。')`。它与 `player_id` 组成联合主键，重试同一请求必须带相同的编号。 |
+| <a id="u-93c5d68721"></a>L76 | 列 | ↳ `idempotency.action` | `TEXT NOT NULL` | 动作名，目前只有 `'draw'` 和 `'set_auto_sell'` 两个取值（`runIdempotent` 的第三个参数）。只写不读：命中判断只看 `player_id` 加 `request_id`，`action` 也不参与 `request_hash` 的计算。因此不同动作复用同一个请求编号时，请求体不同会得到 409「请求编号与内容不一致，请刷新后重试。」，请求体若完全相同则直接返回先前那个动作保存的响应、不执行新动作。 |
+| <a id="u-ef0af804e2"></a>L77 | 列 | ↳ `idempotency.request_hash` | `TEXT NOT NULL` | 整个请求体的指纹：`sha256Hex(JSON.stringify(body))`，请求体里的 `request_id` 本身也参与计算。重放时若同一请求编号下的散列不一致，`runIdempotent` 抛 `HttpError(409, '请求编号与内容不一致，请刷新后重试。')`，防止同一编号被用于不同内容。 |
+| <a id="u-70e4c683f2"></a>L78 | 列 | ↳ `idempotency.status` | `TEXT NOT NULL DEFAULT 'done'` | 处理状态，默认 `'done'`。`runIdempotent` 只在变更成功后才插入行并显式写 `'done'`，没有「处理中」之类的其他取值，也没有代码读取该列。 |
+| <a id="u-a5efe9de32"></a>L79 | 列 | ↳ `idempotency.response_json` | `TEXT NULL` | 首次处理时返回给客户端的完整响应 JSON（`{...extras, state}`，包含整份玩家状态，所以单行体积不小于 `state_json`）。重放请求命中后经 `JSON.parse` 原样返回；若为 `NULL` 则抛 `HttpError(409, '请求正在处理，请稍后重试。')`。当前代码总是写入非空值，`NULL` 分支只是为预留的「处理中」行准备的。 |
+| <a id="u-a627929763"></a>L80 | 列 | ↳ `idempotency.created_at` | `TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP` | 幂等记录的创建时间，默认值 `CURRENT_TIMESTAMP`。没有代码读取，也没有按时间清理旧记录的逻辑（旧 MariaDB 表上的 `idx_idempotency_created` 索引在这里没有保留）。 |
+| <a id="u-cc73890259"></a>L81 | 约束 | ↳ `PRIMARY KEY (player_id, request_id)` | `PRIMARY KEY (player_id, request_id)` |  |
+| <a id="u-bfffe725e7"></a>L84–87 | 表 | `pass_serials` |  | 每种通行证卡的全服发行序号计数表，一行对应一个卡面键。`app/draw.js` 的 `nextSerial(conn, cardKey)` 在抽卡事务里读取并加一：该卡第一次被抽到时插入 `last_serial = 1`，之后逐次递增，返回值成为新实例的 `serial_number`（前端显示为 `#0001` 这样的四位编号）。序号在所有玩家之间共享，被自动回收的抽取结果同样占用序号。 |
+| <a id="u-98af21876a"></a>L85 | 列 | ↳ `pass_serials.card_key` | `TEXT NOT NULL PRIMARY KEY` | 卡面键，主键，格式为 `<干员 id>:<阶段>`（如 `char_002_amiya:1`，阶段为 1 或 2），与 `app/catalog.js` 里 `cards` 映射的键以及玩家状态中 `instances[].key` 一致。 |
+| <a id="u-565b605c93"></a>L86 | 列 | ↳ `pass_serials.last_serial` | `INTEGER NOT NULL` | 该卡已发出的最大序号；下一张的序号是它加一，首张为 1。`app/draw.js` 的 `valuation` 对 `serial_number <= 10` 的实例一律记 `low_serial` 并标记受保护，但回收价只有在磨损 `< 0.65` 或 `> 0.85` 时才加 `max(1, floor(base / 10))`，磨损在 0.65~0.85 之间不加。自动回收规则 `protect_serial_lte`（默认 10）也按序号豁免，所以这个计数直接影响卡的估值和是否被回收。 |
+| <a id="u-57c4ef1971"></a>L89–92 | 表 | `pass_counters` |  | 通用的具名全局计数器表（键值对）。目前只有一行 `name = 'instance'`，供 `app/draw.js` 的 `allocateInstanceIds(conn, count)` 在抽卡事务里一次性预留 `count` 个连续的通行证实例编号。 |
+| <a id="u-abf26b03f5"></a>L90 | 列 | ↳ `pass_counters.name` | `TEXT NOT NULL PRIMARY KEY` | 计数器名称，主键。代码中唯一使用的取值是 `'instance'`，即通行证实例编号计数器。 |
+| <a id="u-4b7672328b"></a>L91 | 列 | ↳ `pass_counters.value` | `INTEGER NOT NULL` | 计数器当前值。对 `'instance'` 而言是已分配出去的最大 `instance_id`：`allocateInstanceIds` 返回 `value + 1` 作为本次的第一个编号，并执行 `value = value + count`；每抽一张（包括被自动回收的）消耗一个编号，因此 `instance_id` 全服唯一且递增。 |
+| <a id="u-9023a7ea47"></a>L94–97 | 表 | `schema_migrations` |  | 迁移版本标记表，沿用旧 MariaDB 迁移脚本的做法。SQLite 版只由本文件末尾的四条 `INSERT OR IGNORE` 写入标记，`app/` 下没有任何代码读取它，也不存在按版本执行迁移的机制；它只是让运维能看出这个库相当于哪一版结构。 |
+| <a id="u-aa16109c5b"></a>L95 | 列 | ↳ `schema_migrations.version` | `TEXT NOT NULL PRIMARY KEY` | 迁移标识字符串，主键。现有取值为 `001_init`、`002_draw`、`003_device_guest`（对应 `sql/` 下同名的历史 MariaDB 脚本）和 `004_sqlite`（表示切换到 SQLite，没有对应的脚本文件）。 |
+| <a id="u-08104e58d1"></a>L96 | 列 | ↳ `schema_migrations.applied_at` | `TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP` | 标记写入时间，默认值 `CURRENT_TIMESTAMP`。四条标记都在首次建库时一起插入，所以它实际上等于这个 SQLite 文件的初始化时间。 |
+| <a id="u-d25d3d5961"></a>L99 | 语句 | `INSERT OR IGNORE INTO pass_counters (name, value) VALUES ('instance',…` |  | 预置 `pass_counters` 的 `'instance'` 行，初值 0，使第一张抽出的通行证 `instance_id` 为 1。用 `INSERT OR IGNORE`，所以每次进程启动重跑本文件都不会重置计数；`allocateInstanceIds` 每次抽卡前也会执行同样的补行语句（它写的 `INSERT IGNORE` 由 `adaptSql` 改写）。 |
+| <a id="u-ba6e1206c3"></a>L100 | 语句 | `INSERT OR IGNORE INTO schema_migrations (version) VALUES ('001_init')` |  | 写入迁移标记 `001_init`，表示库结构已包含旧脚本 `sql/001_init.sql` 的内容（`accounts`、`players`、`sessions`、`recovery_codes`、`idempotency`、`schema_migrations`）。`INSERT OR IGNORE` 保证重复执行没有副作用；没有代码读取这个标记。 |
+| <a id="u-120ac97900"></a>L101 | 语句 | `INSERT OR IGNORE INTO schema_migrations (version) VALUES ('002_draw')` |  | 写入迁移标记 `002_draw`，对应旧脚本 `sql/002_draw.sql` 引入的两张抽卡计数表 `pass_serials` 和 `pass_counters`。重复执行时被 `OR IGNORE` 忽略。 |
+| <a id="u-8e3150d117"></a>L102 | 语句 | `INSERT OR IGNORE INTO schema_migrations (version) VALUES ('003_device…` |  | 写入迁移标记 `003_device_guest`，对应旧脚本 `sql/003_device_guest.sql` 的改动：`sessions.device_hash` 列和 `guest_devices` 表（游客存档绑定设备）。重复执行时被 `OR IGNORE` 忽略。 |
+| <a id="u-15ecb53f79"></a>L103 | 语句 | `INSERT OR IGNORE INTO schema_migrations (version) VALUES ('004_sqlite…` |  | 写入迁移标记 `004_sqlite`，表示数据库已从 MariaDB 换成这个单文件 SQLite 结构；`sql/` 目录里没有同名脚本，这个版本号只出现在本文件。重复执行时被 `OR IGNORE` 忽略。 |
+| <a id="u-3b69c53c8d"></a>L105 | 注释 | `-- 农庄好友。互相关注才能串门；农庄存档本身在 players.state_json 的 farm 字段。` |  |  |
+| <a id="u-17dbe1c6eb"></a>L107–113 | 表 | `follows` |  | 农庄的关注关系，一行表示 `follower_id` 关注了 `followee_id`；双方互相关注才能串门。不能关注自己，玩家删除时级联删除。 |
+| <a id="u-787f370216"></a>L108 | 列 | ↳ `follows.follower_id` | `TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE` | 关注方的玩家编号。 |
+| <a id="u-966179b821"></a>L109 | 列 | ↳ `follows.followee_id` | `TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE` | 被关注方的玩家编号。 |
+| <a id="u-364008e8ca"></a>L110 | 列 | ↳ `follows.created_at` | `TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP` | 关注时间，默认当前时间。 |
+| <a id="u-5abb28159d"></a>L111 | 约束 | ↳ `PRIMARY KEY (follower_id, followee_id)` | `PRIMARY KEY (follower_id, followee_id)` |  |
+| <a id="u-2e533375ff"></a>L112 | 约束 | ↳ `CHECK (follower_id <> followee_id)` | `CHECK (follower_id <> followee_id)` |  |
+| <a id="u-ece7543832"></a>L114 | 索引 | `idx_follows_followee` | ON `follows(followee_id)` | 按被关注方查「谁关注了我」用的索引。 |
+| <a id="u-372c26100e"></a>L116 | 注释 | `-- 模拟股市。资金池与持仓赔付的单位是「厘」（1 缘元 = 1000 厘），保证金是整数缘元。` |  |  |
+| <a id="u-58b50f4f72"></a>L118–123 | 表 | `market_symbols` |  | 每个标的一行的当前行情，每跳整行覆盖；服务重启后从这里恢复。 |
+| <a id="u-0894a6f372"></a>L119 | 列 | ↳ `market_symbols.code` | `TEXT NOT NULL PRIMARY KEY` | 标的代码，主键。 |
+| <a id="u-0d21fd3655"></a>L120 | 列 | ↳ `market_symbols.price` | `REAL NOT NULL` | 当前价，便于直接查询，与 `state_json` 中的价格一致。 |
+| <a id="u-6eb6d24231"></a>L121 | 列 | ↳ `market_symbols.state_json` | `TEXT NOT NULL` | 完整行情状态 JSON：价格、剧本、波动冲击和各周期未完成 K 线。含未公开的剧本，不能返回给前端。 |
+| <a id="u-b834656579"></a>L122 | 列 | ↳ `market_symbols.updated_at` | `INTEGER NOT NULL` | 最近一跳的时间（秒）。 |
+| <a id="u-13368e63cb"></a>L125–135 | 表 | `market_candles` | `WITHOUT ROWID` | 已完成的 K 线，按标的、周期、起始时间唯一；未完成的在 `market_symbols.state_json` 里。超出保留期由 `prune` 删除。 |
+| <a id="u-5525b0591a"></a>L126 | 列 | ↳ `market_candles.code` | `TEXT NOT NULL` | 标的代码，对应 `market_symbols.code`，主键的一部分。 |
+| <a id="u-d39c71b77e"></a>L127 | 列 | ↳ `market_candles.tf` | `INTEGER NOT NULL` | K 线周期（秒）。 |
+| <a id="u-142a2ef41a"></a>L128 | 列 | ↳ `market_candles.t` | `INTEGER NOT NULL` | K 线起始时间（秒）。 |
+| <a id="u-a9384cb4fe"></a>L129 | 列 | ↳ `market_candles.o` | `REAL NOT NULL` | 这根 K 线的开盘价，拆合股时按倍数调整。 |
+| <a id="u-0c7eaaf6c5"></a>L130 | 列 | ↳ `market_candles.h` | `REAL NOT NULL` | 这根 K 线的最高价，拆合股时按倍数调整。 |
+| <a id="u-02e895890c"></a>L131 | 列 | ↳ `market_candles.l` | `REAL NOT NULL` | 这根 K 线的最低价，拆合股时按倍数调整。 |
+| <a id="u-eae3cb3b4c"></a>L132 | 列 | ↳ `market_candles.c` | `REAL NOT NULL` | 这根 K 线的收盘价，拆合股时按倍数调整。 |
+| <a id="u-2ef3a71451"></a>L133 | 列 | ↳ `market_candles.v` | `INTEGER NOT NULL` | 展示用成交量，不对应真实成交。 |
+| <a id="u-fe5988b975"></a>L134 | 约束 | ↳ `PRIMARY KEY (code, tf, t)` | `PRIMARY KEY (code, tf, t)` |  |
+| <a id="u-35ed4e6531"></a>L137–146 | 表 | `market_pool` |  | 资金池账目，只有一行，金额单位为厘；`CHECK` 约束保证余额、押金、锁定和返还基金都不为负。 |
+| <a id="u-9a76d47d61"></a>L138 | 列 | ↳ `market_pool.id` | `INTEGER PRIMARY KEY CHECK (id = 1)` | 固定为 1，保证单行。 |
+| <a id="u-2094af2de7"></a>L139 | 列 | ↳ `market_pool.seed` | `INTEGER NOT NULL` | 初始资金，只在首次建库时写入。 |
+| <a id="u-77eb365958"></a>L140 | 列 | ↳ `market_pool.balance` | `INTEGER NOT NULL CHECK (balance >= 0)` | 资金池余额，盈利从这里付，亏损和费用进这里。 |
+| <a id="u-7621cf9c5e"></a>L141 | 列 | ↳ `market_pool.escrow` | `INTEGER NOT NULL CHECK (escrow >= 0)` | 玩家未了结仓位的保证金合计。 |
+| <a id="u-3f52c16674"></a>L142 | 列 | ↳ `market_pool.reserved` | `INTEGER NOT NULL CHECK (reserved >= 0)` | 为未了结仓位锁定的最高赔付合计，始终不超过余额。 |
+| <a id="u-a855b1d0a6"></a>L143 | 列 | ↳ `market_pool.burned` | `INTEGER NOT NULL` | 每周结算时累计销毁的收割款金额（厘）。 |
+| <a id="u-108a2f3217"></a>L144 | 列 | ↳ `market_pool.welfare` | `INTEGER NOT NULL DEFAULT 0 CHECK (welfare >= 0)` | 返还基金余额（厘），来自每周收割款的 20%，用于支付签到加成。 |
+| <a id="u-0a61862608"></a>L145 | 列 | ↳ `market_pool.welfare_paid` | `INTEGER NOT NULL DEFAULT 0` | 返还基金累计发放给玩家的金额（厘），用于计算总收割额。 |
+| <a id="u-65e8e76b78"></a>L148–172 | 表 | `market_positions` |  | 挂单、持仓和已了结交易；同一玩家的请求编号唯一，用于下单去重。玩家删除时级联删除，删除前需先调 `forfeitPositions`。 |
+| <a id="u-1a9c183581"></a>L149 | 列 | ↳ `market_positions.id` | `INTEGER PRIMARY KEY AUTOINCREMENT` | 自增编号，平仓和修改止盈止损时使用。 |
+| <a id="u-aca29fe2bd"></a>L150 | 列 | ↳ `market_positions.player_id` | `TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE` | 所属玩家，外键级联删除。 |
+| <a id="u-74614881d7"></a>L151 | 列 | ↳ `market_positions.request_id` | `TEXT NOT NULL` | 客户端请求编号，防止重复下单。 |
+| <a id="u-294d45f117"></a>L152 | 列 | ↳ `market_positions.code` | `TEXT NOT NULL` | 交易标的代码，对应 `market_symbols.code`。 |
+| <a id="u-2612c8e91b"></a>L153 | 列 | ↳ `market_positions.side` | `INTEGER NOT NULL` | 方向：1 做多，-1 做空。 |
+| <a id="u-8fe2cbc1e3"></a>L154 | 列 | ↳ `market_positions.margin` | `INTEGER NOT NULL` | 保证金，整数缘元。 |
+| <a id="u-0020cfd95d"></a>L155 | 列 | ↳ `market_positions.leverage` | `INTEGER NOT NULL` | 杠杆倍数，取值限于引擎的 `LEVERAGES`。 |
+| <a id="u-532ea9ecff"></a>L156 | 列 | ↳ `market_positions.reserve` | `INTEGER NOT NULL` | 开仓时锁定的最高赔付，单位厘。 |
+| <a id="u-d157afd321"></a>L157 | 列 | ↳ `market_positions.fee_rate` | `REAL NOT NULL` | 下单时固定的单边手续费率。 |
+| <a id="u-a80eb07250"></a>L158 | 列 | ↳ `market_positions.cut_rate` | `REAL NOT NULL` | 下单时固定的盈利抽成比例。 |
+| <a id="u-91176ea182"></a>L159 | 列 | ↳ `market_positions.status` | `TEXT NOT NULL` | 状态：`pending` 待成交、`open` 持仓中、`closed` 已了结。 |
+| <a id="u-d79e484b28"></a>L160 | 列 | ↳ `market_positions.close_req` | `INTEGER NOT NULL DEFAULT 0` | 玩家是否已申请平仓或撤单，下一跳处理。 |
+| <a id="u-fcb92e70d2"></a>L161 | 列 | ↳ `market_positions.tp` | `REAL NULL` | 止盈价，可空。 |
+| <a id="u-9698fa6c45"></a>L162 | 列 | ↳ `market_positions.sl` | `REAL NULL` | 止损价，可空。 |
+| <a id="u-6fdc85cae9"></a>L163 | 列 | ↳ `market_positions.entry` | `REAL NULL` | 开仓成交价，成交前为空。 |
+| <a id="u-4f79c4a206"></a>L164 | 列 | ↳ `market_positions.open_tick` | `INTEGER NULL` | 成交时的跳数，用于累计持仓费。 |
+| <a id="u-661041366e"></a>L165 | 列 | ↳ `market_positions.created_at` | `INTEGER NOT NULL` | 下单时间（秒）。 |
+| <a id="u-223de2482b"></a>L166 | 列 | ↳ `market_positions.opened_at` | `INTEGER NULL` | 成交时间（秒）。 |
+| <a id="u-ff727d33b0"></a>L167 | 列 | ↳ `market_positions.exit_price` | `REAL NULL` | 了结价格，撤单时为空。 |
+| <a id="u-4e1cd07250"></a>L168 | 列 | ↳ `market_positions.reason` | `TEXT NULL` | 了结原因：`liq`、`cap`、`tp`、`sl`、`manual`、`cancel`。 |
+| <a id="u-7fcc88c1d8"></a>L169 | 列 | ↳ `market_positions.payout` | `INTEGER NULL` | 应付给玩家的金额，单位厘，含退回的保证金。 |
+| <a id="u-1c8950b478"></a>L170 | 列 | ↳ `market_positions.closed_at` | `INTEGER NULL` | 了结时间（秒）。 |
+| <a id="u-825b091bab"></a>L171 | 约束 | ↳ `UNIQUE (player_id, request_id)` | `UNIQUE (player_id, request_id)` |  |
+| <a id="u-96d81a850e"></a>L174 | 索引 | `idx_market_positions_status` | ON `market_positions(status)` | 按状态取全部未了结仓位，行情循环每跳使用。 |
+| <a id="u-00786fd76f"></a>L175 | 索引 | `idx_market_positions_player` | ON `market_positions(player_id, id)` | 按玩家查询持仓和历史。 |
+| <a id="u-d7535a4c32"></a>L177–184 | 表 | `market_holdings` |  | 囤股持仓，每个玩家每个标的合并成一行；全部卖出时删除该行。 |
+| <a id="u-b5f8b7798f"></a>L178 | 列 | ↳ `market_holdings.player_id` | `TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE` | 持股玩家，外键关联 `players`，注销时级联删除。 |
+| <a id="u-15dc83881a"></a>L179 | 列 | ↳ `market_holdings.code` | `TEXT NOT NULL` | 持有标的的代码，与玩家一起构成主键。 |
+| <a id="u-27f9eb82af"></a>L180 | 列 | ↳ `market_holdings.shares` | `REAL NOT NULL` | 持有股数，可为小数；拆股或合股时按比例调整。 |
+| <a id="u-016285cb13"></a>L181 | 列 | ↳ `market_holdings.cost` | `INTEGER NOT NULL CHECK (cost > 0)` | 这份持股的总成本（厘），已含买入手续费，必须大于 0。 |
+| <a id="u-ee92e07b6c"></a>L182 | 列 | ↳ `market_holdings.opened_at` | `INTEGER NOT NULL` | 首次买入成交的时间，秒级时间戳。 |
+| <a id="u-8f3ae9dba7"></a>L183 | 约束 | ↳ `PRIMARY KEY (player_id, code)` | `PRIMARY KEY (player_id, code)` |  |
+| <a id="u-a2bb9a4084"></a>L186–202 | 表 | `market_spot_orders` |  | 囤股买卖订单，同时充当成交历史；自动卖出也会写入一条记录。 |
+| <a id="u-5dbd9491fd"></a>L187 | 列 | ↳ `market_spot_orders.id` | `INTEGER PRIMARY KEY AUTOINCREMENT` | 自增订单编号，按它决定成交先后。 |
+| <a id="u-0a45b3e45f"></a>L188 | 列 | ↳ `market_spot_orders.player_id` | `TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE` | 下单玩家，外键关联 `players`，注销时级联删除。 |
+| <a id="u-06c96c5577"></a>L189 | 列 | ↳ `market_spot_orders.request_id` | `TEXT NOT NULL` | 请求编号，与玩家组成唯一约束用于去重；自动卖出时由服务器随机生成。 |
+| <a id="u-6d369760e1"></a>L190 | 列 | ↳ `market_spot_orders.code` | `TEXT NOT NULL` | 买卖的标的代码，对应 `SYMBOLS` 里的 `code`。 |
+| <a id="u-26a05b1884"></a>L191 | 列 | ↳ `market_spot_orders.action` | `TEXT NOT NULL` | 订单动作，取值 `buy` 或 `sell`。 |
+| <a id="u-eb15dcfa96"></a>L192 | 列 | ↳ `market_spot_orders.amount` | `INTEGER NOT NULL` | 买入时是缘元金额，卖出时是持股百分比（25、50、100）。 |
+| <a id="u-be06287b1d"></a>L193 | 列 | ↳ `market_spot_orders.fee_rate` | `REAL NOT NULL` | 下单时的手续费率，买单成交时使用；卖单按成交时的等级重新计费。 |
+| <a id="u-d66f9fe28a"></a>L194 | 列 | ↳ `market_spot_orders.status` | `TEXT NOT NULL` | 订单状态，`pending` 等待下一跳成交，`done` 已处理。 |
+| <a id="u-9e27def753"></a>L195 | 列 | ↳ `market_spot_orders.created_at` | `INTEGER NOT NULL` | 下单时间，秒级时间戳。 |
+| <a id="u-a3db045e40"></a>L196 | 列 | ↳ `market_spot_orders.price` | `REAL NULL` | 成交价；尚未成交或作废时为空。 |
+| <a id="u-b2f1dbd01b"></a>L197 | 列 | ↳ `market_spot_orders.cost` | `INTEGER NULL` | 买入金额或本次卖出对应的成本（厘）。 |
+| <a id="u-4e0adc46e0"></a>L198 | 列 | ↳ `market_spot_orders.payout` | `INTEGER NULL` | 卖出实际到手金额（厘）；买单为空。 |
+| <a id="u-d974f413b7"></a>L199 | 列 | ↳ `market_spot_orders.reason` | `TEXT NULL` | 处理结果：`buy` 买入、`manual` 手动卖出、`cap` 自动卖出、`void` 作废。 |
+| <a id="u-02ad09f484"></a>L200 | 列 | ↳ `market_spot_orders.done_at` | `INTEGER NULL` | 订单处理完成的时间，超过 60 天的记录会被清理。 |
+| <a id="u-438c807ad7"></a>L201 | 约束 | ↳ `UNIQUE (player_id, request_id)` | `UNIQUE (player_id, request_id)` |  |
+| <a id="u-a8c2a2ec60"></a>L204 | 索引 | `idx_market_spot_status` | ON `market_spot_orders(status)` | 按状态查找待成交囤股订单的索引，行情循环每跳使用。 |
+| <a id="u-3e084f7418"></a>L205 | 索引 | `idx_market_spot_player` | ON `market_spot_orders(player_id, id)` | 按玩家查询囤股订单与历史的索引。 |
+| <a id="u-fe680620a9"></a>L207–218 | 表 | `market_traders` |  | 玩家的股市战绩，累计净赚决定盯盘等级；玩家删除时级联删除。 |
+| <a id="u-7c6b21ecf9"></a>L208 | 列 | ↳ `market_traders.player_id` | `TEXT NOT NULL PRIMARY KEY REFERENCES players(player_id) ON DELETE CASCADE` | 玩家编号，主键。 |
+| <a id="u-22061183c6"></a>L209 | 列 | ↳ `market_traders.realized` | `INTEGER NOT NULL DEFAULT 0` | 累计已实现净盈亏，单位厘。 |
+| <a id="u-38f4afbd65"></a>L210 | 列 | ↳ `market_traders.dust` | `INTEGER NOT NULL DEFAULT 0` | 不足 1 缘元的零头，单位厘，下次结算时并入。 |
+| <a id="u-95c3da03ba"></a>L211 | 列 | ↳ `market_traders.peak` | `INTEGER NOT NULL DEFAULT 0` | 累计净盈亏的历史最高值，单位厘。 |
+| <a id="u-ccee46273a"></a>L212 | 列 | ↳ `market_traders.trades` | `INTEGER NOT NULL DEFAULT 0` | 已了结交易数，不含撤单。 |
+| <a id="u-648c6e2e88"></a>L213 | 列 | ↳ `market_traders.wins` | `INTEGER NOT NULL DEFAULT 0` | 盈利交易数。 |
+| <a id="u-4edf157e75"></a>L214 | 列 | ↳ `market_traders.liquidations` | `INTEGER NOT NULL DEFAULT 0` | 被强平次数。 |
+| <a id="u-60628240b0"></a>L215 | 列 | ↳ `market_traders.week` | `TEXT NOT NULL DEFAULT ''` | 本周战绩对应的周一日期，换周后重新累计。 |
+| <a id="u-90710c6aad"></a>L216 | 列 | ↳ `market_traders.week_pnl` | `INTEGER NOT NULL DEFAULT 0` | 本周净盈亏，单位厘。 |
+| <a id="u-38d221355e"></a>L217 | 列 | ↳ `market_traders.week_trades` | `INTEGER NOT NULL DEFAULT 0` | 本周已了结交易数。 |
+| <a id="u-90c0d9ecbf"></a>L220–228 | 表 | `market_feed` |  | 快讯流水，`prune` 定期只保留最近约 400 条；其中复盘类同时用作 K 线标记。 |
+| <a id="u-83dfef4a10"></a>L221 | 列 | ↳ `market_feed.id` | `INTEGER PRIMARY KEY AUTOINCREMENT` | 自增编号，前端用来判断新消息。 |
+| <a id="u-068da19e26"></a>L222 | 列 | ↳ `market_feed.t` | `INTEGER NOT NULL` | 发布时间（秒）。 |
+| <a id="u-d5687a6317"></a>L223 | 列 | ↳ `market_feed.kind` | `TEXT NOT NULL` | 类型：`news`、`review`、`whale`、`liq`、`rumor`、`macro`、`split`。 |
+| <a id="u-bb9ea11c0f"></a>L224 | 列 | ↳ `market_feed.code` | `TEXT NULL` | 相关标的，全市场消息为空。 |
+| <a id="u-7e921b95fc"></a>L225 | 列 | ↳ `market_feed.tone` | `TEXT NOT NULL` | 语气，用于区分涨跌等样式：`up`、`down`、`flat`、`hot`、`danger`。 |
+| <a id="u-213c0aeffd"></a>L226 | 列 | ↳ `market_feed.text` | `TEXT NOT NULL` | 消息正文，前端快讯列表和复盘标记直接显示。 |
+| <a id="u-ff7ae48902"></a>L227 | 列 | ↳ `market_feed.price` | `REAL NULL` | 发布时的价格，拆合股时同步调整。 |
+| <a id="u-6222f242ad"></a>L230–233 | 表 | `market_meta` |  | 股市的名值元数据：`tick` 跳数、`npcs` 大户状态、`macro` 当日波动系数。 |
+| <a id="u-691591e7d8"></a>L231 | 列 | ↳ `market_meta.name` | `TEXT NOT NULL PRIMARY KEY` | 元数据的名字，主键，取值为 `tick`、`npcs`、`macro`。 |
+| <a id="u-71fbdbb67b"></a>L232 | 列 | ↳ `market_meta.value` | `TEXT NOT NULL` | JSON 编码的值。 |
+| <a id="u-bdeaa54bb8"></a>L235 | 语句 | `INSERT OR IGNORE INTO schema_migrations (version) VALUES ('005_market…` |  | 登记股市建表的版本标记 `005_market`，重复执行时忽略。 |
+
