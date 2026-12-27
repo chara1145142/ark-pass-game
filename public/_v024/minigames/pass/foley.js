@@ -3,9 +3,9 @@ const RATE = 44100;
 const MUTED_KEY = 'ark-reveal-muted';
 const LENGTHS = {
   lift: 400, grip: 145, fiber: 66, rip: 165, pop: 190, slide: 585, flip: 290, on: 290,
-  common: 760, rare: 1040, epic: 1350, legendary: 1720,
+  common: 760, rare: 1040, epic: 1350, legendary: 1720, ultimate: 1980,
 };
-const TUNED = new Set(['on', 'common', 'rare', 'epic', 'legendary']);
+const TUNED = new Set(['on', 'common', 'rare', 'epic', 'legendary', 'ultimate']);
 const frames = (ms) => Math.round((ms * RATE) / 1000);
 const jitter = (amount) => (Math.random() * 2 - 1) * amount;
 
@@ -122,7 +122,7 @@ function render(context, name, position) {
     case 'on':
       glass(0, 659.26, 0.056, 0, 265);
       break;
-    // 四档品质共用一组 D / A 和声，档次越高声部越多、铺得越开。
+    // 五档品质共用一组 D / A 和声，档次越高声部越多、铺得越开。
     case 'common':
       rub(0, 148, 0.025, -0.19, 0.18);
       glass(4, 293.66, 0.095, -0.18, 628);
@@ -148,6 +148,14 @@ function render(context, name, position) {
       glass(256, 739.99, 0.041, 0.44, 910);
       glass(347, 987.77, 0.03, -0.34, 953);
       break;
+    // 6 星在 5 星的和声上再垫一记低音，尾巴上多三个高音。
+    case 'ultimate':
+      band(0, 1500, 55, 0.09, 0, 0, 5);
+      band(30, 1300, 110, 0.05, 0.1, 0, 26);
+      glass(742, 2349.32, 0.017, -0.4, 980);
+      glass(838, 2959.96, 0.012, 0.46, 940);
+      glass(936, 3520, 0.009, 0, 900);
+    // 不 break，接着响 5 星的。
     case 'legendary':
       band(0, 461, 73.42, 0.079, 0, 0, 3.5);
       band(2, 1070, 146.83, 0.071, 0, 0, 13);

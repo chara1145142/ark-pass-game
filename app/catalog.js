@@ -10,14 +10,18 @@ try {
   /* The card-face pack is optional so the base catalog still boots on older data dirs. */
 }
 
-export const TIERS = ['common', 'rare', 'epic', 'legendary'];
+/** 五档从低到高，界面上只显示 2–6 颗星。ultimate（6 星）只有 catalog.json 里标了 ultimate 的几位干员有。 */
+export const TIERS = ['common', 'rare', 'epic', 'legendary', 'ultimate'];
+
+/** 6 星的概率，从 2 星里扣，其余各档不变；卡池里没有 6 星时不扣。前四档的概率在存档的 base_odds。 */
+export const ULTIMATE_ODDS = { mixed: 0.002, series: 0.0005 };
 
 /** 每抽出特殊款式的概率，和品质无关；其余是素面。每档品质各有 FINISH_KINDS 种特殊款式，机会均等，名字在前端 pass-traits.js 的 FINISHES。 */
 export const FINISH_ODDS = 0.1;
 export const FINISH_KINDS = 4;
 
 /** 卡面、立绘、缩略图和深度图换过之后加 1，否则浏览器会接着用旧缓存。 */
-const ART_VERSION = 4;
+const ART_VERSION = 5;
 const versioned = (url) => (url ? `${url}?v=${ART_VERSION}` : url);
 
 /** "char_002_amiya:1" -> card metadata, issue number -> card keys */
@@ -30,12 +34,13 @@ for (const issue of catalog) {
   const keys = [];
   for (const operator of issue.operators || []) {
     const editions = Math.min(2, Math.max(1, Number(operator.editions) || 1));
-    for (let stage = 1; stage <= editions; stage++) {
+    // stage 3 是 6 星卡，画面和精英二相同，背景是红的。
+    for (const stage of [1, 2, 3].filter((one) => one <= editions || (one === 3 && operator.ultimate))) {
       const key = `${operator.id}:${stage}`;
       // This is the same rule the original client uses: core operators occupy
       // the top two tiers, everything else the bottom two, and stage shifts
       // the card one tier up.
-      const rarity = TIERS[(operator.core ? 2 : 0) + stage - 1];
+      const rarity = stage === 3 ? 'ultimate' : TIERS[(operator.core ? 2 : 0) + stage - 1];
       const assets = cardAssets[key] || {};
       keys.push(key);
       cards.set(key, {
@@ -95,6 +100,7 @@ export function getCatalogPayload() {
   return {
     tiers: TIERS,
     finish_odds: FINISH_ODDS,
+    ultimate_odds: ULTIMATE_ODDS,
     issues: issues.map((issue) => ({ ...issue })),
     cards: [...cards.values()],
   };

@@ -1,22 +1,19 @@
-﻿import { closeCardViewer, isCardViewerOpen, openCardViewer, passSeed } from './card-viewer.js?v=20261227-55';
-import { createMarketView } from './market.js?v=20261227-55';
-import { createFarmView } from './farm.js?v=20261227-55';
-import { createHomeView } from './home.js?v=20261227-55';
-import { coatOf } from './box-art.js?v=20261227-55';
-import { createDrawStage } from './draw-stage.js?v=20261227-55';
-import { playReveal, preloadReveal } from './reveal.js?v=20261227-55';
-import { createUpdater } from './update.js?v=20261227-55';
-import { avatarElement } from './avatar.js?v=20261227-55';
-import { openProfileEditor } from './profile-edit.js?v=20261227-55';
-import { copyText } from './copy.js?v=20261227-55';
-import { createTabGlide, glide, setSystemBars } from './motion.js?v=20261227-55';
-import { FINISHES, finishOf, wearGrade } from './pass-traits.js?v=20261227-55';
+﻿import { closeCardViewer, isCardViewerOpen, openCardViewer, passSeed } from './card-viewer.js?v=20261227-56';
+import { createMarketView } from './market.js?v=20261227-56';
+import { createFarmView } from './farm.js?v=20261227-56';
+import { createHomeView } from './home.js?v=20261227-56';
+import { coatOf } from './box-art.js?v=20261227-56';
+import { createDrawStage } from './draw-stage.js?v=20261227-56';
+import { playReveal, preloadReveal } from './reveal.js?v=20261227-56';
+import { createUpdater } from './update.js?v=20261227-56';
+import { avatarElement } from './avatar.js?v=20261227-56';
+import { openProfileEditor } from './profile-edit.js?v=20261227-56';
+import { copyText } from './copy.js?v=20261227-56';
+import { createTabGlide, glide, setSystemBars } from './motion.js?v=20261227-56';
+import { FINISHES, TIERS, TIER_NAME, finishOf, rankOf, wearGrade } from './pass-traits.js?v=20261227-56';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 
-const TIERS = ['common', 'rare', 'epic', 'legendary'];
-const TIER_LABEL = { common: '普通', rare: '稀有', epic: '史诗', legendary: '传说' };
-const TIER_RANK = { common: 0, rare: 1, epic: 2, legendary: 3 };
 const DEFAULT_AUTO_SELL = {
   enabled: false,
   tiers: {
@@ -24,6 +21,7 @@ const DEFAULT_AUTO_SELL = {
     rare: { enabled: true, keep_wear_lt: 0.9 },
     epic: { enabled: true, keep_wear_lt: 0.9 },
     legendary: { enabled: false, keep_wear_lt: 0.7 },
+    ultimate: { enabled: false, keep_wear_lt: 0.7 },
   },
   protect_serial_lte: 10,
   protect_heavy: false,
@@ -78,15 +76,21 @@ const GUIDE_SLIDES = [
 const GUIDE_NOTICES = [
   {
     kind: '更新',
+    title: '卡面换新，改为 2–6 星，新增红色六星卡',
+    date: '12.27',
+    detail: '通行证改用星级，从 ★★ 到 ★★★★★★。\n新增 12 张红色六星卡，混盒池和有六星卡的单期池都能抽到，概率见抽卡页的概率说明。\n全部卡面换新；每抽有小概率出特殊款式，成色更好，磨损最高 50%。',
+  },
+  {
+    kind: '更新',
     title: '逐张揭晓、十二种卡面工艺，界面全面翻新',
     date: '12.27',
-    detail: '十连、百连改为一张张翻开，点一下看下一张，点跳过直接看全部。\n稀有、史诗、传说各有四种工艺：镭射、极光、星河、日冕、流火等，检视和开盒时的光效都不同。\n通行证可以生成图片分享或保存。登录页跟随系统明暗，换了新图标，页面切换更顺。\n农庄修复田地状态错乱，牧场可以放走动物。',
+    detail: '十连、百连改为一张张翻开，点一下看下一张，点跳过直接看全部。\n三星以上各有四种工艺：镭射、极光、星河、日冕、流火等，检视和开盒时的光效都不同。\n通行证可以生成图片分享或保存。登录页跟随系统明暗，换了新图标，页面切换更顺。\n农庄修复田地状态错乱，牧场可以放走动物。',
   },
   {
     kind: '更新',
     title: '农庄开张，股市和通行证检视换新',
     date: '12.27',
-    detail: '农庄上线：种田、养殖、鱼塘、客栈和好友串门，每天最多净赚 300 缘元，做完当日庄务另领 80。\n股市改版：行情列表带当日走势，新增分时图、布林带、MACD、RSI、KDJ、自选和全屏看图。\n通行证检视改为立体实物，磨损会直接显示在卡面上，稀有以上带镭射效果。',
+    detail: '农庄上线：种田、养殖、鱼塘、客栈和好友串门，每天最多净赚 300 缘元，做完当日庄务另领 80。\n股市改版：行情列表带当日走势，新增分时图、布林带、MACD、RSI、KDJ、自选和全屏看图。\n通行证检视改为立体实物，磨损会直接显示在卡面上，三星以上带镭射效果。',
   },
   {
     kind: '公告',
@@ -489,11 +493,6 @@ function wearParts(wearFloat) {
   return { raw: raw.toFixed(6), percent: `${(raw / 5 * 100).toFixed(2)}%`, rawNumber: raw };
 }
 
-function wearText(wearFloat) {
-  const parts = wearParts(wearFloat);
-  return `${parts.raw}（${parts.percent}）`;
-}
-
 function displayName(card, fallback = '') {
   return card ? (card.title || card.name || fallback) : fallback;
 }
@@ -512,8 +511,8 @@ function bestInstanceFor(cards = null) {
     if (wearA !== wearB) return wearA - wearB;
     const cardA = S.cardMap.get(a.key);
     const cardB = S.cardMap.get(b.key);
-    const rankA = TIER_RANK[cardA && cardA.rarity] ?? -1;
-    const rankB = TIER_RANK[cardB && cardB.rarity] ?? -1;
+    const rankA = rankOf(cardA && cardA.rarity);
+    const rankB = rankOf(cardB && cardB.rarity);
     if (rankA !== rankB) return rankB - rankA;
     return Number(b.instance_id || 0) - Number(a.instance_id || 0);
   })[0];
@@ -546,7 +545,7 @@ function stageLabel(card) {
 
 function rarityBadge(rarity) {
   const key = TIERS.includes(rarity) ? rarity : 'common';
-  return `<span class="badge rarity ${key}">${TIER_LABEL[key]}</span>`;
+  return `<span class="badge rarity ${key}">${TIER_NAME[key]}</span>`;
 }
 
 function absoluteOdds(series) {
@@ -559,6 +558,13 @@ function absoluteOdds(series) {
   const sum = cleaned.reduce((a, b) => a + b, 0);
   if (!(sum > 0)) return series === 0 ? [0.733, 0.21, 0.045, 0.012] : [0.7, 0.27, 0.0275, 0.0025];
   return cleaned.map((w) => w / sum);
+}
+
+/** 五档的概率：6 星从 2 星里扣，规则和 app/draw.js 的 buildPool 一致。 */
+function poolOdds(series, cards) {
+  const odds = absoluteOdds(series);
+  const ultimate = cards.some((card) => card.rarity === 'ultimate') ? S.catalog?.ultimate_odds?.[series === 0 ? 'mixed' : 'series'] || 0 : 0;
+  return [odds[0] - ultimate, ...odds.slice(1), ultimate];
 }
 
 function getPoolCards(series) {
@@ -693,7 +699,7 @@ function setBalance(balance) {
 function codexProgress() {
   return {
     unlocked: Array.isArray(S.state?.unlocked) ? S.state.unlocked.length : 0,
-    total: Array.isArray(S.catalog?.cards) ? S.catalog.cards.length : 784,
+    total: Array.isArray(S.catalog?.cards) ? S.catalog.cards.length : 796,
   };
 }
 
@@ -835,8 +841,8 @@ function passTile(card, item, { key, attrs, fresh = false, sold = 0, lazy = true
   return `<article class="pass-tile r-${esc(rarity)}" tabindex="0" role="button" ${attrs} aria-label="查看 ${esc(name)} 的 3D 通行证">
     <div class="art">${cardFaceHtml(card, lazy)}${fresh ? '<span class="tag-new">新</span>' : ''}${finish ? `<span class="tile-finish">${FINISHES[rarity][finish]}</span>` : ''}${sold ? `<span class="tile-sold">已回收 +${sold}</span>` : ''}</div>
     <h3 title="${esc(name)}">${esc(name)}</h3>
-    <p><b>${TIER_LABEL[rarity]}</b><span>${wearGrade(Number(item.wear_float) || 0)}</span></p>
-    <p class="tile-serial">No.${pad(Number(item.serial_number || 0), 4)}</p>
+    <p><b>${TIER_NAME[rarity]}</b></p>
+    <p class="tile-serial"><span>${wearGrade(Number(item.wear_float) || 0)}</span><span>#${pad(Number(item.serial_number || 0), 4)}</span></p>
   </article>`;
 }
 
@@ -878,7 +884,7 @@ function renderInventoryView() {
   if (!S.state) return;
   const instances = Array.isArray(S.state.instances) ? S.state.instances : [];
   const unlocked = Array.isArray(S.state.unlocked) ? S.state.unlocked.length : 0;
-  const total = S.catalog && Array.isArray(S.catalog.cards) ? S.catalog.cards.length : 784;
+  const total = S.catalog && Array.isArray(S.catalog.cards) ? S.catalog.cards.length : 796;
   refs.inventorySummary.textContent = `已点亮 ${unlocked} / ${total} · 持有 ${instances.length} 张`;
   if (!instances.length) {
     refs.inventoryList.innerHTML = '<div class="empty">还没有通行证。去“抽通行证”抽一发吧。</div>';
@@ -887,8 +893,8 @@ function renderInventoryView() {
   const sorted = [...instances].sort((a, b) => {
     const cardA = S.cardMap.get(a.key);
     const cardB = S.cardMap.get(b.key);
-    const rankA = TIER_RANK[cardA && cardA.rarity] ?? -1;
-    const rankB = TIER_RANK[cardB && cardB.rarity] ?? -1;
+    const rankA = rankOf(cardA && cardA.rarity);
+    const rankB = rankOf(cardB && cardB.rarity);
     if (rankA !== rankB) return rankB - rankA;
     return Number(b.instance_id || 0) - Number(a.instance_id || 0);
   });
@@ -939,7 +945,7 @@ function renderCodexShowcase() {
     <div class="showcase-copy">
       <p class="showcase-kicker">我的展示 · ${selected.custom ? '自选' : '成色最好'}</p>
       <h3>${esc(title)}</h3>
-      <p class="showcase-meta"><b>${esc(TIER_LABEL[card.rarity] || '')}${finish ? ` · ${finish}` : ''}</b><span>${wearGrade(Number(item.wear_float || 0))} ${esc(wearParts(item.wear_float).percent)}</span><span>No.${pad(item.serial_number, 4)}</span></p>
+      <p class="showcase-meta"><b>${esc(TIER_NAME[card.rarity] || '')}${finish ? ` · ${finish}` : ''}</b><span>${wearGrade(Number(item.wear_float || 0))} ${esc(wearParts(item.wear_float).percent)}</span><span>No.${pad(item.serial_number, 4)}</span></p>
       <div class="showcase-actions">
         <button class="showcase-action primary" type="button" data-showcase-action="pick">换一张</button>
         <button class="showcase-action" type="button" data-showcase-action="share">复制链接</button>
@@ -959,7 +965,7 @@ function showcaseOptionMarkup(item, currentId) {
     <span class="showcase-option-art">${cardFaceHtml(card, true)}</span>
     <span class="showcase-option-info">
       <strong>${esc(displayName(card, item.key))}</strong>
-      <small>${card.stage === 2 ? '精二' : '精一'} · #${pad(item.serial_number, 4)} · 磨损 ${esc(wear.raw)} / ${esc(wear.percent)}</small>
+      <small>${TIER_NAME[card.rarity]} · #${pad(item.serial_number, 4)} · 磨损 ${esc(wear.raw)} / ${esc(wear.percent)}</small>
     </span>
     <span class="showcase-option-mark">${active ? '当前展示' : '选择'}</span>
   </button>`;
@@ -970,8 +976,8 @@ function openShowcasePicker() {
     const wearA = Number(a.wear_float || 0);
     const wearB = Number(b.wear_float || 0);
     if (wearA !== wearB) return wearA - wearB;
-    const rankA = TIER_RANK[(S.cardMap.get(a.key) || {}).rarity] ?? -1;
-    const rankB = TIER_RANK[(S.cardMap.get(b.key) || {}).rarity] ?? -1;
+    const rankA = rankOf((S.cardMap.get(a.key) || {}).rarity);
+    const rankB = rankOf((S.cardMap.get(b.key) || {}).rarity);
     return rankB - rankA;
   });
   if (!items.length) {
@@ -1038,7 +1044,7 @@ function renderCollectionView() {
   buildCollectionSelect();
   renderCodexShowcase();
   const unlocked = new Set(Array.isArray(S.state.unlocked) ? S.state.unlocked : []);
-  const total = Array.isArray(S.catalog.cards) ? S.catalog.cards.length : 784;
+  const total = Array.isArray(S.catalog.cards) ? S.catalog.cards.length : 796;
   const issueNumber = Number(S.collectionIssue || 0);
   const issueList = issueNumber === 0
     ? [...(S.catalog.issues || [])].sort((a, b) => Number(a.number) - Number(b.number))
@@ -1064,16 +1070,15 @@ function renderCollectionView() {
     const pairs = groups.map((group) => {
       const forms = group.cards.map((card) => {
         const owned = unlocked.has(card.key);
-        const rarity = (TIER_LABEL[card.rarity] || card.rarity || '');
-        return `<button class="dex-form${owned ? '' : ' locked'}" type="button" data-card-key="${esc(card.key)}" aria-label="查看 ${esc(displayName(card, group.title))} ${card.stage === 2 ? '精二' : '精一'} 通行证">
+        return `<button class="dex-form${owned ? '' : ' locked'}" type="button" data-card-key="${esc(card.key)}" aria-label="查看 ${esc(displayName(card, group.title))} ${TIER_NAME[card.rarity].length} 星通行证">
           <span class="dex-face">${cardFaceHtml(card, true)}</span>
-          <span class="dex-form-meta">${card.stage === 2 ? '精二' : '精一'} · ${esc(rarity)}</span>
+          <span class="dex-form-meta">${TIER_NAME[card.rarity]}</span>
           <span class="dex-state">${owned ? '已点亮' : '未点亮'}</span>
         </button>`;
       }).join('');
       return `<article class="dex-pair">
-        <div class="dex-pair-head"><strong>${esc(group.title)}</strong><span>${group.cards.length > 1 ? '双形态' : '单形态'}</span></div>
-        <div class="dex-forms">${forms}</div>
+        <div class="dex-pair-head"><strong>${esc(group.title)}</strong><span>${['单', '双', '三'][group.cards.length - 1]}形态</span></div>
+        <div class="dex-forms${group.cards.length > 2 ? ' three' : ''}">${forms}</div>
       </article>`;
     }).join('');
     return `<details class="dex-source" open data-source="${issue.number}">
@@ -1605,7 +1610,7 @@ async function performDraw(mode, extra = {}) {
         rarity,
         finish,
         name: displayName(card, result.key),
-        sub: `${finish ? `${FINISHES[rarity][finish]} · ` : ''}#${pad(Number(item.serial_number || 0), 4)} · 磨损 ${wearText(item.wear_float)}`,
+        sub: `${finish ? `${FINISHES[rarity][finish]} · ` : ''}#${pad(Number(item.serial_number || 0), 4)} · 磨损 ${wearParts(item.wear_float).percent}`,
         image: cardFaceSrc(card),
         thumb: card?.thumb || '',
         fallback: cardImageFallback(card),
@@ -1648,16 +1653,16 @@ function openAutoSellModal() {
   const rows = TIERS.map((tier) => {
     const t = tiers[tier];
     return `<div class="rule-row">
-      <label class="rule-label"><input type="checkbox" data-as-enabled="${tier}" ${t.enabled ? 'checked' : ''}><span>${TIER_LABEL[tier]}</span></label>
+      <label class="rule-label"><input type="checkbox" data-as-enabled="${tier}" ${t.enabled ? 'checked' : ''}><span>${TIER_NAME[tier]}</span></label>
       <label class="rule-label">保留磨损 &lt;<input type="number" min="0" max="5" step="0.000001" data-as-keep="${tier}" value="${t.keep ? (t.keep * 5).toFixed(6) : ''}" placeholder="0"></label>
     </div>`;
   }).join('');
   openModal('自动售卖规则', `
-    <p class="modal-note">规则只对之后开出的通行证生效。先点亮图鉴，再按品质与磨损决定是否回收；已回收的通行证不会进入“通行证仓库”。</p>
+    <p class="modal-note">规则只对之后开出的通行证生效。先点亮图鉴，再按星级与磨损决定是否回收；已回收的通行证不会进入“通行证仓库”。</p>
     <label class="rule-row"><span>启用自动售卖</span><input id="asEnabled" type="checkbox" ${cfg.enabled ? 'checked' : ''}></label>
     <div class="rule-group">
-      <div class="rule-group-title">按品质设置保留阈值</div>
-      <div class="rule-hint">磨损低于阈值时保留；达到或超过阈值时回收。填 0 表示该品质全部回收。</div>
+      <div class="rule-group-title">按星级设置保留阈值</div>
+      <div class="rule-hint">磨损低于阈值时保留；达到或超过阈值时回收。填 0 表示这一星级全部回收。</div>
       ${rows}
     </div>
     <div class="rule-group">
@@ -1694,7 +1699,7 @@ function openAutoSellModal() {
       };
     }
     if (config.enabled && !TIERS.some((tier) => config.tiers[tier].enabled)) {
-      errorNode.textContent = '启用自动售卖时，至少勾选一个品质。';
+      errorNode.textContent = '启用自动售卖时，至少勾选一个星级。';
       return;
     }
     const saveButton = body.querySelector('#asSave');
@@ -1719,8 +1724,8 @@ function openAutoSellModal() {
 
 function openOddsModal() {
   const series = S.selectedSeries;
-  const odds = absoluteOdds(series);
   const cards = getPoolCards(series);
+  const odds = poolOdds(series, cards);
   const counts = TIERS.map((tier) => cards.filter((card) => card.rarity === tier).length);
   const rows = TIERS.map((tier, index) => {
     const count = counts[index];
@@ -1733,14 +1738,14 @@ function openOddsModal() {
     </tr>`;
   }).join('');
   openModal(`概率表 · ${poolName(series)}`, `
-    <p class="modal-note">当前卡池：${esc(poolName(series))}，每抽 ${costFor(series)} 缘元。每次抽取独立，按固定绝对概率计算，不受之前抽取结果影响；单款概率 = 品质概率 ÷ 该品质款数。</p>
+    <p class="modal-note">当前卡池：${esc(poolName(series))}，每抽 ${costFor(series)} 缘元。每次抽取独立，按固定绝对概率计算，不受之前抽取结果影响；单款概率 = 星级概率 ÷ 该星级款数。</p>
     <table class="odds-table">
-      <thead><tr><th>品质</th><th>款数</th><th>品质概率（每抽）</th><th>单款概率（每抽）</th></tr></thead>
+      <thead><tr><th>星级</th><th>款数</th><th>星级概率（每抽）</th><th>单款概率（每抽）</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>
-    <p class="odds-note">每次抽取相互独立，先按品质绝对概率决定品质，再在该品质的通行证中等概率抽取；不设盒位或托盘机制。图鉴与持有记录会按实际结果更新。</p>
-    <p class="odds-note">款式与品质无关：每抽有 ${formatPercent(S.catalog?.finish_odds || 0)} 的概率出特殊款式，每档品质四种，机会均等；其余是素面。特殊款式不会被自动售卖。</p>
-    <p class="odds-note">磨损与品质无关。素面单抽容易出磨损高的旧卡，平均约 65%；十连以上成色更好，平均约 44%，都有机会抽到崭新或战痕累累的。特殊款式成色更好，平均约 20%，最高 50%。</p>
+    <p class="odds-note">每次抽取相互独立，先按绝对概率决定星级，再在该星级的通行证中等概率抽取；不设盒位或托盘机制。图鉴与持有记录会按实际结果更新。</p>
+    <p class="odds-note">款式与星级无关：每抽有 ${formatPercent(S.catalog?.finish_odds || 0)} 的概率出特殊款式，每个星级四种，机会均等；其余是素面。特殊款式不会被自动售卖。</p>
+    <p class="odds-note">磨损与星级无关。素面单抽容易出磨损高的旧卡，平均约 65%；十连以上成色更好，平均约 44%，都有机会抽到崭新或战痕累累的。特殊款式成色更好，平均约 20%，最高 50%。</p>
     <div class="modal-actions"><button id="oddsClose" class="btn" type="button">关闭</button></div>
   `);
   refs.modalBody.querySelector('#oddsClose').addEventListener('click', closeModal);

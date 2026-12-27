@@ -8,8 +8,8 @@
 
 | 文件 | 行数 | 单元 | 小结 |
 |---|---|---|---|
-| [`data/card-assets.json`](#f-38644af639) | 4,706 | 7 | 卡片 key（`<干员id>:<stage>`）到卡面资源的映射，共 784 条、多行格式化 JSON，为每张卡补上成品卡面 `face`、立绘 `art`、立绘类型 `artK… |
-| [`data/catalog.json`](#f-1ae6b22425) | 1 | 17 | 卡池目录的静态数据源：一个单行 JSON 数组，共 56 期、每期 7~9 名干员（合计 407 名，`id` 全局唯一），每名干员按 `editions` 展开成 1~2 张通… |
+| [`data/card-assets.json`](#f-38644af639) | 4,778 | 7 | 卡片 key（`<干员id>:<stage>`）到卡面资源的映射，共 796 条、多行格式化 JSON，为每张卡补上成品卡面 `face`、立绘 `art`、立绘类型 `artK… |
+| [`data/catalog.json`](#f-1ae6b22425) | 1 | 18 | 卡池目录的静态数据源：一个单行 JSON 数组，共 56 期、每期 7~9 名干员（合计 407 名，`id` 全局唯一），每名干员按 `editions` 展开成 1~2 张通… |
 | [`data/farm-catalog.json`](#f-06002241b1) | 112 | 172 | 农庄数值表：货品、作物、动物、鱼种、菜品、顾客、评级、等级门槛、庄务、通用配置和好友规则；由 `app/farm-engine.js` 读取为 `catalog`，并经接口下发给… |
 | [`data/seed-state.json`](#f-8b7f2f70cc) | 1 | 730 | 新游客存档的模板（单行 JSON，约 83 KB，57 个顶层字段）：`app/state.js` 启动时读入为 `seedState`，`newGuestState()` 用 … |
 
@@ -17,31 +17,31 @@
 
 ### `data/card-assets.json` <a id="f-38644af639"></a>
 
-> 卡片 key（`<干员id>:<stage>`）到卡面资源的映射，共 784 条、多行格式化 JSON，为每张卡补上成品卡面 `face`、立绘 `art`、立绘类型 `artKind` 和预览序号 `previewSerial`。`app/catalog.js` 启动时从 `config.dataDir` 可选加载（读不到就当空对象），把每条记录摊平进卡片元数据，再经 `GET /api/catalog` 的 `cards[]` 和展示接口下发给前端 `app.js`、`card-viewer.js`、`showcase.js`。所有路径都相对前端目录 `public/_v024/minigames/pass/`；`design/card3d-all/card-assets.json` 是内容完全相同的副本。
+> 卡片 key（`<干员id>:<stage>`）到卡面资源的映射，共 796 条、多行格式化 JSON，为每张卡补上成品卡面 `face`、立绘 `art`、立绘类型 `artKind` 和预览序号 `previewSerial`。`app/catalog.js` 启动时从 `config.dataDir` 可选加载（读不到就当空对象），把每条记录摊平进卡片元数据，再经 `GET /api/catalog` 的 `cards[]` 和展示接口下发给前端 `app.js`、`card-viewer.js`、`showcase.js`。所有路径都相对前端目录 `public/_v024/minigames/pass/`；`design/card3d-all/card-assets.json` 是内容完全相同的副本。
 
-- 类型 json · 4,706 行 · 156,652 字节 · blob `928763688c` · 解析：JSON.parse + 结构推断 · 索引单元 7
-- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)
+- 类型 json · 4,778 行 · 159,009 字节 · blob `be3222a843` · 解析：JSON.parse + 结构推断 · 索引单元 7
+- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)
 - 内容完全相同的副本：[`design/card3d-all/card-assets.json`](07-design-data.md#f-0189182de6)
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
-| <a id="u-59c6fbe1c2"></a>L1–4706 | 文件 | `(整个文件)` |  |
+| <a id="u-59c6fbe1c2"></a>L1–4778 | 文件 | `(整个文件)` |  |
 
 | 路径 | 类型 | 出现次数 | 取值 | 说明 |
 |---|---|---|---|---|
-| <a id="u-0246db0829"></a>`$` | object | 1 | 映射表，键例：`char_002_amiya:1` `char_002_amiya:2` `char_113_cqbw:1` | 顶层是一个对象映射：键为卡片 key `<干员id>:<stage>`（如 `char_002_amiya:1`，`stage` 1 为精一、2 为精二），值为该卡的卡面资源记录，共 784 条，顺序与 `data/catalog.json` 展开后的卡片顺序一致且一一对应。`app/catalog.js` 模块加载时读取它（可选：读取或解析失败就用空对象 `{}`，服务照常启动），并把每条记录合并进卡片元数据，随 `GET /api/catalog` 的 `cards[]` 下发。 |
-| <a id="u-93894c3adb"></a>`$.*` | object | 784 | 4 个键 | 单张卡的资源记录，固定 4 个字符串字段 `face`、`art`、`artKind`、`previewSerial`。`app/catalog.js` 把它摊平到卡片对象上，并给 `face`、`art` 加上版本号，所以前端直接读 `card.face`、`card.art`；某张卡没有记录时，前端 `cardFaceSrc()` 回退到缩略图 `card.thumb`。 |
-| <a id="u-4a1f9e1884"></a>`$.*.face` | string | 784 | 例：`./media/card-faces/0001_issue-01_amiya_e1.jpg` `./media/card-faces/0002_issue-01_amiya_e2.jpg` `./media/card-faces/0003_issue-01_w_e1.jpg`（不同值 >40） | 预渲染成品卡面（700×1400 的 JPG，已含边框、稀有度徽标、英文名和 `NO.` 编号）的路径，相对前端目录 `public/_v024/minigames/pass/`，指向 `media/card-faces/`，命名为 `<previewSerial>_issue-<两位期号>_<英文名 slug>_e<stage>.jpg`，784 条互不重复；英文名是西里尔字母等非拉丁字符时 slug 为空（如 `0029_issue-03__e1.jpg`，共 28 条）。前端 `app.js` 的 `cardFaceSrc()`/`cardFaceHtml()` 用它渲染图鉴格子、展示通行证预览和自定义展示候选项，`card-viewer.js` 在缺 `art` 时回退到它，`app/showcase.js` 的 `showcasePayload` 原样返回。 |
-| <a id="u-68b8504dae"></a>`$.*.art` | string | 784 | 例：`./media/card-art/char_002_amiya_1.webp` `./media/card-art/char_002_amiya_2.webp` `./media/card-art/char_113_cqbw_1.webp`（不同值 >40） | 不带卡框和文字的立绘路径，形如 `./media/card-art/<干员id>_<stage>.webp`，784 条各指向自己的文件：精一 407 张是 `make-cutout.py` 从成品卡面抠出的 700×1400 透明图，精二除 `char_4037_demetr_2.webp`（2048×2048，唯一 `artKind` 为 `full`）外是 768×1536。前端把它当作 `cutout` 传给 `box-art.js` 的 `passLayers`，用来把卡面拆成能前后错开的几层；检视器和展示页缺 `face` 时也用它垫底。`app/showcase.js` 的 `showcasePayload` 原样透传。 |
-| <a id="u-27b55c9c0e"></a>`$.*.artKind` | string | 784 | `print`×783 `full`×1 | 立绘来源类型：`print`（783 条，1:2 的印刷版式立绘）、`full`（仅 `char_4037_demetr:2` 一条，方形立绘）。取值最初由 `design/card3d-all/` 下的 `resolve-art.mjs`、`resolve-print.mjs` 标注，精一换成抠图后统一为 `print`；运行时只由 `app/showcase.js` 的 `showcasePayload` 透传给展示页，前端不据此分支。 |
-| <a id="u-97318b6e61"></a>`$.*.previewSerial` | string | 784 | 例：`0001` `0002` `0003`（不同值 >40） | 四位补零的预览序号字符串，取值 `0001`~`0784`，即该卡在整个目录中的顺序号，与 `face` 文件名前缀以及成品卡面上印的 `NO.` 一致。`card-viewer.js` 在没有实际持有实例（图鉴预览）时用它充当卡面编号，有实例时改用实例自己的 `serial_number`；它不是全服铸造编号（后者由 `pass_serials` 表在抽卡时分配）。 |
+| <a id="u-0246db0829"></a>`$` | object | 1 | 映射表，键例：`char_002_amiya:1` `char_002_amiya:2` `char_113_cqbw:1` | 顶层是一个对象映射：键为卡片 key `<干员id>:<stage>`（如 `char_002_amiya:1`，`stage` 1 为精一、2 为精二、3 为 6 星卡），值为该卡的卡面资源记录，共 796 条，与 `data/catalog.json` 展开后的卡片一一对应；6 星的 12 条由 `make-stars.py` 写在最后。`app/catalog.js` 模块加载时读取它（可选：读取或解析失败就用空对象 `{}`，服务照常启动），并把每条记录合并进卡片元数据，随 `GET /api/catalog` 的 `cards[]` 下发。 |
+| <a id="u-93894c3adb"></a>`$.*` | object | 796 | 4 个键 | 单张卡的资源记录，固定 4 个字符串字段 `face`、`art`、`artKind`、`previewSerial`。`app/catalog.js` 把它摊平到卡片对象上，并给 `face`、`art` 加上版本号，所以前端直接读 `card.face`、`card.art`；某张卡没有记录时，前端 `cardFaceSrc()` 回退到缩略图 `card.thumb`。 |
+| <a id="u-4a1f9e1884"></a>`$.*.face` | string | 796 | 例：`./media/card-faces/0001_issue-01_amiya_e1.jpg` `./media/card-faces/0002_issue-01_amiya_e2.jpg` `./media/card-faces/0003_issue-01_w_e1.jpg`（不同值 >40） | 预渲染成品卡面（700×1400 的 JPG，已含边框、星星标、英文名和 `NO.` 编号）的路径，相对前端目录 `public/_v024/minigames/pass/`，指向 `media/card-faces/`，命名为 `<previewSerial>_issue-<两位期号>_<英文名 slug>_e<stage>.jpg`，796 条互不重复；英文名是西里尔字母等非拉丁字符时 slug 为空（如 `0029_issue-03__e1.jpg`，共 28 条）。前端 `app.js` 的 `cardFaceSrc()`/`cardFaceHtml()` 用它渲染小卡片、图鉴格子、展示通行证预览和自定义展示候选项，`card-viewer.js` 用它做 3D 卡的正面，`app/showcase.js` 的 `showcasePayload` 原样返回。 |
+| <a id="u-68b8504dae"></a>`$.*.art` | string | 796 | 例：`./media/card-art/char_002_amiya_1.webp` `./media/card-art/char_002_amiya_2.webp` `./media/card-art/char_113_cqbw_1.webp`（不同值 >40） | 不带卡框和文字的立绘路径，形如 `./media/card-art/<干员id>_<stage>.webp`，796 条各指向自己的文件：精一 407 张是 `make-cutout.py` 从成品卡面抠出的 700×1400 透明图，精二除 `char_4037_demetr_2.webp`（2048×2048，唯一 `artKind` 为 `full`）外是 768×1536，6 星 12 张是 `make-stars.py` 做的 700×1400 红色背景版。前端把它当作 `cutout` 传给 `box-art.js` 的 `passLayers`，用来把卡面拆成能前后错开的几层；检视器和展示页缺 `face` 时也用它垫底。`app/showcase.js` 的 `showcasePayload` 原样透传。 |
+| <a id="u-27b55c9c0e"></a>`$.*.artKind` | string | 796 | `print`×795 `full`×1 | 立绘来源类型：`print`（783 条，1:2 的印刷版式立绘）、`full`（仅 `char_4037_demetr:2` 一条，方形立绘）。取值最初由 `design/card3d-all/` 下的 `resolve-art.mjs`、`resolve-print.mjs` 标注，精一换成抠图后统一为 `print`；运行时只由 `app/showcase.js` 的 `showcasePayload` 透传给展示页，前端不据此分支。 |
+| <a id="u-97318b6e61"></a>`$.*.previewSerial` | string | 796 | 例：`0001` `0002` `0003`（不同值 >40） | 四位补零的预览序号字符串，取值 `0001`~`0784`，即该卡在整个目录中的顺序号，与 `face` 文件名前缀以及成品卡面上印的 `NO.` 一致。`card-viewer.js` 在没有实际持有实例（图鉴预览）时用它充当卡面编号，有实例时改用实例自己的 `serial_number`；它不是全服铸造编号（后者由 `pass_serials` 表在抽卡时分配）。 |
 
 ### `data/catalog.json` <a id="f-1ae6b22425"></a>
 
-> 卡池目录的静态数据源：一个单行 JSON 数组，共 56 期、每期 7~9 名干员（合计 407 名，`id` 全局唯一），每名干员按 `editions` 展开成 1~2 张通行证，总计 784 张。`app/catalog.js` 在服务启动时经 `config.catalogPath` 同步读取，按 `core` 与阶段推算稀有度，供 `app/draw.js` 抽卡、`app/showcase.js` 展示以及 `GET /api/catalog`、`POST /api/quotes` 使用；文件缺失或 JSON 损坏会直接导致启动失败。增删干员会改变卡片 key 集合，需要同步 `data/card-assets.json` 和前端 `public/_v024/minigames/pass/media/` 下的图片；其中 `serial`、`tone` 两个字段目前没有任何代码读取。
+> 卡池目录的静态数据源：一个单行 JSON 数组，共 56 期、每期 7~9 名干员（合计 407 名，`id` 全局唯一），每名干员按 `editions` 展开成 1~2 张通行证，标了 `ultimate` 的 12 名再加一张 6 星卡，总计 796 张。`app/catalog.js` 在服务启动时经 `config.catalogPath` 同步读取，按 `core` 与阶段推算稀有度，供 `app/draw.js` 抽卡、`app/showcase.js` 展示以及 `GET /api/catalog`、`POST /api/quotes` 使用；文件缺失或 JSON 损坏会直接导致启动失败。增删干员会改变卡片 key 集合，需要同步 `data/card-assets.json` 和前端 `public/_v024/minigames/pass/media/` 下的图片；其中 `serial`、`tone` 两个字段目前没有任何代码读取。
 
-- 类型 json · 1 行 · 71,307 字节 · blob `59908243aa` · 解析：JSON.parse + 结构推断 · 仓库内换行：crlf · 索引单元 17
-- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`app/config.js`](02-backend.md#f-ac5176d362)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)
+- 类型 json · 1 行 · 71,499 字节 · blob `23e57a179f` · 解析：JSON.parse + 结构推断 · 仓库内换行：crlf · 索引单元 18
+- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/config.js`](02-backend.md#f-ac5176d362)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
@@ -54,7 +54,7 @@
 | <a id="u-f7048189db"></a>`$[].number` | number | 56 | 例：`1` `2` `3`（不同值 >40）；范围 1–56 | 期号，整数 1~56，连续且不重复。它就是接口里的 `series`：`POST /api/draw` 和 `POST /api/quotes` 用 `series` 等于期号选中该期卡池（`series` 为 0 表示全部期混合的混盒池），存档的 `featured` 数组里存的也是它；`app/catalog.js` 用 `Number(issue.number)` 写入每张卡的 `number` 字段。 |
 | <a id="u-5a769b2827"></a>`$[].tint` | string | 56 | 例：`#ff7f7e` `#7fffff` `#feff7f`（不同值 13） | 该期的主题色，`#rrggbb` 小写十六进制字符串，56 期共用 13 种颜色（如 `#ff7f7e`、`#7fffff`、`#f7f7f7`）。`app/catalog.js` 把它复制到 `issues[].tint` 和该期每张卡的 `tint`（缺省 `#888888`）；前端 `renderPoolBar()` 取 `issue.tint` 作为卡池标签圆点的 CSS 变量 `--tab-tint`，不符合 `#` 加 3~8 位十六进制时回退 `#f2c84b`。 |
 | <a id="u-fdee1b96fd"></a>`$[].operators` | array | 56 | 长度 7–9（共 407 项） | 该期收录的干员数组，每期 7~9 人，全目录合计 407 人。数组顺序决定该期卡片 key 的生成顺序（每名干员先 `:1` 后 `:2`），进而决定 `issues[].cards`、图鉴排列以及 `card-assets.json` 里 `previewSerial` 的编号顺序；`app/catalog.js` 用 `issue.operators \|\| []` 遍历，缺失时该期为空池。 |
-| <a id="u-390783a2a9"></a>`$[].operators[]` | object | 407 | 10 个键 | 一名干员的记录 `{id, name, title, serial, profession, team, tone, editions, stars, core}`。`app/catalog.js` 按 `editions` 把它展开成 1 或 2 张卡，key 为 `<id>:<stage>`，并写入 `name`、`title`、`stars`、`profession`、`team`、`core` 以及推算出的 `rarity`；`serial` 和 `tone` 不会进入卡片元数据。 |
+| <a id="u-390783a2a9"></a>`$[].operators[]` | object | 407 | 10–11 个键 | 一名干员的记录 `{id, name, title, serial, profession, team, tone, editions, stars, core}`。`app/catalog.js` 按 `editions` 把它展开成 1 或 2 张卡，key 为 `<id>:<stage>`，并写入 `name`、`title`、`stars`、`profession`、`team`、`core` 以及推算出的 `rarity`；`serial` 和 `tone` 不会进入卡片元数据。 |
 | <a id="u-6dc310e8bd"></a>`$[].operators[].id` | string | 407 | 例：`char_002_amiya` `char_113_cqbw` `char_400_weedy`（不同值 >40） | 干员内部 ID，格式 `char_<数字>_<代号>`（如 `char_002_amiya`），407 个互不重复，同一干员不会跨期出现。它是卡片 key 的前缀，也是资源文件名的主干：`media/card-art/<id>_<stage>.webp`、`media/thumbs/<id>_<stage>.jpg`、`media/showcase/<id>_<stage>.webp`、`media/cards/<id>.jpg`；`app/catalog.js` 在 `name` 缺失时还会用它兜底作显示名。 |
 | <a id="u-d7c9f5c9ef"></a>`$[].operators[].name` | string | 407 | 例：`阿米娅` `W` `温蒂`（不同值 >40） | 干员中文名（如 `阿米娅`、`温蒂`）。`app/catalog.js` 写入卡片的 `name`（缺省回退到 `id`）；前端 `displayName()` 仅在 `title` 为空时才用它，`poolInfo()` 也用它列出本池干员：显示在抽卡页标题下方，并印到盒背名单上。 |
 | <a id="u-1a4bf5e1b7"></a>`$[].operators[].title` | string | 407 | 例：`Amiya` `W` `Weedy`（不同值 >40） | 干员官方外文名，多数是英文（`Amiya`、`Weedy`），部分是西里尔字母等原文（如 `Роса`），有 10 个与 `name` 相同（`W`、`12F`、`Lancet-2` 等），没有空值。`app/catalog.js` 写入卡片的 `title`；前端 `displayName()` 优先显示它，`card-viewer.js` 和展示页把它转大写作卡面标题，卡面生成脚本还用它生成 `face` 文件名里的 slug。 |
@@ -65,6 +65,7 @@
 | <a id="u-dc89cde41b"></a>`$[].operators[].editions` | number | 407 | `2`×377 `1`×30 | 该干员的通行证版本数，取值 1（30 人，全部是 1~3 星、没有精二阶段的干员）或 2（377 人）。`app/catalog.js` 用 `Math.min(2, Math.max(1, Number(operator.editions) \|\| 1))` 钳制到 1~2 后让 `stage` 从 1 循环到该值：为 1 时只生成 `<id>:1`（精一）一张卡，为 2 时生成 `<id>:1` 和 `<id>:2`（精二）两张，所以 784 张卡等于各干员 `editions` 之和。 |
 | <a id="u-c802e3cf85"></a>`$[].operators[].stars` | number | 407 | `5`×183 `6`×134 `4`×60 `3`×17 `2`×5 `1`×8 | 干员在原作中的星级，整数 1~6（6 星 134、5 星 183、4 星 60、3 星 17、2 星 5、1 星 8）。`app/catalog.js` 以 `Number(stars) \|\| 0` 写入卡片的 `stars` 并下发，但稀有度档位并不由它决定（由 `core` 和 `stage` 决定），当前前端也不读取。 |
 | <a id="u-958e5b8bee"></a>`$[].operators[].core` | boolean | 407 | `true`×139 `false`×268 | 是否为该期的核心干员（`true` 139 人：134 个 6 星加阿米娅、德克萨斯等 5 个 5 星；`false` 268 人），每期 1~4 个。它决定稀有度：`app/catalog.js` 取 `TIERS[(core ? 2 : 0) + stage - 1]`，核心干员精一为 `epic`、精二为 `legendary`，非核心精一为 `common`、精二为 `rare`；`app/draw.js` 的 `valuation` 还把 `core` 作为一条 `protected` 理由。 |
+| <a id="u-61a3513718"></a>`$[].operators[].ultimate` | boolean | 12 | `true`×12 | 可选，值为 `true` 的干员另有一张 6 星卡（stage 3）。目前是 12 位人气较高的 5 星卡干员；增减后要运行 `design/card3d-all/make-stars.py` 生成图片和 `card-assets.json` 记录，并改 `test/account.test.mjs` 里的张数。 |
 
 ### `data/farm-catalog.json` <a id="f-06002241b1"></a>
 
@@ -265,21 +266,21 @@
 | 路径 | 类型 | 出现次数 | 取值 | 说明 | 字段名在代码中出现 |
 |---|---|---|---|---|---|
 | <a id="u-85a990021a"></a>`$` | object | 1 | 57 个键 | 新游客存档的模板对象，共 57 个顶层字段。`app/state.js` 模块加载时经 `config.seedPath` 读入为 `seedState`，`newGuestState(playerId, now)` 用 `structuredClone` 复制后交给 `applyDynamicState` 填入 `player`、`account`、`server_time`、`day`、`reset_at`，再由 `app/auth.js` 的 `createGuest` 序列化写入 `players.state_json`。其中只有抽卡相关的十来个字段被当前代码读写，其余是原版游戏状态快照的遗留内容，仅随 `/api/state` 原样下发。 |  |
-| <a id="u-fec7aa4beb"></a>`$.player` | string | 1 | ``×1 | 玩家编号占位，种子里是空串。`applyDynamicState` 每次下发状态都用会话的 `player_id`（`RI-` 加 10 位大写十六进制）覆盖它；前端 `api()` 把它放进请求头 `X-RI-Player`，`renderHeader` 把它写进主菜单抽屉账号区的 `#playerLine`（并不在页头），`openDeleteGuestModal` 在注销确认里显示它，分享展示时拼进 `showcase.html?u=`，注册／绑定时作为 `player` 参数回传给 `registerAccount` 校验（与会话不符抛 412）。`app/showcase.js` 的 `ownerLabel` 取它末 4 位字母数字生成展示者标签 `PASS-XXXX`。 | admin.js: 14；auth.js: 55,259,263,270,273,279,293,294,295；draw.js: 204；farm-engine.js: 499,505；farm.js: 43,76,104,137,146,167；server.js: 75,97,148,231,297,305；showcase.js: 43,87,113；state.js: 7,8,32；app.js: 395,660,669,670,1007,1010,1451,1493,1791；farm.js: 309,310,496,498,506,581,582,583,617,622,…共12；showcase.js: 36,37,43 |
-| <a id="u-929cb03682"></a>`$.balance` | number | 1 | `100`×1 | 缘元余额，新存档初始为 100。`app/draw.js` 的 `drawCore` 在余额小于总价时抛 400「缘元不足」，否则扣除 `单价 × 抽数`，并把自动回收得到的 `resale` 加回；前端 `renderHeader`、`renderActions`、`openDrawConfirm` 读取它来显示余额、禁用抽卡按钮。当前没有任何其他途径增加余额。 | auth.js: 217；draw.js: 245,246,247,260,298；farm.js: 22,29,46；market.js: 94,95,101,104,128,129,138,142,228,300,…共26；welfare.js: 25,37,43,53；app.js: 163,656,657,658,687,689,705,814,821,1124,…共13；farm.js: 390；home.js: 132；market.js: 344,464,468,551,657,832,836 |
-| <a id="u-649da3ef61"></a>`$.draws` | number | 1 | `0`×1 | 累计抽卡次数，初始 0。`drawCore` 每次抽卡后加上本次抽数，并用抽前的值给结果项编号 `draw_number`；前端 `app.js` 把它作为「累计抽取」显示在「我的」页的统计里。 | draw.js: 271,319；app.js: 706 |
+| <a id="u-fec7aa4beb"></a>`$.player` | string | 1 | ``×1 | 玩家编号占位，种子里是空串。`applyDynamicState` 每次下发状态都用会话的 `player_id`（`RI-` 加 10 位大写十六进制）覆盖它；前端 `api()` 把它放进请求头 `X-RI-Player`，`renderHeader` 把它写进主菜单抽屉账号区的 `#playerLine`（并不在页头），`openDeleteGuestModal` 在注销确认里显示它，分享展示时拼进 `showcase.html?u=`，注册／绑定时作为 `player` 参数回传给 `registerAccount` 校验（与会话不符抛 412）。`app/showcase.js` 的 `ownerLabel` 取它末 4 位字母数字生成展示者标签 `PASS-XXXX`。 | admin.js: 14；auth.js: 55,259,263,270,273,279,293,294,295；draw.js: 209；farm-engine.js: 499,505；farm.js: 43,76,104,137,146,167；server.js: 75,97,148,231,297,305；showcase.js: 41,85,111；state.js: 7,8,32；app.js: 399,666,675,676,1013,1016,1456,1498,1796；farm.js: 309,310,496,498,506,581,582,583,617,622,…共12；showcase.js: 36,37,43 |
+| <a id="u-929cb03682"></a>`$.balance` | number | 1 | `100`×1 | 缘元余额，新存档初始为 100。`app/draw.js` 的 `drawCore` 在余额小于总价时抛 400「缘元不足」，否则扣除 `单价 × 抽数`，并把自动回收得到的 `resale` 加回；前端 `renderHeader`、`renderActions`、`openDrawConfirm` 读取它来显示余额、禁用抽卡按钮。当前没有任何其他途径增加余额。 | auth.js: 217；draw.js: 250,251,252,265,303；farm.js: 22,29,46；market.js: 94,95,101,104,128,129,138,142,228,300,…共26；welfare.js: 25,37,43,53；app.js: 167,662,663,664,693,695,711,820,827,1129,…共13；farm.js: 390；home.js: 132；market.js: 344,464,468,551,657,832,836 |
+| <a id="u-649da3ef61"></a>`$.draws` | number | 1 | `0`×1 | 累计抽卡次数，初始 0。`drawCore` 每次抽卡后加上本次抽数，并用抽前的值给结果项编号 `draw_number`；前端 `app.js` 把它作为「累计抽取」显示在「我的」页的统计里。 | draw.js: 276,324；app.js: 712 |
 | <a id="u-a44f5cec86"></a>`$.bg_free_draws` | number | 1 | `0`×1 | 原版战棋玩法赠送的免费抽数，初始 0。这个顶层字段在后端和前端代码里都没有引用（`codeRefs` 为 0），仅随存档下发；`battlegrounds.daily_bonus` 里还有一个同名子字段，同样未使用。 | 未出现 |
-| <a id="u-69056c2159"></a>`$.mixed_draws` | number | 1 | `0`×1 | 混盒池（`series` 为 0）已抽次数，初始 0。`drawCore` 在混盒池抽卡后累加，并在 `mixed_max_draws > 0` 且 `mixed_draws + count` 超过上限时抛 400「混盒池本次最多还能抽 N 抽」；前端 `mixedLeft()` 用它计算剩余次数。没有任何代码把它清零，所以当前实现下这是每个存档的终身计数。 | draw.js: 251,320；app.js: 449 |
+| <a id="u-69056c2159"></a>`$.mixed_draws` | number | 1 | `0`×1 | 混盒池（`series` 为 0）已抽次数，初始 0。`drawCore` 在混盒池抽卡后累加，并在 `mixed_max_draws > 0` 且 `mixed_draws + count` 超过上限时抛 400「混盒池本次最多还能抽 N 抽」；前端 `mixedLeft()` 用它计算剩余次数。没有任何代码把它清零，所以当前实现下这是每个存档的终身计数。 | draw.js: 256,325；app.js: 453 |
 | <a id="u-216a853ad7"></a>`$.apple_gifts` | array | 1 | 长度 0 | 原版 apple 藏品系统（另见 `apple_market`）的赠礼记录列表，种子里是空数组；当前后端和前端都不读写，仅随存档下发。 | 未出现 |
-| <a id="u-42cffd0e61"></a>`$.mixed_max_draws` | number | 1 | `180`×1 | 混盒池抽卡次数上限，种子值 180。`drawCore` 把它与 `mixed_draws` 比较来拒绝超限的抽卡请求（400）；前端 `mixedLeft()` 返回 `max - mixed_draws`，值为 0 或缺失时视为不限次数，并据此禁用单抽、十连、百连按钮和显示「混盒池次数已经用完」。 | draw.js: 250；app.js: 448 |
-| <a id="u-cea4f15ee9"></a>`$.instances` | array | 1 | 长度 0 | 玩家持有的通行证实例数组，初始为空。`drawCore` 把未被自动回收的抽卡结果追加进来，元素形如 `{instance_id, key, rarity, serial_number, wear_float, resale, protected, locked, pinned, auto_sold}`；`app/showcase.js` 的 `ownedInstances` 从中选展示卡并校验 `instance_id`，前端 `ownedInstances()` 和 `renderInventoryView` 用它渲染仓库与「持有 N 张」。 | draw.js: 261,300；showcase.js: 10,11；app.js: 502,879,882,883,887 |
-| <a id="u-002eafb440"></a>`$.counts` | object | 1 | 0 个键 | 卡片 key → 当前持有张数的映射，初始 `{}`。只有 `app/draw.js` 读写：实例入库时加 1，并把抽到前的数量作为 `ownedBefore` 传给 `shouldAutoSell`（配合 `keep_last` 保留第一张）；前端不读取存档里的这个字段，`app.js` 里命中的 `counts` 是赔率弹窗的局部变量。 | draw.js: 262,279,301；app.js: 1724,1726 |
+| <a id="u-42cffd0e61"></a>`$.mixed_max_draws` | number | 1 | `180`×1 | 混盒池抽卡次数上限，种子值 180。`drawCore` 把它与 `mixed_draws` 比较来拒绝超限的抽卡请求（400）；前端 `mixedLeft()` 返回 `max - mixed_draws`，值为 0 或缺失时视为不限次数，并据此禁用单抽、十连、百连按钮和显示「混盒池次数已经用完」。 | draw.js: 255；app.js: 452 |
+| <a id="u-cea4f15ee9"></a>`$.instances` | array | 1 | 长度 0 | 玩家持有的通行证实例数组，初始为空。`drawCore` 把未被自动回收的抽卡结果追加进来，元素形如 `{instance_id, key, rarity, serial_number, wear_float, resale, protected, locked, pinned, auto_sold}`；`app/showcase.js` 的 `ownedInstances` 从中选展示卡并校验 `instance_id`，前端 `ownedInstances()` 和 `renderInventoryView` 用它渲染仓库与「持有 N 张」。 | draw.js: 266,305；showcase.js: 8,9；app.js: 501,885,888,889,893 |
+| <a id="u-002eafb440"></a>`$.counts` | object | 1 | 0 个键 | 卡片 key → 当前持有张数的映射，初始 `{}`。只有 `app/draw.js` 读写：实例入库时加 1，并把抽到前的数量作为 `ownedBefore` 传给 `shouldAutoSell`（配合 `keep_last` 保留第一张）；前端不读取存档里的这个字段，`app.js` 里命中的 `counts` 是赔率弹窗的局部变量。 | draw.js: 267,284,306；app.js: 1729,1731 |
 | <a id="u-1fa4e30309"></a>`$.listings` | array | 1 | 长度 0 | 原版交易行中玩家自己的挂单列表，种子里是空数组；当前没有任何代码读写，交易类动作会落到 `POST /api/:action` 兜底路由返回 501「该功能尚未开放」。 | 未出现 |
 | <a id="u-7f10108cfb"></a>`$.system_stock` | object | 1 | 0 个键 | 原版的系统库存数据，种子里是空对象。存档中的这个字段没有代码读取；`codeRefs` 命中的 `app/server.js` 是同名接口 `POST /api/system_stock`，它与存档无关，直接返回 `app/stubs.js` 的桩数据 `{ items: [], total: 0 }`。 | server.js: 277 |
-| <a id="u-69260d676c"></a>`$.history` | array | 1 | 长度 0 | 原版的历史记录列表（交易或操作流水），种子里是空数组；当前后端和前端都不读写。 | market.js: 921；app.js: 2189；market.js: 424,425,426,519,520,521,550 |
-| <a id="u-e270154b7f"></a>`$.account` | object | 1 | 3 个键 | 账号绑定信息 `{registered, email_hint, guest_buy_draws}`，种子值依次为 `false`、空串、15。`applyDynamicState` 每次按会话是否带邮箱重写 `registered`，用 `maskEmail` 生成打码后的 `email_hint`，并在 `guest_buy_draws` 不是数字时补 15；前端 `renderHeader`、`openDeleteGuestModal` 根据 `registered` 切换「账号存档／游客存档（仅本机）」文案以及绑定、注销按钮。`guest_buy_draws` 只被保留，没有任何逻辑使用；`codeRefs` 里 `admin.js`、`auth.js` 的命中是数据库账号行的同名局部变量。 | admin.js: 11,40,47,48,51,58,59,62；auth.js: 245,249,255,261,270,273,368,369,375,381,…共17；state.js: 9,10,11,12,13；app.js: 659,660,1484；market.js: 104,467,486 |
-| <a id="u-1609c54e3a"></a>`$.account.registered` | boolean | 1 | `false`×1 |  | state.js: 10；app.js: 659,1484 |
-| <a id="u-19c6ed389c"></a>`$.account.email_hint` | string | 1 | ``×1 |  | state.js: 11；app.js: 660 |
+| <a id="u-69260d676c"></a>`$.history` | array | 1 | 长度 0 | 原版的历史记录列表（交易或操作流水），种子里是空数组；当前后端和前端都不读写。 | market.js: 921；app.js: 2194；market.js: 424,425,426,519,520,521,550 |
+| <a id="u-e270154b7f"></a>`$.account` | object | 1 | 3 个键 | 账号绑定信息 `{registered, email_hint, guest_buy_draws}`，种子值依次为 `false`、空串、15。`applyDynamicState` 每次按会话是否带邮箱重写 `registered`，用 `maskEmail` 生成打码后的 `email_hint`，并在 `guest_buy_draws` 不是数字时补 15；前端 `renderHeader`、`openDeleteGuestModal` 根据 `registered` 切换「账号存档／游客存档（仅本机）」文案以及绑定、注销按钮。`guest_buy_draws` 只被保留，没有任何逻辑使用；`codeRefs` 里 `admin.js`、`auth.js` 的命中是数据库账号行的同名局部变量。 | admin.js: 11,40,47,48,51,58,59,62；auth.js: 245,249,255,261,270,273,368,369,375,381,…共17；state.js: 9,10,11,12,13；app.js: 665,666,1489；market.js: 104,467,486 |
+| <a id="u-1609c54e3a"></a>`$.account.registered` | boolean | 1 | `false`×1 |  | state.js: 10；app.js: 665,1489 |
+| <a id="u-19c6ed389c"></a>`$.account.email_hint` | string | 1 | ``×1 |  | state.js: 11；app.js: 666 |
 | <a id="u-775835bb42"></a>`$.account.guest_buy_draws` | number | 1 | `15`×1 |  | state.js: 12,13 |
 | <a id="u-04749dd11c"></a>`$.procurement` | object | 1 | 3 个键 | 原版采购功能的计数 `{count: 0, limit: 15, wait: 600}`（已用次数、上限、等待秒数）；当前后端和前端都不读写，仅随存档下发。 | 未出现 |
 | <a id="u-f72a8e49a8"></a>`$.procurement.count` | number | 1 | `0`×1 |  |  |
@@ -316,7 +317,7 @@
 | <a id="u-dc1a454450"></a>`$.apple_market.sales` | array | 1 | 长度 0 |  |  |
 | <a id="u-e77126d511"></a>`$.profiles` | object | 1 | 0 个键 | 玩家编号 → 公开资料的映射，种子里是空对象。存档字段无人读取；`codeRefs` 命中的是 `app/stubs.js` 里 `serialLookupResponse`、`broadcastsResponse` 桩响应中的同名键。 | stubs.js: 43,61 |
 | <a id="u-0661271505"></a>`$.avatar_keys` | array | 1 | 长度 0 | 原版可选作头像的卡片 key 列表，种子里是空数组；当前代码不读写（前端头像只显示 `account.email_hint` 的首字母或「缘」字）。 | 未出现 |
-| <a id="u-f291c0798d"></a>`$.unlocked` | array | 1 | 长度 0 | 已点亮图鉴的卡片 key 数组，初始为空。`drawCore` 第一次抽到某张卡时追加（即使这一张被自动回收也算点亮），并在响应里返回本次的 `new_unlocked`；前端 `renderDrawShowcase`、`renderInventoryView`、`renderCollectionView` 用它显示「已点亮 N / 784」以及图鉴格子的锁定状态。 | draw.js: 263,264,306；app.js: 695,702,707,710,797,798,880,882,1040,1066,…共11；home.js: 65,66,67 |
+| <a id="u-f291c0798d"></a>`$.unlocked` | array | 1 | 长度 0 | 已点亮图鉴的卡片 key 数组，初始为空。`drawCore` 第一次抽到某张卡时追加（即使这一张被自动回收也算点亮），并在响应里返回本次的 `new_unlocked`；前端 `renderDrawShowcase`、`renderInventoryView`、`renderCollectionView` 用它显示「已点亮 N / 784」以及图鉴格子的锁定状态。 | draw.js: 268,269,311；app.js: 701,708,713,716,803,804,886,888,1046,1072,…共11；home.js: 65,66,67 |
 | <a id="u-2977fba754"></a>`$.claimed_series` | array | 1 | 长度 0 | 从名称看是原版已领取整期收集奖励的期号列表，种子里是空数组；当前后端和前端都不读写。 | 未出现 |
 | <a id="u-a0417bc581"></a>`$.allowance` | object | 1 | 4 个键 | 原版津贴结算数据 `{days: 1, amount: 0, fee: 0, total: 0}`；当前代码不读写，仅随存档下发。 | 未出现 |
 | <a id="u-d55423431c"></a>`$.allowance.days` | number | 1 | `1`×1 |  |  |
@@ -332,7 +333,7 @@
 | <a id="u-3f4f859d9c"></a>`$.bounties[].series` | number | 1 | `15`×1 |  |  |
 | <a id="u-1b5bac760c"></a>`$.bounties[].key` | string | 1 | `char_4178_alanna:1`×1 |  |  |
 | <a id="u-07ab69d96c"></a>`$.notices` | array | 1 | 长度 0 | 原版的个人通知列表，种子里是空数组；当前代码不读写。 | 未出现 |
-| <a id="u-d641fe3163"></a>`$.farm` | object | 1 | 35 个键 | 原版农场／行情玩法的整块快照，约 33 KB（32,688 字节），是种子文件里最大的字段：周期参数（`step: 600`、`grow_sec: 7200`、`period` 等时间戳停在 2026-12-24）、15 个标的的 `prices[]`（期货 `NM-01`~`NM-07`、股票 `RHINE`、`PENGUIN`、`KARLAN` 等 7 只、指数 `TERRA-ETF`，各带价格序列和资金流）、`news_feed`、`event`、`shareholders` 等。内容不被使用：它没有 `version: 1`，`farm-engine.js` 的 `normalizeFarm` 会忽略它并新开一座农庄，玩家首次进入农庄后被覆盖；注意 `shareholders[].top[]` 里带有原服其他玩家的编号和昵称（45 条、33 个不同玩家），会被复制进每个新存档并下发。 | farm-engine.js: 14,61,62,63,64,65,67,68,70,71,…共104；farm.js: 11,16,22,28,38,41,47,48,108,109,…共17；server.js: 8,188,191,192,193,194,195,196,197；state.js: 36；app.js: 3,39,193,1236,1276,1279；farm-art.js: 4；farm.js: 9,13,14,26,50,57,66,147,149,203,…共34 |
+| <a id="u-d641fe3163"></a>`$.farm` | object | 1 | 35 个键 | 原版农场／行情玩法的整块快照，约 33 KB（32,688 字节），是种子文件里最大的字段：周期参数（`step: 600`、`grow_sec: 7200`、`period` 等时间戳停在 2026-12-24）、15 个标的的 `prices[]`（期货 `NM-01`~`NM-07`、股票 `RHINE`、`PENGUIN`、`KARLAN` 等 7 只、指数 `TERRA-ETF`，各带价格序列和资金流）、`news_feed`、`event`、`shareholders` 等。内容不被使用：它没有 `version: 1`，`farm-engine.js` 的 `normalizeFarm` 会忽略它并新开一座农庄，玩家首次进入农庄后被覆盖；注意 `shareholders[].top[]` 里带有原服其他玩家的编号和昵称（45 条、33 个不同玩家），会被复制进每个新存档并下发。 | farm-engine.js: 14,61,62,63,64,65,67,68,70,71,…共104；farm.js: 11,16,22,28,38,41,47,48,108,109,…共17；server.js: 8,188,191,192,193,194,195,196,197；state.js: 36；app.js: 3,37,197,1241,1281,1284；farm-art.js: 4；farm.js: 9,13,14,26,50,57,66,147,149,203,…共34 |
 | <a id="u-a231da986a"></a>`$.farm.period` | number | 1 | `1798120200`×1 |  |  |
 | <a id="u-f28a0e5c5f"></a>`$.farm.next_at` | number | 1 | `1798120800`×1 |  |  |
 | <a id="u-677b44349d"></a>`$.farm.step` | number | 1 | `600`×1 |  |  |
@@ -928,14 +929,14 @@
 | <a id="u-885e75e2e4"></a>`$.craft_sizes[]` | number | 3 | `10`×1 `5`×2 |  |  |
 | <a id="u-4534bc0d20"></a>`$.day` | string | 1 | `2000-01-01`×1 | 存档所处的自然日，种子里是占位值 `2000-01-01`。`applyDynamicState` 每次用 `dayStringShanghai(now)`（按 UTC+8 取 `YYYY-MM-DD`）覆盖；目前没有逻辑依据它做每日重置，前端也不读取。 | market-story.js: 134,135；market.js: 180,181,252,280,281,286,291,904,910,911,…共13；state.js: 16；farm.js: 315；home.js: 34,51；market-chart.js: 28,30,31,174,298,518 |
 | <a id="u-1d3abdf2d5"></a>`$.daily` | number | 1 | `100`×1 | 数值 100，从名称和取值看是原版的每日补给额度（与初始 `balance` 相同）。当前代码并不读取它——`codeRefs` 里 `app/util.js` 的命中只是注释中的单词 daily——所以这里没有每日发放缘元的逻辑。 | farm-engine.js: 50,64,65,144,264,345,426,463,489,490,…共12；util.js: 76；farm.js: 353,359 |
-| <a id="u-1978bb9b53"></a>`$.costs` | object | 1 | 4 个键 | 各卡池单抽价格 `{mixed: 10, bg: 15, series: 25, limited: []}`。`drawCore` 在混盒池取 `costs.mixed`、精选期池取 `costs.series`（缺省分别为 10、25），乘以抽数得总价，结果不是有限数或为负时抛 500「卡池价格配置错误」；前端 `costFor()` 读同样的字段生成按钮文案并判断余额。`bg` 和 `limited` 没有使用方。 | draw.js: 242；app.js: 442,443 |
-| <a id="u-91b1a25b07"></a>`$.costs.mixed` | number | 1 | `10`×1 |  | draw.js: 242；app.js: 443 |
+| <a id="u-1978bb9b53"></a>`$.costs` | object | 1 | 4 个键 | 各卡池单抽价格 `{mixed: 10, bg: 15, series: 25, limited: []}`。`drawCore` 在混盒池取 `costs.mixed`、精选期池取 `costs.series`（缺省分别为 10、25），乘以抽数得总价，结果不是有限数或为负时抛 500「卡池价格配置错误」；前端 `costFor()` 读同样的字段生成按钮文案并判断余额。`bg` 和 `limited` 没有使用方。 | draw.js: 247；app.js: 446,447 |
+| <a id="u-91b1a25b07"></a>`$.costs.mixed` | number | 1 | `10`×1 |  | draw.js: 247；app.js: 447 |
 | <a id="u-889df116e2"></a>`$.costs.bg` | number | 1 | `15`×1 |  |  |
-| <a id="u-708ff5563d"></a>`$.costs.series` | number | 1 | `25`×1 |  | draw.js: 242；app.js: 443 |
+| <a id="u-708ff5563d"></a>`$.costs.series` | number | 1 | `25`×1 |  | draw.js: 247；app.js: 447 |
 | <a id="u-d6ecf5cc25"></a>`$.costs.limited` | array | 1 | 长度 0 |  |  |
-| <a id="u-eeba1034ba"></a>`$.server_time` | number | 1 | `0`×1 | 服务器当前 Unix 秒，种子里是占位 0。`applyDynamicState` 每次下发状态时写入 `now`；前端 `applyServerState` 用它计算 `S.serverClockOffset` 来校正本地时钟，供轮换倒计时使用。`codeRefs` 里 `app/server.js` 的命中是 `/api/quotes` 响应自带的同名字段，与存档无关。 | market.js: 894；server.js: 124；state.js: 15；app.js: 280；market.js: 159,253,274,536 |
-| <a id="u-80dfd5aa2a"></a>`$.reset_at` | number | 1 | `0`×1 | 下一次每日轮换的时刻（Unix 秒），种子里是占位 0。`applyDynamicState` 用 `nextDailyResetShanghai(now, config.dailyResetHour)` 计算（默认北京时间 04:00，可用环境变量 `ARK_DAILY_RESET_HOUR` 调整）；前端 `updateRotationCountdown` 据此在 `#drawPoolNote` 显示「每日卡池轮换 · 还剩 hh:mm:ss」，归零时调用 `refreshState()`，值无效时用本地算的 04:00 兜底。 | state.js: 17；app.js: 300 |
-| <a id="u-a48ca8c09b"></a>`$.featured` | array | 1 | 长度 5 | 当前开放的精选期号列表，种子值 `[27, 3, 41, 51, 6]`。`drawCore` 要求非 0 的 `series` 必须在这个列表里，否则抛 400「这个卡池暂未开放」；前端 `renderPoolBar`、`poolNumbers` 用它生成「第 N 期」卡池标签。后端没有任何代码改写它，所以虽然界面有每日轮换倒计时，精选池实际上固定为这 5 期。 | draw.js: 226,227；app.js: 726,727,729,730,740,741,743 |
+| <a id="u-eeba1034ba"></a>`$.server_time` | number | 1 | `0`×1 | 服务器当前 Unix 秒，种子里是占位 0。`applyDynamicState` 每次下发状态时写入 `now`；前端 `applyServerState` 用它计算 `S.serverClockOffset` 来校正本地时钟，供轮换倒计时使用。`codeRefs` 里 `app/server.js` 的命中是 `/api/quotes` 响应自带的同名字段，与存档无关。 | market.js: 894；server.js: 124；state.js: 15；app.js: 284；market.js: 159,253,274,536 |
+| <a id="u-80dfd5aa2a"></a>`$.reset_at` | number | 1 | `0`×1 | 下一次每日轮换的时刻（Unix 秒），种子里是占位 0。`applyDynamicState` 用 `nextDailyResetShanghai(now, config.dailyResetHour)` 计算（默认北京时间 04:00，可用环境变量 `ARK_DAILY_RESET_HOUR` 调整）；前端 `updateRotationCountdown` 据此在 `#drawPoolNote` 显示「每日卡池轮换 · 还剩 hh:mm:ss」，归零时调用 `refreshState()`，值无效时用本地算的 04:00 兜底。 | state.js: 17；app.js: 304 |
+| <a id="u-a48ca8c09b"></a>`$.featured` | array | 1 | 长度 5 | 当前开放的精选期号列表，种子值 `[27, 3, 41, 51, 6]`。`drawCore` 要求非 0 的 `series` 必须在这个列表里，否则抛 400「这个卡池暂未开放」；前端 `renderPoolBar`、`poolNumbers` 用它生成「第 N 期」卡池标签。后端没有任何代码改写它，所以虽然界面有每日轮换倒计时，精选池实际上固定为这 5 期。 | draw.js: 231,232；app.js: 732,733,735,736,746,747,749 |
 | <a id="u-902b113d5f"></a>`$.featured[]` | number | 5 | `27`×1 `3`×1 `41`×1 `51`×1 `6`×1 |  |  |
 | <a id="u-1468ec3a62"></a>`$.custom_featured` | array | 1 | 长度 0 | 原版玩家自选的精选期列表，种子里是空数组；当前代码不读写，开放哪些期只看 `featured`。 | 未出现 |
 | <a id="u-a0c0d9b28f"></a>`$.bg_pool` | object | 1 | 5 个键 | 原版战棋联动卡池的配置 `{enabled: false, series: -1, name, issues, ops}`：`name` 为「四邦争锋·初代战棋」，`issues` 为 `[14, 19, 12, 38, 37, 39]`，`ops` 列出 42 个干员 id。当前代码不读写，与之配套的 `costs.bg`、`base_odds.bg` 同样未使用。 | 未出现 |
@@ -959,8 +960,8 @@
 | <a id="u-0d84814ae1"></a>`$.auto_pin_cfg.heavy` | boolean | 1 | `true`×1 |  |  |
 | <a id="u-af66814044"></a>`$.auto_pin_cfg.heavy_wear` | boolean | 1 | `true`×1 |  |  |
 | <a id="u-1bd457e0ba"></a>`$.auto_pin_cfg.all_in_tier` | boolean | 1 | `false`×1 |  |  |
-| <a id="u-ca0d6b1218"></a>`$.auto_sell_cfg` | object | 1 | 5 个键 | 自动回收（自动售卖）配置：`enabled`（默认 `false`）、四档 `tiers.<稀有度> = {enabled, keep_wear_lt}`、`protect_serial_lte: 10`、`protect_heavy`、`keep_last`，种子值与 `app/draw.js` 的 `DEFAULT_AUTO_SELL` 完全一致。`drawCore` 每次抽卡先用 `normalizeAutoSellConfig` 规整并写回存档，再由 `shouldAutoSell` 逐张判定；`setAutoSell`（`POST /api/set_auto_sell`）负责修改它；前端 `renderActions` 显示开关状态，`openAutoSellModal` 读取它填充设置弹窗。 | draw.js: 265,266,336,340；app.js: 703,816,1637,1638 |
-| <a id="u-3254520a67"></a>`$.auto_sell_cfg.enabled` | boolean | 1 | `false`×1 |  | app.js: 703,816 |
+| <a id="u-ca0d6b1218"></a>`$.auto_sell_cfg` | object | 1 | 5 个键 | 自动回收（自动售卖）配置：`enabled`（默认 `false`）、四档 `tiers.<稀有度> = {enabled, keep_wear_lt}`、`protect_serial_lte: 10`、`protect_heavy`、`keep_last`，种子值与 `app/draw.js` 的 `DEFAULT_AUTO_SELL` 完全一致。`drawCore` 每次抽卡先用 `normalizeAutoSellConfig` 规整并写回存档，再由 `shouldAutoSell` 逐张判定；`setAutoSell`（`POST /api/set_auto_sell`）负责修改它；前端 `renderActions` 显示开关状态，`openAutoSellModal` 读取它填充设置弹窗。 | draw.js: 270,271,341,345；app.js: 709,822,1642,1643 |
+| <a id="u-3254520a67"></a>`$.auto_sell_cfg.enabled` | boolean | 1 | `false`×1 |  | app.js: 709,822 |
 | <a id="u-fed8755911"></a>`$.auto_sell_cfg.tiers` | object | 1 | 4 个键 |  |  |
 | <a id="u-72912dab6a"></a>`$.auto_sell_cfg.tiers.common` | object | 1 | 2 个键 |  |  |
 | <a id="u-1ff429ac49"></a>`$.auto_sell_cfg.tiers.common.enabled` | boolean | 1 | `true`×1 |  |  |
@@ -977,20 +978,20 @@
 | <a id="u-e912649605"></a>`$.auto_sell_cfg.protect_serial_lte` | number | 1 | `10`×1 |  |  |
 | <a id="u-597ea03473"></a>`$.auto_sell_cfg.protect_heavy` | boolean | 1 | `false`×1 |  |  |
 | <a id="u-d2212332c3"></a>`$.auto_sell_cfg.keep_last` | boolean | 1 | `false`×1 |  |  |
-| <a id="u-978915db97"></a>`$.relief` | object | 1 | 8 个键 | 原版救济金状态 `{eligible: false, claimed: false, claimed_this_week: false, amount: 1000, threshold: 20, locked_funds: 0, week: 2026-W52, next_reset_at: 1798387200}`，是抓取当周的静态快照；当前代码不读写；现在的每周低保由 `app/welfare.js` 实现，标记写在 `relief_week`，与这个字段无关。 | welfare.js: 39,89,90,91；app.js: 1106,1107,1109,1116,1117；box-art.js: 696,739,740,741；home.js: 57,61；pass-model.js: 78,227,232,330,333,338 |
+| <a id="u-978915db97"></a>`$.relief` | object | 1 | 8 个键 | 原版救济金状态 `{eligible: false, claimed: false, claimed_this_week: false, amount: 1000, threshold: 20, locked_funds: 0, week: 2026-W52, next_reset_at: 1798387200}`，是抓取当周的静态快照；当前代码不读写；现在的每周低保由 `app/welfare.js` 实现，标记写在 `relief_week`，与这个字段无关。 | welfare.js: 39,89,90,91；app.js: 1111,1112,1114,1121,1122；box-art.js: 696,739,740,741；home.js: 57,61；pass-model.js: 78,232,237,336,339,344 |
 | <a id="u-f0e3e373b1"></a>`$.relief.eligible` | boolean | 1 | `false`×1 |  |  |
-| <a id="u-8a2fba453c"></a>`$.relief.claimed` | boolean | 1 | `false`×1 |  | welfare.js: 90；app.js: 1107,1117 |
+| <a id="u-8a2fba453c"></a>`$.relief.claimed` | boolean | 1 | `false`×1 |  | welfare.js: 90；app.js: 1112,1122 |
 | <a id="u-35b093b8b6"></a>`$.relief.claimed_this_week` | boolean | 1 | `false`×1 |  |  |
-| <a id="u-e0328dd358"></a>`$.relief.amount` | number | 1 | `1000`×1 |  | app.js: 1116；home.js: 61 |
+| <a id="u-e0328dd358"></a>`$.relief.amount` | number | 1 | `1000`×1 |  | app.js: 1121；home.js: 61 |
 | <a id="u-f2170b02b6"></a>`$.relief.threshold` | number | 1 | `20`×1 |  |  |
 | <a id="u-993a8b8713"></a>`$.relief.locked_funds` | number | 1 | `0`×1 |  |  |
 | <a id="u-a5a4529ebe"></a>`$.relief.week` | string | 1 | `2026-W52`×1 |  |  |
 | <a id="u-6f3b2817fa"></a>`$.relief.next_reset_at` | number | 1 | `1798387200`×1 |  |  |
-| <a id="u-c262026b81"></a>`$.base_odds` | object | 1 | 3 个键 | 各卡池四档稀有度（依次为 `common`、`rare`、`epic`、`legendary`）的基础概率百分比：`mixed` 和 `bg` 为 `[73.3, 21, 4.5, 1.2]`，`series` 为 `[70, 27, 2.75, 0.25]`。`app/draw.js` 的 `absoluteOdds` 按 `series` 是否为 0 取 `mixed` 或 `series`，清洗并归一化后作为抽卡权重（不是 4 项数组时退回相同的内置默认值）；前端 `app.js` 的同名函数用它在赔率弹窗里展示概率。`bg` 没有使用方。 | draw.js: 41；app.js: 554 |
-| <a id="u-403de4478d"></a>`$.base_odds.mixed` | array | 1 | 长度 4 |  | draw.js: 41；app.js: 554 |
+| <a id="u-c262026b81"></a>`$.base_odds` | object | 1 | 3 个键 | 各卡池四档稀有度（依次为 `common`、`rare`、`epic`、`legendary`）的基础概率百分比：`mixed` 和 `bg` 为 `[73.3, 21, 4.5, 1.2]`，`series` 为 `[70, 27, 2.75, 0.25]`。`app/draw.js` 的 `absoluteOdds` 按 `series` 是否为 0 取 `mixed` 或 `series`，清洗并归一化后作为抽卡权重（不是 4 项数组时退回相同的内置默认值）；前端 `app.js` 的同名函数用它在赔率弹窗里展示概率。`bg` 没有使用方。 | catalog.js: 16；draw.js: 42；app.js: 553 |
+| <a id="u-403de4478d"></a>`$.base_odds.mixed` | array | 1 | 长度 4 |  | draw.js: 42；app.js: 553 |
 | <a id="u-e0229d11b4"></a>`$.base_odds.mixed[]` | number | 4 | `73.3`×1 `21`×1 `4.5`×1 `1.2`×1 |  |  |
 | <a id="u-5c66f7e133"></a>`$.base_odds.bg` | array | 1 | 长度 4 |  |  |
 | <a id="u-19a68dd6ac"></a>`$.base_odds.bg[]` | number | 4 | `73.3`×1 `21`×1 `4.5`×1 `1.2`×1 |  |  |
-| <a id="u-90b047aa72"></a>`$.base_odds.series` | array | 1 | 长度 4 |  | draw.js: 41；app.js: 554 |
+| <a id="u-90b047aa72"></a>`$.base_odds.series` | array | 1 | 长度 4 |  | draw.js: 42；app.js: 553 |
 | <a id="u-8370498378"></a>`$.base_odds.series[]` | number | 4 | `70`×1 `27`×1 `2.75`×1 `0.25`×1 |  |  |
 

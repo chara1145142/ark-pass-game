@@ -1,4 +1,4 @@
-// 通行证背后的光和飘动的光点。素面和稀有只有一圈柔光；史诗、传说的特殊款式（pass-traits.js 的 FINISHES）各有四种样子。
+// 通行证背后的光和飘动的光点。素面和 3 星只有一圈柔光；4 星以上的特殊款式（pass-traits.js 的 FINISHES）各有四种样子，6 星是 5 星那四种的红色版。
 // 检视和开盒亮相共用。
 import * as THREE from './vendor/three.module.min.js';
 
@@ -56,6 +56,10 @@ void main() {
       color = mix(color, rainbow(angle * .48 + far), beam * .8);
     }
   }
+  if (tier > 3.5) {
+    float heat = max(color.r, max(color.g, color.b));
+    color = mix(vec3(1., .05, .04), vec3(1., .62, .45), heat * heat * soft);
+  }
   // 亮相的一瞬间：中心一闪，光环往外荡开，史诗和传说再甩出一圈光芒。
   float left = 1. - burst, reach = 1. - left * left * left;
   float ring = exp(-pow((far - reach * .95) * 13., 2.)) + .6 * exp(-pow((far - reach * .7) * 30., 2.));
@@ -90,7 +94,7 @@ void main() {
   float star = max(0., 1. - length(p)) * .5 + pow(max(0., 1. - p.x), 9.) * (1. - p.y) + pow(max(0., 1. - p.y), 9.) * (1. - p.x);
   gl_FragColor = vec4(mix(tint, vec3(1.), .5), clamp(star * life * power, 0., 1.));
 }`;
-const FLOW = { 2: [0, 1, 0, 2, 0], 3: [0, 0, 1, 3, 2] };
+const FLOW = { 2: [0, 1, 0, 2, 0], 3: [0, 0, 1, 3, 2], 4: [0, 0, 1, 3, 2] };
 
 /** 一张卡的背景光。art 来自 passArt()，color 是品质色；普通的素面卡没有，返回 null。用完要 dispose()。 */
 export function makeGlow({ tier, finish }, color) {
@@ -107,7 +111,7 @@ export function makeGlow({ tier, finish }, color) {
   aura.position.z = -1.6;
   group.add(aura);
   if (tier > 1 && finish) {
-    const count = tier === 3 ? 120 : 52;
+    const count = tier > 2 ? 120 : 52;
     const position = new Float32Array(count * 3);
     const born = new Float32Array(count * 4);
     for (let i = 0; i < count; i++) {
@@ -117,7 +121,7 @@ export function makeGlow({ tier, finish }, color) {
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position', new THREE.BufferAttribute(position, 3));
     geometry.setAttribute('born', new THREE.BufferAttribute(born, 4));
-    const motes = new THREE.Points(geometry, glowing(MOTE_VERTEX, MOTE_FRAGMENT, { scale: { value: tier === 3 ? 110 : 84 }, flow: { value: FLOW[tier][finish] } }));
+    const motes = new THREE.Points(geometry, glowing(MOTE_VERTEX, MOTE_FRAGMENT, { scale: { value: tier > 2 ? 110 : 84 }, flow: { value: FLOW[tier][finish] } }));
     motes.frustumCulled = false;
     group.add(motes);
   }

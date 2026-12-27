@@ -13,8 +13,8 @@ process.env.ARK_FX_ENABLED = 'false';
 
 const { createGuest, deleteGuestAccount, registerAccount, requestDeviceHash } = await import('../app/auth.js');
 const { closeDb, one, query } = await import('../app/db.js');
-const { TIERS } = await import('../app/catalog.js');
-const { draw, rollFinish, rollWear, setAutoSell } = await import('../app/draw.js');
+const { TIERS, getCard, getPoolKeys } = await import('../app/catalog.js');
+const { buildPool, draw, rollFinish, rollWear, setAutoSell } = await import('../app/draw.js');
 const { stopMarket } = await import('../app/market.js');
 const { clearProfile, ownerLabel, saveProfile, sendAvatar } = await import('../app/profile.js');
 const { claimCheckin, claimRelief, welfareStatus } = await import('../app/welfare.js');
@@ -116,6 +116,16 @@ test('磨损：素面单抽偏旧，连抽成色更好，两种都覆盖全部�
   assert.ok(Math.abs(mean(single) - 0.645) < 0.01, mean(single));
   assert.ok(Math.abs(mean(many) - 0.435) < 0.01, mean(many));
   for (const list of [single, many]) assert.ok(list.some((wear) => wear < 0.07) && list.some((wear) => wear > 0.95) && list.every((wear) => wear >= 0 && wear <= 1));
+});
+
+test('六星：只有 12 张，概率从二星里扣，没有六星卡的卡池和原来一样', () => {
+  const six = getPoolKeys(0).filter((key) => getCard(key).rarity === 'ultimate');
+  assert.equal(six.length, 12);
+  assert.ok(six.every((key) => getCard(key).face && getCard(key).art && getCard(key.replace(':3', ':2')).rarity === 'legendary'));
+  const near = (series, expected) => buildPool({}, series).weights.forEach((weight, tier) => assert.ok(Math.abs(weight - expected[tier]) < 1e-9, `${series} ${tier} ${weight}`));
+  near(0, [0.731, 0.21, 0.045, 0.012, 0.002]);
+  near(getCard(six[0]).number, [0.6995, 0.27, 0.0275, 0.0025, 0.0005]);
+  near(2, [0.7, 0.27, 0.0275, 0.0025, 0]);
 });
 
 test('特殊款式：约一成概率，四种均等，磨损偏低且不超过 50%', () => {

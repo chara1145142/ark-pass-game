@@ -1,11 +1,11 @@
 import crypto from 'node:crypto';
 import { withTransaction } from './db.js';
 import { HttpError } from './errors.js';
-import { FINISH_KINDS, FINISH_ODDS, TIERS, getCard, getPoolKeys } from './catalog.js';
+import { FINISH_KINDS, FINISH_ODDS, TIERS, ULTIMATE_ODDS, getCard, getPoolKeys } from './catalog.js';
 import { applyDynamicState, publicState } from './state.js';
 import { nowSec, sha256Hex } from './util.js';
 
-const RARITY_BASE = { common: 1, rare: 10, epic: 30, legendary: 100 };
+const RARITY_BASE = { common: 1, rare: 10, epic: 30, legendary: 100, ultimate: 500 };
 const DEFAULT_AUTO_SELL = {
   enabled: false,
   tiers: {
@@ -13,6 +13,7 @@ const DEFAULT_AUTO_SELL = {
     rare: { enabled: true, keep_wear_lt: 0.9 },
     epic: { enabled: true, keep_wear_lt: 0.9 },
     legendary: { enabled: false, keep_wear_lt: 0.7 },
+    ultimate: { enabled: false, keep_wear_lt: 0.7 },
   },
   protect_serial_lte: 10,
   protect_heavy: false,
@@ -48,7 +49,8 @@ function absoluteOdds(state, series) {
   return cleaned.map((w) => w / sum);
 }
 
-function buildPool(state, series) {
+/** 一个卡池里各档的卡和概率。 */
+export function buildPool(state, series) {
   const keys = getPoolKeys(series);
   if (!keys.length) throw new HttpError(400, '这个卡池不存在。');
   const byTier = TIERS.map(() => []);
@@ -59,6 +61,9 @@ function buildPool(state, series) {
     if (tier >= 0) byTier[tier].push(card);
   }
   const rawWeights = absoluteOdds(state, series);
+  const ultimate = byTier[4].length ? Math.min(rawWeights[0], series === 0 ? ULTIMATE_ODDS.mixed : ULTIMATE_ODDS.series) : 0;
+  rawWeights[0] -= ultimate;
+  rawWeights.push(ultimate);
   const weights = rawWeights.map((w, index) => (byTier[index].length ? w : 0));
   const totalWeight = weights.reduce((a, b) => a + b, 0);
   if (!(totalWeight > 0)) throw new HttpError(500, '卡池概率数据不完整。');
@@ -98,7 +103,7 @@ function valuation(card, item) {
     ? Math.max(1, Math.floor((base * 3) / 10))
     : base + finish + stamp;
   const reasons = [];
-  if (card.stage === 2) reasons.push('stage2');
+  if (card.stage >= 2) reasons.push('stage2');
   if (card.core) reasons.push('core');
   if (wear < 0.15) reasons.push(wear < 0.07 ? 'flawless' : 'near_flawless');
   if (heavy) reasons.push('heavy');

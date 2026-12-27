@@ -1,7 +1,8 @@
 // 通行证的品质与磨损：名称、颜色、等级，以及由种子画出的固定伤痕。不依赖 three.js，平面画面也能用。
-export const TIERS = ['common', 'rare', 'epic', 'legendary'];
-export const TIER_NAME = { common: '普通', rare: '稀有', epic: '史诗', legendary: '传说' };
-export const TIER_COLOR = { common: '#d5dae1', rare: '#6ea6ee', epic: '#b988f2', legendary: '#ffc64d' };
+/** 五档从低到高。界面上不写品质名，只显示星星。 */
+export const TIERS = ['common', 'rare', 'epic', 'legendary', 'ultimate'];
+export const TIER_NAME = { common: '★★', rare: '★★★', epic: '★★★★', legendary: '★★★★★', ultimate: '★★★★★★' };
+export const TIER_COLOR = { common: '#d5dae1', rare: '#6ea6ee', epic: '#b988f2', legendary: '#ffc64d', ultimate: '#ff4038' };
 export const rankOf = (rarity) => Math.max(0, TIERS.indexOf(rarity));
 
 /** 卡面款式。第一种是素面，后面四种是小概率抽到的特殊款式；普通卡的只是简单光效。顺序对应着色器里的 finish。 */
@@ -10,6 +11,7 @@ export const FINISHES = {
   rare: ['素面', '镭射', '立体', '光栅', '水纹'],
   epic: ['素面', '碎冰', '极光', '星河', '棱镜'],
   legendary: ['素面', '日冕', '熔金', '流火', '虹彩'],
+  ultimate: ['素面', '赤冕', '熔岩', '业火', '红莲'],
 };
 
 /**

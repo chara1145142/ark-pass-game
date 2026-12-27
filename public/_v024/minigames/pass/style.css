@@ -396,6 +396,7 @@ select:focus-visible {
 .rarity.rare { color: #3f7fc9; }
 .rarity.epic { color: #8d59c9; }
 .rarity.legendary { color: #b5850f; }
+.rarity.ultimate { color: #d3281f; }
 .tag-new {
   position: absolute;
   top: 6px;
@@ -623,6 +624,7 @@ body.game-open.theme-dark .rarity.common { color: #b0b7ba; }
 body.game-open.theme-dark .rarity.rare { color: #7bb3ff; }
 body.game-open.theme-dark .rarity.epic { color: #c79bff; }
 body.game-open.theme-dark .rarity.legendary { color: #f2c84b; }
+body.game-open.theme-dark .rarity.ultimate { color: #ff7168; }
 .topbar { justify-content: flex-start; }
 .topbar-right { margin-left: auto; }
 
@@ -944,6 +946,7 @@ body.card-viewer-open { overflow: hidden; }
 .dex-pair-head strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font-size: 11px; line-height: 1.3; }
 .dex-pair-head span { flex: 0 0 auto; color: var(--faint); font-size: 8px; }
 .dex-forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.dex-forms.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .dex-form {
   display: grid;
   gap: 3px;

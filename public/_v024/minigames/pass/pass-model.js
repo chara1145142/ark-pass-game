@@ -1,8 +1,8 @@
 // 通行证模型：外形、正反两面的印刷、挂带、磨损和品质特效，以及画布舞台 Stage。
 // 开盒（unbox.js）和检视（card-viewer.js）共用，保证抽到的和仓库里看到的是同一张卡。
 import * as THREE from './vendor/three.module.min.js';
-import { labelArt, passFront, passLayers, passPair, passRear, strapArt } from './box-art.js?v=20261227-55';
-import { TIER_COLOR, marksOf, rankOf } from './pass-traits.js?v=20261227-55';
+import { labelArt, passFront, passLayers, passPair, passRear, strapArt } from './box-art.js?v=20261227-56';
+import { TIER_COLOR, marksOf, rankOf } from './pass-traits.js?v=20261227-56';
 
 export const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
 export const ease = (value) => {
@@ -69,7 +69,7 @@ varying vec2 coord; varying vec3 plane;
 void main() { coord = uv; plane = normalMatrix * normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`;
 // 印刷面，从下往上：底图、立绘、不动的边框和文字栏、品质特效、磨损。特效避开画面里靠前的部分，正着看不会挡住人物，倾斜时才扫过去。
 // finish 是款式，名字在 pass-traits.js 的 FINISHES：0 是素面，只有塑料的一点反光，稀有以上再加一圈品质色的边框；
-// 1–4 是特殊款式：普通是一层淡淡的光，稀有是镭射膜、立体或光栅，史诗是整面的光效，传说另有流动的金边。
+// 1–4 是特殊款式：普通是一层淡淡的光，稀有是镭射膜、立体或光栅，史诗是整面的光效，传说另有流动的金边；6 星是传说那四种的红色版。
 // split 表示已经分层（box-art.js 的 passLayers）：整幅立绘按深度图 relief 各浮各的，一直伸到文字栏后面，没有固定的凸起区域；
 // 总的高低差由 depth 决定。cover 盖在最前面，不跟着动。
 // 光栅卡往两侧转过去会翻到 pair 那张；没有 pair 的翻成同一张的银蓝单色版。
@@ -190,6 +190,11 @@ vec3 legend(vec2 p, float band, float tilt, float wave) {
   float halo = 1. - smoothstep(0., .05, abs(fract(r * 1.6 - time * .12) - .5) * .5);
   return rainbow(around / 6.2832 + r * .45 - time * .05 + tilt) * smoothstep(.1, .8, r) * (swirl * .42 + halo * .2);
 }
+/** 6 星：把光按亮度换成从深红到橙白。 */
+vec3 crimson(vec3 light) {
+  float heat = max(light.r, max(light.g, light.b));
+  return mix(vec3(1., .06, .04), vec3(1., .7, .52), clamp(heat * heat, 0., 1.)) * heat;
+}
 /** 卡面比没印字的立绘亮出多少。at 是卡面像素坐标，row 是它在 strips 里的位置。 */
 float gain(vec2 at, vec2 row) {
   return dot(textureLod(strips, vec2(row.x / 700., 1. - row.y / 56.), 0.).rgb - textureLod(figure, vec2(at.x / 700., 1. - at.y / 1400.), 0.).rgb, vec3(.3333));
@@ -277,6 +282,7 @@ void main() {
   if (special) {
     vec3 light = tier < .5 ? simple(p, band, tilt, wave) : tier < 1.5 ? rare(p, band, tilt, wave, shine)
       : rainbow(band * 1.3 + .2) * shine * .2 + (tier < 2.5 ? epic(p, band, tilt, wave, false) : legend(p, band, tilt, wave)) + stars(p, 46., tier > 2.5 ? .2 : .1, tilt) * 1.1;
+    if (tier > 3.5) light = crimson(light);
     light *= (.45 + .55 * ink) * fresh;
     // 正看时人物身上几乎不加光，歪过去才泛出一层。
     rgb = screen(rgb, mix(light, light * mix(.06, .42, slant), person));
@@ -285,7 +291,7 @@ void main() {
   if (tier > .5) {
     float lit = .22 + .78 * wave;
     float frame = smoothstep(.026, .031, rim) * (1. - smoothstep(.041, .046, rim));
-    vec3 trim = tier > 2.5 ? mix(vec3(.72, .45, .12), vec3(1., .9, .58), wave) : mix(vec3(.62, .7, .8), rainbow(band * 1.7), tier > 1.5 ? .6 : .3);
+    vec3 trim = tier > 3.5 ? mix(vec3(.62, .05, .05), vec3(1., .5, .4), wave) : tier > 2.5 ? mix(vec3(.72, .45, .12), vec3(1., .9, .58), wave) : mix(vec3(.62, .7, .8), rainbow(band * 1.7), tier > 1.5 ? .6 : .3);
     float around = atan(p.y * .5, p.x);
     float run = special && tier > 2.5 ? pow(.5 + .5 * cos(around - time * 1.1), 26.) + pow(.5 + .5 * cos(around - time * 1.1 + 3.1416), 26.) : 0.;
     rgb = mix(rgb, trim * (.62 + .6 * lit) + run, frame * fresh * (tier > 1.5 ? .92 : .6));
@@ -309,7 +315,7 @@ void main() {
 /** 稀有的光栅卡是两张图叠印在一起，不再分前后层。 */
 const isLens = (tier, finish) => tier === 1 && finish === 3;
 /** 画面最前和最后之间的高低差：立体卡最高，史诗和传说次之，其余稀有卡只有一点；普通卡和素面是平的。 */
-const depthOf = (tier, finish) => (!finish ? 0 : tier === 1 ? [0.6, 1, 0, 0.6][finish - 1] : [0, 0, 0.85, 0.95][tier]);
+const depthOf = (tier, finish) => (!finish ? 0 : tier === 1 ? [0.6, 1, 0, 0.6][finish - 1] : [0, 0, 0.85, 0.95, 0.95][tier]);
 
 /** 把一面印刷贴到通行证外形上；rear 为真时朝背面。返回材质，检视时要改它的 time。 */
 function print(parent, shape, art, rear = false) {
@@ -344,8 +350,8 @@ function print(parent, shape, art, rear = false) {
       lens: { value: lens ? 1 : 0 },
       paired: { value: lens && art.pair ? 1 : 0 },
       marks: { value: textureOf(marksOf(seed + (rear ? 977 : 0), wear)) },
-      foil: { value: rear ? 0.2 * Math.min(1, tier) : finish ? [0, 0.06, 0.14, 0.2][tier] : 0 },
-      tier: { value: rear ? Math.max(0, tier - 1) : tier },
+      foil: { value: rear ? 0.2 * Math.min(1, tier) : finish ? [0, 0.06, 0.14, 0.2, 0.2][tier] : 0 },
+      tier: { value: rear && tier < 4 ? Math.max(0, tier - 1) : tier },
       finish: { value: finish },
       wear: { value: wear },
       seed: { value: (seed % 997) + (rear ? 41 : 0) },

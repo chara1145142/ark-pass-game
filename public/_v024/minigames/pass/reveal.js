@@ -1,18 +1,18 @@
 // 开卡演出。玩家只需要撕一次封条，之后自动播放：单抽拆一盒亮出通行证；
 // 十连和百连拆整盒，一张张翻开，点一下看下一张，全部看完或点「跳过」才摊开整面卡墙。3D 盒子在 unbox.js；只做展示，结果由服务端决定。
-import { artFonts, raysUrl, wallPackUrls } from './box-art.js?v=20261227-55';
-import { coverSystemBars } from './motion.js?v=20261227-55';
-import { foley } from './foley.js?v=20261227-55';
-import { TIERS, TIER_COLOR, TIER_NAME, rankOf } from './pass-traits.js?v=20261227-55';
+import { artFonts, raysUrl, wallPackUrls } from './box-art.js?v=20261227-56';
+import { coverSystemBars } from './motion.js?v=20261227-56';
+import { foley } from './foley.js?v=20261227-56';
+import { TIERS, TIER_COLOR, TIER_NAME, rankOf } from './pass-traits.js?v=20261227-56';
 
 const BOX_TIMEOUT = 8000;
-/** 连抽逐张翻开的节奏，四个数对应普通到传说：hold 是亮相后停多久，charge 是翻开前抖多久（毫秒）。 */
+/** 连抽逐张翻开的节奏，五个数对应 2 星到 6 星：hold 是亮相后停多久，charge 是翻开前抖多久（毫秒）。 */
 const PACE = {
-  few: { speed: [1, 1, 1, 1], charge: [0, 90, 480, 900], hold: [850, 1050, 1600, 2700] },
-  many: { speed: [0.36, 0.42, 0.75, 1], charge: [0, 0, 220, 700], hold: [90, 220, 800, 2000] },
+  few: { speed: [1, 1, 1, 1, 1], charge: [0, 90, 480, 900, 1300], hold: [850, 1050, 1600, 2700, 3600] },
+  many: { speed: [0.36, 0.42, 0.75, 1, 1], charge: [0, 0, 220, 700, 1200], hold: [90, 220, 800, 2000, 3200] },
 };
 
-const loadBox = () => import('./unbox.js?v=20261227-55');
+const loadBox = () => import('./unbox.js?v=20261227-56');
 
 /** 提前把 3D 开盒的代码取回来，弹出确认框时就可以开始。失败了没关系，正式播放时会再试。 */
 export function preloadReveal() {
@@ -20,7 +20,7 @@ export function preloadReveal() {
 }
 
 function buzz(card) {
-  if (rankOf(card.rarity) >= 2) navigator.vibrate?.(card.rarity === 'legendary' ? [30, 40, 90] : 30);
+  if (rankOf(card.rarity) >= 2) navigator.vibrate?.(rankOf(card.rarity) >= 3 ? [30, 40, 90] : 30);
 }
 
 /** 搭好全屏外壳。next / skip 由具体演法填。 */
@@ -49,9 +49,9 @@ function createShell(pool, count, esc) {
     track: find('.rv-track'),
     skip: find('.rv-skip'),
     next: find('.rv-next'),
-    /** 顶上按品质统计，只数已经翻开的。 */
+    /** 顶上按星级统计，只数已经翻开的。 */
     tally(cards) {
-      find('.rv-tally').innerHTML = [...TIERS].reverse().map((tier) => `<span class="r-${tier}"><i></i>${TIER_NAME[tier]}<b>${cards.filter((card) => card.rarity === tier).length}</b></span>`).join('');
+      find('.rv-tally').innerHTML = [...TIERS].reverse().map((tier) => `<span class="r-${tier}"><i>${TIER_NAME[tier]}</i><b>${cards.filter((card) => card.rarity === tier).length}</b></span>`).join('');
     },
     count(text) {
       find('.rv-bar small').textContent = text;
@@ -160,7 +160,7 @@ async function playBox(ui, cards) {
     arts[index] = viewer.prepare(cards[index]);
     arts[index].catch(() => {});
   };
-  /** 连抽：一张张落下来翻开，翻开前只透出光，不写品质和名字。 */
+  /** 连抽：一张张落下来翻开，翻开前只透出光，不写星级和名字。 */
   const dealAll = async () => {
     dealing = true;
     const pace = few ? PACE.few : PACE.many;
@@ -342,7 +342,7 @@ async function playWall(ui, cards, waiting) {
     const box = boxes[index];
     if (box.classList.contains('opened')) return false;
     box.classList.add('opened', `r-${cards[index].rarity}`);
-    box.setAttribute('aria-label', `${cards[index].name}，${TIER_NAME[cards[index].rarity]}，点击放大`);
+    box.setAttribute('aria-label', `${cards[index].name}，${TIER_NAME[cards[index].rarity].length} 星，点击放大`);
     return true;
   }
 
@@ -356,14 +356,14 @@ async function playWall(ui, cards, waiting) {
     ui.next.focus({ preventScroll: true });
   }
 
-  /** 按顺序一盒盒拆；十盒以内每张都放大亮相，更多时只放大史诗和传说。 */
+  /** 按顺序一盒盒拆；十盒以内每张都放大亮相，更多时只放大 4 星以上。 */
   function openAll() {
     ui.phase('opening', '跳过动画', `<strong>正在拆开 ${cards.length} 盒</strong>`);
     foley.play('rip');
     let at = 60;
     cards.forEach((card, index) => {
       const rank = rankOf(card.rarity);
-      const step = (few ? [900, 1100, 1500, 2300] : [170, 260, 1000, 1700])[rank];
+      const step = (few ? [900, 1100, 1500, 2300, 3000] : [170, 260, 1000, 1700, 2600])[rank];
       later(() => {
         open(index);
         ui.tally(cards.slice(0, index + 1));

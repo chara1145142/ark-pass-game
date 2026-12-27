@@ -1,10 +1,8 @@
 import { withTransaction, query } from './db.js';
-import { getCard } from './catalog.js';
+import { TIERS, getCard } from './catalog.js';
 import { HttpError } from './errors.js';
 import { ownerLabel, profileOf } from './profile.js';
 import { parseState } from './state.js';
-
-const TIER_RANK = { common: 0, rare: 1, epic: 2, legendary: 3 };
 
 function ownedInstances(state) {
   return Array.isArray(state.instances)
@@ -21,8 +19,8 @@ function bestInstance(state) {
     if (wearA !== wearB) return wearA - wearB;
     const cardA = getCard(a.key);
     const cardB = getCard(b.key);
-    const rankA = TIER_RANK[cardA?.rarity] ?? -1;
-    const rankB = TIER_RANK[cardB?.rarity] ?? -1;
+    const rankA = TIERS.indexOf(cardA?.rarity);
+    const rankB = TIERS.indexOf(cardB?.rarity);
     if (rankA !== rankB) return rankB - rankA;
     return Number(b.instance_id) - Number(a.instance_id);
   })[0];

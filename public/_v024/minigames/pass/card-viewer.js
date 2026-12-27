@@ -4,12 +4,12 @@
  * 用的是开盒时那张立体通行证（pass-model.js）。拖动旋转，点一下翻面，双指或滚轮放大；
  * 放大后拖动是平移，用来看磨损。没有 WebGL2 时换成平面版，仍能翻面和看到划痕。
  */
-import { FINISHES, TIER_COLOR, TIER_NAME, WEAR_GRADES, finishOf, flatMarks, seedOf, wearGrade } from './pass-traits.js?v=20261227-55';
-import { coverSystemBars } from './motion.js?v=20261227-55';
-import { openShare } from './share-card.js?v=20261227-55';
+import { FINISHES, TIER_COLOR, TIER_NAME, WEAR_GRADES, finishOf, flatMarks, seedOf, wearGrade } from './pass-traits.js?v=20261227-56';
+import { coverSystemBars } from './motion.js?v=20261227-56';
+import { openShare } from './share-card.js?v=20261227-56';
 
-const STAGE_NAME = { 1: '精英一', 2: '精英二' };
-const loadStage = () => Promise.all([import('./pass-inspect.js?v=20261227-55'), import('./pass-model.js?v=20261227-55')]);
+const STAGE_NAME = { 1: '精英一', 2: '精英二', 3: '精英二' };
+const loadStage = () => Promise.all([import('./pass-inspect.js?v=20261227-56'), import('./pass-model.js?v=20261227-56')]);
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const svg = (path) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
 const ICON = {
