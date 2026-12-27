@@ -14,6 +14,7 @@
 | [`design/card3d-all/gallery.css`](#f-f86a247b9a) | 70 | 27 | 预览画廊页 `gallery.html` 的全部样式：深色主题变量、页头与筛选控件、自适应列数的卡面缩略图网格（1:2 比例图、hover 上浮描金边）、空状态，以及 `max-… |
 | [`design/card3d-all/gallery.html`](#f-e963d66534) | 37 | 20 | 「通行证 v6 · 全卡面预览」页面骨架：页头（标题、计数行 `#countLabel`、搜索框 `#search` 与 `#issue`/`#stage`/`#rarity` … |
 | [`design/card3d-all/gallery.js`](#f-c7e09e310e) | 64 | 24 | 本地全卡面预览页 `gallery.html` 的脚本（普通 `<script>`，无导出）。从 `window.CARDS` 读取 784 张卡的数据，动态填充期数下拉，按搜索… |
+| [`design/card3d-all/make-cutout.py`](#f-c17ab7df34) | 167 | 25 | 离线脚本：精一只有成品卡面，用它求出共用底图，把人物抠成透明立绘写到 `media/card-art/`，并给全部卡面做缩略图写到 `media/thumbs/`。人物识别用 a… |
 | [`design/card3d-all/make-depth.py`](#f-2c3ea336fb) | 96 | 19 | 离线脚本：用 Depth Anything V2 Small 给稀有及以上的卡面生成 196×392 的深度图，写到 `media/card-depth/`，文件名与立绘相同，可… |
 | [`design/card3d-all/render-cards-fast.mjs`](#f-1567f6a653) | 73 | 32 | `render-cards.mjs` 的并发「快速」变体：同样用 Playwright 逐期打开 `render.html?issue=N` 并把 `.render-card` … |
 | [`design/card3d-all/render-cards-print.mjs`](#f-6456f9a6ca) | 46 | 31 | v6.1 印刷版（1:2 print 素材、人物居中修复）卡面的并发导出脚本：读取 `cards-resolved-print.json`，按期打开 `render-print.… |
@@ -227,17 +228,53 @@
 | <a id="u-7ce4bc3c4d"></a>L63 | 语句 | `raritySelect.addEventListener('change')` | 给品质下拉 `#rarity` 绑定 `change` 事件，切换品质后调用 `render()` 重绘。 |  |
 | <a id="u-035a105539"></a>L64 | 语句 | `render()` | 脚本加载完成时的首次渲染调用：按控件初始值（期数为下拉默认选中的第一期，其余不限）画出网格和计数。 | → [`render`](#u-8a95ef11e0) |
 
+### `design/card3d-all/make-cutout.py` <a id="f-c17ab7df34"></a>
+
+> 离线脚本：精一只有成品卡面，用它求出共用底图，把人物抠成透明立绘写到 `media/card-art/`，并给全部卡面做缩略图写到 `media/thumbs/`。人物识别用 anime-seg，可分几份同时跑。换了卡面先跑它，再跑 `make-depth.py`，最后把 `app/catalog.js` 的 `ART_VERSION` 加 1。
+
+- 类型 python · 167 行 · 8,946 字节 · blob `360cb40e9c` · 解析：python ast · 索引单元 25
+- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)
+- 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`design/card3d-all/make-depth.py`](#f-2c3ea336fb)、[`public/_v024/minigames/pass/box-art.js`](03-frontend-js.md#f-d0ed9ca401)
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-ee4305fb6a"></a>L1–12 | 语句 | `"""精一卡面共用一张底图。把人物从成品卡面里抠出来，做成没印字、带透明的立绘；顺便给所有卡面做缩略图。 3D 检视要把人物和底分开才能前后` | 文件说明：精一卡面共用一张底图，把人物从成品卡面里抠成没印字、带透明的立绘，并给所有卡面做缩略图；写明依赖、人物识别模型（anime-seg，Apache-2.0）的下载地址、运行方法和分份参数，以及换卡面后还要重做深度图、把 `ART_VERSION` 加 1。 |  |
+| <a id="u-2a63449af7"></a>L13 | import | `import json` | （仅为副作用导入） |  |
+| <a id="u-d70b38261d"></a>L14 | import | `import sys` | （仅为副作用导入） |  |
+| <a id="u-e7f1381356"></a>L15 | import | `from concurrent.futures import ThreadPoolExecutor` | （仅为副作用导入） |  |
+| <a id="u-bcd9a658e6"></a>L16 | import | `from pathlib import Path` | （仅为副作用导入） |  |
+| <a id="u-5446f6e092"></a>L18 | import | `import cv2` | （仅为副作用导入） |  |
+| <a id="u-5cc5e2c3fe"></a>L19 | import | `import numpy as np` | （仅为副作用导入） |  |
+| <a id="u-f26c1a4c71"></a>L20 | import | `import onnxruntime as ort` | （仅为副作用导入） |  |
+| <a id="u-f4443688c9"></a>L21 | import | `from PIL import Image` | （仅为副作用导入） |  |
+| <a id="u-5c63d7ca08"></a>L23 | 赋值 | `MEDIA` | 素材根目录 `public/_v024/minigames/pass/media`，要在仓库根目录运行。 |  |
+| <a id="u-33e3f11d21"></a>L24 | 赋值 | `WIDE, TALL` | 卡面的宽和高：700×1400。 |  |
+| <a id="u-682779f48e"></a>L26 | 赋值 | `TYPE` | 卡面上印着字的四块区域（左上小字、右上期号、左侧竖字、品质标），抠图时把字去掉；卡面版式变了要改。 |  |
+| <a id="u-91cf2fbf94"></a>L27 | 赋值 | `EDGE` | 卡面四周边框和旁边压缩噪点占的宽度（像素），这一圈的画面改用里侧的往外延。 |  |
+| <a id="u-6311fbe593"></a>L28 | 赋值 | `PANEL` | 底部文字栏开始压暗和完全盖住的纵坐标，立绘在这之间渐渐变透明。 |  |
+| <a id="u-744a341278"></a>L31–33 | 函数 | `cards` | 读 `data/card-assets.json`，列出每张卡的干员 id、阶段和卡面文件路径。 | ← [`main`](#u-be0fda4a74) |
+| <a id="u-82d86b876d"></a>L36–37 | 函数 | `read` | 把一张图读成 RGB 数组。 | ← [`find_people`](#u-f889acce24) [`main`](#u-be0fda4a74) [`make`](#u-0a4df49151) |
+| <a id="u-f889acce24"></a>L40–56 | 函数 | `find_people` | 用 anime-seg 认出每张卡面里的人物，存成灰度 PNG 到临时目录；只看文字栏以上的部分，已经认过的跳过，全部认过就不加载模型。 | → [`read`](#u-82d86b876d)<br>← [`main`](#u-be0fda4a74) |
+| <a id="u-48b5f730c4"></a>L59–61 | 函数 | `person` | 读一张卡面的人物灰度图，转成 0–1，并把文字栏那一段补成 0。 | ← [`ground`](#u-3a8e2d4592) [`main`](#u-be0fda4a74) [`make`](#u-0a4df49151) |
+| <a id="u-3a8e2d4592"></a>L64–94 | 函数 | `ground` | 求所有精一卡面共用的底图：每个像素只看没有人物的那些卡面，取最常见的颜色；样本不到 6 张的地方不可信，用四周的颜色由近及远补平。返回底图和哪里可信。 | → [`person`](#u-48b5f730c4)<br>← [`main`](#u-be0fda4a74) |
+| <a id="u-9e2ee76f33"></a>L70–81 | 函数 | ↳ `strip` | 算底图的一条（50 行高）：按亮度统计没有人物的卡面，取最密集的一档求平均颜色，并返回这一档有多少张。 |  |
+| <a id="u-387f725652"></a>L97–102 | 函数 | `spots` | 画出 `TYPE` 四块印字区域的遮罩。 | ← [`cutout`](#u-bb8b875f27) |
+| <a id="u-bb8b875f27"></a>L105–142 | 函数 | `cutout` | 把一张精一卡面抠成带透明的立绘：和底图的差别决定透明度，和底一样深的衣服靠识别出的人物补实；底图不可信的地方只信识别结果，右边缘的渐变有深浅两种，放宽几个色阶。随后去掉零星噪点、补上人物身上的小洞、修补印字盖住的地方、把边框底下用里侧画面延出去，文字栏处渐隐。 | → [`spots`](#u-387f725652)<br>← [`main`](#u-be0fda4a74) [`make`](#u-0a4df49151) |
+| <a id="u-be0fda4a74"></a>L145–163 | 函数 | `main` | 入口：带份数时只认人物；不带时认完剩下的，求出底图，再用 8 个线程生成全部精一立绘和 784 张缩略图。 | → [`cards`](#u-744a341278) [`cutout`](#u-bb8b875f27) [`find_people`](#u-f889acce24) [`ground`](#u-3a8e2d4592) [`person`](#u-48b5f730c4) [`read`](#u-82d86b876d)<br>← [`if __name__ == '__main__': main()`](#u-26a40e4ef4) |
+| <a id="u-0a4df49151"></a>L156–160 | 函数 | ↳ `make` | 处理一张卡：缩成 180×360 的缩略图；精一的再抠出立绘，存为 WebP。 | → [`cutout`](#u-bb8b875f27) [`person`](#u-48b5f730c4) [`read`](#u-82d86b876d) |
+| <a id="u-26a40e4ef4"></a>L166–167 | 语句 | `if __name__ == '__main__': main()` | 直接运行脚本时执行 `main`。 | → [`main`](#u-be0fda4a74) |
+
 ### `design/card3d-all/make-depth.py` <a id="f-2c3ea336fb"></a>
 
 > 离线脚本：用 Depth Anything V2 Small 给稀有及以上的卡面生成 196×392 的深度图，写到 `media/card-depth/`，文件名与立绘相同，可分几份同时跑；人物保持高度、旁边的背景缓降，侧看时边缘才不会扯开。网页的 `passLayers` 读取这些图；换了立绘要删掉旧图重新生成。
 
-- 类型 python · 96 行 · 4,853 字节 · blob `a9af341b50` · 解析：python ast · 索引单元 19
-- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`public/_v024/minigames/pass/pass-model.js`](03-frontend-js.md#f-176f0e65b8)
-- 引用：[`data/card-assets.json`](08-data.md#f-38644af639)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`public/_v024/minigames/pass/box-art.js`](03-frontend-js.md#f-d0ed9ca401)、[`public/_v024/minigames/pass/pass-model.js`](03-frontend-js.md#f-176f0e65b8)
+- 类型 python · 96 行 · 4,843 字节 · blob `bb4d3613d8` · 解析：python ast · 索引单元 19
+- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`design/card3d-all/make-cutout.py`](#f-c17ab7df34)、[`public/_v024/minigames/pass/pass-model.js`](03-frontend-js.md#f-176f0e65b8)
+- 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`public/_v024/minigames/pass/pass-model.js`](03-frontend-js.md#f-176f0e65b8)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-c8179cd34d"></a>L1–10 | 语句 | `"""给有特效的卡面（稀有及以上）生成深度图，3D 检视按它决定画面各处浮起多高。 深度由 Depth Anything V2 Small（` | 文件说明：给稀有及以上的卡面生成深度图，写明所用模型（Depth Anything V2 Small，Apache-2.0）、依赖、下载地址、运行方法和可选的分份参数；已有的输出会跳过，重做要先删掉旧图，并把 `box-art.js` 里深度图地址的版本号加 1。 |  |
+| <a id="u-c8179cd34d"></a>L1–10 | 语句 | `"""给有特效的卡面（稀有及以上）生成深度图，3D 检视按它决定画面各处浮起多高。 深度由 Depth Anything V2 Small（` | 文件说明：给稀有及以上的卡面生成深度图，写明所用模型（Depth Anything V2 Small，Apache-2.0）、依赖、下载地址、运行方法和可选的分份参数；已有的输出会跳过，重做要先删掉旧图，并把 `app/catalog.js` 的 `ART_VERSION` 加 1。 |  |
 | <a id="u-ab6ccae34c"></a>L11 | import | `import json` | （仅为副作用导入） |  |
 | <a id="u-414b0477ca"></a>L12 | import | `import sys` | （仅为副作用导入） |  |
 | <a id="u-2b90bebaa9"></a>L13 | import | `from pathlib import Path` | （仅为副作用导入） |  |

@@ -12,9 +12,9 @@
 | [`public/_v024/minigames/pass/draw.css`](#f-900fc6774e) | 172 | 119 | 抽卡页的样式，由 `index.html` 在 `ui.css` 之后、`reveal.css` 之前加载：卡池按钮、待机盒子与说明、本池卡面、次要入口、抽卡按钮、结果面板和抽卡… |
 | [`public/_v024/minigames/pass/farm.css`](#f-64792203d4) | 301 | 258 | 农庄页样式表，由 `index.html` 引入：场景配色（亮暗两套）、三列菜畦、牧场/鱼塘/客栈卡片、仓房与好友、今日庄务，以及手机端布局和动画。 |
 | [`public/_v024/minigames/pass/market.css`](#f-dfdbc2d1e1) | 475 | 274 | 模拟股市页面的样式，由 `index.html` 在 `style.css` 之后加载，桌面、中屏和手机三种布局都在这里。类名以 `mk-` 开头，沿用 `style.css` … |
-| [`public/_v024/minigames/pass/reveal.css`](#f-b22b48b1ea) | 168 | 120 | 开盒动画的样式，由 `index.html` 在 `draw.css` 之后加载：全屏外壳、连抽进度、3D 画布的光晕与撕条提示、摊开全部结果的卡墙、放大亮相和关键帧，并为横屏手… |
+| [`public/_v024/minigames/pass/reveal.css`](#f-b22b48b1ea) | 169 | 121 | 开盒动画的样式，由 `index.html` 在 `draw.css` 之后加载：全屏外壳、连抽进度、3D 画布的光晕与撕条提示、摊开全部结果的卡墙、放大亮相和关键帧，并为横屏手… |
 | [`public/_v024/minigames/pass/showcase.css`](#f-3ebf5c792a) | 36 | 33 | 公开展示页 `showcase.html` 的样式表，含字体声明、跟随系统的明暗配色和居中的展示布局。检视器样式另在 `card-viewer.css`。 |
-| [`public/_v024/minigames/pass/style.css`](#f-a56c69a095) | 1,003 | 339 | 「缘缘庄通行证」主界面的基础样式表，只被 `index.html` 引入，其后由 `market.css`、`ui.css`、`draw.css` 等补充或覆盖；公开展示页和 3… |
+| [`public/_v024/minigames/pass/style.css`](#f-a56c69a095) | 1,004 | 340 | 「缘缘庄通行证」主界面的基础样式表，只被 `index.html` 引入，其后由 `market.css`、`ui.css`、`draw.css` 等补充或覆盖；公开展示页和 3… |
 | [`public/_v024/minigames/pass/ui.css`](#f-bcb1fd8276) | 462 | 321 | 界面层样式，在 `style.css` 和 `market.css` 之后加载并覆盖它们。包含四个本地字体、品牌图标与铜钱、登录页、导航栏与滑块、页面切换过渡、盒面风格的首页轮播… |
 
 ## 逐文件索引
@@ -969,7 +969,7 @@
 
 > 开盒动画的样式，由 `index.html` 在 `draw.css` 之后加载：全屏外壳、连抽进度、3D 画布的光晕与撕条提示、摊开全部结果的卡墙、放大亮相和关键帧，并为横屏手机压缩上下两条。类名以 `rv-`、`hb-`、`spot-` 开头。
 
-- 类型 css · 168 行 · 11,228 字节 · blob `470cec6e79` · 解析：postcss · 索引单元 120
+- 类型 css · 169 行 · 11,411 字节 · blob `fa6d64764c` · 解析：postcss · 索引单元 121
 - 被引用：[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)
 - 引用：[`public/_v024/minigames/pass/reveal.js`](03-frontend-js.md#f-64eba894c7)
 
@@ -1067,9 +1067,9 @@
 | <a id="u-16103d8819"></a>L91 | `68%` | `@keyframes rv-swipe` | 2 |
 | <a id="u-279e572321"></a>L91 | `84%, 100%` | `@keyframes rv-swipe` | 2 |
 
-#### <a id="u-7e9059198a"></a>L93–141 · 十连 / 百连：盒墙
+#### <a id="u-7e9059198a"></a>L93–142 · 十连 / 百连：盒墙
 
-盒墙 `.rv-wall`：按舞台宽高算出盒宽 `--w`，使整面墙放得下。百连横屏 20×5、竖屏 10×10；十连（`.few`）横屏 5×2、竖屏 4 列；单张（`.one`）只放一盒。`.hb` 是一个盒子，由光晕 `.hb-halo`、盒面 `.hb-pack`、卡面 `.hb-face` 组成；`.opened` 时封条飞出、盒子落下、卡面升起，光晕强弱随品质变化。
+盒墙 `.rv-wall`：按舞台宽高算出盒宽 `--w`，使整面墙放得下。百连横屏 20×5、竖屏 10×10；十连（`.few`）横屏 5×2、竖屏 4 列；单张（`.one`）只放一盒。`.hb` 是一个盒子，由光晕 `.hb-halo`、盒面 `.hb-pack`、卡面 `.hb-face` 组成；右上角的 `.hb-style` 是特殊款式的 ✦ 标记；`.opened` 时封条飞出、盒子落下、卡面升起，光晕强弱随品质变化。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
@@ -1094,64 +1094,65 @@
 | <a id="u-e332d0fa3b"></a>L135 | `.hb-face img` |  | 4 |
 | <a id="u-3a1c2aa26e"></a>L136 | `.hb-new` |  | 9 |
 | <a id="u-caa7fe86ee"></a>L137 | `.hb-name` |  | 11 |
-| <a id="u-a625102a20"></a>L138 | `.opened .hb-face` |  | 2 |
-| <a id="u-8d1f773cdf"></a>L139 | `.opened .hb-name` |  | 1 |
-| <a id="u-335c149276"></a>L140 | `.opened .hb-pack` |  | 2 |
-| <a id="u-8fb9c6d071"></a>L141 | `.opened .hb-pack i:first-child` |  | 1 |
+| <a id="u-d6addc58cb"></a>L138 | `.hb-style` |  | 7 |
+| <a id="u-976a6480df"></a>L139 | `.opened .hb-face` |  | 2 |
+| <a id="u-c8e8b71a8f"></a>L140 | `.opened .hb-name` |  | 1 |
+| <a id="u-b1e9007de9"></a>L141 | `.opened .hb-pack` |  | 2 |
+| <a id="u-5b568608a3"></a>L142 | `.opened .hb-pack i:first-child` |  | 1 |
 
-#### <a id="u-b52451a5e2"></a>L143–152 · 放大亮相
+#### <a id="u-a656b8e437"></a>L144–153 · 放大亮相
 
 把单张卡放大到舞台中间的 `.rv-spot` 与 `.spot-card`，传说背后有旋转金光；带 `hold` 时可点击关闭。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
-| <a id="u-a109cf6727"></a>L144 | `.rv-spot` |  | 9 |
-| <a id="u-7afc0802de"></a>L145 | `.rv-spot.show` |  | 1 |
-| <a id="u-029d6ce6ae"></a>L146 | `.rv-spot.show.hold` |  | 2 |
-| <a id="u-9728fda827"></a>L147 | `.spot-card` |  | 6 |
-| <a id="u-d452197848"></a>L148 | `.spot-face` |  | 5 |
-| <a id="u-4f2e5958d4"></a>L149 | `.spot-face img` |  | 5 |
-| <a id="u-95ee25ee0f"></a>L150 | `.spot-card.r-legendary::before` |  | 10 |
-| <a id="u-059dad8c07"></a>L151 | `.spot-card p` |  | 7 |
-| <a id="u-f92f1a5f3e"></a>L152 | `.spot-card small` |  | 4 |
+| <a id="u-93cc623601"></a>L145 | `.rv-spot` |  | 9 |
+| <a id="u-f4c9b7e5be"></a>L146 | `.rv-spot.show` |  | 1 |
+| <a id="u-c958c92365"></a>L147 | `.rv-spot.show.hold` |  | 2 |
+| <a id="u-7d455bd5bd"></a>L148 | `.spot-card` |  | 6 |
+| <a id="u-daee2bf9cc"></a>L149 | `.spot-face` |  | 5 |
+| <a id="u-4f8f3f8826"></a>L150 | `.spot-face img` |  | 5 |
+| <a id="u-31b37f4bc1"></a>L151 | `.spot-card.r-legendary::before` |  | 10 |
+| <a id="u-207f5b88fe"></a>L152 | `.spot-card p` |  | 7 |
+| <a id="u-fe190cbb15"></a>L153 | `.spot-card small` |  | 4 |
 
-#### <a id="u-246b0604cc"></a>L154–160 · 关键帧
+#### <a id="u-442d0f8771"></a>L155–161 · 关键帧
 
 盒墙和光晕用到的关键帧，都以 `hb-` 开头：呼吸、旋转、卡面升起、放大、封条飞出和盒子落下。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
-| <a id="u-c58a86ed06"></a>L155 | `@keyframes hb-pulse` |  | 2 条子规则 |
-| <a id="u-32a8135742"></a>L155 | `from` | `@keyframes hb-pulse` | 1 |
-| <a id="u-d895c0a718"></a>L155 | `to` | `@keyframes hb-pulse` | 1 |
-| <a id="u-80e1132b26"></a>L156 | `@keyframes hb-spin` |  | 1 条子规则 |
-| <a id="u-903c56c048"></a>L156 | `to` | `@keyframes hb-spin` | 1 |
-| <a id="u-e6e34ce2b3"></a>L157 | `@keyframes hb-rise` |  | 1 条子规则 |
-| <a id="u-01b4699f18"></a>L157 | `from` | `@keyframes hb-rise` | 2 |
-| <a id="u-89a042150c"></a>L158 | `@keyframes hb-pop` |  | 1 条子规则 |
-| <a id="u-8c5c122876"></a>L158 | `from` | `@keyframes hb-pop` | 2 |
-| <a id="u-13bc6e71d3"></a>L159 | `@keyframes hb-strip` |  | 1 条子规则 |
-| <a id="u-8538ce5879"></a>L159 | `to` | `@keyframes hb-strip` | 2 |
-| <a id="u-d91d8801cd"></a>L160 | `@keyframes hb-drop` |  | 1 条子规则 |
-| <a id="u-684c69a86d"></a>L160 | `to` | `@keyframes hb-drop` | 2 |
+| <a id="u-408f408d26"></a>L156 | `@keyframes hb-pulse` |  | 2 条子规则 |
+| <a id="u-10880e5048"></a>L156 | `from` | `@keyframes hb-pulse` | 1 |
+| <a id="u-903c56c048"></a>L156 | `to` | `@keyframes hb-pulse` | 1 |
+| <a id="u-83a6424c3c"></a>L157 | `@keyframes hb-spin` |  | 1 条子规则 |
+| <a id="u-df8b758275"></a>L157 | `to` | `@keyframes hb-spin` | 1 |
+| <a id="u-7a86050d80"></a>L158 | `@keyframes hb-rise` |  | 1 条子规则 |
+| <a id="u-8c5c122876"></a>L158 | `from` | `@keyframes hb-rise` | 2 |
+| <a id="u-a64ff96ba7"></a>L159 | `@keyframes hb-pop` |  | 1 条子规则 |
+| <a id="u-942d347459"></a>L159 | `from` | `@keyframes hb-pop` | 2 |
+| <a id="u-10dd7fdc5f"></a>L160 | `@keyframes hb-strip` |  | 1 条子规则 |
+| <a id="u-684c69a86d"></a>L160 | `to` | `@keyframes hb-strip` | 2 |
+| <a id="u-8d3e1a432b"></a>L161 | `@keyframes hb-drop` |  | 1 条子规则 |
+| <a id="u-edcf94289a"></a>L161 | `to` | `@keyframes hb-drop` | 2 |
 
-#### <a id="u-ae12db4b84"></a>L162–168 · 横屏手机：压缩上下两条，把高度留给舞台。
+#### <a id="u-bb8c6ee96b"></a>L163–169 · 横屏手机：压缩上下两条，把高度留给舞台。
 
 横屏手机上压缩顶部和底部、缩小进度卡槽，把高度留给舞台。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
-| <a id="u-29c34032a3"></a>L163–168 | `@media (orientation: landscape) and (max-height: 520px)` |  | 4 条子规则 |
-| <a id="u-1a065cbba5"></a>L164 | `.rv-bar` | `@media (orientation: landscape) and (max-height: 520px)` | 1 |
-| <a id="u-9f59de37bf"></a>L165 | `.rv-foot` | `@media (orientation: landscape) and (max-height: 520px)` | 2 |
-| <a id="u-da4583bccb"></a>L166 | `.rv-next` | `@media (orientation: landscape) and (max-height: 520px)` | 1 |
-| <a id="u-21e5c11af0"></a>L167 | `.rv-track i` | `@media (orientation: landscape) and (max-height: 520px)` | 1 |
+| <a id="u-cf1b83ef54"></a>L164–169 | `@media (orientation: landscape) and (max-height: 520px)` |  | 4 条子规则 |
+| <a id="u-eaa3175815"></a>L165 | `.rv-bar` | `@media (orientation: landscape) and (max-height: 520px)` | 1 |
+| <a id="u-76e5ac1966"></a>L166 | `.rv-foot` | `@media (orientation: landscape) and (max-height: 520px)` | 2 |
+| <a id="u-e19f0f2a76"></a>L167 | `.rv-next` | `@media (orientation: landscape) and (max-height: 520px)` | 1 |
+| <a id="u-a13bf11807"></a>L168 | `.rv-track i` | `@media (orientation: landscape) and (max-height: 520px)` | 1 |
 
 ### `public/_v024/minigames/pass/showcase.css` <a id="f-3ebf5c792a"></a>
 
 > 公开展示页 `showcase.html` 的样式表，含字体声明、跟随系统的明暗配色和居中的展示布局。检视器样式另在 `card-viewer.css`。
 
-- 类型 css · 36 行 · 3,834 字节 · blob `3b2b04883b` · 解析：postcss · 索引单元 33
+- 类型 css · 36 行 · 3,834 字节 · blob `6a31a71f17` · 解析：postcss · 索引单元 33
 - 被引用：[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)
 - 引用：[`public/_v024/minigames/pass/fonts/print-latin.woff2`](04-frontend-html.md#f-2b6f18994a)、[`public/_v024/minigames/pass/fonts/print-narrow.woff2`](04-frontend-html.md#f-4dd4c61e8b)、[`public/_v024/minigames/pass/fonts/print-sc.woff2`](04-frontend-html.md#f-81ecbd5067)、[`public/_v024/minigames/pass/fonts/yyz-serif.woff2`](04-frontend-html.md#f-7398ebf86a)、[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)
 
@@ -1198,7 +1199,7 @@
 
 > 「缘缘庄通行证」主界面的基础样式表，只被 `index.html` 引入，其后由 `market.css`、`ui.css`、`draw.css` 等补充或覆盖；公开展示页和 3D 检视器各有自己的样式文件。前半部分定义明暗两套配色变量和镭射渐变 `--foil`，以及表单、按钮、顶栏、公告、小卡片 `.pass-tile`、图鉴、弹窗与提示的基础样式。后半部分是主界面锁定滚动的布局、全屏按钮、手机与横屏适配，以及图鉴和个人展示面板。抽卡页样式在 `draw.css`，不在这里。
 
-- 类型 css · 1,003 行 · 32,186 字节 · blob `cb027874e3` · 解析：postcss · 索引单元 339
+- 类型 css · 1,004 行 · 32,420 字节 · blob `aac1d7e817` · 解析：postcss · 索引单元 340
 - 被引用：[`public/_v024/minigames/pass/farm.css`](#f-64792203d4)、[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/ui.css`](#f-bcb1fd8276)
 
 #### <a id="u-003a1fb057"></a>L1–88 · (文件开头)
@@ -1322,9 +1323,9 @@
 |---|---|---|---|
 | <a id="u-edc5219f87"></a>L374 | `.guide-more-item p` |  | 4 |
 
-#### <a id="u-4c95640ec4"></a>L376–419 · 抽卡结果与仓库：同一种小卡片，字直接排在卡面下面，不再套框
+#### <a id="u-4c95640ec4"></a>L376–420 · 抽卡结果与仓库：同一种小卡片，字直接排在卡面下面，不再套框
 
-抽卡结果和仓库共用的网格与小卡片 `.pass-tile`：上面是卡面 `.art`（带「新」标和回收金额），下面依次是单行名称、品质与磨损等级、钢印号，按下时卡面略缩；还有品质标签 `.rarity` 的颜色和空态 `.empty`。屏幕外的卡片延后渲染。
+抽卡结果和仓库共用的网格与小卡片 `.pass-tile`：上面是卡面 `.art`（带「新」标、特殊款式名角标 `.tile-finish` 和回收金额），下面依次是单行名称、品质与磨损等级、钢印号，按下时卡面略缩；还有品质标签 `.rarity` 的颜色和空态 `.empty`。屏幕外的卡片延后渲染。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
@@ -1345,338 +1346,339 @@
 | <a id="u-c8dd082b04"></a>L415 | `.pass-tile p` |  | 8 |
 | <a id="u-f0b0131e3f"></a>L416 | `.pass-tile p b` |  | 2 |
 | <a id="u-075b53d604"></a>L417 | `.pass-tile .tile-serial` |  | 3 |
-| <a id="u-d964f95364"></a>L418 | `.tile-sold` |  | 9 |
-| <a id="u-583b362dea"></a>L419 | `.empty` |  | 4 |
+| <a id="u-fbfe010c76"></a>L418 | `.tile-finish` |  | 10 |
+| <a id="u-f3bf42d4db"></a>L419 | `.tile-sold` |  | 9 |
+| <a id="u-eacc5ef624"></a>L420 | `.empty` |  | 4 |
 
-#### <a id="u-b80ffa704e"></a>L421–495 · collection
+#### <a id="u-a151e94d80"></a>L422–496 · collection
 
 图鉴的下拉 `.select-label` 与 `.collection-grid`（这里的多列栅格会被后面卡面段落改成单列），以及几个共用小件：弹窗关闭按钮 `.icon-btn`、「我的」页账号文字 `.account-status`/`.player-line`、深色模式开关 `.theme-switch`。另有切换主题时全屏闪过的 `.theme-wash` 及其关键帧（`app.js` 加 `.active` 触发），和主界面各块的颜色过渡。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
-| <a id="u-fabb68b2e8"></a>L422 | `.select-label` |  | 5 |
-| <a id="u-ae44939cee"></a>L423 | `.select-label select` |  | 1 |
-| <a id="u-f162919b61"></a>L424–428 | `.collection-grid` |  | 3 |
-| <a id="u-e05b6c4460"></a>L429–437 | `.icon-btn` |  | 7 |
-| <a id="u-192d3e9cb4"></a>L438 | `.icon-btn:hover` |  | 1 |
-| <a id="u-adbc11f82c"></a>L439 | `.account-status` |  | 3 |
-| <a id="u-9dee6e3de6"></a>L440 | `.player-line` |  | 5 |
-| <a id="u-1651dae1ac"></a>L441–451 | `.theme-switch` |  | 9 |
-| <a id="u-24d446b003"></a>L452–462 | `.theme-switch-thumb` |  | 9 |
-| <a id="u-61b814193f"></a>L463 | `.theme-switch[aria-checked="true"]` |  | 2 |
-| <a id="u-e83a117bcc"></a>L464 | `.theme-switch[aria-checked="true"] .theme-switch-thumb` |  | 1 |
-| <a id="u-e1ac1706f8"></a>L465–472 | `.theme-wash` |  | 6 |
-| <a id="u-c1be112b27"></a>L473–475 | `.theme-wash.active` |  | 1 |
-| <a id="u-5c33b2458f"></a>L476–480 | `@keyframes theme-wash` |  | 3 条子规则 |
-| <a id="u-4e7d4d5d87"></a>L477 | `0%` | `@keyframes theme-wash` | 1 |
-| <a id="u-dcb3c3ffb8"></a>L478 | `30%` | `@keyframes theme-wash` | 1 |
-| <a id="u-42c125e822"></a>L479 | `100%` | `@keyframes theme-wash` | 1 |
-| <a id="u-0d095415eb"></a>L481–484 | `@keyframes theme-pan` |  | 2 条子规则 |
-| <a id="u-2c707a2963"></a>L482 | `0%` | `@keyframes theme-pan` | 1 |
-| <a id="u-a34cb19147"></a>L483 | `100%` | `@keyframes theme-pan` | 1 |
-| <a id="u-97d480de06"></a>L486 | `body.game-open` |  | 1 |
-| <a id="u-4919747554"></a>L487–495 | `body.game-open .game, body.game-open .topbar, body.game-open .panel, body.game-open .modal-card, body.game-open .balance-pill, body.game-open .event-card, body.game-open .notice-row` |  | 1 |
+| <a id="u-a947c56e27"></a>L423 | `.select-label` |  | 5 |
+| <a id="u-e22b0aebc9"></a>L424 | `.select-label select` |  | 1 |
+| <a id="u-04e5926356"></a>L425–429 | `.collection-grid` |  | 3 |
+| <a id="u-755fc6ed07"></a>L430–438 | `.icon-btn` |  | 7 |
+| <a id="u-ba8ff0e9f5"></a>L439 | `.icon-btn:hover` |  | 1 |
+| <a id="u-6730eb1b54"></a>L440 | `.account-status` |  | 3 |
+| <a id="u-04bc6e3266"></a>L441 | `.player-line` |  | 5 |
+| <a id="u-88aaf6e49a"></a>L442–452 | `.theme-switch` |  | 9 |
+| <a id="u-2dbf97aa24"></a>L453–463 | `.theme-switch-thumb` |  | 9 |
+| <a id="u-7f9200ac27"></a>L464 | `.theme-switch[aria-checked="true"]` |  | 2 |
+| <a id="u-493687f546"></a>L465 | `.theme-switch[aria-checked="true"] .theme-switch-thumb` |  | 1 |
+| <a id="u-9882c9675a"></a>L466–473 | `.theme-wash` |  | 6 |
+| <a id="u-3d23d1e5b4"></a>L474–476 | `.theme-wash.active` |  | 1 |
+| <a id="u-eff701541b"></a>L477–481 | `@keyframes theme-wash` |  | 3 条子规则 |
+| <a id="u-b37cac9fa6"></a>L478 | `0%` | `@keyframes theme-wash` | 1 |
+| <a id="u-929d33c79e"></a>L479 | `30%` | `@keyframes theme-wash` | 1 |
+| <a id="u-175fe0fa3e"></a>L480 | `100%` | `@keyframes theme-wash` | 1 |
+| <a id="u-1d0759ee94"></a>L482–485 | `@keyframes theme-pan` |  | 2 条子规则 |
+| <a id="u-2b164f3491"></a>L483 | `0%` | `@keyframes theme-pan` | 1 |
+| <a id="u-cb20cf3c1e"></a>L484 | `100%` | `@keyframes theme-pan` | 1 |
+| <a id="u-fdaaa67153"></a>L487 | `body.game-open` |  | 1 |
+| <a id="u-4694ee5640"></a>L488–496 | `body.game-open .game, body.game-open .topbar, body.game-open .panel, body.game-open .modal-card, body.game-open .balance-pill, body.game-open .event-card, body.game-open .notice-row` |  | 1 |
 
-#### <a id="u-85378c4474"></a>L497–565 · modal / toast · 第1部分
+#### <a id="u-f6c7e8d3a2"></a>L498–566 · modal / toast · 第1部分
 
 通用弹窗与提示：`.modal` 遮罩、最宽 560px 且内部滚动的 `.modal-card`、标题行 `.modal-head`、按钮区 `.modal-actions` 和说明 `.modal-note`；自动售卖表单的 `.rule-group`/`.rule-row`/`.rule-hint`；概率表 `.odds-table` 与 `.odds-note`；底部居中的 `.toast` 及 `.error`/`.success` 两种边框文字色（由 `showToast()` 切换）。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
-| <a id="u-72fbebdabd"></a>L499–508 | `.modal` |  | 8 |
-| <a id="u-8a2f6dc96d"></a>L509–519 | `.modal-card` |  | 9 |
-| <a id="u-cd966a2c84"></a>L520 | `.modal-head` |  | 5 |
-| <a id="u-864350d19f"></a>L521 | `.modal-head h3` |  | 2 |
-| <a id="u-e94377946a"></a>L522 | `.modal-actions` |  | 5 |
-| <a id="u-dc39e9a3cc"></a>L523 | `.modal-note` |  | 4 |
-| <a id="u-3ccc42c103"></a>L525 | `.rule-group` |  | 5 |
-| <a id="u-263797ff87"></a>L526 | `.rule-group-title` |  | 3 |
-| <a id="u-8c86946651"></a>L527 | `.rule-row` |  | 7 |
-| <a id="u-d4a3db9822"></a>L528 | `.rule-label` |  | 3 |
-| <a id="u-a3e0298f7c"></a>L529–538 | `.rule-row input[type="number"], .rule-row input[type="text"]` |  | 7 |
-| <a id="u-51d6a35b7c"></a>L539 | `.rule-row input[type="checkbox"]` |  | 3 |
-| <a id="u-d8c7d75798"></a>L540 | `.rule-hint` |  | 4 |
-| <a id="u-de7281fe9a"></a>L542 | `.odds-table` |  | 3 |
-| <a id="u-a4477eace9"></a>L543 | `.odds-table th, .odds-table td` |  | 4 |
-| <a id="u-8f75c39b43"></a>L544 | `.odds-table th` |  | 2 |
-| <a id="u-3a17337a8c"></a>L545 | `.odds-table td:last-child, .odds-table th:last-child` |  | 1 |
-| <a id="u-3bee3ea2d8"></a>L546 | `.odds-note` |  | 4 |
-| <a id="u-df7cccf314"></a>L548–563 | `.toast` |  | 14 |
-| <a id="u-c554ea6d64"></a>L564 | `.toast.error` |  | 2 |
-| <a id="u-d620fe98a4"></a>L565 | `.toast.success` |  | 2 |
+| <a id="u-968f672c99"></a>L500–509 | `.modal` |  | 8 |
+| <a id="u-1bc3e35641"></a>L510–520 | `.modal-card` |  | 9 |
+| <a id="u-5820614d17"></a>L521 | `.modal-head` |  | 5 |
+| <a id="u-40f5b4a000"></a>L522 | `.modal-head h3` |  | 2 |
+| <a id="u-d9beef6ddb"></a>L523 | `.modal-actions` |  | 5 |
+| <a id="u-f8d34fe477"></a>L524 | `.modal-note` |  | 4 |
+| <a id="u-eda75bfebb"></a>L526 | `.rule-group` |  | 5 |
+| <a id="u-b2acee1449"></a>L527 | `.rule-group-title` |  | 3 |
+| <a id="u-a7d174cd8d"></a>L528 | `.rule-row` |  | 7 |
+| <a id="u-85080d0a10"></a>L529 | `.rule-label` |  | 3 |
+| <a id="u-c054f4ebef"></a>L530–539 | `.rule-row input[type="number"], .rule-row input[type="text"]` |  | 7 |
+| <a id="u-98a4893230"></a>L540 | `.rule-row input[type="checkbox"]` |  | 3 |
+| <a id="u-2b2935cb7a"></a>L541 | `.rule-hint` |  | 4 |
+| <a id="u-a108a73dbe"></a>L543 | `.odds-table` |  | 3 |
+| <a id="u-d44e141e15"></a>L544 | `.odds-table th, .odds-table td` |  | 4 |
+| <a id="u-ab03475925"></a>L545 | `.odds-table th` |  | 2 |
+| <a id="u-61a8e88250"></a>L546 | `.odds-table td:last-child, .odds-table th:last-child` |  | 1 |
+| <a id="u-0539e61dcf"></a>L547 | `.odds-note` |  | 4 |
+| <a id="u-8c88a0f671"></a>L549–564 | `.toast` |  | 14 |
+| <a id="u-ae576b99f9"></a>L565 | `.toast.error` |  | 2 |
+| <a id="u-56a4f4d28f"></a>L566 | `.toast.success` |  | 2 |
 
-#### <a id="u-8e5facee9e"></a>L567–589 · modal / toast · 第2部分
+#### <a id="u-58e82c2f4f"></a>L568–590 · modal / toast · 第2部分
 
 通用界面的两档小屏适配：760px 以内收紧顶栏、印章、余额和面板内边距，隐藏 `.brand-sub`，`.panel-head` 改为纵向，图鉴下拉占满整行；520px 以内再缩小品牌字、印章、余额胶囊和缘元图标。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
-| <a id="u-26af16af09"></a>L567–581 | `@media (max-width: 760px)` |  | 13 条子规则 |
-| <a id="u-4ee6024c86"></a>L568 | `.topbar` | `@media (max-width: 760px)` | 2 |
-| <a id="u-514b2b9bd4"></a>L569 | `.topbar-left, .topbar-right` | `@media (max-width: 760px)` | 1 |
-| <a id="u-8ff4accf96"></a>L570 | `.brand-logo` | `@media (max-width: 760px)` | 4 |
-| <a id="u-55598a2f89"></a>L571 | `.brand-mark` | `@media (max-width: 760px)` | 1 |
-| <a id="u-8a4995db24"></a>L572 | `.brand-sub` | `@media (max-width: 760px)` | 1 |
-| <a id="u-a3dd313bb6"></a>L573 | `.balance-pill` | `@media (max-width: 760px)` | 1 |
-| <a id="u-e1e827994b"></a>L574 | `#balance` | `@media (max-width: 760px)` | 1 |
-| <a id="u-a669501662"></a>L575 | `.content` | `@media (max-width: 760px)` | 1 |
-| <a id="u-dbadf126a0"></a>L576 | `.panel` | `@media (max-width: 760px)` | 2 |
-| <a id="u-b0ca6c4ca1"></a>L577 | `.panel-head` | `@media (max-width: 760px)` | 1 |
-| <a id="u-413cae3559"></a>L578 | `.collection-grid` | `@media (max-width: 760px)` | 1 |
-| <a id="u-f3572cab72"></a>L579 | `.select-label` | `@media (max-width: 760px)` | 1 |
-| <a id="u-72d5b5f7f0"></a>L580 | `.select-label select` | `@media (max-width: 760px)` | 1 |
-| <a id="u-04cba3bb05"></a>L583–589 | `@media (max-width: 520px)` |  | 5 条子规则 |
-| <a id="u-a3d5bd10c8"></a>L584 | `.brand-mark` | `@media (max-width: 520px)` | 1 |
-| <a id="u-ef9869410e"></a>L585 | `.brand-logo` | `@media (max-width: 520px)` | 4 |
-| <a id="u-987b293256"></a>L586 | `.balance-pill` | `@media (max-width: 520px)` | 2 |
-| <a id="u-5ba5e4d6a7"></a>L587 | `.coin-mark` | `@media (max-width: 520px)` | 3 |
-| <a id="u-3f2919bfb4"></a>L588 | `#balance` | `@media (max-width: 520px)` | 1 |
+| <a id="u-0439cb2481"></a>L568–582 | `@media (max-width: 760px)` |  | 13 条子规则 |
+| <a id="u-de1476ec04"></a>L569 | `.topbar` | `@media (max-width: 760px)` | 2 |
+| <a id="u-73d43c622e"></a>L570 | `.topbar-left, .topbar-right` | `@media (max-width: 760px)` | 1 |
+| <a id="u-53652cc999"></a>L571 | `.brand-logo` | `@media (max-width: 760px)` | 4 |
+| <a id="u-f1fbebe878"></a>L572 | `.brand-mark` | `@media (max-width: 760px)` | 1 |
+| <a id="u-fdf20850cf"></a>L573 | `.brand-sub` | `@media (max-width: 760px)` | 1 |
+| <a id="u-706d4a8941"></a>L574 | `.balance-pill` | `@media (max-width: 760px)` | 1 |
+| <a id="u-a0833d3300"></a>L575 | `#balance` | `@media (max-width: 760px)` | 1 |
+| <a id="u-014c96078f"></a>L576 | `.content` | `@media (max-width: 760px)` | 1 |
+| <a id="u-16515f55dd"></a>L577 | `.panel` | `@media (max-width: 760px)` | 2 |
+| <a id="u-78f3f09208"></a>L578 | `.panel-head` | `@media (max-width: 760px)` | 1 |
+| <a id="u-a3018f0f52"></a>L579 | `.collection-grid` | `@media (max-width: 760px)` | 1 |
+| <a id="u-546291e8d8"></a>L580 | `.select-label` | `@media (max-width: 760px)` | 1 |
+| <a id="u-167e535faf"></a>L581 | `.select-label select` | `@media (max-width: 760px)` | 1 |
+| <a id="u-038f58d170"></a>L584–590 | `@media (max-width: 520px)` |  | 5 条子规则 |
+| <a id="u-a83ef01b69"></a>L585 | `.brand-mark` | `@media (max-width: 520px)` | 1 |
+| <a id="u-97daf784f3"></a>L586 | `.brand-logo` | `@media (max-width: 520px)` | 4 |
+| <a id="u-35d64abc50"></a>L587 | `.balance-pill` | `@media (max-width: 520px)` | 2 |
+| <a id="u-3c51f1efac"></a>L588 | `.coin-mark` | `@media (max-width: 520px)` | 3 |
+| <a id="u-e06e18ee36"></a>L589 | `#balance` | `@media (max-width: 520px)` | 1 |
 
-#### <a id="u-8f8794beca"></a>L591–626 · dark theme (default)
+#### <a id="u-842f0a29bf"></a>L592–627 · dark theme (default)
 
 深色主题：`body.theme-dark` 把配色变量换回与 `:root` 相同的冷灰深色值，登录页和游戏内都适用；游戏内再给四档品质标签换成更亮的颜色。`theme-dark` 由 `applyTheme()` 切换。段尾两条让顶栏左对齐、右侧按钮组靠右，不限主题。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
-| <a id="u-01a2fd4818"></a>L592–620 | `body.theme-dark` |  | 27 |
-| <a id="u-ddc66c6106"></a>L621 | `body.game-open.theme-dark .rarity.common` |  | 1 |
-| <a id="u-32fe70bff0"></a>L622 | `body.game-open.theme-dark .rarity.rare` |  | 1 |
-| <a id="u-b30b44884d"></a>L623 | `body.game-open.theme-dark .rarity.epic` |  | 1 |
-| <a id="u-e53ce80761"></a>L624 | `body.game-open.theme-dark .rarity.legendary` |  | 1 |
-| <a id="u-79dbda15c5"></a>L625 | `.topbar` |  | 1 |
-| <a id="u-ec98a2550a"></a>L626 | `.topbar-right` |  | 1 |
+| <a id="u-ec882b3949"></a>L593–621 | `body.theme-dark` |  | 27 |
+| <a id="u-7b4e4672b0"></a>L622 | `body.game-open.theme-dark .rarity.common` |  | 1 |
+| <a id="u-6df6ce7952"></a>L623 | `body.game-open.theme-dark .rarity.rare` |  | 1 |
+| <a id="u-21582a98d2"></a>L624 | `body.game-open.theme-dark .rarity.epic` |  | 1 |
+| <a id="u-d0f4e9cf5d"></a>L625 | `body.game-open.theme-dark .rarity.legendary` |  | 1 |
+| <a id="u-b5d4f35610"></a>L626 | `.topbar` |  | 1 |
+| <a id="u-4f7935d33f"></a>L627 | `.topbar-right` |  | 1 |
 
-#### <a id="u-717c8c3352"></a>L628–696 · locked main interface
+#### <a id="u-32dccd8665"></a>L629–697 · locked main interface
 
 游戏主界面的“锁屏”布局：`html.game-locked` 与 `body.game-open`（由 `app.js` 的 `showGame()` 添加、`showEntry()` 移除）把页面固定为 `position: fixed; inset: 0; height: 100dvh`，禁止整页滚动/回弹、文本选择与长按菜单。`.game` 变为纵向 flex，`.topbar` 顶部留出 `16px + env(safe-area-inset-top)`，`.content` 成为唯一的纵向滚动容器（`overscroll-behavior: contain`，底部 `38px + env(safe-area-inset-bottom)`）。`input`/`textarea` 恢复可选中，`img` 禁止拖拽且 `pointer-events: none`，`button` 用 `touch-action: manipulation`。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
-| <a id="u-01aad4a683"></a>L629–633 | `html.game-locked` |  | 3 |
-| <a id="u-a2bec15696"></a>L634–639 | `html.game-locked body` |  | 4 |
-| <a id="u-e3c2bf83ad"></a>L640–651 | `body.game-open` |  | 10 |
-| <a id="u-e0762b72bb"></a>L652–658 | `body.game-open .game` |  | 5 |
-| <a id="u-cd1f4b67b1"></a>L659–664 | `body.game-open .topbar` |  | 4 |
-| <a id="u-218cb7cece"></a>L665–675 | `body.game-open .content` |  | 9 |
-| <a id="u-0f28020327"></a>L676–680 | `body.game-open input, body.game-open textarea` |  | 2 |
-| <a id="u-537ff8d4a2"></a>L681–687 | `body.game-open img` |  | 5 |
-| <a id="u-abf4d9c611"></a>L688 | `body.game-open button` |  | 1 |
-| <a id="u-56428cdf32"></a>L690–693 | `@media (max-width: 760px)` |  | 2 条子规则 |
-| <a id="u-65cf8f908f"></a>L691 | `body.game-open .topbar` | `@media (max-width: 760px)` | 1 |
-| <a id="u-e92611151d"></a>L692 | `html.expanded-view body.game-open .topbar` | `@media (max-width: 760px)` | 1 |
-| <a id="u-178a990897"></a>L694–696 | `@media (max-width: 520px)` |  | 1 条子规则 |
-| <a id="u-e192e36558"></a>L695 | `body.game-open .content` | `@media (max-width: 520px)` | 1 |
+| <a id="u-d1f2268d92"></a>L630–634 | `html.game-locked` |  | 3 |
+| <a id="u-7288218f35"></a>L635–640 | `html.game-locked body` |  | 4 |
+| <a id="u-9399a7ba2a"></a>L641–652 | `body.game-open` |  | 10 |
+| <a id="u-7e696111e7"></a>L653–659 | `body.game-open .game` |  | 5 |
+| <a id="u-8510c349dc"></a>L660–665 | `body.game-open .topbar` |  | 4 |
+| <a id="u-7b9155bee6"></a>L666–676 | `body.game-open .content` |  | 9 |
+| <a id="u-f528c8ade5"></a>L677–681 | `body.game-open input, body.game-open textarea` |  | 2 |
+| <a id="u-04d7cd18f2"></a>L682–688 | `body.game-open img` |  | 5 |
+| <a id="u-87fa533a06"></a>L689 | `body.game-open button` |  | 1 |
+| <a id="u-51612d3381"></a>L691–694 | `@media (max-width: 760px)` |  | 2 条子规则 |
+| <a id="u-00ef6fd09d"></a>L692 | `body.game-open .topbar` | `@media (max-width: 760px)` | 1 |
+| <a id="u-98091a125a"></a>L693 | `html.expanded-view body.game-open .topbar` | `@media (max-width: 760px)` | 1 |
+| <a id="u-57bf5bc729"></a>L695–697 | `@media (max-width: 520px)` |  | 1 条子规则 |
+| <a id="u-8f75d6aa60"></a>L696 | `body.game-open .content` | `@media (max-width: 520px)` | 1 |
 
-#### <a id="u-c7d3de53e6"></a>L698–718 · fullscreen toggle
+#### <a id="u-d6b71e7831"></a>L699–719 · fullscreen toggle
 
 顶栏全屏按钮 `.fullscreen-btn`（`#fullscreenButton`）：42px 圆形，进入和退出两个图标按 `aria-pressed` 切换显示，全屏时变为 `--accent` 实底。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
-| <a id="u-fe2d636a01"></a>L699–712 | `.fullscreen-btn` |  | 12 |
-| <a id="u-db209d9d6d"></a>L713 | `.fullscreen-btn:hover` |  | 2 |
-| <a id="u-e889f73a46"></a>L714 | `.fullscreen-btn:focus-visible` |  | 2 |
-| <a id="u-9bb5c90485"></a>L715 | `.fullscreen-btn svg` |  | 7 |
-| <a id="u-250a61d4f6"></a>L716–717 | `.fullscreen-btn[aria-pressed="false"] .fs-exit, .fullscreen-btn[aria-pressed="true"] .fs-enter` |  | 1 |
-| <a id="u-7d201d64c7"></a>L718 | `.fullscreen-btn[aria-pressed="true"]` |  | 3 |
+| <a id="u-d7c3adfb94"></a>L700–713 | `.fullscreen-btn` |  | 12 |
+| <a id="u-4c6d13e6e5"></a>L714 | `.fullscreen-btn:hover` |  | 2 |
+| <a id="u-f51b531320"></a>L715 | `.fullscreen-btn:focus-visible` |  | 2 |
+| <a id="u-6447c34a20"></a>L716 | `.fullscreen-btn svg` |  | 7 |
+| <a id="u-9993499e33"></a>L717–718 | `.fullscreen-btn[aria-pressed="false"] .fs-exit, .fullscreen-btn[aria-pressed="true"] .fs-enter` |  | 1 |
+| <a id="u-3a70973997"></a>L719 | `.fullscreen-btn[aria-pressed="true"]` |  | 3 |
 
-#### <a id="u-fc8a33434d"></a>L720–744 · collection back button
+#### <a id="u-c1f6a06fbf"></a>L721–745 · collection back button
 
 仓库和图鉴顶部的返回按钮 `.collection-back`（带 `data-sub-back`）：小号描边按钮，文字用 `--accent`，含悬浮和焦点样式。段尾的关键帧 `confirmIn` 是抽卡确认框的淡入上移，由 `draw.css` 的 `.draw-confirm-card` 使用。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
-| <a id="u-53ba129e20"></a>L721–736 | `.collection-back` |  | 14 |
-| <a id="u-daf0e3319b"></a>L737 | `.collection-back span` |  | 2 |
-| <a id="u-2c43f73b48"></a>L738 | `.collection-back:hover` |  | 2 |
-| <a id="u-d3db80e667"></a>L739 | `.collection-back:focus-visible` |  | 2 |
-| <a id="u-4b83b8103b"></a>L741–744 | `@keyframes confirmIn` |  | 2 条子规则 |
-| <a id="u-2cb62913c1"></a>L742 | `from` | `@keyframes confirmIn` | 2 |
-| <a id="u-a826848916"></a>L743 | `to` | `@keyframes confirmIn` | 2 |
+| <a id="u-25d130aa70"></a>L722–737 | `.collection-back` |  | 14 |
+| <a id="u-a8042bec4e"></a>L738 | `.collection-back span` |  | 2 |
+| <a id="u-7df5d65c54"></a>L739 | `.collection-back:hover` |  | 2 |
+| <a id="u-436b90bac0"></a>L740 | `.collection-back:focus-visible` |  | 2 |
+| <a id="u-3626c79b3a"></a>L742–745 | `@keyframes confirmIn` |  | 2 条子规则 |
+| <a id="u-7d0941db06"></a>L743 | `from` | `@keyframes confirmIn` | 2 |
+| <a id="u-480827b79d"></a>L744 | `to` | `@keyframes confirmIn` | 2 |
 
-#### <a id="u-b7d05f4fde"></a>L745–759 · mobile/fullscreen adaptation
+#### <a id="u-acbe526df7"></a>L746–760 · mobile/fullscreen adaptation
 
 全屏按钮与返回按钮的小屏尺寸：760px 以内全屏按钮 37px，520px 以内 34px 并收紧 `.collection-back`。段尾的 `html.immersive` 规则用于无法进入原生全屏时的沉浸模式（由 `enterImmersive()` 加类），压缩顶栏上下留白并把印章缩到 36px。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
-| <a id="u-e4a30ed43c"></a>L746–749 | `@media (max-width: 760px)` |  | 2 条子规则 |
-| <a id="u-331d94b5cc"></a>L747 | `.fullscreen-btn` | `@media (max-width: 760px)` | 2 |
-| <a id="u-0d5aafd0cb"></a>L748 | `.fullscreen-btn svg` | `@media (max-width: 760px)` | 2 |
-| <a id="u-8c93900aca"></a>L750–754 | `@media (max-width: 520px)` |  | 3 条子规则 |
-| <a id="u-266fdcf145"></a>L751 | `.fullscreen-btn` | `@media (max-width: 520px)` | 2 |
-| <a id="u-bcf742a39c"></a>L752 | `.fullscreen-btn svg` | `@media (max-width: 520px)` | 2 |
-| <a id="u-67390a6c34"></a>L753 | `.collection-back` | `@media (max-width: 520px)` | 3 |
-| <a id="u-b2ea33616c"></a>L755–758 | `html.immersive body.game-open .topbar` |  | 2 |
-| <a id="u-375f88d2f7"></a>L759 | `html.immersive body.game-open .brand-logo` |  | 3 |
+| <a id="u-88e83983e8"></a>L747–750 | `@media (max-width: 760px)` |  | 2 条子规则 |
+| <a id="u-427729af55"></a>L748 | `.fullscreen-btn` | `@media (max-width: 760px)` | 2 |
+| <a id="u-bbdff97b90"></a>L749 | `.fullscreen-btn svg` | `@media (max-width: 760px)` | 2 |
+| <a id="u-9d23d41b53"></a>L751–755 | `@media (max-width: 520px)` |  | 3 条子规则 |
+| <a id="u-45c4e8cb73"></a>L752 | `.fullscreen-btn` | `@media (max-width: 520px)` | 2 |
+| <a id="u-081d4b4804"></a>L753 | `.fullscreen-btn svg` | `@media (max-width: 520px)` | 2 |
+| <a id="u-52ed7cd5df"></a>L754 | `.collection-back` | `@media (max-width: 520px)` | 3 |
+| <a id="u-eff3127c8c"></a>L756–759 | `html.immersive body.game-open .topbar` |  | 2 |
+| <a id="u-3f0cd202c4"></a>L760 | `html.immersive body.game-open .brand-logo` |  | 3 |
 
-#### <a id="u-2e5d7e6926"></a>L761–778 · 横屏手机：压缩顶栏
+#### <a id="u-3d24fd9c48"></a>L762–779 · 横屏手机：压缩顶栏
 
 高度不超过 560px（横屏手机）时压缩顶栏：减小内边距、印章、品牌字、全屏按钮和余额胶囊，隐藏 `.brand-sub`，并收紧 `.content` 的内边距，把高度让给内容。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
-| <a id="u-119ac56938"></a>L762–778 | `@media (max-height: 560px)` |  | 10 条子规则 |
-| <a id="u-d0f8e6c9e1"></a>L763–768 | `body.game-open .topbar` | `@media (max-height: 560px)` | 4 |
-| <a id="u-f1060325e8"></a>L769 | `.topbar-left, .topbar-right` | `@media (max-height: 560px)` | 1 |
-| <a id="u-46d04dc378"></a>L770 | `.brand-logo` | `@media (max-height: 560px)` | 4 |
-| <a id="u-d909c62b23"></a>L771 | `.brand-sub` | `@media (max-height: 560px)` | 1 |
-| <a id="u-8f3240e865"></a>L772 | `.brand-mark` | `@media (max-height: 560px)` | 1 |
-| <a id="u-1a6b91413f"></a>L773 | `.fullscreen-btn` | `@media (max-height: 560px)` | 2 |
-| <a id="u-fc2f97a449"></a>L774 | `.fullscreen-btn svg` | `@media (max-height: 560px)` | 2 |
-| <a id="u-d4a062bb30"></a>L775 | `.balance-pill` | `@media (max-height: 560px)` | 1 |
-| <a id="u-c40d0c5811"></a>L776 | `#balance` | `@media (max-height: 560px)` | 1 |
-| <a id="u-c1d47c83d3"></a>L777 | `.content` | `@media (max-height: 560px)` | 1 |
+| <a id="u-aea5897e20"></a>L763–779 | `@media (max-height: 560px)` |  | 10 条子规则 |
+| <a id="u-bf47696078"></a>L764–769 | `body.game-open .topbar` | `@media (max-height: 560px)` | 4 |
+| <a id="u-696ce16e17"></a>L770 | `.topbar-left, .topbar-right` | `@media (max-height: 560px)` | 1 |
+| <a id="u-6398a8018e"></a>L771 | `.brand-logo` | `@media (max-height: 560px)` | 4 |
+| <a id="u-6671fcb40e"></a>L772 | `.brand-sub` | `@media (max-height: 560px)` | 1 |
+| <a id="u-c3b933f0de"></a>L773 | `.brand-mark` | `@media (max-height: 560px)` | 1 |
+| <a id="u-ae23b76466"></a>L774 | `.fullscreen-btn` | `@media (max-height: 560px)` | 2 |
+| <a id="u-0e7edf5cc0"></a>L775 | `.fullscreen-btn svg` | `@media (max-height: 560px)` | 2 |
+| <a id="u-35e48b6165"></a>L776 | `.balance-pill` | `@media (max-height: 560px)` | 1 |
+| <a id="u-5c30c0116c"></a>L777 | `#balance` | `@media (max-height: 560px)` | 1 |
+| <a id="u-9f2351cf17"></a>L778 | `.content` | `@media (max-height: 560px)` | 1 |
 
-#### <a id="u-2d4906eba1"></a>L779–788 · 320px phones: keep the brand on one line and compress the entry card
+#### <a id="u-010699e031"></a>L780–789 · 320px phones: keep the brand on one line and compress the entry card
 
 320px 级窄屏适配：`max-width: 340px` 时缩小顶栏间距、`.brand-logo`、`.brand-mark`、`.balance-pill`、`#balance` 以及全屏按钮，让品牌名保持单行。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
-| <a id="u-b4a55f600b"></a>L780–788 | `@media (max-width: 340px)` |  | 7 条子规则 |
-| <a id="u-ae88ebbca3"></a>L781 | `.topbar-left, .topbar-right` | `@media (max-width: 340px)` | 1 |
-| <a id="u-643842b138"></a>L782 | `.brand-lockup` | `@media (max-width: 340px)` | 1 |
-| <a id="u-8ff849718e"></a>L783 | `.brand-logo` | `@media (max-width: 340px)` | 4 |
-| <a id="u-f8d694daa9"></a>L784 | `.brand-mark` | `@media (max-width: 340px)` | 1 |
-| <a id="u-0b28274df2"></a>L785 | `.balance-pill` | `@media (max-width: 340px)` | 1 |
-| <a id="u-608e7270ca"></a>L786 | `#balance` | `@media (max-width: 340px)` | 1 |
-| <a id="u-69fb343d03"></a>L787 | `.fullscreen-btn` | `@media (max-width: 340px)` | 2 |
+| <a id="u-3fc1e4c0c2"></a>L781–789 | `@media (max-width: 340px)` |  | 7 条子规则 |
+| <a id="u-8dd185d804"></a>L782 | `.topbar-left, .topbar-right` | `@media (max-width: 340px)` | 1 |
+| <a id="u-3742b08e03"></a>L783 | `.brand-lockup` | `@media (max-width: 340px)` | 1 |
+| <a id="u-5f14daa09b"></a>L784 | `.brand-logo` | `@media (max-width: 340px)` | 4 |
+| <a id="u-dd4c40e6a9"></a>L785 | `.brand-mark` | `@media (max-width: 340px)` | 1 |
+| <a id="u-1944f7e87c"></a>L786 | `.balance-pill` | `@media (max-width: 340px)` | 1 |
+| <a id="u-39650c9fbe"></a>L787 | `#balance` | `@media (max-width: 340px)` | 1 |
+| <a id="u-b06f20a7cf"></a>L788 | `.fullscreen-btn` | `@media (max-width: 340px)` | 2 |
 
-#### <a id="u-fbd0b7a938"></a>L789–808 · all mobile views and generic dialogs: compact but usable
+#### <a id="u-54ba1badbe"></a>L790–809 · all mobile views and generic dialogs: compact but usable
 
 `max-width: 520px` 时通用弹窗的紧凑样式：`.modal` 内边距 8px，`.modal-card` 限高 `calc(100dvh - 16px)`、内边距 14px、圆角 14px、`overscroll-behavior: contain`，标题 16px、`.modal-note` 11px。同时压缩自动售卖规则弹窗（`app.js` 的 `openAutoSellModal()`）里的 `.rule-group`、`.rule-row`、`.rule-hint`，其中数字/文本输入框宽 64px。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
-| <a id="u-0f6d981f17"></a>L790–808 | `@media (max-width: 520px)` |  | 12 条子规则 |
-| <a id="u-4ef998faed"></a>L791 | `.modal` | `@media (max-width: 520px)` | 1 |
-| <a id="u-780d1dd782"></a>L792–797 | `.modal-card` | `@media (max-width: 520px)` | 4 |
-| <a id="u-906cdaa3cb"></a>L798 | `.modal-head` | `@media (max-width: 520px)` | 1 |
-| <a id="u-6c0970783e"></a>L799 | `.modal-head h3` | `@media (max-width: 520px)` | 1 |
-| <a id="u-53d63720a4"></a>L800 | `.modal-note` | `@media (max-width: 520px)` | 3 |
-| <a id="u-2e97593ba5"></a>L801 | `.modal-actions` | `@media (max-width: 520px)` | 1 |
-| <a id="u-df4ac81816"></a>L802 | `.rule-group` | `@media (max-width: 520px)` | 3 |
-| <a id="u-0a55c58ca4"></a>L803 | `.rule-group-title` | `@media (max-width: 520px)` | 2 |
-| <a id="u-31840b1063"></a>L804 | `.rule-row` | `@media (max-width: 520px)` | 3 |
-| <a id="u-b548c8d865"></a>L805 | `.rule-label` | `@media (max-width: 520px)` | 1 |
-| <a id="u-5016e2ca0c"></a>L806 | `.rule-row input[type="number"], .rule-row input[type="text"]` | `@media (max-width: 520px)` | 2 |
-| <a id="u-72dc38cf3e"></a>L807 | `.rule-hint` | `@media (max-width: 520px)` | 2 |
+| <a id="u-e8daa6e03e"></a>L791–809 | `@media (max-width: 520px)` |  | 12 条子规则 |
+| <a id="u-5e52f8301c"></a>L792 | `.modal` | `@media (max-width: 520px)` | 1 |
+| <a id="u-c3d16debd1"></a>L793–798 | `.modal-card` | `@media (max-width: 520px)` | 4 |
+| <a id="u-7ff009a21d"></a>L799 | `.modal-head` | `@media (max-width: 520px)` | 1 |
+| <a id="u-f5330a76b0"></a>L800 | `.modal-head h3` | `@media (max-width: 520px)` | 1 |
+| <a id="u-7c2a1feea3"></a>L801 | `.modal-note` | `@media (max-width: 520px)` | 3 |
+| <a id="u-cbb9da1181"></a>L802 | `.modal-actions` | `@media (max-width: 520px)` | 1 |
+| <a id="u-157d7f62dd"></a>L803 | `.rule-group` | `@media (max-width: 520px)` | 3 |
+| <a id="u-5998340beb"></a>L804 | `.rule-group-title` | `@media (max-width: 520px)` | 2 |
+| <a id="u-350e64945e"></a>L805 | `.rule-row` | `@media (max-width: 520px)` | 3 |
+| <a id="u-ee77fbd68e"></a>L806 | `.rule-label` | `@media (max-width: 520px)` | 1 |
+| <a id="u-42735d3bfa"></a>L807 | `.rule-row input[type="number"], .rule-row input[type="text"]` | `@media (max-width: 520px)` | 2 |
+| <a id="u-aff4767666"></a>L808 | `.rule-hint` | `@media (max-width: 520px)` | 2 |
 
-#### <a id="u-892d728ad8"></a>L810–879 · v6.1 card faces, codex and showcase · 第1部分
+#### <a id="u-178050dc7d"></a>L811–880 · v6.1 card faces, codex and showcase · 第1部分
 
 卡面与图鉴展示区样式（上半）：`body.card-viewer-open` 锁滚动（由 `card-viewer.js` 切换）；`.art` 统一为 `1 / 2` 竖版卡面比例。图鉴顶部“我的展示”面板 `.showcase-panel`（`app.js` 渲染进 `#collectionShowcase`）左边是卡面缩略图 `.showcase-card`，右边是来源、大字卡名、资料行 `.showcase-meta`、操作按钮 `.showcase-action`（`.primary` 为 `--accent` 实底）和展示号，背景带一圈品质色光晕；`.showcase-empty` 是无卡时的单列空态。另含自定义展示弹窗的 `.showcase-picker-head`、`.showcase-auto-btn` 和限高 `min(58vh, 620px)` 可滚动的 `.showcase-picker-list`。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
-| <a id="u-d3ec1008c0"></a>L811 | `body.card-viewer-open` |  | 1 |
-| <a id="u-ab6d07f10e"></a>L813 | `.art` |  | 2 |
-| <a id="u-d599fae045"></a>L815 | `.collection-grid` |  | 1 |
-| <a id="u-c78401ef4d"></a>L816 | `.codex-showcase` |  | 1 |
-| <a id="u-eb9fe3c3bd"></a>L817–827 | `.showcase-panel` |  | 9 |
-| <a id="u-cad017c8bd"></a>L828–829 | `.showcase-panel p, .showcase-panel h3` |  | 1 |
-| <a id="u-403b3ec143"></a>L830 | `.showcase-copy` |  | 1 |
-| <a id="u-84972f89bd"></a>L831–832 | `.showcase-kicker, .showcase-owner` |  | 2 |
-| <a id="u-f72a64c1ec"></a>L833 | `.showcase-copy h3` |  | 4 |
-| <a id="u-e2dbf2c987"></a>L834 | `.showcase-meta` |  | 5 |
-| <a id="u-b6b77e3adb"></a>L835 | `.showcase-meta > *` |  | 1 |
-| <a id="u-953cec0e19"></a>L836 | `.showcase-meta b` |  | 2 |
-| <a id="u-0e8323e845"></a>L837 | `.showcase-actions` |  | 4 |
-| <a id="u-5c70bf9d66"></a>L838–849 | `.showcase-action` |  | 10 |
-| <a id="u-d2b65a1ffe"></a>L850 | `.showcase-action:hover` |  | 1 |
-| <a id="u-f36435272f"></a>L851 | `.showcase-action.primary` |  | 4 |
-| <a id="u-8ab7ad0e07"></a>L852–862 | `.showcase-card` |  | 9 |
-| <a id="u-bf59e64d70"></a>L863 | `.showcase-card:hover` |  | 1 |
-| <a id="u-9fe847d31c"></a>L864 | `.showcase-card img` |  | 4 |
-| <a id="u-28d78a61d2"></a>L865 | `.showcase-empty` |  | 1 |
-| <a id="u-fd542a9f81"></a>L866 | `.showcase-picker-head` |  | 5 |
-| <a id="u-cf4ca621d0"></a>L867 | `.showcase-picker-head p` |  | 5 |
-| <a id="u-fff3e07812"></a>L868–878 | `.showcase-auto-btn` |  | 9 |
-| <a id="u-3b66acc639"></a>L879 | `.showcase-picker-list` |  | 6 |
+| <a id="u-07d8a85dfe"></a>L812 | `body.card-viewer-open` |  | 1 |
+| <a id="u-d65f88067d"></a>L814 | `.art` |  | 2 |
+| <a id="u-2be5716ac5"></a>L816 | `.collection-grid` |  | 1 |
+| <a id="u-4fbe7b3740"></a>L817 | `.codex-showcase` |  | 1 |
+| <a id="u-ef9631ac53"></a>L818–828 | `.showcase-panel` |  | 9 |
+| <a id="u-b20fc05cea"></a>L829–830 | `.showcase-panel p, .showcase-panel h3` |  | 1 |
+| <a id="u-a8b54a0584"></a>L831 | `.showcase-copy` |  | 1 |
+| <a id="u-cb681be28f"></a>L832–833 | `.showcase-kicker, .showcase-owner` |  | 2 |
+| <a id="u-f6e51df855"></a>L834 | `.showcase-copy h3` |  | 4 |
+| <a id="u-7c30658571"></a>L835 | `.showcase-meta` |  | 5 |
+| <a id="u-efc8d1341f"></a>L836 | `.showcase-meta > *` |  | 1 |
+| <a id="u-a41d8e0f6f"></a>L837 | `.showcase-meta b` |  | 2 |
+| <a id="u-af81afb085"></a>L838 | `.showcase-actions` |  | 4 |
+| <a id="u-dfb81647fd"></a>L839–850 | `.showcase-action` |  | 10 |
+| <a id="u-d2ce6fda1e"></a>L851 | `.showcase-action:hover` |  | 1 |
+| <a id="u-d23e230754"></a>L852 | `.showcase-action.primary` |  | 4 |
+| <a id="u-5ab1e38709"></a>L853–863 | `.showcase-card` |  | 9 |
+| <a id="u-e3885e3f74"></a>L864 | `.showcase-card:hover` |  | 1 |
+| <a id="u-5d7103584e"></a>L865 | `.showcase-card img` |  | 4 |
+| <a id="u-cf7a5575ac"></a>L866 | `.showcase-empty` |  | 1 |
+| <a id="u-37f18aec76"></a>L867 | `.showcase-picker-head` |  | 5 |
+| <a id="u-282051fdcd"></a>L868 | `.showcase-picker-head p` |  | 5 |
+| <a id="u-58d0b1191f"></a>L869–879 | `.showcase-auto-btn` |  | 9 |
+| <a id="u-0c8f426672"></a>L880 | `.showcase-picker-list` |  | 6 |
 
-#### <a id="u-53d8dd8052"></a>L880–982 · v6.1 card faces, codex and showcase · 第2部分
+#### <a id="u-3dcd789eb5"></a>L881–983 · v6.1 card faces, codex and showcase · 第2部分
 
 v6.1 样式（下半）：自定义展示弹窗的选项行 `.showcase-option`（42px 缩略卡面 + 省略号截断的名称 + 右侧标记，`.active` 时边框与标记变为强调色），以及图鉴按源文件/期分组的列表——`.dex-source` 是 `<details>`，用 `content-visibility: auto; contain-intrinsic-size: 620px` 延迟屏外渲染，`.dex-source-head` 隐藏原生三角，改用 `::after` 的 `▾` 随 `[open]` 旋转。`.dex-pairs` 为 `repeat(auto-fill, minmax(210px, 1fr))` 网格，每个 `.dex-pair` 内 `.dex-forms` 两列放精一/精二的 `.dex-form` 按钮（`.dex-face` 比例 `1 / 2`），未点亮的 `.dex-form.locked` 图片做灰度变暗。`≤720px` 时展示面板缩小缩略图、`.dex-pairs` 改单列，`≤430px` 再缩小选项缩略图和文字；末尾把 `#collectionGrid.collection-grid` 定为单列 grid（`gap: 12px`）。`.dex-source-list` 在当前 `app.js`/`index.html` 中没有对应元素。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
-| <a id="u-b5feba1be6"></a>L880–893 | `.showcase-option` |  | 12 |
-| <a id="u-542eab9ea1"></a>L894 | `.showcase-option:hover, .showcase-option.active` |  | 1 |
-| <a id="u-f74d6af41a"></a>L895 | `.showcase-option-art` |  | 5 |
-| <a id="u-a2d7dcd04e"></a>L896 | `.showcase-option-art img` |  | 4 |
-| <a id="u-e488c812ee"></a>L897 | `.showcase-option-info` |  | 4 |
-| <a id="u-b3cb5eb480"></a>L898 | `.showcase-option-info strong` |  | 5 |
-| <a id="u-a7a2701493"></a>L899 | `.showcase-option-info small` |  | 3 |
-| <a id="u-bc0289926d"></a>L900 | `.showcase-option-mark` |  | 3 |
-| <a id="u-fb4a7b3c14"></a>L901 | `.showcase-option.active .showcase-option-mark` |  | 1 |
-| <a id="u-d04837173f"></a>L903 | `.dex-source-list` |  | 2 |
-| <a id="u-5c8eeb530e"></a>L904–911 | `.dex-source` |  | 6 |
-| <a id="u-7ccafee909"></a>L912–921 | `.dex-source-head` |  | 8 |
-| <a id="u-f0ff73c5b3"></a>L922 | `.dex-source-head::-webkit-details-marker` |  | 1 |
-| <a id="u-8181542726"></a>L923 | `.dex-source-head::after` |  | 5 |
-| <a id="u-16265f9730"></a>L924 | `.dex-source[open] > .dex-source-head::after` |  | 1 |
-| <a id="u-99eda7284d"></a>L925 | `.dex-source-title` |  | 4 |
-| <a id="u-041455f978"></a>L926 | `.dex-source-title b` |  | 3 |
-| <a id="u-64be17f943"></a>L927 | `.dex-source-title i` |  | 3 |
-| <a id="u-2c03b23eb1"></a>L928 | `.dex-source-count` |  | 3 |
-| <a id="u-eab077f760"></a>L929–934 | `.dex-pairs` |  | 4 |
-| <a id="u-2da1ba5ab4"></a>L935–941 | `.dex-pair` |  | 5 |
-| <a id="u-938eadd679"></a>L942 | `.dex-pair-head` |  | 5 |
-| <a id="u-1559a2b367"></a>L943 | `.dex-pair-head strong` |  | 7 |
-| <a id="u-2a73faaaf1"></a>L944 | `.dex-pair-head span` |  | 3 |
-| <a id="u-2dd23dc9ae"></a>L945 | `.dex-forms` |  | 3 |
-| <a id="u-6af0439b78"></a>L946–957 | `.dex-form` |  | 10 |
-| <a id="u-7bdcbac526"></a>L958 | `.dex-form:focus-visible` |  | 3 |
-| <a id="u-190420d243"></a>L959 | `.dex-face` |  | 6 |
-| <a id="u-1cdcd437f0"></a>L960 | `.dex-face img` |  | 4 |
-| <a id="u-0f9be7fc64"></a>L961 | `.dex-form.locked .dex-face img` |  | 2 |
-| <a id="u-59e3c8d6f2"></a>L962 | `.dex-form.locked` |  | 1 |
-| <a id="u-62f5ae0895"></a>L963 | `.dex-form-meta` |  | 3 |
-| <a id="u-4597134a2f"></a>L964 | `.dex-state` |  | 3 |
-| <a id="u-9bb92c1a96"></a>L965 | `.dex-form.locked .dex-state` |  | 1 |
-| <a id="u-c4da744a11"></a>L966–972 | `@media (max-width: 720px)` |  | 5 条子规则 |
-| <a id="u-0b6949491d"></a>L967 | `.showcase-panel` | `@media (max-width: 720px)` | 3 |
-| <a id="u-ca34ec36e6"></a>L968 | `.showcase-empty` | `@media (max-width: 720px)` | 1 |
-| <a id="u-3e020ef951"></a>L969 | `.dex-pairs` | `@media (max-width: 720px)` | 2 |
-| <a id="u-b07e3629cb"></a>L970 | `.dex-source-head` | `@media (max-width: 720px)` | 1 |
-| <a id="u-5b975acb8d"></a>L971 | `.showcase-picker-list` | `@media (max-width: 720px)` | 1 |
-| <a id="u-5ef9bca93c"></a>L973–977 | `@media (max-width: 430px)` |  | 3 条子规则 |
-| <a id="u-51ba9fc700"></a>L974 | `.showcase-option-art` | `@media (max-width: 430px)` | 1 |
-| <a id="u-2ae8df4726"></a>L975 | `.dex-pair` | `@media (max-width: 430px)` | 1 |
-| <a id="u-8cf9c0bda4"></a>L976 | `.dex-pair-head strong` | `@media (max-width: 430px)` | 1 |
-| <a id="u-ad6430e8bf"></a>L979 | `#collectionGrid.collection-grid` |  | 2 |
-| <a id="u-111bacc5ae"></a>L980 | `.dex-source` |  | 1 |
-| <a id="u-d84c2e113d"></a>L982 | `#collectionGrid.collection-grid` |  | 1 |
+| <a id="u-628b9fca82"></a>L881–894 | `.showcase-option` |  | 12 |
+| <a id="u-4391add410"></a>L895 | `.showcase-option:hover, .showcase-option.active` |  | 1 |
+| <a id="u-97c4a496db"></a>L896 | `.showcase-option-art` |  | 5 |
+| <a id="u-fca6db61c8"></a>L897 | `.showcase-option-art img` |  | 4 |
+| <a id="u-0a822ed669"></a>L898 | `.showcase-option-info` |  | 4 |
+| <a id="u-f5f21d3a29"></a>L899 | `.showcase-option-info strong` |  | 5 |
+| <a id="u-054abef359"></a>L900 | `.showcase-option-info small` |  | 3 |
+| <a id="u-8335fd0a9b"></a>L901 | `.showcase-option-mark` |  | 3 |
+| <a id="u-765b4ebf68"></a>L902 | `.showcase-option.active .showcase-option-mark` |  | 1 |
+| <a id="u-6d903e88c6"></a>L904 | `.dex-source-list` |  | 2 |
+| <a id="u-c8e6abc5ee"></a>L905–912 | `.dex-source` |  | 6 |
+| <a id="u-64be07d1a5"></a>L913–922 | `.dex-source-head` |  | 8 |
+| <a id="u-45f4a06e6f"></a>L923 | `.dex-source-head::-webkit-details-marker` |  | 1 |
+| <a id="u-a0a9f35de1"></a>L924 | `.dex-source-head::after` |  | 5 |
+| <a id="u-03031642ce"></a>L925 | `.dex-source[open] > .dex-source-head::after` |  | 1 |
+| <a id="u-3c92be8493"></a>L926 | `.dex-source-title` |  | 4 |
+| <a id="u-2980365b4a"></a>L927 | `.dex-source-title b` |  | 3 |
+| <a id="u-544840f8da"></a>L928 | `.dex-source-title i` |  | 3 |
+| <a id="u-a0a0fd77b2"></a>L929 | `.dex-source-count` |  | 3 |
+| <a id="u-ecc6eec7aa"></a>L930–935 | `.dex-pairs` |  | 4 |
+| <a id="u-f0eca63c9c"></a>L936–942 | `.dex-pair` |  | 5 |
+| <a id="u-cd77ee4e66"></a>L943 | `.dex-pair-head` |  | 5 |
+| <a id="u-978a266a44"></a>L944 | `.dex-pair-head strong` |  | 7 |
+| <a id="u-3d5f0ea742"></a>L945 | `.dex-pair-head span` |  | 3 |
+| <a id="u-9975ff7fe0"></a>L946 | `.dex-forms` |  | 3 |
+| <a id="u-6175661008"></a>L947–958 | `.dex-form` |  | 10 |
+| <a id="u-0d5fb4b39b"></a>L959 | `.dex-form:focus-visible` |  | 3 |
+| <a id="u-3adb2c5401"></a>L960 | `.dex-face` |  | 6 |
+| <a id="u-e42a2ca554"></a>L961 | `.dex-face img` |  | 4 |
+| <a id="u-73ab596af8"></a>L962 | `.dex-form.locked .dex-face img` |  | 2 |
+| <a id="u-19da68e60b"></a>L963 | `.dex-form.locked` |  | 1 |
+| <a id="u-a4861fe5c3"></a>L964 | `.dex-form-meta` |  | 3 |
+| <a id="u-95769823f0"></a>L965 | `.dex-state` |  | 3 |
+| <a id="u-ad32c0fba4"></a>L966 | `.dex-form.locked .dex-state` |  | 1 |
+| <a id="u-52aa5a47b5"></a>L967–973 | `@media (max-width: 720px)` |  | 5 条子规则 |
+| <a id="u-44e1141d08"></a>L968 | `.showcase-panel` | `@media (max-width: 720px)` | 3 |
+| <a id="u-c67411b6aa"></a>L969 | `.showcase-empty` | `@media (max-width: 720px)` | 1 |
+| <a id="u-b2948b3694"></a>L970 | `.dex-pairs` | `@media (max-width: 720px)` | 2 |
+| <a id="u-0d5a1752a8"></a>L971 | `.dex-source-head` | `@media (max-width: 720px)` | 1 |
+| <a id="u-94a2694b9c"></a>L972 | `.showcase-picker-list` | `@media (max-width: 720px)` | 1 |
+| <a id="u-66e0562e5a"></a>L974–978 | `@media (max-width: 430px)` |  | 3 条子规则 |
+| <a id="u-02d64be026"></a>L975 | `.showcase-option-art` | `@media (max-width: 430px)` | 1 |
+| <a id="u-32464f6103"></a>L976 | `.dex-pair` | `@media (max-width: 430px)` | 1 |
+| <a id="u-973afd074c"></a>L977 | `.dex-pair-head strong` | `@media (max-width: 430px)` | 1 |
+| <a id="u-cd792c0b93"></a>L980 | `#collectionGrid.collection-grid` |  | 2 |
+| <a id="u-d6c3e38702"></a>L981 | `.dex-source` |  | 1 |
+| <a id="u-41b1a4384a"></a>L983 | `#collectionGrid.collection-grid` |  | 1 |
 
-#### <a id="u-45386298aa"></a>L984–986 · account gate helpers
+#### <a id="u-8ef99159b9"></a>L985–987 · account gate helpers
 
 找回密码弹窗里的表单 `.recover-form` 收紧字段和按钮间距。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
-| <a id="u-b914b71478"></a>L985 | `.recover-form` |  | 1 |
-| <a id="u-4319a64601"></a>L986 | `.recover-form .modal-actions` |  | 1 |
+| <a id="u-b28c4aa0fe"></a>L986 | `.recover-form` |  | 1 |
+| <a id="u-c19ed7ec31"></a>L987 | `.recover-form .modal-actions` |  | 1 |
 
-#### <a id="u-5276ca8477"></a>L988–1003 · account deletion
+#### <a id="u-c65622f2a5"></a>L989–1004 · account deletion
 
 游客账号注销相关样式：`.btn.danger` 是透明底的危险色描边按钮（边框用 `color-mix` 混合 `--danger` 与 `--btn-border`，用于菜单抽屉的 `#deleteGuestButton`），`.btn.danger-solid` 是 `--danger` 实底白字的确认按钮（`#deleteGuestConfirm`）。`.delete-guest-target` 是 `app.js` 的 `openDeleteGuestModal()` 弹窗里显示“即将注销 / 玩家名 / 游客存档”的信息卡，带淡红边框和 `--field-bg` 底色。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
-| <a id="u-cdc65ad282"></a>L989 | `.btn.danger` |  | 3 |
-| <a id="u-18259d6cbe"></a>L990 | `.btn.danger:hover` |  | 2 |
-| <a id="u-555e686ec1"></a>L991 | `.btn.danger-solid` |  | 3 |
-| <a id="u-d63ce192e0"></a>L992 | `.btn.danger-solid:hover` |  | 1 |
-| <a id="u-784b07d460"></a>L993–1000 | `.delete-guest-target` |  | 6 |
-| <a id="u-ebe4ef8874"></a>L1001 | `.delete-guest-target span` |  | 2 |
-| <a id="u-c3e608580c"></a>L1002 | `.delete-guest-target strong` |  | 3 |
-| <a id="u-ecf10d445c"></a>L1003 | `.delete-guest-target small` |  | 2 |
+| <a id="u-ad5eb315e1"></a>L990 | `.btn.danger` |  | 3 |
+| <a id="u-8dca8d3a19"></a>L991 | `.btn.danger:hover` |  | 2 |
+| <a id="u-7d93da1095"></a>L992 | `.btn.danger-solid` |  | 3 |
+| <a id="u-87b07bed1b"></a>L993 | `.btn.danger-solid:hover` |  | 1 |
+| <a id="u-966adbf8be"></a>L994–1001 | `.delete-guest-target` |  | 6 |
+| <a id="u-b668e6144c"></a>L1002 | `.delete-guest-target span` |  | 2 |
+| <a id="u-8426de07a1"></a>L1003 | `.delete-guest-target strong` |  | 3 |
+| <a id="u-5854166275"></a>L1004 | `.delete-guest-target small` |  | 2 |
 
 ### `public/_v024/minigames/pass/ui.css` <a id="f-bcb1fd8276"></a>
 
 > 界面层样式，在 `style.css` 和 `market.css` 之后加载并覆盖它们。包含四个本地字体、品牌图标与铜钱、登录页、导航栏与滑块、页面切换过渡、盒面风格的首页轮播与首页各卡片、「我的」页、头像与编辑资料弹窗、小卡片的品质光效。配色变量定义在 `style.css`，抽卡页在 `draw.css`，开盒动画在 `reveal.css`。
 
-- 类型 css · 462 行 · 26,767 字节 · blob `8af0005274` · 解析：postcss · 索引单元 321
+- 类型 css · 462 行 · 26,767 字节 · blob `08345360bb` · 解析：postcss · 索引单元 321
 - 被引用：[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)
 - 引用：[`public/_v024/minigames/pass/draw.css`](#f-900fc6774e)、[`public/_v024/minigames/pass/fonts/print-latin.woff2`](04-frontend-html.md#f-2b6f18994a)、[`public/_v024/minigames/pass/fonts/print-narrow.woff2`](04-frontend-html.md#f-4dd4c61e8b)、[`public/_v024/minigames/pass/fonts/print-sc.woff2`](04-frontend-html.md#f-81ecbd5067)、[`public/_v024/minigames/pass/fonts/yyz-serif.woff2`](04-frontend-html.md#f-7398ebf86a)、[`public/_v024/minigames/pass/market.css`](#f-dfdbc2d1e1)、[`public/_v024/minigames/pass/motion.js`](03-frontend-js.md#f-eb085def8e)、[`public/_v024/minigames/pass/style.css`](#f-a56c69a095)
 

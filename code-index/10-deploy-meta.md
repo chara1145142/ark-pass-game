@@ -12,7 +12,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | [`.gitignore`](#f-a5cc2925ca) | 18 | 18 | Git 忽略规则，核心目的是不让线上数据和密钥进仓库：忽略 `node_modules/`、`*.log`、系统垃圾文件（`.DS_Store`、`Thumbs.db`）、`.e… |
 | [`CLAUDE.md`](#f-2d5d10cfc5) | 34 | 3 | 给 Claude Code 的项目规则，每次会话自动加载。规定两件事：找代码、加功能之前先读 `code-index/` 索引再按位置核实源码，不凭印象；改了 `code-ind… |
 | [`NOTICE.md`](#f-392074a183) | 6 | 1 | 权利声明文件，共四条：本项目是非商业同人作品，与 Hypergryph / 鹰角网络及《明日方舟》官方无隶属关系；角色名称、形象与素材权利归原权利方，权利方要求时应下架或删除；代… |
-| [`README.md`](#f-8ec9a00bfd) | 236 | 17 | 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 张通行证、两个卡池的固定品质概率、仓库、图鉴、3D 卡面检视与四种一组的卡面工艺（… |
+| [`README.md`](#f-8ec9a00bfd) | 238 | 17 | 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 张通行证、两个卡池的固定品质概率、仓库、图鉴、3D 卡面检视、素面与小概率特殊款式… |
 | [`android/AndroidManifest.xml`](#f-b6e80bbb65) | 30 | 1 | 安卓 APP 的清单：包名、权限、主题、网络安全规则、唯一的界面 `MainActivity` 和分享图片用的 `ShareProvider`。 |
 | [`android/assets/offline.html`](#f-80750b0a06) | 21 | 22 | APP 内置的断网页，明暗跟随系统：主页面加载失败或服务器返回 5xx 时显示，「重新连接」按钮调用 `ArkApp.retry()` 重新打开首页。 |
 | [`android/build.mjs`](#f-d790f97635) | 81 | 47 | 安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本… |
@@ -32,7 +32,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | [`deploy/bootstrap.sh`](#f-f6fa93b13c) | 58 | 11 | 一键部署脚本（可重复执行），在目标 Linux 服务器上以 root 运行 `sudo bash deploy/bootstrap.sh`，前提是完整仓库已放在 `/opt/ar… |
 | [`package-lock.json`](#f-fa288d1472) | 1,080 | 120 | npm 自动生成的依赖锁文件（`lockfileVersion` 3，1080 行），把 `package.json` 的两个直接依赖连同全部传递依赖锁定到确定版本和完整性哈希，… |
 | [`package.json`](#f-7030d0b2f7) | 18 | 15 | 服务端的 npm 清单：包名 `ark-game-server`、版本 `0.1.0`、`private`、ES Module（`type` 为 `module`）、要求 Nod… |
-| [`test/account.test.mjs`](#f-1c8d3be68c) | 118 | 42 | 账号测试：用临时数据库核对绑定和重开存档不会多出缘元、签到低保不能靠换存档重复领，以及昵称头像的校验和磨损分布；`npm test` 运行。 |
+| [`test/account.test.mjs`](#f-1c8d3be68c) | 150 | 58 | 账号测试：用临时数据库核对绑定和重开存档不会多出缘元、签到低保不能靠换存档重复领，以及昵称头像的校验、款式概率、磨损分布和特殊款式不自动售卖；`npm test` 运行。 |
 | [`test/farm.test.mjs`](#f-2992658507) | 291 | 81 | 农庄测试：用固定时钟和随机源直接测引擎规则，用临时数据库测 `app/farm.js` 的存取与串门，`npm test` 运行。 |
 | [`test/market-engine.test.mjs`](#f-ee7c61ab26) | 156 | 35 | 行情引擎的性质测试，不用数据库：单跳上限、涨跌对称、不穿仓、强平价一致、盯盘等级单调、汇率系数有界、散户一边倒时仍无正期望、囤股估值和财报夜日程。 |
 | [`test/market.test.mjs`](#f-0e40c5d9ad) | 320 | 59 | 股市流程测试：在系统临时目录建库，跑初始化与当日走势、下单、撤单、容量限制、随机交易守恒、囤股买卖、自动卖出、匿名、注销、拆股、每周结算、签到与低保，结束后删除临时目录。 |
@@ -107,28 +107,28 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `README.md` <a id="f-8ec9a00bfd"></a>
 
-> 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 张通行证、两个卡池的固定品质概率、仓库、图鉴、3D 卡面检视与四种一组的卡面工艺（含按深度图分前后的立体卡与光栅卡）、单抽与连抽的磨损差别、分享图片、逐张翻开的连抽、公开展示、模拟股市（囤股与杠杆）、每日签到与每周低保、农庄、手机五个入口与安卓 APP、设备绑定游客（新手缘元每台设备只发一次）、自定义昵称和头像、正式账号等）、技术栈和仓库目录结构。给出在 Linux 上克隆到 `/opt/ark-game` 后执行 `deploy/bootstrap.sh` 的搭建步骤与首次运行行为、本地开发启动命令、`node app/admin.js` 的六个管理子命令（含清空违规昵称头像的 `clear-profile`）。「模拟股市」一节说明两种玩法、财报夜和相关环境变量，并提醒改数值前先看 `app/market-engine.js` 开头的说明，「农庄」一节说明收入没有每日上限、施肥和客栈点菜规则、串门和数值所在的 `data/farm-catalog.json`，「签到与低保」一节说明发放数额与来源、领取记录同时记在设备上，「安卓 APP」一节说明打包命令、发布方法、两个下载接口、在线更新的规则、签名文件备份、换网址要重新打包和版本号修改。还说明 `design/` 下卡面脚本的用途、预览包两个分卷的大小与合并校验方法（含 SHA-256）、设计脚本用的 `ARK_PASS_API_BASE` 与 `ARK_PASS_PUBLIC_BASE` 环境变量，以及数据隐私和权利声明。
+> 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 784 张通行证、两个卡池的固定品质概率、仓库、图鉴、3D 卡面检视、素面与小概率特殊款式（每档品质四种，含按深度图分前后的立体卡与光栅卡，磨损最高 50%）、素面单抽与连抽的磨损差别、分享图片、逐张翻开的连抽、公开展示、模拟股市（囤股与杠杆）、每日签到与每周低保、农庄、手机五个入口与安卓 APP、设备绑定游客（新手缘元每台设备只发一次）、自定义昵称和头像、正式账号等）、技术栈和仓库目录结构。给出在 Linux 上克隆到 `/opt/ark-game` 后执行 `deploy/bootstrap.sh` 的搭建步骤与首次运行行为、本地开发启动命令、`node app/admin.js` 的六个管理子命令（含清空违规昵称头像的 `clear-profile`）。「模拟股市」一节说明两种玩法、财报夜和相关环境变量，并提醒改数值前先看 `app/market-engine.js` 开头的说明，「农庄」一节说明收入没有每日上限、施肥和客栈点菜规则、串门和数值所在的 `data/farm-catalog.json`，「签到与低保」一节说明发放数额与来源、领取记录同时记在设备上，「安卓 APP」一节说明打包命令、发布方法、两个下载接口、在线更新的规则、签名文件备份、换网址要重新打包和版本号修改。还说明 `design/` 下卡面脚本的用途（含抠精一立绘、做缩略图的 `make-cutout.py` 和换卡面的顺序）、预览包两个分卷的大小与合并校验方法（含 SHA-256）、设计脚本用的 `ARK_PASS_API_BASE` 与 `ARK_PASS_PUBLIC_BASE` 环境变量，以及数据隐私和权利声明。
 
-- 类型 markdown · 236 行 · 13,758 字节 · blob `ab419bd382` · 解析：Markdown 标题 · 索引单元 17
-- 引用：[`android/build.mjs`](#f-d790f97635)、[`app/admin.js`](02-backend.md#f-fefad14ecf)、[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/market-engine.js`](02-backend.md#f-f47d7fe5fa)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`app/release.js`](02-backend.md#f-39429b437c)、[`app/server.js`](02-backend.md#f-75230ab44c)、[`app/state.js`](02-backend.md#f-607e749407)、[`app/welfare.js`](02-backend.md#f-3d3e3342a2)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`data/farm-catalog.json`](08-data.md#f-06002241b1)、[`data/seed-state.json`](08-data.md#f-8b7f2f70cc)、[`deploy/ark-game.nginx.conf`](#f-7899303cbe)、[`deploy/ark-game.service`](#f-d0262d13f3)、[`deploy/bootstrap.sh`](#f-f6fa93b13c)、[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00`](07-design-data.md#f-39f2b7eb54)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-01`](07-design-data.md#f-c2cf671d37)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563)
+- 类型 markdown · 238 行 · 14,133 字节 · blob `a73d7418ba` · 解析：Markdown 标题 · 索引单元 17
+- 引用：[`android/build.mjs`](#f-d790f97635)、[`app/admin.js`](02-backend.md#f-fefad14ecf)、[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/market-engine.js`](02-backend.md#f-f47d7fe5fa)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`app/release.js`](02-backend.md#f-39429b437c)、[`app/server.js`](02-backend.md#f-75230ab44c)、[`app/state.js`](02-backend.md#f-607e749407)、[`app/welfare.js`](02-backend.md#f-3d3e3342a2)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`data/farm-catalog.json`](08-data.md#f-06002241b1)、[`data/seed-state.json`](08-data.md#f-8b7f2f70cc)、[`deploy/ark-game.nginx.conf`](#f-7899303cbe)、[`deploy/ark-game.service`](#f-d0262d13f3)、[`deploy/bootstrap.sh`](#f-f6fa93b13c)、[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00`](07-design-data.md#f-39f2b7eb54)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-01`](07-design-data.md#f-c2cf671d37)、[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563)
 
-- <a id="u-175d58d8fa"></a>L1–236 `# 缘缘庄通行证 · Ark Pass Game`
-  - <a id="u-046c57aca3"></a>L7–32 `## 功能`
-  - <a id="u-e5d2d4f078"></a>L33–40 `## 技术栈`
-  - <a id="u-8d5aa6409c"></a>L41–65 `## 仓库结构`
-  - <a id="u-bbb1c31fbb"></a>L66–106 `## 快速搭建`
-    - <a id="u-f6b8917a83"></a>L93–106 `### 首次运行行为`
-  - <a id="u-4cd24386e4"></a>L107–115 `## 手动运行（开发）`
-  - <a id="u-b84677fc94"></a>L116–135 `## 模拟股市`
-  - <a id="u-06588e8555"></a>L136–144 `## 农庄`
-  - <a id="u-6c92d670e8"></a>L145–151 `## 签到与低保`
-  - <a id="u-3529c886e3"></a>L152–185 `## 安卓 APP`
-    - <a id="u-484516d8fe"></a>L164–178 `### 发布与在线更新`
-    - <a id="u-04e458807c"></a>L179–185 `### 注意`
-  - <a id="u-5090da0d7d"></a>L186–199 `## 管理命令`
-  - <a id="u-37cd6d038c"></a>L200–226 `## 设计/卡面脚本`
-  - <a id="u-bf5d14d1c9"></a>L227–233 `## 数据与隐私`
-  - <a id="u-a87e34e11a"></a>L234–236 `## 权利声明`
+- <a id="u-175d58d8fa"></a>L1–238 `# 缘缘庄通行证 · Ark Pass Game`
+  - <a id="u-046c57aca3"></a>L7–33 `## 功能`
+  - <a id="u-d5d455f86a"></a>L34–41 `## 技术栈`
+  - <a id="u-648659fe4b"></a>L42–66 `## 仓库结构`
+  - <a id="u-85f4146ba6"></a>L67–107 `## 快速搭建`
+    - <a id="u-21a2748765"></a>L94–107 `### 首次运行行为`
+  - <a id="u-a55b830ac2"></a>L108–116 `## 手动运行（开发）`
+  - <a id="u-646c075565"></a>L117–136 `## 模拟股市`
+  - <a id="u-a642b95e2a"></a>L137–145 `## 农庄`
+  - <a id="u-d07e405b2a"></a>L146–152 `## 签到与低保`
+  - <a id="u-bceedf3464"></a>L153–186 `## 安卓 APP`
+    - <a id="u-4ab04388cf"></a>L165–179 `### 发布与在线更新`
+    - <a id="u-b848efe585"></a>L180–186 `### 注意`
+  - <a id="u-bcf57158b9"></a>L187–200 `## 管理命令`
+  - <a id="u-231f21b0bb"></a>L201–228 `## 设计/卡面脚本`
+  - <a id="u-e70f3c1d1d"></a>L229–235 `## 数据与隐私`
+  - <a id="u-d2afd722b8"></a>L236–238 `## 权利声明`
 
 ### `android/AndroidManifest.xml` <a id="f-b6e80bbb65"></a>
 
@@ -184,7 +184,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 > 安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本名>.apk` 和发布用的 `release.json`。需要 JDK 17 以上和安卓 SDK 35；签名密码从 `ARK_KEYSTORE_PASSWORD` 读取，签名文件不存在时会新建。在系统临时目录里打包，因为 `aapt2` 不认中文路径。
 
-- 类型 js · 81 行 · 5,553 字节 · blob `4d128c55f9` · 解析：acorn (module) · 索引单元 47
+- 类型 js · 81 行 · 5,553 字节 · blob `5922a85e11` · 解析：acorn (module) · 索引单元 47
 - 被引用：[`README.md`](#f-8ec9a00bfd)、[`app/release.js`](02-backend.md#f-39429b437c)
 - 引用：[`android/AndroidManifest.xml`](#f-b6e80bbb65)
 
@@ -571,10 +571,10 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `test/account.test.mjs` <a id="f-1c8d3be68c"></a>
 
-> 账号测试：用临时数据库核对绑定和重开存档不会多出缘元、签到低保不能靠换存档重复领，以及昵称头像的校验和磨损分布；`npm test` 运行。
+> 账号测试：用临时数据库核对绑定和重开存档不会多出缘元、签到低保不能靠换存档重复领，以及昵称头像的校验、款式概率、磨损分布和特殊款式不自动售卖；`npm test` 运行。
 
-- 类型 js · 118 行 · 6,151 字节 · blob `7856c41608` · 解析：acorn (module) · 索引单元 42
-- 引用：[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/market.js`](02-backend.md#f-e2b32bc91f)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`app/welfare.js`](02-backend.md#f-3d3e3342a2)、[`test/seeded.mjs`](#f-c3eaed9d23)
+- 类型 js · 150 行 · 8,332 字节 · blob `9072440425` · 解析：acorn (module) · 索引单元 58
+- 引用：[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/market.js`](02-backend.md#f-e2b32bc91f)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`app/welfare.js`](02-backend.md#f-3d3e3342a2)、[`test/seeded.mjs`](#f-c3eaed9d23)
 
 **导入**
 
@@ -593,38 +593,54 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-a1e1f77416"></a>L12 | 语句 | `process.env.ARK_FX_ENABLED =` | 测试时关闭汇率请求，不访问外网。 |  |
 | <a id="u-68f26c0136"></a>L14 | const | `{ createGuest, deleteGuestAccount, registerAccount, requestDeviceHash }` | 动态导入的账号函数：游客进入、注销、绑定和设备哈希。 |  |
 | <a id="u-f6517c0a5e"></a>L15 | const | `{ closeDb, one, query }` | 动态导入数据库的 `closeDb`、`one`、`query`。 |  |
-| <a id="u-9f69a6193a"></a>L16 | const | `{ rollWear }` | 动态导入的磨损生成函数。 |  |
-| <a id="u-fe539696e8"></a>L17 | const | `{ stopMarket }` | 动态导入的股市停止函数，收尾时调用。 |  |
-| <a id="u-619e19d6c1"></a>L18 | const | `{ clearProfile, ownerLabel, saveProfile, sendAvatar }` | 动态导入的昵称头像函数。 |  |
-| <a id="u-055f32b90a"></a>L19 | const | `{ claimCheckin, claimRelief, welfareStatus }` | 动态导入的签到、低保函数。 |  |
-| <a id="u-5ed7c23d0f"></a>L20 | const | `{ seeded }` | 动态导入的可复现随机源。 |  |
-| <a id="u-34520555f1"></a>L22–26 | 语句 | `after(fn)` | 全部测试结束后停掉股市、关数据库并删除临时目录。 |  |
-| <a id="u-ebadc12539"></a>L22–26 | 回调 | ↳ `async after(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-36360df967"></a>L28 | 函数 | `request(device)` | 造一个带设备头的假请求，参数是重复 32 次的一个十六进制字符。 | ← [`enter`](#u-351a3eaf40) |
-| <a id="u-351a3eaf40"></a>L29–33 | 函数 | `async enter(device)` | 用指定设备以游客身份进入，返回进入结果、请求和带设备号的会话。 | → [`request`](#u-36360df967)<br>← [`test('绑定账号不改余额；同一台设备再开新存档不再发缘元，也不能重复签到和领低保')`](#u-9a6dc179b1) [`test('新存档隔天照常签到')`](#u-7dfedaf6d1) [`test('昵称：清理隐藏字符，限制长度，清空后恢复编号')`](#u-23419265bc) [`test('头像：只收小的正方形 JPEG，换图换编号，删存档一起删')`](#u-cd8d31b60a) |
-| <a id="u-9ae2ffbe02"></a>L34 | 函数 | `async stateOf(id)` | 读出并解析某玩家存库的 `state_json`。 | ← [`test('绑定账号不改余额；同一台设备再开新存档不再发缘元，也不能重复签到和领低保')`](#u-9a6dc179b1) [`test('昵称：清理隐藏字符，限制长度，清空后恢复编号')`](#u-23419265bc) |
-| <a id="u-230a9ff221"></a>L35 | 函数 | `setBalance(id, balance)` | 直接改库里某玩家的余额。 | ← [`test('绑定账号不改余额；同一台设备再开新存档不再发缘元，也不能重复签到和领低保')`](#u-9a6dc179b1) |
-| <a id="u-e2d5c2d10f"></a>L38–44 | 函数 | `jpeg(width, height = width)` | 造一段只有尺寸信息的最小 JPEG，返回 Base64。 | ← [`test('头像：只收小的正方形 JPEG，换图换编号，删存档一起删')`](#u-cd8d31b60a) |
-| <a id="u-9a6dc179b1"></a>L46–67 | 语句 | `test('绑定账号不改余额；同一台设备再开新存档不再发缘元，也不能重复签到和领低保')` | 绑定后余额不变；之后同一台设备反复开新存档都是 0 缘元，也不能再签到和领低保；换一台设备照常发新手缘元。 | → [`enter`](#u-351a3eaf40) [`stateOf`](#u-9ae2ffbe02) [`setBalance`](#u-230a9ff221) |
-| <a id="u-d38a974325"></a>L46–67 | 回调 | ↳ `async test('绑定账号不改余额；同一台设备再开新存档不再发缘元，也不能重复签到和领低保') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-7dfedaf6d1"></a>L69–78 | 语句 | `test('新存档隔天照常签到')` | 注销后新开的存档当天算签过到，第二天可以照常签到。 | → [`enter`](#u-351a3eaf40) |
-| <a id="u-36ef3ed409"></a>L69–78 | 回调 | ↳ `async test('新存档隔天照常签到') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-23419265bc"></a>L80–90 | 语句 | `test('昵称：清理隐藏字符，限制长度，清空后恢复编号')` | 昵称会去掉隐藏字符和多余空白，过长、格式不对、组合符号过多会被拒绝，清空后恢复编号，且不影响余额。 | → [`enter`](#u-351a3eaf40) [`stateOf`](#u-9ae2ffbe02) |
-| <a id="u-71978ff7ad"></a>L80–90 | 回调 | ↳ `async test('昵称：清理隐藏字符，限制长度，清空后恢复编号') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-cd8d31b60a"></a>L92–108 | 语句 | `test('头像：只收小的正方形 JPEG，换图换编号，删存档一起删')` | 非 JPEG、非正方形、过大和残缺的图片都被拒绝；换头像后旧编号失效；清除资料和删除存档后图片取不到。 | → [`enter`](#u-351a3eaf40) [`jpeg`](#u-e2d5c2d10f) |
-| <a id="u-c59641dcd7"></a>L92–108 | 回调 | ↳ `async test('头像：只收小的正方形 JPEG，换图换编号，删存档一起删') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-48f830c833"></a>L94 | 函数 | 　↳ `reply.header()` | 假的响应对象方法，返回自身以便连写。 |  |
-| <a id="u-eff0510a2c"></a>L94 | 函数 | 　↳ `reply.type()` | 假的响应对象方法，返回自身以便连写。 |  |
-| <a id="u-78097bd61d"></a>L94 | 函数 | 　↳ `reply.send(data)` | 假的响应对象方法，直接返回图片数据供断言。 |  |
-| <a id="u-088465d35a"></a>L110–118 | 语句 | `test('磨损：单抽偏旧，连抽成色更好，两种都覆盖全部范围')` | 用固定随机源抽样，核对单抽和连抽的磨损平均值，并确认两种都能出到最新和最旧。 | → [`sample`](#u-491eb226c2) [`mean`](#u-d6cddce9b0) |
-| <a id="u-526fa3c537"></a>L110–118 | 回调 | ↳ `test('磨损：单抽偏旧，连抽成色更好，两种都覆盖全部范围') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-491eb226c2"></a>L112 | 函数 | 　↳ `sample(count)` | 按给定张数抽两万个磨损值。 | ← [`test('磨损：单抽偏旧，连抽成色更好，两种都覆盖全部范围')`](#u-088465d35a) |
-| <a id="u-6d223ab9d0"></a>L112 | 回调 | 　　↳ `Array.from({ length: 20000 }) callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-d6cddce9b0"></a>L113 | 函数 | 　↳ `mean(list)` | 求一组数的平均值，用来核对磨损的分布。 | ← [`test('磨损：单抽偏旧，连抽成色更好，两种都覆盖全部范围')`](#u-088465d35a) |
-| <a id="u-e279c69c32"></a>L113 | 回调 | 　　↳ `list.reduce(fn) callback(sum, value)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-063352c220"></a>L117 | 回调 | 　↳ `list.some(fn) callback(wear)` | （内联小回调） |  |
-| <a id="u-e6e17def8e"></a>L117 | 回调 | 　↳ `list.some(fn) callback(wear)` | （内联小回调） |  |
-| <a id="u-cb2692b59e"></a>L117 | 回调 | 　↳ `list.every(fn) callback(wear)` | （内联小回调） |  |
+| <a id="u-d1ec7c8337"></a>L16 | const | `{ TIERS }` | 从 `app/catalog.js` 取品质列表，给自动售卖测试按品质开关用。 |  |
+| <a id="u-325a7f7b4c"></a>L17 | const | `{ draw, rollFinish, rollWear, setAutoSell }` | 从 `app/draw.js` 取被测的抽卡、款式、磨损和自动售卖设置函数。 |  |
+| <a id="u-a7ed32dacd"></a>L18 | const | `{ stopMarket }` | 动态导入的股市停止函数，收尾时调用。 |  |
+| <a id="u-76babce9ec"></a>L19 | const | `{ clearProfile, ownerLabel, saveProfile, sendAvatar }` | 动态导入的昵称头像函数。 |  |
+| <a id="u-98002c7999"></a>L20 | const | `{ claimCheckin, claimRelief, welfareStatus }` | 动态导入的签到、低保函数。 |  |
+| <a id="u-77cc84316e"></a>L21 | const | `{ seeded }` | 动态导入的可复现随机源。 |  |
+| <a id="u-6a6f713b2f"></a>L23–27 | 语句 | `after(fn)` | 全部测试结束后停掉股市、关数据库并删除临时目录。 |  |
+| <a id="u-031bb8a412"></a>L23–27 | 回调 | ↳ `async after(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-21a3169c98"></a>L29 | 函数 | `request(device)` | 造一个带设备头的假请求，参数是重复 32 次的一个十六进制字符。 | ← [`enter`](#u-306fe0bda6) |
+| <a id="u-306fe0bda6"></a>L30–34 | 函数 | `async enter(device)` | 用指定设备以游客身份进入，返回进入结果、请求和带设备号的会话。 | → [`request`](#u-21a3169c98)<br>← [`test('绑定账号不改余额；同一台设备再开新存档不再发缘元，也不能重复签到和领低保')`](#u-089ee3e51f) [`test('新存档隔天照常签到')`](#u-08123ca8b2) [`test('昵称：清理隐藏字符，限制长度，清空后恢复编号')`](#u-91a2c496fc) [`test('头像：只收小的正方形 JPEG，换图换编号，删存档一起删')`](#u-909438f80c) [`test('抽卡：每张都记下款式，特殊款式磨损不超过 50%，也不会被自动售卖')`](#u-bbd0fda3d5) |
+| <a id="u-77430e381b"></a>L35 | 函数 | `async stateOf(id)` | 读出并解析某玩家存库的 `state_json`。 | ← [`test('绑定账号不改余额；同一台设备再开新存档不再发缘元，也不能重复签到和领低保')`](#u-089ee3e51f) [`test('昵称：清理隐藏字符，限制长度，清空后恢复编号')`](#u-91a2c496fc) |
+| <a id="u-04065f8c8e"></a>L36 | 函数 | `setBalance(id, balance)` | 直接改库里某玩家的余额。 | ← [`test('绑定账号不改余额；同一台设备再开新存档不再发缘元，也不能重复签到和领低保')`](#u-089ee3e51f) [`test('抽卡：每张都记下款式，特殊款式磨损不超过 50%，也不会被自动售卖')`](#u-bbd0fda3d5) |
+| <a id="u-40f1649794"></a>L39–45 | 函数 | `jpeg(width, height = width)` | 造一段只有尺寸信息的最小 JPEG，返回 Base64。 | ← [`test('头像：只收小的正方形 JPEG，换图换编号，删存档一起删')`](#u-909438f80c) |
+| <a id="u-089ee3e51f"></a>L47–68 | 语句 | `test('绑定账号不改余额；同一台设备再开新存档不再发缘元，也不能重复签到和领低保')` | 绑定后余额不变；之后同一台设备反复开新存档都是 0 缘元，也不能再签到和领低保；换一台设备照常发新手缘元。 | → [`enter`](#u-306fe0bda6) [`stateOf`](#u-77430e381b) [`setBalance`](#u-04065f8c8e) |
+| <a id="u-91468d0bfc"></a>L47–68 | 回调 | ↳ `async test('绑定账号不改余额；同一台设备再开新存档不再发缘元，也不能重复签到和领低保') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-08123ca8b2"></a>L70–79 | 语句 | `test('新存档隔天照常签到')` | 注销后新开的存档当天算签过到，第二天可以照常签到。 | → [`enter`](#u-306fe0bda6) |
+| <a id="u-d0dc91cd7d"></a>L70–79 | 回调 | ↳ `async test('新存档隔天照常签到') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-91a2c496fc"></a>L81–91 | 语句 | `test('昵称：清理隐藏字符，限制长度，清空后恢复编号')` | 昵称会去掉隐藏字符和多余空白，过长、格式不对、组合符号过多会被拒绝，清空后恢复编号，且不影响余额。 | → [`enter`](#u-306fe0bda6) [`stateOf`](#u-77430e381b) |
+| <a id="u-81d6d92e3d"></a>L81–91 | 回调 | ↳ `async test('昵称：清理隐藏字符，限制长度，清空后恢复编号') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-909438f80c"></a>L93–109 | 语句 | `test('头像：只收小的正方形 JPEG，换图换编号，删存档一起删')` | 非 JPEG、非正方形、过大和残缺的图片都被拒绝；换头像后旧编号失效；清除资料和删除存档后图片取不到。 | → [`enter`](#u-306fe0bda6) [`jpeg`](#u-40f1649794) |
+| <a id="u-6eb6234dee"></a>L93–109 | 回调 | ↳ `async test('头像：只收小的正方形 JPEG，换图换编号，删存档一起删') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-7fcc5c23a4"></a>L95 | 函数 | 　↳ `reply.header()` | 假的响应对象方法，返回自身以便连写。 |  |
+| <a id="u-9ee0db4b37"></a>L95 | 函数 | 　↳ `reply.type()` | 假的响应对象方法，返回自身以便连写。 |  |
+| <a id="u-97d268a790"></a>L95 | 函数 | 　↳ `reply.send(data)` | 假的响应对象方法，直接返回图片数据供断言。 |  |
+| <a id="u-71dfcd54ed"></a>L111–119 | 语句 | `test('磨损：素面单抽偏旧，连抽成色更好，两种都覆盖全部范围')` | 各抽两万次素面磨损，核对单抽平均约 0.645、十连约 0.435，并且两种都出得到极新和极旧的。 | → [`sample`](#u-9f6712118a) [`mean`](#u-bf0407a6f0) |
+| <a id="u-d0dba66a31"></a>L111–119 | 回调 | ↳ `test('磨损：素面单抽偏旧，连抽成色更好，两种都覆盖全部范围') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-9f6712118a"></a>L113 | 函数 | 　↳ `sample(count)` | 按给定张数抽两万个素面磨损值。 | ← [`test('磨损：素面单抽偏旧，连抽成色更好，两种都覆盖全部范围')`](#u-71dfcd54ed) |
+| <a id="u-6a0bcefceb"></a>L113 | 回调 | 　　↳ `Array.from({ length: 20000 }) callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-bf0407a6f0"></a>L114 | 函数 | 　↳ `mean(list)` | 求一组数的平均值，用来核对磨损的分布。 | ← [`test('磨损：素面单抽偏旧，连抽成色更好，两种都覆盖全部范围')`](#u-71dfcd54ed) |
+| <a id="u-44cee39860"></a>L114 | 回调 | 　　↳ `list.reduce(fn) callback(sum, value)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-a4919c9153"></a>L118 | 回调 | 　↳ `list.some(fn) callback(wear)` | （内联小回调） |  |
+| <a id="u-2404cea187"></a>L118 | 回调 | 　↳ `list.some(fn) callback(wear)` | （内联小回调） |  |
+| <a id="u-fa702ebc89"></a>L118 | 回调 | 　↳ `list.every(fn) callback(wear)` | （内联小回调） |  |
+| <a id="u-f048f1c96a"></a>L121–133 | 语句 | `test('特殊款式：约一成概率，四种均等，磨损偏低且不超过 50%')` | 用固定随机数抽四万次款式，核对素面约九成、四种特殊款式各约 2.5%，并检查分界处的取值；再核对单抽和百连的特殊款式磨损都不超过 0.5、平均约 0.2。 | → [`share`](#u-6064f686d0) |
+| <a id="u-e23a237a2c"></a>L121–133 | 回调 | ↳ `test('特殊款式：约一成概率，四种均等，磨损偏低且不超过 50%') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-dcae6c83ba"></a>L123 | 回调 | 　↳ `Array.from({ length: 40000 }) callback()` | （内联小回调） |  |
+| <a id="u-6064f686d0"></a>L124 | 函数 | 　↳ `share(finish)` | 某个款式在样本里占的比例。 | ← [`test('特殊款式：约一成概率，四种均等，磨损偏低且不超过 50%')`](#u-f048f1c96a) |
+| <a id="u-82e4220b0d"></a>L124 | 回调 | 　　↳ `styles.filter(fn) callback(one)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-c40dffcce9"></a>L127 | 回调 | 　↳ `[0, 0.0999999, 0.1, 0.999999].every(fn) callback(unit, index)` | （内联小回调） |  |
+| <a id="u-83f71051e4"></a>L129 | 回调 | 　↳ `Array.from({ length: 20000 }) callback()` | （内联小回调） |  |
+| <a id="u-704effc02b"></a>L130 | 回调 | 　↳ `wears.every(fn) callback(wear)` | （内联小回调） |  |
+| <a id="u-fb262c8894"></a>L130 | 回调 | 　↳ `wears.some(fn) callback(wear)` | （内联小回调） |  |
+| <a id="u-e051d2c43d"></a>L131 | 回调 | 　↳ `wears.reduce(fn) callback(sum, wear)` | （内联小回调） |  |
+| <a id="u-bbd0fda3d5"></a>L135–150 | 语句 | `test('抽卡：每张都记下款式，特殊款式磨损不超过 50%，也不会被自动售卖')` | 真实抽 1000 张并打开全部品质的自动售卖：每张都记有 0–4 的款式，素面全部卖掉，特殊款式全部留下、受保护且磨损不超过 0.5，数量在合理范围内。 | → [`enter`](#u-306fe0bda6) [`setBalance`](#u-04065f8c8e) |
+| <a id="u-20987895d4"></a>L135–150 | 回调 | ↳ `async test('抽卡：每张都记下款式，特殊款式磨损不超过 50%，也不会被自动售卖') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-35786b8612"></a>L139 | 回调 | 　↳ `TIERS.map(fn) callback(tier)` | （内联小回调） |  |
+| <a id="u-9f5d3b70ce"></a>L142 | 回调 | 　↳ `results.filter(fn) callback({ drawn })` | （内联小回调） |  |
+| <a id="u-41fdd37432"></a>L149 | 回调 | 　↳ `state.instances.filter(fn) callback(item)` | （内联小回调） |  |
 
 ### `test/farm.test.mjs` <a id="f-2992658507"></a>
 

@@ -13,8 +13,8 @@
   },
   "char_113_cqbw:1": {
     "face": "./media/card-faces/0003_issue-01_w_e1.jpg",
-    "art": "./media/card-art/char_113_cqbw_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_113_cqbw_1.webp",
+    "artKind": "print",
     "previewSerial": "0003"
   },
   "char_113_cqbw:2": {
@@ -25,8 +25,8 @@
   },
   "char_400_weedy:1": {
     "face": "./media/card-faces/0005_issue-01_weedy_e1.jpg",
-    "art": "./media/card-art/char_400_weedy_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_400_weedy_1.webp",
+    "artKind": "print",
     "previewSerial": "0005"
   },
   "char_400_weedy:2": {
@@ -37,8 +37,8 @@
   },
   "char_254_vodfox:1": {
     "face": "./media/card-faces/0007_issue-01_shamare_e1.jpg",
-    "art": "./media/card-art/char_254_vodfox_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_254_vodfox_1.webp",
+    "artKind": "print",
     "previewSerial": "0007"
   },
   "char_254_vodfox:2": {
@@ -49,8 +49,8 @@
   },
   "char_333_sidero:1": {
     "face": "./media/card-faces/0009_issue-01_sideroca_e1.jpg",
-    "art": "./media/card-art/char_333_sidero_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_333_sidero_1.webp",
+    "artKind": "print",
     "previewSerial": "0009"
   },
   "char_333_sidero:2": {
@@ -85,8 +85,8 @@
   },
   "char_250_phatom:1": {
     "face": "./media/card-faces/0015_issue-02_phantom_e1.jpg",
-    "art": "./media/card-art/char_250_phatom_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_250_phatom_1.webp",
+    "artKind": "print",
     "previewSerial": "0015"
   },
   "char_250_phatom:2": {
@@ -97,8 +97,8 @@
   },
   "char_355_ethan:1": {
     "face": "./media/card-faces/0017_issue-02_ethan_e1.jpg",
-    "art": "./media/card-art/char_355_ethan_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_355_ethan_1.webp",
+    "artKind": "print",
     "previewSerial": "0017"
   },
   "char_355_ethan:2": {
@@ -121,8 +121,8 @@
   },
   "char_279_excu:1": {
     "face": "./media/card-faces/0021_issue-02_executor_e1.jpg",
-    "art": "./media/card-art/char_279_excu_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_279_excu_1.webp",
+    "artKind": "print",
     "previewSerial": "0021"
   },
   "char_279_excu:2": {
@@ -169,8 +169,8 @@
   },
   "char_197_poca:1": {
     "face": "./media/card-faces/0029_issue-03__e1.jpg",
-    "art": "./media/card-art/char_197_poca_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_197_poca_1.webp",
+    "artKind": "print",
     "previewSerial": "0029"
   },
   "char_197_poca:2": {
@@ -193,8 +193,8 @@
   },
   "char_195_glassb:1": {
     "face": "./media/card-faces/0033_issue-03__e1.jpg",
-    "art": "./media/card-art/char_195_glassb_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_195_glassb_1.webp",
+    "artKind": "print",
     "previewSerial": "0033"
   },
   "char_195_glassb:2": {
@@ -205,8 +205,8 @@
   },
   "char_180_amgoat:1": {
     "face": "./media/card-faces/0035_issue-03_eyjafjalla_e1.jpg",
-    "art": "./media/card-art/char_180_amgoat_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_180_amgoat_1.webp",
+    "artKind": "print",
     "previewSerial": "0035"
   },
   "char_180_amgoat:2": {
@@ -217,8 +217,8 @@
   },
   "char_196_sunbr:1": {
     "face": "./media/card-faces/0037_issue-03__e1.jpg",
-    "art": "./media/card-art/char_196_sunbr_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_196_sunbr_1.webp",
+    "artKind": "print",
     "previewSerial": "0037"
   },
   "char_196_sunbr:2": {
@@ -253,8 +253,8 @@
   },
   "char_416_zumama:1": {
     "face": "./media/card-faces/0043_issue-04_eunectes_e1.jpg",
-    "art": "./media/card-art/char_416_zumama_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_416_zumama_1.webp",
+    "artKind": "print",
     "previewSerial": "0043"
   },
   "char_416_zumama:2": {
@@ -277,8 +277,8 @@
   },
   "char_188_helage:1": {
     "face": "./media/card-faces/0047_issue-04_hellagur_e1.jpg",
-    "art": "./media/card-art/char_188_helage_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_188_helage_1.webp",
+    "artKind": "print",
     "previewSerial": "0047"
   },
   "char_188_helage:2": {
@@ -289,8 +289,8 @@
   },
   "char_340_shwaz:1": {
     "face": "./media/card-faces/0049_issue-04_schwarz_e1.jpg",
-    "art": "./media/card-art/char_340_shwaz_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_340_shwaz_1.webp",
+    "artKind": "print",
     "previewSerial": "0049"
   },
   "char_340_shwaz:2": {
@@ -301,8 +301,8 @@
   },
   "char_348_ceylon:1": {
     "face": "./media/card-faces/0051_issue-04_ceylon_e1.jpg",
-    "art": "./media/card-art/char_348_ceylon_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_348_ceylon_1.webp",
+    "artKind": "print",
     "previewSerial": "0051"
   },
   "char_348_ceylon:2": {
@@ -337,8 +337,8 @@
   },
   "char_391_rosmon:1": {
     "face": "./media/card-faces/0057_issue-05_rosmontis_e1.jpg",
-    "art": "./media/card-art/char_391_rosmon_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_391_rosmon_1.webp",
+    "artKind": "print",
     "previewSerial": "0057"
   },
   "char_391_rosmon:2": {
@@ -349,8 +349,8 @@
   },
   "char_311_mudrok:1": {
     "face": "./media/card-faces/0059_issue-05_mudrock_e1.jpg",
-    "art": "./media/card-art/char_311_mudrok_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_311_mudrok_1.webp",
+    "artKind": "print",
     "previewSerial": "0059"
   },
   "char_311_mudrok:2": {
@@ -385,8 +385,8 @@
   },
   "char_107_liskam:1": {
     "face": "./media/card-faces/0065_issue-05_liskarm_e1.jpg",
-    "art": "./media/card-art/char_107_liskam_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_107_liskam_1.webp",
+    "artKind": "print",
     "previewSerial": "0065"
   },
   "char_107_liskam:2": {
@@ -409,8 +409,8 @@
   },
   "char_347_jaksel:1": {
     "face": "./media/card-faces/0069_issue-05_jackie_e1.jpg",
-    "art": "./media/card-art/char_347_jaksel_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_347_jaksel_1.webp",
+    "artKind": "print",
     "previewSerial": "0069"
   },
   "char_347_jaksel:2": {
@@ -421,8 +421,8 @@
   },
   "char_373_lionhd:1": {
     "face": "./media/card-faces/0071_issue-06_leonhardt_e1.jpg",
-    "art": "./media/card-art/char_373_lionhd_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_373_lionhd_1.webp",
+    "artKind": "print",
     "previewSerial": "0071"
   },
   "char_373_lionhd:2": {
@@ -457,8 +457,8 @@
   },
   "char_346_aosta:1": {
     "face": "./media/card-faces/0077_issue-06_aosta_e1.jpg",
-    "art": "./media/card-art/char_346_aosta_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_346_aosta_1.webp",
+    "artKind": "print",
     "previewSerial": "0077"
   },
   "char_346_aosta:2": {
@@ -481,8 +481,8 @@
   },
   "char_294_ayer:1": {
     "face": "./media/card-faces/0081_issue-06_ayerscarpe_e1.jpg",
-    "art": "./media/card-art/char_294_ayer_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_294_ayer_1.webp",
+    "artKind": "print",
     "previewSerial": "0081"
   },
   "char_294_ayer:2": {
@@ -505,8 +505,8 @@
   },
   "char_172_svrash:1": {
     "face": "./media/card-faces/0085_issue-07_silverash_e1.jpg",
-    "art": "./media/card-art/char_172_svrash_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_172_svrash_1.webp",
+    "artKind": "print",
     "previewSerial": "0085"
   },
   "char_172_svrash:2": {
@@ -517,8 +517,8 @@
   },
   "char_174_slbell:1": {
     "face": "./media/card-faces/0087_issue-07_pramanix_e1.jpg",
-    "art": "./media/card-art/char_174_slbell_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_174_slbell_1.webp",
+    "artKind": "print",
     "previewSerial": "0087"
   },
   "char_174_slbell:2": {
@@ -529,8 +529,8 @@
   },
   "char_173_slchan:1": {
     "face": "./media/card-faces/0089_issue-07_cliffheart_e1.jpg",
-    "art": "./media/card-art/char_173_slchan_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_173_slchan_1.webp",
+    "artKind": "print",
     "previewSerial": "0089"
   },
   "char_173_slchan:2": {
@@ -541,8 +541,8 @@
   },
   "char_199_yak:1": {
     "face": "./media/card-faces/0091_issue-07_matterhorn_e1.jpg",
-    "art": "./media/card-art/char_199_yak_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_199_yak_1.webp",
+    "artKind": "print",
     "previewSerial": "0091"
   },
   "char_199_yak:2": {
@@ -565,8 +565,8 @@
   },
   "char_198_blackd:1": {
     "face": "./media/card-faces/0095_issue-07_courier_e1.jpg",
-    "art": "./media/card-art/char_198_blackd_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_198_blackd_1.webp",
+    "artKind": "print",
     "previewSerial": "0095"
   },
   "char_198_blackd:2": {
@@ -589,8 +589,8 @@
   },
   "char_112_siege:1": {
     "face": "./media/card-faces/0099_issue-08_siege_e1.jpg",
-    "art": "./media/card-art/char_112_siege_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_112_siege_1.webp",
+    "artKind": "print",
     "previewSerial": "0099"
   },
   "char_112_siege:2": {
@@ -601,8 +601,8 @@
   },
   "char_479_sleach:1": {
     "face": "./media/card-faces/0101_issue-08_saileach_e1.jpg",
-    "art": "./media/card-art/char_479_sleach_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_479_sleach_1.webp",
+    "artKind": "print",
     "previewSerial": "0101"
   },
   "char_479_sleach:2": {
@@ -613,8 +613,8 @@
   },
   "char_222_bpipe:1": {
     "face": "./media/card-faces/0103_issue-08_bagpipe_e1.jpg",
-    "art": "./media/card-art/char_222_bpipe_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_222_bpipe_1.webp",
+    "artKind": "print",
     "previewSerial": "0103"
   },
   "char_222_bpipe:2": {
@@ -625,8 +625,8 @@
   },
   "char_473_mberry:1": {
     "face": "./media/card-faces/0105_issue-08_mulberry_e1.jpg",
-    "art": "./media/card-art/char_473_mberry_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_473_mberry_1.webp",
+    "artKind": "print",
     "previewSerial": "0105"
   },
   "char_473_mberry:2": {
@@ -637,8 +637,8 @@
   },
   "char_484_robrta:1": {
     "face": "./media/card-faces/0107_issue-08_roberta_e1.jpg",
-    "art": "./media/card-art/char_484_robrta_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_484_robrta_1.webp",
+    "artKind": "print",
     "previewSerial": "0107"
   },
   "char_484_robrta:2": {
@@ -673,8 +673,8 @@
   },
   "char_423_blemsh:1": {
     "face": "./media/card-faces/0113_issue-09_blemishine_e1.jpg",
-    "art": "./media/card-art/char_423_blemsh_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_423_blemsh_1.webp",
+    "artKind": "print",
     "previewSerial": "0113"
   },
   "char_423_blemsh:2": {
@@ -709,8 +709,8 @@
   },
   "char_274_astesi:1": {
     "face": "./media/card-faces/0119_issue-09_astesia_e1.jpg",
-    "art": "./media/card-art/char_274_astesi_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_274_astesi_1.webp",
+    "artKind": "print",
     "previewSerial": "0119"
   },
   "char_274_astesi:2": {
@@ -721,8 +721,8 @@
   },
   "char_381_bubble:1": {
     "face": "./media/card-faces/0121_issue-09_bubble_e1.jpg",
-    "art": "./media/card-art/char_381_bubble_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_381_bubble_1.webp",
+    "artKind": "print",
     "previewSerial": "0121"
   },
   "char_381_bubble:2": {
@@ -757,8 +757,8 @@
   },
   "char_300_phenxi:1": {
     "face": "./media/card-faces/0127_issue-10_fiammetta_e1.jpg",
-    "art": "./media/card-art/char_300_phenxi_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_300_phenxi_1.webp",
+    "artKind": "print",
     "previewSerial": "0127"
   },
   "char_300_phenxi:2": {
@@ -769,8 +769,8 @@
   },
   "char_472_pasngr:1": {
     "face": "./media/card-faces/0129_issue-10_passenger_e1.jpg",
-    "art": "./media/card-art/char_472_pasngr_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_472_pasngr_1.webp",
+    "artKind": "print",
     "previewSerial": "0129"
   },
   "char_472_pasngr:2": {
@@ -781,8 +781,8 @@
   },
   "char_4036_forcer:1": {
     "face": "./media/card-faces/0131_issue-10_enforcer_e1.jpg",
-    "art": "./media/card-art/char_4036_forcer_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4036_forcer_1.webp",
+    "artKind": "print",
     "previewSerial": "0131"
   },
   "char_4036_forcer:2": {
@@ -805,8 +805,8 @@
   },
   "char_4016_kazema:1": {
     "face": "./media/card-faces/0135_issue-10_kazemaru_e1.jpg",
-    "art": "./media/card-art/char_4016_kazema_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4016_kazema_1.webp",
+    "artKind": "print",
     "previewSerial": "0135"
   },
   "char_4016_kazema:2": {
@@ -841,8 +841,8 @@
   },
   "char_103_angel:1": {
     "face": "./media/card-faces/0141_issue-11_exusiai_e1.jpg",
-    "art": "./media/card-art/char_103_angel_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_103_angel_1.webp",
+    "artKind": "print",
     "previewSerial": "0141"
   },
   "char_103_angel:2": {
@@ -853,8 +853,8 @@
   },
   "char_213_mostma:1": {
     "face": "./media/card-faces/0143_issue-11_mostima_e1.jpg",
-    "art": "./media/card-art/char_213_mostma_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_213_mostma_1.webp",
+    "artKind": "print",
     "previewSerial": "0143"
   },
   "char_213_mostma:2": {
@@ -865,8 +865,8 @@
   },
   "char_102_texas:1": {
     "face": "./media/card-faces/0145_issue-11_texas_e1.jpg",
-    "art": "./media/card-art/char_102_texas_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_102_texas_1.webp",
+    "artKind": "print",
     "previewSerial": "0145"
   },
   "char_102_texas:2": {
@@ -901,8 +901,8 @@
   },
   "char_325_bison:1": {
     "face": "./media/card-faces/0151_issue-11_bison_e1.jpg",
-    "art": "./media/card-art/char_325_bison_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_325_bison_1.webp",
+    "artKind": "print",
     "previewSerial": "0151"
   },
   "char_325_bison:2": {
@@ -913,8 +913,8 @@
   },
   "char_304_zebra:1": {
     "face": "./media/card-faces/0153_issue-11_heavyrain_e1.jpg",
-    "art": "./media/card-art/char_304_zebra_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_304_zebra_1.webp",
+    "artKind": "print",
     "previewSerial": "0153"
   },
   "char_304_zebra:2": {
@@ -925,8 +925,8 @@
   },
   "char_263_skadi:1": {
     "face": "./media/card-faces/0155_issue-12_skadi_e1.jpg",
-    "art": "./media/card-art/char_263_skadi_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_263_skadi_1.webp",
+    "artKind": "print",
     "previewSerial": "0155"
   },
   "char_263_skadi:2": {
@@ -937,8 +937,8 @@
   },
   "char_474_glady:1": {
     "face": "./media/card-faces/0157_issue-12_gladiia_e1.jpg",
-    "art": "./media/card-art/char_474_glady_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_474_glady_1.webp",
+    "artKind": "print",
     "previewSerial": "0157"
   },
   "char_474_glady:2": {
@@ -949,8 +949,8 @@
   },
   "char_143_ghost:1": {
     "face": "./media/card-faces/0159_issue-12_specter_e1.jpg",
-    "art": "./media/card-art/char_143_ghost_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_143_ghost_1.webp",
+    "artKind": "print",
     "previewSerial": "0159"
   },
   "char_143_ghost:2": {
@@ -985,8 +985,8 @@
   },
   "char_253_greyy:1": {
     "face": "./media/card-faces/0165_issue-12_greyy_e1.jpg",
-    "art": "./media/card-art/char_253_greyy_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_253_greyy_1.webp",
+    "artKind": "print",
     "previewSerial": "0165"
   },
   "char_253_greyy:2": {
@@ -1009,8 +1009,8 @@
   },
   "char_4046_ebnhlz:1": {
     "face": "./media/card-faces/0169_issue-13_ebenholz_e1.jpg",
-    "art": "./media/card-art/char_4046_ebnhlz_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4046_ebnhlz_1.webp",
+    "artKind": "print",
     "previewSerial": "0169"
   },
   "char_4046_ebnhlz:2": {
@@ -1021,8 +1021,8 @@
   },
   "char_377_gdglow:1": {
     "face": "./media/card-faces/0171_issue-13_goldenglow_e1.jpg",
-    "art": "./media/card-art/char_377_gdglow_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_377_gdglow_1.webp",
+    "artKind": "print",
     "previewSerial": "0171"
   },
   "char_377_gdglow:2": {
@@ -1045,8 +1045,8 @@
   },
   "char_4047_pianst:1": {
     "face": "./media/card-faces/0175_issue-13_czerny_e1.jpg",
-    "art": "./media/card-art/char_4047_pianst_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4047_pianst_1.webp",
+    "artKind": "print",
     "previewSerial": "0175"
   },
   "char_4047_pianst:2": {
@@ -1069,8 +1069,8 @@
   },
   "char_183_skgoat:1": {
     "face": "./media/card-faces/0179_issue-13_earthspirit_e1.jpg",
-    "art": "./media/card-art/char_183_skgoat_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_183_skgoat_1.webp",
+    "artKind": "print",
     "previewSerial": "0179"
   },
   "char_183_skgoat:2": {
@@ -1081,8 +1081,8 @@
   },
   "char_492_quercu:1": {
     "face": "./media/card-faces/0181_issue-13_quercus_e1.jpg",
-    "art": "./media/card-art/char_492_quercu_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_492_quercu_1.webp",
+    "artKind": "print",
     "previewSerial": "0181"
   },
   "char_492_quercu:2": {
@@ -1093,8 +1093,8 @@
   },
   "char_202_demkni:1": {
     "face": "./media/card-faces/0183_issue-14_saria_e1.jpg",
-    "art": "./media/card-art/char_202_demkni_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_202_demkni_1.webp",
+    "artKind": "print",
     "previewSerial": "0183"
   },
   "char_202_demkni:2": {
@@ -1105,8 +1105,8 @@
   },
   "char_134_ifrit:1": {
     "face": "./media/card-faces/0185_issue-14_ifrit_e1.jpg",
-    "art": "./media/card-art/char_134_ifrit_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_134_ifrit_1.webp",
+    "artKind": "print",
     "previewSerial": "0185"
   },
   "char_134_ifrit:2": {
@@ -1117,8 +1117,8 @@
   },
   "char_248_mgllan:1": {
     "face": "./media/card-faces/0187_issue-14_magallan_e1.jpg",
-    "art": "./media/card-art/char_248_mgllan_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_248_mgllan_1.webp",
+    "artKind": "print",
     "previewSerial": "0187"
   },
   "char_248_mgllan:2": {
@@ -1129,8 +1129,8 @@
   },
   "char_108_silent:1": {
     "face": "./media/card-faces/0189_issue-14_silence_e1.jpg",
-    "art": "./media/card-art/char_108_silent_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_108_silent_1.webp",
+    "artKind": "print",
     "previewSerial": "0189"
   },
   "char_108_silent:2": {
@@ -1141,8 +1141,8 @@
   },
   "char_128_plosis:1": {
     "face": "./media/card-faces/0191_issue-14_ptilopsis_e1.jpg",
-    "art": "./media/card-art/char_128_plosis_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_128_plosis_1.webp",
+    "artKind": "print",
     "previewSerial": "0191"
   },
   "char_128_plosis:2": {
@@ -1177,8 +1177,8 @@
   },
   "char_4048_doroth:1": {
     "face": "./media/card-faces/0197_issue-15_dorothy_e1.jpg",
-    "art": "./media/card-art/char_4048_doroth_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4048_doroth_1.webp",
+    "artKind": "print",
     "previewSerial": "0197"
   },
   "char_4048_doroth:2": {
@@ -1189,8 +1189,8 @@
   },
   "char_264_f12yin:1": {
     "face": "./media/card-faces/0199_issue-15_mountain_e1.jpg",
-    "art": "./media/card-art/char_264_f12yin_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_264_f12yin_1.webp",
+    "artKind": "print",
     "previewSerial": "0199"
   },
   "char_264_f12yin:2": {
@@ -1201,8 +1201,8 @@
   },
   "char_1027_greyy2:1": {
     "face": "./media/card-faces/0201_issue-15_greyy_the_lightningbearer_e1.jpg",
-    "art": "./media/card-art/char_1027_greyy2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1027_greyy2_1.webp",
+    "artKind": "print",
     "previewSerial": "0201"
   },
   "char_1027_greyy2:2": {
@@ -1213,8 +1213,8 @@
   },
   "char_135_halo:1": {
     "face": "./media/card-faces/0203_issue-15_astgenne_e1.jpg",
-    "art": "./media/card-art/char_135_halo_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_135_halo_1.webp",
+    "artKind": "print",
     "previewSerial": "0203"
   },
   "char_135_halo:2": {
@@ -1249,8 +1249,8 @@
   },
   "char_440_pinecn:1": {
     "face": "./media/card-faces/0209_issue-15_pinecone_e1.jpg",
-    "art": "./media/card-art/char_440_pinecn_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_440_pinecn_1.webp",
+    "artKind": "print",
     "previewSerial": "0209"
   },
   "char_440_pinecn:2": {
@@ -1261,8 +1261,8 @@
   },
   "char_1026_gvial2:1": {
     "face": "./media/card-faces/0211_issue-16_gavial_the_invincible_e1.jpg",
-    "art": "./media/card-art/char_1026_gvial2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1026_gvial2_1.webp",
+    "artKind": "print",
     "previewSerial": "0211"
   },
   "char_1026_gvial2:2": {
@@ -1273,8 +1273,8 @@
   },
   "char_4055_bgsnow:1": {
     "face": "./media/card-faces/0213_issue-16__e1.jpg",
-    "art": "./media/card-art/char_4055_bgsnow_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4055_bgsnow_1.webp",
+    "artKind": "print",
     "previewSerial": "0213"
   },
   "char_4055_bgsnow:2": {
@@ -1285,8 +1285,8 @@
   },
   "char_426_billro:1": {
     "face": "./media/card-faces/0215_issue-16_carnelian_e1.jpg",
-    "art": "./media/card-art/char_426_billro_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_426_billro_1.webp",
+    "artKind": "print",
     "previewSerial": "0215"
   },
   "char_426_billro:2": {
@@ -1309,8 +1309,8 @@
   },
   "char_4054_malist:1": {
     "face": "./media/card-faces/0219_issue-16_minimalist_e1.jpg",
-    "art": "./media/card-art/char_4054_malist_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4054_malist_1.webp",
+    "artKind": "print",
     "previewSerial": "0219"
   },
   "char_4054_malist:2": {
@@ -1321,8 +1321,8 @@
   },
   "char_219_meteo:1": {
     "face": "./media/card-faces/0221_issue-16_meteorite_e1.jpg",
-    "art": "./media/card-art/char_219_meteo_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_219_meteo_1.webp",
+    "artKind": "print",
     "previewSerial": "0221"
   },
   "char_219_meteo:2": {
@@ -1345,8 +1345,8 @@
   },
   "char_4064_mlynar:1": {
     "face": "./media/card-faces/0225_issue-17_m_ynar_e1.jpg",
-    "art": "./media/card-art/char_4064_mlynar_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4064_mlynar_1.webp",
+    "artKind": "print",
     "previewSerial": "0225"
   },
   "char_4064_mlynar:2": {
@@ -1357,8 +1357,8 @@
   },
   "char_293_thorns:1": {
     "face": "./media/card-faces/0227_issue-17_thorns_e1.jpg",
-    "art": "./media/card-art/char_293_thorns_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_293_thorns_1.webp",
+    "artKind": "print",
     "previewSerial": "0227"
   },
   "char_293_thorns:2": {
@@ -1381,8 +1381,8 @@
   },
   "char_150_snakek:1": {
     "face": "./media/card-faces/0231_issue-17_cuora_e1.jpg",
-    "art": "./media/card-art/char_150_snakek_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_150_snakek_1.webp",
+    "artKind": "print",
     "previewSerial": "0231"
   },
   "char_150_snakek:2": {
@@ -1393,8 +1393,8 @@
   },
   "char_215_mantic:1": {
     "face": "./media/card-faces/0233_issue-17_manticore_e1.jpg",
-    "art": "./media/card-art/char_215_mantic_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_215_mantic_1.webp",
+    "artKind": "print",
     "previewSerial": "0233"
   },
   "char_215_mantic:2": {
@@ -1405,8 +1405,8 @@
   },
   "char_237_gravel:1": {
     "face": "./media/card-faces/0235_issue-17_gravel_e1.jpg",
-    "art": "./media/card-art/char_237_gravel_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_237_gravel_1.webp",
+    "artKind": "print",
     "previewSerial": "0235"
   },
   "char_237_gravel:2": {
@@ -1429,8 +1429,8 @@
   },
   "char_4072_ironmn:1": {
     "face": "./media/card-faces/0239_issue-18_stainless_e1.jpg",
-    "art": "./media/card-art/char_4072_ironmn_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4072_ironmn_1.webp",
+    "artKind": "print",
     "previewSerial": "0239"
   },
   "char_4072_ironmn:2": {
@@ -1441,8 +1441,8 @@
   },
   "char_4039_horn:1": {
     "face": "./media/card-faces/0241_issue-18_horn_e1.jpg",
-    "art": "./media/card-art/char_4039_horn_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4039_horn_1.webp",
+    "artKind": "print",
     "previewSerial": "0241"
   },
   "char_4039_horn:2": {
@@ -1489,8 +1489,8 @@
   },
   "char_4040_rockr:1": {
     "face": "./media/card-faces/0249_issue-18_rockrock_e1.jpg",
-    "art": "./media/card-art/char_4040_rockr_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4040_rockr_1.webp",
+    "artKind": "print",
     "previewSerial": "0249"
   },
   "char_4040_rockr:2": {
@@ -1513,8 +1513,8 @@
   },
   "char_1028_texas2:1": {
     "face": "./media/card-faces/0253_issue-19_texas_the_omertosa_e1.jpg",
-    "art": "./media/card-art/char_1028_texas2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1028_texas2_1.webp",
+    "artKind": "print",
     "previewSerial": "0253"
   },
   "char_1028_texas2:2": {
@@ -1525,8 +1525,8 @@
   },
   "char_427_vigil:1": {
     "face": "./media/card-faces/0255_issue-19_vigil_e1.jpg",
-    "art": "./media/card-art/char_427_vigil_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_427_vigil_1.webp",
+    "artKind": "print",
     "previewSerial": "0255"
   },
   "char_427_vigil:2": {
@@ -1537,8 +1537,8 @@
   },
   "char_4065_judge:1": {
     "face": "./media/card-faces/0257_issue-19_penance_e1.jpg",
-    "art": "./media/card-art/char_4065_judge_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4065_judge_1.webp",
+    "artKind": "print",
     "previewSerial": "0257"
   },
   "char_4065_judge:2": {
@@ -1585,8 +1585,8 @@
   },
   "char_140_whitew:1": {
     "face": "./media/card-faces/0265_issue-19_lappland_e1.jpg",
-    "art": "./media/card-art/char_140_whitew_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_140_whitew_1.webp",
+    "artKind": "print",
     "previewSerial": "0265"
   },
   "char_140_whitew:2": {
@@ -1597,8 +1597,8 @@
   },
   "char_1020_reed2:1": {
     "face": "./media/card-faces/0267_issue-20_reed_the_flame_shadow_e1.jpg",
-    "art": "./media/card-art/char_1020_reed2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1020_reed2_1.webp",
+    "artKind": "print",
     "previewSerial": "0267"
   },
   "char_1020_reed2:2": {
@@ -1609,8 +1609,8 @@
   },
   "char_2013_cerber:1": {
     "face": "./media/card-faces/0269_issue-20_ceobe_e1.jpg",
-    "art": "./media/card-art/char_2013_cerber_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_2013_cerber_1.webp",
+    "artKind": "print",
     "previewSerial": "0269"
   },
   "char_2013_cerber:2": {
@@ -1645,8 +1645,8 @@
   },
   "char_4066_highmo:1": {
     "face": "./media/card-faces/0275_issue-20_highmore_e1.jpg",
-    "art": "./media/card-art/char_4066_highmo_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4066_highmo_1.webp",
+    "artKind": "print",
     "previewSerial": "0275"
   },
   "char_4066_highmo:2": {
@@ -1657,8 +1657,8 @@
   },
   "char_4004_pudd:1": {
     "face": "./media/card-faces/0277_issue-20_pudding_e1.jpg",
-    "art": "./media/card-art/char_4004_pudd_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4004_pudd_1.webp",
+    "artKind": "print",
     "previewSerial": "0277"
   },
   "char_4004_pudd:2": {
@@ -1681,8 +1681,8 @@
   },
   "char_2014_nian:1": {
     "face": "./media/card-faces/0281_issue-21_nian_e1.jpg",
-    "art": "./media/card-art/char_2014_nian_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_2014_nian_1.webp",
+    "artKind": "print",
     "previewSerial": "0281"
   },
   "char_2014_nian:2": {
@@ -1693,8 +1693,8 @@
   },
   "char_2015_dusk:1": {
     "face": "./media/card-faces/0283_issue-21_dusk_e1.jpg",
-    "art": "./media/card-art/char_2015_dusk_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_2015_dusk_1.webp",
+    "artKind": "print",
     "previewSerial": "0283"
   },
   "char_2015_dusk:2": {
@@ -1705,8 +1705,8 @@
   },
   "char_2023_ling:1": {
     "face": "./media/card-faces/0285_issue-21_ling_e1.jpg",
-    "art": "./media/card-art/char_2023_ling_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_2023_ling_1.webp",
+    "artKind": "print",
     "previewSerial": "0285"
   },
   "char_2023_ling:2": {
@@ -1717,8 +1717,8 @@
   },
   "char_455_nothin:1": {
     "face": "./media/card-faces/0287_issue-21_mr_nothing_e1.jpg",
-    "art": "./media/card-art/char_455_nothin_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_455_nothin_1.webp",
+    "artKind": "print",
     "previewSerial": "0287"
   },
   "char_455_nothin:2": {
@@ -1765,8 +1765,8 @@
   },
   "char_4080_lin:1": {
     "face": "./media/card-faces/0295_issue-22_lin_e1.jpg",
-    "art": "./media/card-art/char_4080_lin_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4080_lin_1.webp",
+    "artKind": "print",
     "previewSerial": "0295"
   },
   "char_4080_lin:2": {
@@ -1777,8 +1777,8 @@
   },
   "char_2024_chyue:1": {
     "face": "./media/card-faces/0297_issue-22_chongyue_e1.jpg",
-    "art": "./media/card-art/char_2024_chyue_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_2024_chyue_1.webp",
+    "artKind": "print",
     "previewSerial": "0297"
   },
   "char_2024_chyue:2": {
@@ -1813,8 +1813,8 @@
   },
   "char_1021_kroos2:1": {
     "face": "./media/card-faces/0303_issue-22_kroos_the_keen_glint_e1.jpg",
-    "art": "./media/card-art/char_1021_kroos2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1021_kroos2_1.webp",
+    "artKind": "print",
     "previewSerial": "0303"
   },
   "char_1021_kroos2:2": {
@@ -1849,8 +1849,8 @@
   },
   "char_322_lmlee:1": {
     "face": "./media/card-faces/0309_issue-23_lee_e1.jpg",
-    "art": "./media/card-art/char_322_lmlee_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_322_lmlee_1.webp",
+    "artKind": "print",
     "previewSerial": "0309"
   },
   "char_322_lmlee:2": {
@@ -1861,8 +1861,8 @@
   },
   "char_225_haak:1": {
     "face": "./media/card-faces/0311_issue-23_aak_e1.jpg",
-    "art": "./media/card-art/char_225_haak_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_225_haak_1.webp",
+    "artKind": "print",
     "previewSerial": "0311"
   },
   "char_225_haak:2": {
@@ -1885,8 +1885,8 @@
   },
   "char_243_waaifu:1": {
     "face": "./media/card-faces/0315_issue-23_waai_fu_e1.jpg",
-    "art": "./media/card-art/char_243_waaifu_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_243_waaifu_1.webp",
+    "artKind": "print",
     "previewSerial": "0315"
   },
   "char_243_waaifu:2": {
@@ -1897,8 +1897,8 @@
   },
   "char_306_leizi:1": {
     "face": "./media/card-faces/0317_issue-23_leizi_e1.jpg",
-    "art": "./media/card-art/char_306_leizi_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_306_leizi_1.webp",
+    "artKind": "print",
     "previewSerial": "0317"
   },
   "char_306_leizi:2": {
@@ -1933,8 +1933,8 @@
   },
   "char_010_chen:1": {
     "face": "./media/card-faces/0323_issue-24_chen_e1.jpg",
-    "art": "./media/card-art/char_010_chen_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_010_chen_1.webp",
+    "artKind": "print",
     "previewSerial": "0323"
   },
   "char_010_chen:2": {
@@ -1945,8 +1945,8 @@
   },
   "char_136_hsguma:1": {
     "face": "./media/card-faces/0325_issue-24_hoshiguma_e1.jpg",
-    "art": "./media/card-art/char_136_hsguma_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_136_hsguma_1.webp",
+    "artKind": "print",
     "previewSerial": "0325"
   },
   "char_136_hsguma:2": {
@@ -1957,8 +1957,8 @@
   },
   "char_4082_qiubai:1": {
     "face": "./media/card-faces/0327_issue-24_qiubai_e1.jpg",
-    "art": "./media/card-art/char_4082_qiubai_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4082_qiubai_1.webp",
+    "artKind": "print",
     "previewSerial": "0327"
   },
   "char_4082_qiubai:2": {
@@ -1969,8 +1969,8 @@
   },
   "char_308_swire:1": {
     "face": "./media/card-faces/0329_issue-24_swire_e1.jpg",
-    "art": "./media/card-art/char_308_swire_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_308_swire_1.webp",
+    "artKind": "print",
     "previewSerial": "0329"
   },
   "char_308_swire:2": {
@@ -2017,8 +2017,8 @@
   },
   "char_4087_ines:1": {
     "face": "./media/card-faces/0337_issue-25_ines_e1.jpg",
-    "art": "./media/card-art/char_4087_ines_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4087_ines_1.webp",
+    "artKind": "print",
     "previewSerial": "0337"
   },
   "char_4087_ines:2": {
@@ -2029,8 +2029,8 @@
   },
   "char_017_huang:1": {
     "face": "./media/card-faces/0339_issue-25_blaze_e1.jpg",
-    "art": "./media/card-art/char_017_huang_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_017_huang_1.webp",
+    "artKind": "print",
     "previewSerial": "0339"
   },
   "char_017_huang:2": {
@@ -2041,8 +2041,8 @@
   },
   "char_367_swllow:1": {
     "face": "./media/card-faces/0341_issue-25_greythroat_e1.jpg",
-    "art": "./media/card-art/char_367_swllow_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_367_swllow_1.webp",
+    "artKind": "print",
     "previewSerial": "0341"
   },
   "char_367_swllow:2": {
@@ -2077,8 +2077,8 @@
   },
   "char_491_humus:1": {
     "face": "./media/card-faces/0347_issue-25_humus_e1.jpg",
-    "art": "./media/card-art/char_491_humus_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_491_humus_1.webp",
+    "artKind": "print",
     "previewSerial": "0347"
   },
   "char_491_humus:2": {
@@ -2101,8 +2101,8 @@
   },
   "char_1012_skadi2:1": {
     "face": "./media/card-faces/0351_issue-26_skadi_the_corrupting_heart_e1.jpg",
-    "art": "./media/card-art/char_1012_skadi2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1012_skadi2_1.webp",
+    "artKind": "print",
     "previewSerial": "0351"
   },
   "char_1012_skadi2:2": {
@@ -2113,8 +2113,8 @@
   },
   "char_003_kalts:1": {
     "face": "./media/card-faces/0353_issue-26_kaltsit_e1.jpg",
-    "art": "./media/card-art/char_003_kalts_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_003_kalts_1.webp",
+    "artKind": "print",
     "previewSerial": "0353"
   },
   "char_003_kalts:2": {
@@ -2125,8 +2125,8 @@
   },
   "char_127_estell:1": {
     "face": "./media/card-faces/0355_issue-26_estelle_e1.jpg",
-    "art": "./media/card-art/char_127_estell_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_127_estell_1.webp",
+    "artKind": "print",
     "previewSerial": "0355"
   },
   "char_127_estell:2": {
@@ -2149,8 +2149,8 @@
   },
   "char_4045_heidi:1": {
     "face": "./media/card-faces/0359_issue-26_heidi_e1.jpg",
-    "art": "./media/card-art/char_4045_heidi_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4045_heidi_1.webp",
+    "artKind": "print",
     "previewSerial": "0359"
   },
   "char_4045_heidi:2": {
@@ -2161,8 +2161,8 @@
   },
   "char_218_cuttle:1": {
     "face": "./media/card-faces/0361_issue-26_andreana_e1.jpg",
-    "art": "./media/card-art/char_218_cuttle_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_218_cuttle_1.webp",
+    "artKind": "print",
     "previewSerial": "0361"
   },
   "char_218_cuttle:2": {
@@ -2185,8 +2185,8 @@
   },
   "char_249_mlyss:1": {
     "face": "./media/card-faces/0365_issue-27_muelsyse_e1.jpg",
-    "art": "./media/card-art/char_249_mlyss_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_249_mlyss_1.webp",
+    "artKind": "print",
     "previewSerial": "0365"
   },
   "char_249_mlyss:2": {
@@ -2197,8 +2197,8 @@
   },
   "char_4027_heyak:1": {
     "face": "./media/card-faces/0367_issue-27_hoolheyak_e1.jpg",
-    "art": "./media/card-art/char_4027_heyak_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4027_heyak_1.webp",
+    "artKind": "print",
     "previewSerial": "0367"
   },
   "char_4027_heyak:2": {
@@ -2209,8 +2209,8 @@
   },
   "char_1031_slent2:1": {
     "face": "./media/card-faces/0369_issue-27_silence_the_paradigmatic_e1.jpg",
-    "art": "./media/card-art/char_1031_slent2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1031_slent2_1.webp",
+    "artKind": "print",
     "previewSerial": "0369"
   },
   "char_1031_slent2:2": {
@@ -2221,8 +2221,8 @@
   },
   "char_4041_chnut:1": {
     "face": "./media/card-faces/0371_issue-27_chestnut_e1.jpg",
-    "art": "./media/card-art/char_4041_chnut_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4041_chnut_1.webp",
+    "artKind": "print",
     "previewSerial": "0371"
   },
   "char_4041_chnut:2": {
@@ -2233,8 +2233,8 @@
   },
   "char_290_vigna:1": {
     "face": "./media/card-faces/0373_issue-27_vigna_e1.jpg",
-    "art": "./media/card-art/char_290_vigna_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_290_vigna_1.webp",
+    "artKind": "print",
     "previewSerial": "0373"
   },
   "char_290_vigna:2": {
@@ -2269,8 +2269,8 @@
   },
   "char_1032_excu2:1": {
     "face": "./media/card-faces/0379_issue-28_executor_the_ex_foedere_e1.jpg",
-    "art": "./media/card-art/char_1032_excu2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1032_excu2_1.webp",
+    "artKind": "print",
     "previewSerial": "0379"
   },
   "char_1032_excu2:2": {
@@ -2281,8 +2281,8 @@
   },
   "char_206_gnosis:1": {
     "face": "./media/card-faces/0381_issue-28_gnosis_e1.jpg",
-    "art": "./media/card-art/char_206_gnosis_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_206_gnosis_1.webp",
+    "artKind": "print",
     "previewSerial": "0381"
   },
   "char_206_gnosis:2": {
@@ -2293,8 +2293,8 @@
   },
   "char_422_aurora:1": {
     "face": "./media/card-faces/0383_issue-28_aurora_e1.jpg",
-    "art": "./media/card-art/char_422_aurora_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_422_aurora_1.webp",
+    "artKind": "print",
     "previewSerial": "0383"
   },
   "char_422_aurora:2": {
@@ -2305,8 +2305,8 @@
   },
   "char_4013_kjera:1": {
     "face": "./media/card-faces/0385_issue-28_kjera_e1.jpg",
-    "art": "./media/card-art/char_4013_kjera_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4013_kjera_1.webp",
+    "artKind": "print",
     "previewSerial": "0385"
   },
   "char_4013_kjera:2": {
@@ -2341,8 +2341,8 @@
   },
   "char_498_inside:1": {
     "face": "./media/card-faces/0391_issue-28_insider_e1.jpg",
-    "art": "./media/card-art/char_498_inside_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_498_inside_1.webp",
+    "artKind": "print",
     "previewSerial": "0391"
   },
   "char_498_inside:2": {
@@ -2353,8 +2353,8 @@
   },
   "char_2012_typhon:1": {
     "face": "./media/card-faces/0393_issue-29_typhon_e1.jpg",
-    "art": "./media/card-art/char_2012_typhon_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_2012_typhon_1.webp",
+    "artKind": "print",
     "previewSerial": "0393"
   },
   "char_2012_typhon:2": {
@@ -2365,8 +2365,8 @@
   },
   "char_362_saga:1": {
     "face": "./media/card-faces/0395_issue-29_saga_e1.jpg",
-    "art": "./media/card-art/char_362_saga_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_362_saga_1.webp",
+    "artKind": "print",
     "previewSerial": "0395"
   },
   "char_362_saga:2": {
@@ -2377,8 +2377,8 @@
   },
   "char_291_aglina:1": {
     "face": "./media/card-faces/0397_issue-29_angelina_e1.jpg",
-    "art": "./media/card-art/char_291_aglina_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_291_aglina_1.webp",
+    "artKind": "print",
     "previewSerial": "0397"
   },
   "char_291_aglina:2": {
@@ -2389,8 +2389,8 @@
   },
   "char_341_sntlla:1": {
     "face": "./media/card-faces/0399_issue-29_santalla_e1.jpg",
-    "art": "./media/card-art/char_341_sntlla_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_341_sntlla_1.webp",
+    "artKind": "print",
     "previewSerial": "0399"
   },
   "char_341_sntlla:2": {
@@ -2437,8 +2437,8 @@
   },
   "char_1016_agoat2:1": {
     "face": "./media/card-faces/0407_issue-30_eyjafjalla_the_hvit_aska_e1.jpg",
-    "art": "./media/card-art/char_1016_agoat2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1016_agoat2_1.webp",
+    "artKind": "print",
     "previewSerial": "0407"
   },
   "char_1016_agoat2:2": {
@@ -2449,8 +2449,8 @@
   },
   "char_1033_swire2:1": {
     "face": "./media/card-faces/0409_issue-30_swire_the_elegant_wit_e1.jpg",
-    "art": "./media/card-art/char_1033_swire2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1033_swire2_1.webp",
+    "artKind": "print",
     "previewSerial": "0409"
   },
   "char_1033_swire2:2": {
@@ -2473,8 +2473,8 @@
   },
   "char_488_buildr:1": {
     "face": "./media/card-faces/0413_issue-30_poncirus_e1.jpg",
-    "art": "./media/card-art/char_488_buildr_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_488_buildr_1.webp",
+    "artKind": "print",
     "previewSerial": "0413"
   },
   "char_488_buildr:2": {
@@ -2497,8 +2497,8 @@
   },
   "char_126_shotst:1": {
     "face": "./media/card-faces/0417_issue-30_meteor_e1.jpg",
-    "art": "./media/card-art/char_126_shotst_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_126_shotst_1.webp",
+    "artKind": "print",
     "previewSerial": "0417"
   },
   "char_126_shotst:2": {
@@ -2521,8 +2521,8 @@
   },
   "char_1013_chen2:1": {
     "face": "./media/card-faces/0421_issue-31_chen_the_holungday_e1.jpg",
-    "art": "./media/card-art/char_1013_chen2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1013_chen2_1.webp",
+    "artKind": "print",
     "previewSerial": "0421"
   },
   "char_1013_chen2:2": {
@@ -2533,8 +2533,8 @@
   },
   "char_437_mizuki:1": {
     "face": "./media/card-faces/0423_issue-31_mizuki_e1.jpg",
-    "art": "./media/card-art/char_437_mizuki_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_437_mizuki_1.webp",
+    "artKind": "print",
     "previewSerial": "0423"
   },
   "char_437_mizuki:2": {
@@ -2569,8 +2569,8 @@
   },
   "char_129_bluep:1": {
     "face": "./media/card-faces/0429_issue-31_blue_poison_e1.jpg",
-    "art": "./media/card-art/char_129_bluep_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_129_bluep_1.webp",
+    "artKind": "print",
     "previewSerial": "0429"
   },
   "char_129_bluep:2": {
@@ -2581,8 +2581,8 @@
   },
   "char_109_fmout:1": {
     "face": "./media/card-faces/0431_issue-31_gitano_e1.jpg",
-    "art": "./media/card-art/char_109_fmout_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_109_fmout_1.webp",
+    "artKind": "print",
     "previewSerial": "0431"
   },
   "char_109_fmout:2": {
@@ -2605,8 +2605,8 @@
   },
   "char_1034_jesca2:1": {
     "face": "./media/card-faces/0435_issue-32_jessica_the_liberated_e1.jpg",
-    "art": "./media/card-art/char_1034_jesca2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1034_jesca2_1.webp",
+    "artKind": "print",
     "previewSerial": "0435"
   },
   "char_1034_jesca2:2": {
@@ -2617,8 +2617,8 @@
   },
   "char_4088_hodrer:1": {
     "face": "./media/card-faces/0437_issue-32_hoederer_e1.jpg",
-    "art": "./media/card-art/char_4088_hodrer_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4088_hodrer_1.webp",
+    "artKind": "print",
     "previewSerial": "0437"
   },
   "char_4088_hodrer:2": {
@@ -2653,8 +2653,8 @@
   },
   "char_494_vendla:1": {
     "face": "./media/card-faces/0443_issue-32_vendela_e1.jpg",
-    "art": "./media/card-art/char_494_vendla_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_494_vendla_1.webp",
+    "artKind": "print",
     "previewSerial": "0443"
   },
   "char_494_vendla:2": {
@@ -2689,8 +2689,8 @@
   },
   "char_4098_vvana:1": {
     "face": "./media/card-faces/0449_issue-33_viviana_e1.jpg",
-    "art": "./media/card-art/char_4098_vvana_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4098_vvana_1.webp",
+    "artKind": "print",
     "previewSerial": "0449"
   },
   "char_4098_vvana:2": {
@@ -2701,8 +2701,8 @@
   },
   "char_245_cello:1": {
     "face": "./media/card-faces/0451_issue-33_virtuosa_e1.jpg",
-    "art": "./media/card-art/char_245_cello_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_245_cello_1.webp",
+    "artKind": "print",
     "previewSerial": "0451"
   },
   "char_245_cello:2": {
@@ -2713,8 +2713,8 @@
   },
   "char_4011_lessng:1": {
     "face": "./media/card-faces/0453_issue-33_lessing_e1.jpg",
-    "art": "./media/card-art/char_4011_lessng_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4011_lessng_1.webp",
+    "artKind": "print",
     "previewSerial": "0453"
   },
   "char_4011_lessng:2": {
@@ -2737,8 +2737,8 @@
   },
   "char_4100_caper:1": {
     "face": "./media/card-faces/0457_issue-33_caper_e1.jpg",
-    "art": "./media/card-art/char_4100_caper_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4100_caper_1.webp",
+    "artKind": "print",
     "previewSerial": "0457"
   },
   "char_4100_caper:2": {
@@ -2749,8 +2749,8 @@
   },
   "char_271_spikes:1": {
     "face": "./media/card-faces/0459_issue-33_arene_e1.jpg",
-    "art": "./media/card-art/char_271_spikes_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_271_spikes_1.webp",
+    "artKind": "print",
     "previewSerial": "0459"
   },
   "char_271_spikes:2": {
@@ -2761,8 +2761,8 @@
   },
   "char_499_kaitou:1": {
     "face": "./media/card-faces/0461_issue-33_diamante_e1.jpg",
-    "art": "./media/card-art/char_499_kaitou_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_499_kaitou_1.webp",
+    "artKind": "print",
     "previewSerial": "0461"
   },
   "char_499_kaitou:2": {
@@ -2773,8 +2773,8 @@
   },
   "char_1014_nearl2:1": {
     "face": "./media/card-faces/0463_issue-34_nearl_the_radiant_knight_e1.jpg",
-    "art": "./media/card-art/char_1014_nearl2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1014_nearl2_1.webp",
+    "artKind": "print",
     "previewSerial": "0463"
   },
   "char_1014_nearl2:2": {
@@ -2785,8 +2785,8 @@
   },
   "char_420_flamtl:1": {
     "face": "./media/card-faces/0465_issue-34_flametail_e1.jpg",
-    "art": "./media/card-art/char_420_flamtl_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_420_flamtl_1.webp",
+    "artKind": "print",
     "previewSerial": "0465"
   },
   "char_420_flamtl:2": {
@@ -2797,8 +2797,8 @@
   },
   "char_430_fartth:1": {
     "face": "./media/card-faces/0467_issue-34_fartooth_e1.jpg",
-    "art": "./media/card-art/char_430_fartth_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_430_fartth_1.webp",
+    "artKind": "print",
     "previewSerial": "0467"
   },
   "char_430_fartth:2": {
@@ -2809,8 +2809,8 @@
   },
   "char_496_wildmn:1": {
     "face": "./media/card-faces/0469_issue-34_wild_mane_e1.jpg",
-    "art": "./media/card-art/char_496_wildmn_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_496_wildmn_1.webp",
+    "artKind": "print",
     "previewSerial": "0469"
   },
   "char_496_wildmn:2": {
@@ -2839,8 +2839,8 @@
   },
   "char_431_ashlok:1": {
     "face": "./media/card-faces/0474_issue-34_ashlock_e1.jpg",
-    "art": "./media/card-art/char_431_ashlok_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_431_ashlok_1.webp",
+    "artKind": "print",
     "previewSerial": "0474"
   },
   "char_431_ashlok:2": {
@@ -2857,8 +2857,8 @@
   },
   "char_4116_blkkgt:1": {
     "face": "./media/card-faces/0477_issue-35_degenbrecher_e1.jpg",
-    "art": "./media/card-art/char_4116_blkkgt_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4116_blkkgt_1.webp",
+    "artKind": "print",
     "previewSerial": "0477"
   },
   "char_4116_blkkgt:2": {
@@ -2869,8 +2869,8 @@
   },
   "char_4117_ray:1": {
     "face": "./media/card-faces/0479_issue-35_ray_e1.jpg",
-    "art": "./media/card-art/char_4117_ray_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4117_ray_1.webp",
+    "artKind": "print",
     "previewSerial": "0479"
   },
   "char_4117_ray:2": {
@@ -2881,8 +2881,8 @@
   },
   "char_194_leto:1": {
     "face": "./media/card-faces/0481_issue-35__e1.jpg",
-    "art": "./media/card-art/char_194_leto_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_194_leto_1.webp",
+    "artKind": "print",
     "previewSerial": "0481"
   },
   "char_194_leto:2": {
@@ -2893,8 +2893,8 @@
   },
   "char_4114_harold:1": {
     "face": "./media/card-faces/0483_issue-35_harold_e1.jpg",
-    "art": "./media/card-art/char_4114_harold_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4114_harold_1.webp",
+    "artKind": "print",
     "previewSerial": "0483"
   },
   "char_4114_harold:2": {
@@ -2929,8 +2929,8 @@
   },
   "char_388_mint:1": {
     "face": "./media/card-faces/0489_issue-35_mint_e1.jpg",
-    "art": "./media/card-art/char_388_mint_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_388_mint_1.webp",
+    "artKind": "print",
     "previewSerial": "0489"
   },
   "char_388_mint:2": {
@@ -2941,8 +2941,8 @@
   },
   "char_2025_shu:1": {
     "face": "./media/card-faces/0491_issue-36_shu_e1.jpg",
-    "art": "./media/card-art/char_2025_shu_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_2025_shu_1.webp",
+    "artKind": "print",
     "previewSerial": "0491"
   },
   "char_2025_shu:2": {
@@ -2953,8 +2953,8 @@
   },
   "char_4121_zuole:1": {
     "face": "./media/card-faces/0493_issue-36_zuo_le_e1.jpg",
-    "art": "./media/card-art/char_4121_zuole_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4121_zuole_1.webp",
+    "artKind": "print",
     "previewSerial": "0493"
   },
   "char_4121_zuole:2": {
@@ -2965,8 +2965,8 @@
   },
   "char_4122_grabds:1": {
     "face": "./media/card-faces/0495_issue-36_grain_buds_e1.jpg",
-    "art": "./media/card-art/char_4122_grabds_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4122_grabds_1.webp",
+    "artKind": "print",
     "previewSerial": "0495"
   },
   "char_4122_grabds:2": {
@@ -2977,8 +2977,8 @@
   },
   "char_4119_wanqin:1": {
     "face": "./media/card-faces/0497_issue-36_wanqing_e1.jpg",
-    "art": "./media/card-art/char_4119_wanqin_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4119_wanqin_1.webp",
+    "artKind": "print",
     "previewSerial": "0497"
   },
   "char_4119_wanqin:2": {
@@ -2989,8 +2989,8 @@
   },
   "char_449_glider:1": {
     "face": "./media/card-faces/0499_issue-36_honeyberry_e1.jpg",
-    "art": "./media/card-art/char_449_glider_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_449_glider_1.webp",
+    "artKind": "print",
     "previewSerial": "0499"
   },
   "char_449_glider:2": {
@@ -3013,8 +3013,8 @@
   },
   "char_469_indigo:1": {
     "face": "./media/card-faces/0503_issue-36_indigo_e1.jpg",
-    "art": "./media/card-art/char_469_indigo_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_469_indigo_1.webp",
+    "artKind": "print",
     "previewSerial": "0503"
   },
   "char_469_indigo:2": {
@@ -3025,8 +3025,8 @@
   },
   "char_485_pallas:1": {
     "face": "./media/card-faces/0505_issue-37_pallas_e1.jpg",
-    "art": "./media/card-art/char_485_pallas_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_485_pallas_1.webp",
+    "artKind": "print",
     "previewSerial": "0505"
   },
   "char_485_pallas:2": {
@@ -3037,8 +3037,8 @@
   },
   "char_350_surtr:1": {
     "face": "./media/card-faces/0507_issue-37_surtr_e1.jpg",
-    "art": "./media/card-art/char_350_surtr_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_350_surtr_1.webp",
+    "artKind": "print",
     "previewSerial": "0507"
   },
   "char_350_surtr:2": {
@@ -3049,8 +3049,8 @@
   },
   "char_332_archet:1": {
     "face": "./media/card-faces/0509_issue-37_archetto_e1.jpg",
-    "art": "./media/card-art/char_332_archet_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_332_archet_1.webp",
+    "artKind": "print",
     "previewSerial": "0509"
   },
   "char_332_archet:2": {
@@ -3061,8 +3061,8 @@
   },
   "char_230_savage:1": {
     "face": "./media/card-faces/0511_issue-37_savage_e1.jpg",
-    "art": "./media/card-art/char_230_savage_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_230_savage_1.webp",
+    "artKind": "print",
     "previewSerial": "0511"
   },
   "char_230_savage:2": {
@@ -3109,8 +3109,8 @@
   },
   "char_4132_ascln:1": {
     "face": "./media/card-faces/0519_issue-38_ascalon_e1.jpg",
-    "art": "./media/card-art/char_4132_ascln_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4132_ascln_1.webp",
+    "artKind": "print",
     "previewSerial": "0519"
   },
   "char_4132_ascln:2": {
@@ -3121,8 +3121,8 @@
   },
   "char_147_shining:1": {
     "face": "./media/card-faces/0521_issue-38_shining_e1.jpg",
-    "art": "./media/card-art/char_147_shining_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_147_shining_1.webp",
+    "artKind": "print",
     "previewSerial": "0521"
   },
   "char_147_shining:2": {
@@ -3133,8 +3133,8 @@
   },
   "char_179_cgbird:1": {
     "face": "./media/card-faces/0523_issue-38_nightingale_e1.jpg",
-    "art": "./media/card-art/char_179_cgbird_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_179_cgbird_1.webp",
+    "artKind": "print",
     "previewSerial": "0523"
   },
   "char_179_cgbird:2": {
@@ -3145,8 +3145,8 @@
   },
   "char_446_aroma:1": {
     "face": "./media/card-faces/0525_issue-38_aroma_e1.jpg",
-    "art": "./media/card-art/char_446_aroma_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_446_aroma_1.webp",
+    "artKind": "print",
     "previewSerial": "0525"
   },
   "char_446_aroma:2": {
@@ -3181,8 +3181,8 @@
   },
   "char_193_frostl:1": {
     "face": "./media/card-faces/0531_issue-38_frostleaf_e1.jpg",
-    "art": "./media/card-art/char_193_frostl_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_193_frostl_1.webp",
+    "artKind": "print",
     "previewSerial": "0531"
   },
   "char_193_frostl:2": {
@@ -3193,8 +3193,8 @@
   },
   "char_1035_wisdel:1": {
     "face": "./media/card-faces/0533_issue-39_wisadel_e1.jpg",
-    "art": "./media/card-art/char_1035_wisdel_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1035_wisdel_1.webp",
+    "artKind": "print",
     "previewSerial": "0533"
   },
   "char_1035_wisdel:2": {
@@ -3205,8 +3205,8 @@
   },
   "char_4134_cetsyr:1": {
     "face": "./media/card-faces/0535_issue-39_civilight_eterna_e1.jpg",
-    "art": "./media/card-art/char_4134_cetsyr_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4134_cetsyr_1.webp",
+    "artKind": "print",
     "previewSerial": "0535"
   },
   "char_4134_cetsyr:2": {
@@ -3217,8 +3217,8 @@
   },
   "char_4133_logos:1": {
     "face": "./media/card-faces/0537_issue-39_logos_e1.jpg",
-    "art": "./media/card-art/char_4133_logos_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4133_logos_1.webp",
+    "artKind": "print",
     "previewSerial": "0537"
   },
   "char_4133_logos:2": {
@@ -3229,8 +3229,8 @@
   },
   "char_171_bldsk:1": {
     "face": "./media/card-faces/0539_issue-39_warfarin_e1.jpg",
-    "art": "./media/card-art/char_171_bldsk_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_171_bldsk_1.webp",
+    "artKind": "print",
     "previewSerial": "0539"
   },
   "char_171_bldsk:2": {
@@ -3241,8 +3241,8 @@
   },
   "char_345_folnic:1": {
     "face": "./media/card-faces/0541_issue-39_folinic_e1.jpg",
-    "art": "./media/card-art/char_345_folnic_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_345_folnic_1.webp",
+    "artKind": "print",
     "previewSerial": "0541"
   },
   "char_345_folnic:2": {
@@ -3253,8 +3253,8 @@
   },
   "char_185_frncat:1": {
     "face": "./media/card-faces/0543_issue-39_mousse_e1.jpg",
-    "art": "./media/card-art/char_185_frncat_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_185_frncat_1.webp",
+    "artKind": "print",
     "previewSerial": "0543"
   },
   "char_185_frncat:2": {
@@ -3265,8 +3265,8 @@
   },
   "char_1036_fang2:1": {
     "face": "./media/card-faces/0545_issue-39_fang_the_fire_sharpened_e1.jpg",
-    "art": "./media/card-art/char_1036_fang2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1036_fang2_1.webp",
+    "artKind": "print",
     "previewSerial": "0545"
   },
   "char_1036_fang2:2": {
@@ -3277,8 +3277,8 @@
   },
   "char_4145_ulpia:1": {
     "face": "./media/card-faces/0547_issue-40_ulpianus_e1.jpg",
-    "art": "./media/card-art/char_4145_ulpia_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4145_ulpia_1.webp",
+    "artKind": "print",
     "previewSerial": "0547"
   },
   "char_4145_ulpia:2": {
@@ -3289,8 +3289,8 @@
   },
   "char_1023_ghost2:1": {
     "face": "./media/card-faces/0549_issue-40_specter_the_unchained_e1.jpg",
-    "art": "./media/card-art/char_1023_ghost2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1023_ghost2_1.webp",
+    "artKind": "print",
     "previewSerial": "0549"
   },
   "char_1023_ghost2:2": {
@@ -3301,8 +3301,8 @@
   },
   "char_4137_udflow:1": {
     "face": "./media/card-faces/0551_issue-40_underflow_e1.jpg",
-    "art": "./media/card-art/char_4137_udflow_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4137_udflow_1.webp",
+    "artKind": "print",
     "previewSerial": "0551"
   },
   "char_4137_udflow:2": {
@@ -3313,8 +3313,8 @@
   },
   "char_4079_haini:1": {
     "face": "./media/card-faces/0553_issue-40_lucilla_e1.jpg",
-    "art": "./media/card-art/char_4079_haini_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4079_haini_1.webp",
+    "artKind": "print",
     "previewSerial": "0553"
   },
   "char_4079_haini:2": {
@@ -3361,8 +3361,8 @@
   },
   "char_4042_lumen:1": {
     "face": "./media/card-faces/0561_issue-41_lumen_e1.jpg",
-    "art": "./media/card-art/char_4042_lumen_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4042_lumen_1.webp",
+    "artKind": "print",
     "previewSerial": "0561"
   },
   "char_4042_lumen:2": {
@@ -3373,8 +3373,8 @@
   },
   "char_4009_irene:1": {
     "face": "./media/card-faces/0563_issue-41_irene_e1.jpg",
-    "art": "./media/card-art/char_4009_irene_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4009_irene_1.webp",
+    "artKind": "print",
     "previewSerial": "0563"
   },
   "char_4009_irene:2": {
@@ -3397,8 +3397,8 @@
   },
   "char_181_flower:1": {
     "face": "./media/card-faces/0567_issue-41_perfumer_e1.jpg",
-    "art": "./media/card-art/char_181_flower_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_181_flower_1.webp",
+    "artKind": "print",
     "previewSerial": "0567"
   },
   "char_181_flower:2": {
@@ -3421,8 +3421,8 @@
   },
   "char_344_beewax:1": {
     "face": "./media/card-faces/0571_issue-41_beeswax_e1.jpg",
-    "art": "./media/card-art/char_344_beewax_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_344_beewax_1.webp",
+    "artKind": "print",
     "previewSerial": "0571"
   },
   "char_344_beewax:2": {
@@ -3433,8 +3433,8 @@
   },
   "char_145_prove:1": {
     "face": "./media/card-faces/0573_issue-41_provence_e1.jpg",
-    "art": "./media/card-art/char_145_prove_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_145_prove_1.webp",
+    "artKind": "print",
     "previewSerial": "0573"
   },
   "char_145_prove:2": {
@@ -3445,8 +3445,8 @@
   },
   "char_4058_pepe:1": {
     "face": "./media/card-faces/0575_issue-42_pepe_e1.jpg",
-    "art": "./media/card-art/char_4058_pepe_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4058_pepe_1.webp",
+    "artKind": "print",
     "previewSerial": "0575"
   },
   "char_4058_pepe:2": {
@@ -3457,8 +3457,8 @@
   },
   "char_4138_narant:1": {
     "face": "./media/card-faces/0577_issue-42_narantuya_e1.jpg",
-    "art": "./media/card-art/char_4138_narant_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4138_narant_1.webp",
+    "artKind": "print",
     "previewSerial": "0577"
   },
   "char_4138_narant:2": {
@@ -3469,8 +3469,8 @@
   },
   "char_4146_nymph:1": {
     "face": "./media/card-faces/0579_issue-42_nymph_e1.jpg",
-    "art": "./media/card-art/char_4146_nymph_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4146_nymph_1.webp",
+    "artKind": "print",
     "previewSerial": "0579"
   },
   "char_4146_nymph:2": {
@@ -3481,8 +3481,8 @@
   },
   "char_4139_papyrs:1": {
     "face": "./media/card-faces/0581_issue-42_papyrus_e1.jpg",
-    "art": "./media/card-art/char_4139_papyrs_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4139_papyrs_1.webp",
+    "artKind": "print",
     "previewSerial": "0581"
   },
   "char_4139_papyrs:2": {
@@ -3493,8 +3493,8 @@
   },
   "char_4151_tinman:1": {
     "face": "./media/card-faces/0583_issue-42_tin_man_e1.jpg",
-    "art": "./media/card-art/char_4151_tinman_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4151_tinman_1.webp",
+    "artKind": "print",
     "previewSerial": "0583"
   },
   "char_4151_tinman:2": {
@@ -3505,8 +3505,8 @@
   },
   "char_4147_mitm:1": {
     "face": "./media/card-faces/0585_issue-42_mitm_e1.jpg",
-    "art": "./media/card-art/char_4147_mitm_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4147_mitm_1.webp",
+    "artKind": "print",
     "previewSerial": "0585"
   },
   "char_4147_mitm:2": {
@@ -3529,8 +3529,8 @@
   },
   "char_1019_siege2:1": {
     "face": "./media/card-faces/0589_issue-43_vina_victoria_e1.jpg",
-    "art": "./media/card-art/char_1019_siege2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1019_siege2_1.webp",
+    "artKind": "print",
     "previewSerial": "0589"
   },
   "char_1019_siege2:2": {
@@ -3541,8 +3541,8 @@
   },
   "char_1502_crosly:1": {
     "face": "./media/card-faces/0591_issue-43_crownslayer_e1.jpg",
-    "art": "./media/card-art/char_1502_crosly_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1502_crosly_1.webp",
+    "artKind": "print",
     "previewSerial": "0591"
   },
   "char_1502_crosly:2": {
@@ -3565,8 +3565,8 @@
   },
   "char_4162_cathy:1": {
     "face": "./media/card-faces/0595_issue-43_catherine_e1.jpg",
-    "art": "./media/card-art/char_4162_cathy_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4162_cathy_1.webp",
+    "artKind": "print",
     "previewSerial": "0595"
   },
   "char_4162_cathy:2": {
@@ -3613,8 +3613,8 @@
   },
   "char_1038_whitw2:1": {
     "face": "./media/card-faces/0603_issue-44_lappland_the_decadenza_e1.jpg",
-    "art": "./media/card-art/char_1038_whitw2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1038_whitw2_1.webp",
+    "artKind": "print",
     "previewSerial": "0603"
   },
   "char_1038_whitw2:2": {
@@ -3625,8 +3625,8 @@
   },
   "char_4026_vulpis:1": {
     "face": "./media/card-faces/0605_issue-44_vulpisfoglia_e1.jpg",
-    "art": "./media/card-art/char_4026_vulpis_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4026_vulpis_1.webp",
+    "artKind": "print",
     "previewSerial": "0605"
   },
   "char_4026_vulpis:2": {
@@ -3637,8 +3637,8 @@
   },
   "char_358_lisa:1": {
     "face": "./media/card-faces/0607_issue-44_suzuran_e1.jpg",
-    "art": "./media/card-art/char_358_lisa_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_358_lisa_1.webp",
+    "artKind": "print",
     "previewSerial": "0607"
   },
   "char_358_lisa:2": {
@@ -3661,8 +3661,8 @@
   },
   "char_258_podego:1": {
     "face": "./media/card-faces/0611_issue-44_podenco_e1.jpg",
-    "art": "./media/card-art/char_258_podego_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_258_podego_1.webp",
+    "artKind": "print",
     "previewSerial": "0611"
   },
   "char_258_podego:2": {
@@ -3673,8 +3673,8 @@
   },
   "char_4165_ctrail:1": {
     "face": "./media/card-faces/0613_issue-44_contrail_e1.jpg",
-    "art": "./media/card-art/char_4165_ctrail_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4165_ctrail_1.webp",
+    "artKind": "print",
     "previewSerial": "0613"
   },
   "char_4165_ctrail:2": {
@@ -3685,8 +3685,8 @@
   },
   "char_4148_philae:1": {
     "face": "./media/card-faces/0615_issue-44_philae_e1.jpg",
-    "art": "./media/card-art/char_4148_philae_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4148_philae_1.webp",
+    "artKind": "print",
     "previewSerial": "0615"
   },
   "char_4148_philae:2": {
@@ -3697,8 +3697,8 @@
   },
   "char_2026_yu:1": {
     "face": "./media/card-faces/0617_issue-45_yu_e1.jpg",
-    "art": "./media/card-art/char_2026_yu_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_2026_yu_1.webp",
+    "artKind": "print",
     "previewSerial": "0617"
   },
   "char_2026_yu:2": {
@@ -3709,8 +3709,8 @@
   },
   "char_1040_blaze2:1": {
     "face": "./media/card-faces/0619_issue-45_blaze_the_igniting_spark_e1.jpg",
-    "art": "./media/card-art/char_1040_blaze2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1040_blaze2_1.webp",
+    "artKind": "print",
     "previewSerial": "0619"
   },
   "char_1040_blaze2:2": {
@@ -3781,8 +3781,8 @@
   },
   "char_1039_thorn2:1": {
     "face": "./media/card-faces/0631_issue-46_thorns_the_lodestar_e1.jpg",
-    "art": "./media/card-art/char_1039_thorn2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1039_thorn2_1.webp",
+    "artKind": "print",
     "previewSerial": "0631"
   },
   "char_1039_thorn2:2": {
@@ -3793,8 +3793,8 @@
   },
   "char_4010_etlchi:1": {
     "face": "./media/card-faces/0633_issue-46_entelechia_e1.jpg",
-    "art": "./media/card-art/char_4010_etlchi_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4010_etlchi_1.webp",
+    "artKind": "print",
     "previewSerial": "0633"
   },
   "char_4010_etlchi:2": {
@@ -3817,8 +3817,8 @@
   },
   "char_4163_rosesa:1": {
     "face": "./media/card-faces/0637_issue-46_rose_salt_e1.jpg",
-    "art": "./media/card-art/char_4163_rosesa_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4163_rosesa_1.webp",
+    "artKind": "print",
     "previewSerial": "0637"
   },
   "char_4163_rosesa:2": {
@@ -3853,8 +3853,8 @@
   },
   "char_337_utage:1": {
     "face": "./media/card-faces/0643_issue-46_utage_e1.jpg",
-    "art": "./media/card-art/char_337_utage_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_337_utage_1.webp",
+    "artKind": "print",
     "previewSerial": "0643"
   },
   "char_337_utage:2": {
@@ -3865,8 +3865,8 @@
   },
   "char_450_necras:1": {
     "face": "./media/card-faces/0645_issue-47_necrass_e1.jpg",
-    "art": "./media/card-art/char_450_necras_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_450_necras_1.webp",
+    "artKind": "print",
     "previewSerial": "0645"
   },
   "char_450_necras:2": {
@@ -3877,8 +3877,8 @@
   },
   "char_4179_monstr:1": {
     "face": "./media/card-faces/0647_issue-47_mon3tr_e1.jpg",
-    "art": "./media/card-art/char_4179_monstr_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4179_monstr_1.webp",
+    "artKind": "print",
     "previewSerial": "0647"
   },
   "char_4179_monstr:2": {
@@ -3901,8 +3901,8 @@
   },
   "char_4177_brigid:1": {
     "face": "./media/card-faces/0651_issue-47_brigid_e1.jpg",
-    "art": "./media/card-art/char_4177_brigid_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4177_brigid_1.webp",
+    "artKind": "print",
     "previewSerial": "0651"
   },
   "char_4177_brigid:2": {
@@ -3949,8 +3949,8 @@
   },
   "char_1041_angel2:1": {
     "face": "./media/card-faces/0659_issue-48_exusiai_the_new_covenant_e1.jpg",
-    "art": "./media/card-art/char_1041_angel2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1041_angel2_1.webp",
+    "artKind": "print",
     "previewSerial": "0659"
   },
   "char_1041_angel2:2": {
@@ -3961,8 +3961,8 @@
   },
   "char_4193_lemuen:1": {
     "face": "./media/card-faces/0661_issue-48_lemuen_e1.jpg",
-    "art": "./media/card-art/char_4193_lemuen_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4193_lemuen_1.webp",
+    "artKind": "print",
     "previewSerial": "0661"
   },
   "char_4193_lemuen:2": {
@@ -3973,8 +3973,8 @@
   },
   "char_4194_rmixer:1": {
     "face": "./media/card-faces/0663_issue-48_sankta_miksaparato_e1.jpg",
-    "art": "./media/card-art/char_4194_rmixer_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4194_rmixer_1.webp",
+    "artKind": "print",
     "previewSerial": "0663"
   },
   "char_4194_rmixer:2": {
@@ -4009,8 +4009,8 @@
   },
   "char_328_cammou:1": {
     "face": "./media/card-faces/0669_issue-48_click_e1.jpg",
-    "art": "./media/card-art/char_328_cammou_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_328_cammou_1.webp",
+    "artKind": "print",
     "previewSerial": "0669"
   },
   "char_328_cammou:2": {
@@ -4033,8 +4033,8 @@
   },
   "char_1042_phatm2:1": {
     "face": "./media/card-faces/0673_issue-49_tragodia_e1.jpg",
-    "art": "./media/card-art/char_1042_phatm2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1042_phatm2_1.webp",
+    "artKind": "print",
     "previewSerial": "0673"
   },
   "char_1042_phatm2:2": {
@@ -4045,8 +4045,8 @@
   },
   "char_1043_leizi2:1": {
     "face": "./media/card-faces/0675_issue-49_leizi_the_thunderbringer_e1.jpg",
-    "art": "./media/card-art/char_1043_leizi2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1043_leizi2_1.webp",
+    "artKind": "print",
     "previewSerial": "0675"
   },
   "char_1043_leizi2:2": {
@@ -4057,8 +4057,8 @@
   },
   "char_4198_christ:1": {
     "face": "./media/card-faces/0677_issue-49_miss_christine_e1.jpg",
-    "art": "./media/card-art/char_4198_christ_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4198_christ_1.webp",
+    "artKind": "print",
     "previewSerial": "0677"
   },
   "char_4198_christ:2": {
@@ -4069,8 +4069,8 @@
   },
   "char_4191_tippi:1": {
     "face": "./media/card-faces/0679_issue-49_tippi_e1.jpg",
-    "art": "./media/card-art/char_4191_tippi_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4191_tippi_1.webp",
+    "artKind": "print",
     "previewSerial": "0679"
   },
   "char_4191_tippi:2": {
@@ -4081,8 +4081,8 @@
   },
   "char_4196_reckpr:1": {
     "face": "./media/card-faces/0681_issue-49_record_keeper_e1.jpg",
-    "art": "./media/card-art/char_4196_reckpr_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4196_reckpr_1.webp",
+    "artKind": "print",
     "previewSerial": "0681"
   },
   "char_4196_reckpr:2": {
@@ -4105,8 +4105,8 @@
   },
   "char_133_mm:1": {
     "face": "./media/card-faces/0685_issue-49_may_e1.jpg",
-    "art": "./media/card-art/char_133_mm_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_133_mm_1.webp",
+    "artKind": "print",
     "previewSerial": "0685"
   },
   "char_133_mm:2": {
@@ -4117,8 +4117,8 @@
   },
   "char_1044_hsgma2:1": {
     "face": "./media/card-faces/0687_issue-50_hoshiguma_the_breacher_e1.jpg",
-    "art": "./media/card-art/char_1044_hsgma2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1044_hsgma2_1.webp",
+    "artKind": "print",
     "previewSerial": "0687"
   },
   "char_1044_hsgma2:2": {
@@ -4129,8 +4129,8 @@
   },
   "char_4202_haruka:1": {
     "face": "./media/card-faces/0689_issue-50_haruka_e1.jpg",
-    "art": "./media/card-art/char_4202_haruka_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4202_haruka_1.webp",
+    "artKind": "print",
     "previewSerial": "0689"
   },
   "char_4202_haruka:2": {
@@ -4141,8 +4141,8 @@
   },
   "char_4204_mantra:1": {
     "face": "./media/card-faces/0691_issue-50_mantra_e1.jpg",
-    "art": "./media/card-art/char_4204_mantra_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4204_mantra_1.webp",
+    "artKind": "print",
     "previewSerial": "0691"
   },
   "char_4204_mantra:2": {
@@ -4165,8 +4165,8 @@
   },
   "char_4207_branch:1": {
     "face": "./media/card-faces/0695_issue-50__e1.jpg",
-    "art": "./media/card-art/char_4207_branch_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4207_branch_1.webp",
+    "artKind": "print",
     "previewSerial": "0695"
   },
   "char_4207_branch:2": {
@@ -4189,8 +4189,8 @@
   },
   "char_4203_kichi:1": {
     "face": "./media/card-faces/0699_issue-50_kichisei_e1.jpg",
-    "art": "./media/card-art/char_4203_kichi_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4203_kichi_1.webp",
+    "artKind": "print",
     "previewSerial": "0699"
   },
   "char_4203_kichi:2": {
@@ -4201,8 +4201,8 @@
   },
   "char_1045_svash2:1": {
     "face": "./media/card-faces/0701_issue-51_silverash_the_reignfrost_e1.jpg",
-    "art": "./media/card-art/char_1045_svash2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1045_svash2_1.webp",
+    "artKind": "print",
     "previewSerial": "0701"
   },
   "char_1045_svash2:2": {
@@ -4213,8 +4213,8 @@
   },
   "char_1046_sbell2:1": {
     "face": "./media/card-faces/0703_issue-51_pramanix_the_prerita_e1.jpg",
-    "art": "./media/card-art/char_1046_sbell2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1046_sbell2_1.webp",
+    "artKind": "print",
     "previewSerial": "0703"
   },
   "char_1046_sbell2:2": {
@@ -4225,8 +4225,8 @@
   },
   "char_1047_halo2:1": {
     "face": "./media/card-faces/0705_issue-51_astgenne_the_lightchaser_e1.jpg",
-    "art": "./media/card-art/char_1047_halo2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1047_halo2_1.webp",
+    "artKind": "print",
     "previewSerial": "0705"
   },
   "char_1047_halo2:2": {
@@ -4237,8 +4237,8 @@
   },
   "char_4211_snhunt:1": {
     "face": "./media/card-faces/0707_issue-51_snow_hunter_e1.jpg",
-    "art": "./media/card-art/char_4211_snhunt_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4211_snhunt_1.webp",
+    "artKind": "print",
     "previewSerial": "0707"
   },
   "char_4211_snhunt:2": {
@@ -4249,8 +4249,8 @@
   },
   "char_4212_nasti:1": {
     "face": "./media/card-faces/0709_issue-51_nasti_e1.jpg",
-    "art": "./media/card-art/char_4212_nasti_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4212_nasti_1.webp",
+    "artKind": "print",
     "previewSerial": "0709"
   },
   "char_4212_nasti:2": {
@@ -4285,8 +4285,8 @@
   },
   "char_2027_wang:1": {
     "face": "./media/card-faces/0715_issue-52_wang_e1.jpg",
-    "art": "./media/card-art/char_2027_wang_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_2027_wang_1.webp",
+    "artKind": "print",
     "previewSerial": "0715"
   },
   "char_2027_wang:2": {
@@ -4297,8 +4297,8 @@
   },
   "char_1050_chen3:1": {
     "face": "./media/card-faces/0717_issue-52_chen_the_dawnstreak_e1.jpg",
-    "art": "./media/card-art/char_1050_chen3_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1050_chen3_1.webp",
+    "artKind": "print",
     "previewSerial": "0717"
   },
   "char_1050_chen3:2": {
@@ -4309,8 +4309,8 @@
   },
   "char_4221_ju:1": {
     "face": "./media/card-faces/0719_issue-52_ju_e1.jpg",
-    "art": "./media/card-art/char_4221_ju_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4221_ju_1.webp",
+    "artKind": "print",
     "previewSerial": "0719"
   },
   "char_4221_ju:2": {
@@ -4321,8 +4321,8 @@
   },
   "char_4056_titi:1": {
     "face": "./media/card-faces/0721_issue-52_titi_e1.jpg",
-    "art": "./media/card-art/char_4056_titi_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4056_titi_1.webp",
+    "artKind": "print",
     "previewSerial": "0721"
   },
   "char_4056_titi:2": {
@@ -4345,8 +4345,8 @@
   },
   "char_4222_taraxa:1": {
     "face": "./media/card-faces/0725_issue-52_taraxacum_e1.jpg",
-    "art": "./media/card-art/char_4222_taraxa_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4222_taraxa_1.webp",
+    "artKind": "print",
     "previewSerial": "0725"
   },
   "char_4222_taraxa:2": {
@@ -4357,8 +4357,8 @@
   },
   "char_4166_varkis:1": {
     "face": "./media/card-faces/0727_issue-52_varkaris_e1.jpg",
-    "art": "./media/card-art/char_4166_varkis_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4166_varkis_1.webp",
+    "artKind": "print",
     "previewSerial": "0727"
   },
   "char_4166_varkis:2": {
@@ -4369,8 +4369,8 @@
   },
   "char_1051_headb2:1": {
     "face": "./media/card-faces/0729_issue-53_zima_the_raging_tide_e1.jpg",
-    "art": "./media/card-art/char_1051_headb2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1051_headb2_1.webp",
+    "artKind": "print",
     "previewSerial": "0729"
   },
   "char_1051_headb2:2": {
@@ -4381,8 +4381,8 @@
   },
   "char_4037_demetr:1": {
     "face": "./media/card-faces/0731_issue-53_bellone_e1.jpg",
-    "art": "./media/card-art/char_4037_demetr_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4037_demetr_1.webp",
+    "artKind": "print",
     "previewSerial": "0731"
   },
   "char_4037_demetr:2": {
@@ -4393,8 +4393,8 @@
   },
   "char_4195_radian:1": {
     "face": "./media/card-faces/0733_issue-53_raidian_e1.jpg",
-    "art": "./media/card-art/char_4195_radian_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4195_radian_1.webp",
+    "artKind": "print",
     "previewSerial": "0733"
   },
   "char_4195_radian:2": {
@@ -4417,8 +4417,8 @@
   },
   "char_4224_turdus:1": {
     "face": "./media/card-faces/0737_issue-53__e1.jpg",
-    "art": "./media/card-art/char_4224_turdus_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4224_turdus_1.webp",
+    "artKind": "print",
     "previewSerial": "0737"
   },
   "char_4224_turdus:2": {
@@ -4429,8 +4429,8 @@
   },
   "char_4031_liesel:1": {
     "face": "./media/card-faces/0739_issue-53_ripresa_e1.jpg",
-    "art": "./media/card-art/char_4031_liesel_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4031_liesel_1.webp",
+    "artKind": "print",
     "previewSerial": "0739"
   },
   "char_4031_liesel:2": {
@@ -4441,8 +4441,8 @@
   },
   "char_4051_akkord:1": {
     "face": "./media/card-faces/0741_issue-53_akkord_e1.jpg",
-    "art": "./media/card-art/char_4051_akkord_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4051_akkord_1.webp",
+    "artKind": "print",
     "previewSerial": "0741"
   },
   "char_4051_akkord:2": {
@@ -4453,8 +4453,8 @@
   },
   "char_1052_kalts2:1": {
     "face": "./media/card-faces/0743_issue-54_kaltsit_esperanta_e1.jpg",
-    "art": "./media/card-art/char_1052_kalts2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1052_kalts2_1.webp",
+    "artKind": "print",
     "previewSerial": "0743"
   },
   "char_1052_kalts2:2": {
@@ -4465,8 +4465,8 @@
   },
   "char_4228_closur:1": {
     "face": "./media/card-faces/0745_issue-54_closure_e1.jpg",
-    "art": "./media/card-art/char_4228_closur_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4228_closur_1.webp",
+    "artKind": "print",
     "previewSerial": "0745"
   },
   "char_4228_closur:2": {
@@ -4477,8 +4477,8 @@
   },
   "char_4226_veen:1": {
     "face": "./media/card-faces/0747_issue-54__e1.jpg",
-    "art": "./media/card-art/char_4226_veen_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4226_veen_1.webp",
+    "artKind": "print",
     "previewSerial": "0747"
   },
   "char_4226_veen:2": {
@@ -4489,8 +4489,8 @@
   },
   "char_4229_aphris:1": {
     "face": "./media/card-faces/0749_issue-54_aphrissa_e1.jpg",
-    "art": "./media/card-art/char_4229_aphris_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4229_aphris_1.webp",
+    "artKind": "print",
     "previewSerial": "0749"
   },
   "char_4229_aphris:2": {
@@ -4537,8 +4537,8 @@
   },
   "char_1015_aglna2:1": {
     "face": "./media/card-faces/0757_issue-55_angelina_the_mellow_wish_e1.jpg",
-    "art": "./media/card-art/char_1015_aglna2_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_1015_aglna2_1.webp",
+    "artKind": "print",
     "previewSerial": "0757"
   },
   "char_1015_aglna2:2": {
@@ -4549,8 +4549,8 @@
   },
   "char_4235_thumpy:1": {
     "face": "./media/card-faces/0759_issue-55_thumpy_e1.jpg",
-    "art": "./media/card-art/char_4235_thumpy_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4235_thumpy_1.webp",
+    "artKind": "print",
     "previewSerial": "0759"
   },
   "char_4235_thumpy:2": {
@@ -4561,8 +4561,8 @@
   },
   "char_4231_clemnt:1": {
     "face": "./media/card-faces/0761_issue-55_clementia_e1.jpg",
-    "art": "./media/card-art/char_4231_clemnt_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4231_clemnt_1.webp",
+    "artKind": "print",
     "previewSerial": "0761"
   },
   "char_4231_clemnt:2": {
@@ -4597,8 +4597,8 @@
   },
   "char_4232_hbound:1": {
     "face": "./media/card-faces/0767_issue-55_homebound_e1.jpg",
-    "art": "./media/card-art/char_4232_hbound_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4232_hbound_1.webp",
+    "artKind": "print",
     "previewSerial": "0767"
   },
   "char_4232_hbound:2": {
@@ -4621,8 +4621,8 @@
   },
   "char_4247_oxi:1": {
     "face": "./media/card-faces/0771_issue-56_talulah_e1.jpg",
-    "art": "./media/card-art/char_4247_oxi_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4247_oxi_1.webp",
+    "artKind": "print",
     "previewSerial": "0771"
   },
   "char_4247_oxi:2": {
@@ -4633,8 +4633,8 @@
   },
   "char_4244_tocka:1": {
     "face": "./media/card-faces/0773_issue-56__e1.jpg",
-    "art": "./media/card-art/char_4244_tocka_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4244_tocka_1.webp",
+    "artKind": "print",
     "previewSerial": "0773"
   },
   "char_4244_tocka:2": {
@@ -4645,8 +4645,8 @@
   },
   "char_4246_dminon:1": {
     "face": "./media/card-faces/0775_issue-56__e1.jpg",
-    "art": "./media/card-art/char_4246_dminon_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4246_dminon_1.webp",
+    "artKind": "print",
     "previewSerial": "0775"
   },
   "char_4246_dminon:2": {
@@ -4657,8 +4657,8 @@
   },
   "char_4230_mcnist:1": {
     "face": "./media/card-faces/0777_issue-56_mechanist_e1.jpg",
-    "art": "./media/card-art/char_4230_mcnist_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4230_mcnist_1.webp",
+    "artKind": "print",
     "previewSerial": "0777"
   },
   "char_4230_mcnist:2": {
@@ -4669,8 +4669,8 @@
   },
   "char_4245_alga:1": {
     "face": "./media/card-faces/0779_issue-56__e1.jpg",
-    "art": "./media/card-art/char_4245_alga_2.webp",
-    "artKind": "print-e2-fallback",
+    "art": "./media/card-art/char_4245_alga_1.webp",
+    "artKind": "print",
     "previewSerial": "0779"
   },
   "char_4245_alga:2": {

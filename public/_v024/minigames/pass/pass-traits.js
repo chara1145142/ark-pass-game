@@ -4,14 +4,24 @@ export const TIER_NAME = { common: '普通', rare: '稀有', epic: '史诗', leg
 export const TIER_COLOR = { common: '#d5dae1', rare: '#6ea6ee', epic: '#b988f2', legendary: '#ffc64d' };
 export const rankOf = (rarity) => Math.max(0, TIERS.indexOf(rarity));
 
-/** 稀有以上的卡面工艺，每档四种，由种子决定，同一张卡永远是同一种。顺序对应着色器里的 finish。 */
+/** 卡面款式。第一种是素面，后面四种是小概率抽到的特殊款式；普通卡的只是简单光效。顺序对应着色器里的 finish。 */
 export const FINISHES = {
-  common: ['素面'],
-  rare: ['镭射', '立体', '光栅', '水纹'],
-  epic: ['碎冰', '极光', '星河', '棱镜'],
-  legendary: ['日冕', '熔金', '流火', '虹彩'],
+  common: ['素面', '流光', '珠光', '星点', '柔晕'],
+  rare: ['素面', '镭射', '立体', '光栅', '水纹'],
+  epic: ['素面', '碎冰', '极光', '星河', '棱镜'],
+  legendary: ['素面', '日冕', '熔金', '流火', '虹彩'],
 };
-export const finishOf = (rarity, seed) => Math.abs(Math.trunc(Number(seed) || 0)) % (FINISHES[rarity] || FINISHES.common).length;
+
+/**
+ * 这张卡是哪种款式，抽到时由服务器定下、记在 item.finish 里；没有 item（图鉴预览）就是素面。
+ * 早先抽到的卡没记款式：普通是素面，稀有以上按种子算，和当时看到的一样。
+ */
+export function finishOf(rarity, item, seed) {
+  if (!item) return 0;
+  const own = Number(item.finish ?? -1);
+  if (own >= 0) return own < FINISHES.common.length ? own : 0;
+  return rarity in FINISHES && rarity !== 'common' ? 1 + (Math.abs(Math.trunc(Number(seed) || 0)) % 4) : 0;
+}
 
 // ---------- 磨损 ----------
 

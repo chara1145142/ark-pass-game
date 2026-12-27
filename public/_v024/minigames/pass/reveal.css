@@ -135,6 +135,7 @@
 .hb-face img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .hb-new { position: absolute; top: 4%; left: 0; padding: 1px 5px; border-radius: 0 3px 3px 0; background: #f2f3ef; color: #121417; font-size: clamp(9px, calc(var(--w) * .16), 13px); line-height: 1.4; }
 .hb-name { position: absolute; inset: calc(100% + 5px) -4px auto; overflow: hidden; color: rgb(var(--g)); font-size: 12px; line-height: 18px; text-align: center; text-overflow: ellipsis; white-space: nowrap; opacity: 0; transition: opacity .3s ease .2s; }
+.hb-style { position: absolute; top: 4%; right: 5%; color: #fff; font-size: clamp(9px, calc(var(--w) * .2), 17px); line-height: 1; text-shadow: 0 0 6px rgb(var(--g)), 0 0 2px #000; }
 .opened .hb-face { opacity: 1; animation: hb-rise .3s .08s ease-out backwards; }
 .opened .hb-name { opacity: 1; }
 .opened .hb-pack { pointer-events: none; animation: hb-drop .24s .1s ease-in forwards; }

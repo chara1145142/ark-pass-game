@@ -1,6 +1,6 @@
 # 图片素材（按目录）
 
-共 2,994 张图片，分布在 11 个目录。每张图片的逐条清单见 [素材清单](12-assets-list.md)。
+共 3,381 张图片，分布在 11 个目录。每张图片的逐条清单见 [素材清单](12-assets-list.md)。
 
 [← 返回索引首页](README.md)
 
@@ -11,12 +11,12 @@
 | [`design/card3d`](#g-59ef245e54) | 30 | 63,693,098 | png×30 | 0 | 30 |
 | [`public/_v024/minigames/pass/farm`](#g-f7fb94183c) | 25 | 312,780 | webp×25 | 0 | 25 |
 | [`public/_v024/minigames/pass`](#g-e6f970a1ef) | 2 | 152,323 | png×2 | 2 | 0 |
-| [`public/_v024/minigames/pass/media/card-art`](#g-e13e9665c7) | 535 | 123,326,412 | webp×535 | 535 | 0 |
-| [`public/_v024/minigames/pass/media/card-depth`](#g-c3dc03e02e) | 378 | 4,343,190 | webp×378 | 0 | 378 |
-| [`public/_v024/minigames/pass/media/card-faces`](#g-3e819efeb5) | 784 | 174,623,902 | jpg×784 | 784 | 0 |
+| [`public/_v024/minigames/pass/media/card-art`](#g-e13e9665c7) | 784 | 149,616,662 | webp×784 | 784 | 0 |
+| [`public/_v024/minigames/pass/media/card-depth`](#g-c3dc03e02e) | 516 | 5,608,362 | webp×516 | 0 | 516 |
+| [`public/_v024/minigames/pass/media/card-faces`](#g-3e819efeb5) | 784 | 184,369,276 | jpg×784 | 784 | 0 |
 | [`public/_v024/minigames/pass/media/cards`](#g-ed7c37d9c0) | 407 | 15,797,832 | jpg×407 | 407 | 0 |
 | [`public/_v024/minigames/pass/media/showcase`](#g-a7128e5d40) | 36 | 7,074,380 | webp×36 | 0 | 36 |
-| [`public/_v024/minigames/pass/media/thumbs`](#g-3b47fcdf48) | 784 | 23,455,891 | jpg×784 | 784 | 0 |
+| [`public/_v024/minigames/pass/media/thumbs`](#g-3b47fcdf48) | 784 | 17,823,922 | jpg×784 | 784 | 0 |
 
 ## `design/card3d-all` <a id="g-eddf8d8231"></a>
 
@@ -74,30 +74,30 @@
 
 ## `public/_v024/minigames/pass/media/card-art` <a id="g-e13e9665c7"></a>
 
-> 卡面主图（不带任何边框文字的干员立绘）目录，535 张 WebP 约 123 MB，命名 `{干员id}_{stage}.webp`（158 张精一 + 377 张精二）：534 张是源站 1:2 印刷取景图 768×1536，唯一例外 `char_4037_demetr_2.webp` 是 2048×2048 的 full 立绘兜底（对应 `artKind: "full"`）。由 `data/card-assets.json` 的 `art` 字段引用，784 个卡牌 key 只映射到 535 个文件，因为 249 张缺精一印刷图的卡把 `art` 指向同干员的 `_2.webp`（`artKind: "print-e2-fallback"`）。`app/catalog.js` 把该字段并入卡牌元数据后，前端 `cardArtSrc()`/`cardArtHtml()` 用它渲染抽卡结果和仓库的小卡片 `.pass-tile .art`，`card-viewer.js` 在没有带框卡面时拿它垫底和贴 3D 卡正面，`showcase.js` 用作公开展示页大图。
+> 没有边框和文字的干员立绘目录，784 张 WebP，命名 `{干员id}_{stage}.webp`，每张卡一张。407 张精一是 `design/card3d-all/make-cutout.py` 从成品卡面抠出来的，700×1400，带透明，底部文字栏处渐隐；377 张精二是源站的 1:2 印刷版式图 768×1536，唯一例外 `char_4037_demetr_2.webp` 是 2048×2048 的方形立绘。由 `data/card-assets.json` 的 `art` 字段引用，前端把它作为 `cutout` 交给 `box-art.js` 的 `passLayers`，让人物和底分开错动；检视器和公开展示页缺卡面时也用它垫底。
 
-- 数量 535 · 总字节 123,326,412 · 格式 webp×535
-- 尺寸分布：768x1536×534、2048x2048×1
-- 命名形态（数字记作 #）：`char_#_amiya_#.webp`×2、`char_#_lava#_#.webp`×2、`char_#_chen#_#.webp`×2、`char_#_sora_#.webp`×2、`char_#_flwr#_#.webp`×2、`char_#_hbisc#_#.webp`×2
-- 首尾文件名：`char_002_amiya_1.webp` `char_002_amiya_2.webp` `char_003_kalts_2.webp` … `char_502_nblade_1.webp` `char_503_rang_1.webp`
-- 引用来源：`data/card-assets.json :: $.*.art`（535 张）；`design/card3d-all/card-assets.json :: $.*.art`（535 张）
+- 数量 784 · 总字节 149,616,662 · 格式 webp×784
+- 尺寸分布：700x1400×407、768x1536×376、2048x2048×1
+- 命名形态（数字记作 #）：`char_#_chen#_#.webp`×4、`char_#_amiya_#.webp`×2、`char_#_kalts_#.webp`×2、`char_#_chen_#.webp`×2、`char_#_huang_#.webp`×2、`char_#_lava#_#.webp`×2
+- 首尾文件名：`char_002_amiya_1.webp` `char_002_amiya_2.webp` `char_003_kalts_1.webp` … `char_502_nblade_1.webp` `char_503_rang_1.webp`
+- 引用来源：`data/card-assets.json :: $.*.art`（784 张）；`design/card3d-all/card-assets.json :: $.*.art`（784 张）
 
 ## `public/_v024/minigames/pass/media/card-depth` <a id="g-c3dc03e02e"></a>
 
-> 稀有及以上卡面的深度图，灰度无损 WebP，人物轮廓外是有上限的缓坡，196×392，文件名与 `media/card-art/` 里的立绘相同，越亮越靠前；由 `design/card3d-all/make-depth.py` 生成，`box-art.js` 的 `passLayers` 读取。
+> 稀有及以上卡面的深度图，灰度无损 WebP，人物轮廓外是有上限的缓坡，196×392，共 516 张（精二 377 张、精一史诗 139 张），文件名与 `media/card-art/` 里的立绘相同，越亮越靠前；由 `design/card3d-all/make-depth.py` 生成，`box-art.js` 的 `passLayers` 读取。
 
-- 数量 378 · 总字节 4,343,190 · 格式 webp×378
-- 尺寸分布：196x392×378
-- 命名形态（数字记作 #）：`char_#_amiya_#.webp`×2、`char_#_chen#_#.webp`×2、`char_#_kalts_#.webp`×1、`char_#_chen_#.webp`×1、`char_#_huang_#.webp`×1、`char_#_lava#_#.webp`×1
-- 首尾文件名：`char_002_amiya_1.webp` `char_002_amiya_2.webp` `char_003_kalts_2.webp` … `char_498_inside_2.webp` `char_499_kaitou_2.webp`
+- 数量 516 · 总字节 5,608,362 · 格式 webp×516
+- 尺寸分布：196x392×516
+- 命名形态（数字记作 #）：`char_#_chen#_#.webp`×4、`char_#_amiya_#.webp`×2、`char_#_kalts_#.webp`×2、`char_#_chen_#.webp`×2、`char_#_huang_#.webp`×2、`char_#_skadi#_#.webp`×2
+- 首尾文件名：`char_002_amiya_1.webp` `char_002_amiya_2.webp` `char_003_kalts_1.webp` … `char_498_inside_2.webp` `char_499_kaitou_2.webp`
 - 引用来源：仓库内没有找到对它们的引用
-- 未被引用的文件（378）：`char_002_amiya_1.webp` `char_002_amiya_2.webp` `char_003_kalts_2.webp` `char_010_chen_2.webp` `char_017_huang_2.webp` `char_1011_lava2_2.webp` `char_1012_skadi2_2.webp` `char_1013_chen2_2.webp` `char_1014_nearl2_2.webp` `char_1015_aglna2_2.webp` `char_1016_agoat2_2.webp` `char_1019_siege2_2.webp` `char_101_sora_2.webp` `char_1020_reed2_2.webp` `char_1021_kroos2_2.webp` `char_1022_flwr2_2.webp` `char_1023_ghost2_2.webp` `char_1024_hbisc2_2.webp` `char_1026_gvial2_2.webp` `char_1027_greyy2_2.webp` `char_1028_texas2_2.webp` `char_102_texas_2.webp` `char_1031_slent2_2.webp` `char_1032_excu2_2.webp` `char_1033_swire2_2.webp` `char_1034_jesca2_2.webp` `char_1035_wisdel_2.webp` `char_1036_fang2_2.webp` `char_1038_whitw2_2.webp` `char_1039_thorn2_2.webp` `char_103_angel_2.webp` `char_1040_blaze2_2.webp` `char_1041_angel2_2.webp` `char_1042_phatm2_2.webp` `char_1043_leizi2_2.webp` `char_1044_hsgma2_2.webp` `char_1045_svash2_2.webp` `char_1046_sbell2_2.webp` `char_1047_halo2_2.webp` `char_1050_chen3_2.webp` …
+- 未被引用的文件（516）：`char_002_amiya_1.webp` `char_002_amiya_2.webp` `char_003_kalts_1.webp` `char_003_kalts_2.webp` `char_010_chen_1.webp` `char_010_chen_2.webp` `char_017_huang_1.webp` `char_017_huang_2.webp` `char_1011_lava2_2.webp` `char_1012_skadi2_1.webp` `char_1012_skadi2_2.webp` `char_1013_chen2_1.webp` `char_1013_chen2_2.webp` `char_1014_nearl2_1.webp` `char_1014_nearl2_2.webp` `char_1015_aglna2_1.webp` `char_1015_aglna2_2.webp` `char_1016_agoat2_1.webp` `char_1016_agoat2_2.webp` `char_1019_siege2_1.webp` `char_1019_siege2_2.webp` `char_101_sora_2.webp` `char_1020_reed2_1.webp` `char_1020_reed2_2.webp` `char_1021_kroos2_2.webp` `char_1022_flwr2_2.webp` `char_1023_ghost2_1.webp` `char_1023_ghost2_2.webp` `char_1024_hbisc2_2.webp` `char_1026_gvial2_1.webp` `char_1026_gvial2_2.webp` `char_1027_greyy2_2.webp` `char_1028_texas2_1.webp` `char_1028_texas2_2.webp` `char_102_texas_1.webp` `char_102_texas_2.webp` `char_1031_slent2_1.webp` `char_1031_slent2_2.webp` `char_1032_excu2_1.webp` `char_1032_excu2_2.webp` …
 
 ## `public/_v024/minigames/pass/media/card-faces` <a id="g-3e819efeb5"></a>
 
-> 预渲染好的成品卡面目录：784 张 700×1400 JPEG（350×700 CSS 的 2x，约 174.6 MB），每个卡牌 key 一张（56 期 × 14 张），画面是 v6.1 版式——立绘加 `RHODES ISLAND` / `PASS ARCHIVE / 期号` 顶栏、品质角标、「精英一/二阶段 E1/E2」、大写英文干员名、`NO. 0001`~`0784` 预览编号与条码。文件名 `{previewSerial 4 位}_issue-{期号 2 位}_{title 的 ASCII slug}_e{stage}.jpg`，由 `design/card3d-all/render-cards*.mjs` 用 Playwright 截图生成；slug 只保留字母数字，所以 14 个 `title` 为西里尔字母的干员（如 `Роса`）共 28 个文件的 slug 为空（形如 `0029_issue-03__e1.jpg`）。由 `data/card-assets.json` 的 `face` 字段引用，前端 `cardFaceSrc()`/`cardFaceHtml()` 用它显示抽卡页的本池卡面、首页最近抽到、图鉴格 `.dex-face`、个人展示卡 `.showcase-card` 和自定义展示选项 `.showcase-option-art`，`card-viewer.js` 在缺 `art` 时也回退到它；图上的编号是导出时的预览序号而非玩家抽到的真实钢印号，且 nginx 对整个 `media/` 设了 `Cache-Control: public, max-age=604800`，同名替换文件要等 7 天缓存过期。
+> 成品卡面目录：784 张 700×1400 JPEG（约 178 MB），每个卡牌 key 一张（56 期 × 14 张）。画面是立绘加 `RHODES ISLAND` 与 `PASS ARCHIVE / 期号` 顶栏、左侧竖字、品质标、「精英一/二阶段 E1/E2」、大写英文干员名、`NO.` 预览编号与条码；精一是各自的精一立绘，共用同一张深蓝底图，精二是满幅插画。文件名 `{previewSerial 4 位}_issue-{期号 2 位}_{title 的 ASCII slug}_e{stage}.jpg`，沿用早先 `design/card3d-all/render-cards*.mjs` 的命名，现在的图是外部成套换入的，不是那几个脚本的产物；slug 只保留字母数字，所以 14 个 `title` 为西里尔字母的干员（如 `Роса`）共 28 个文件的 slug 为空（形如 `0029_issue-03__e1.jpg`）。由 `data/card-assets.json` 的 `face` 字段引用，前端 `cardFaceSrc()`/`cardFaceHtml()` 用它显示抽卡结果与仓库的小卡片、图鉴、个人展示和自定义展示选项，3D 卡的正面和光栅卡的另一面也用它；`make-cutout.py` 从它抠精一立绘、缩出缩略图。图上的编号是预览序号，`box-art.js` 的 `stampSerial` 会换成真实钢印号；nginx 对 `media/` 缓存 7 天，换图后要把 `app/catalog.js` 的 `ART_VERSION` 加 1。
 
-- 数量 784 · 总字节 174,623,902 · 格式 jpg×784
+- 数量 784 · 总字节 184,369,276 · 格式 jpg×784
 - 尺寸分布：700x1400×784
 - 命名形态（数字记作 #）：`#_issue-#__e#.jpg`×28、`#_issue-#_amiya_e#.jpg`×2、`#_issue-#_w_e#.jpg`×2、`#_issue-#_weedy_e#.jpg`×2、`#_issue-#_shamare_e#.jpg`×2、`#_issue-#_sideroca_e#.jpg`×2
 - 首尾文件名：`0001_issue-01_amiya_e1.jpg` `0002_issue-01_amiya_e2.jpg` `0003_issue-01_w_e1.jpg` … `0783_issue-56_herdbells_e1.jpg` `0784_issue-56_herdbells_e2.jpg`
@@ -105,13 +105,13 @@
 
 ## `public/_v024/minigames/pass/media/cards` <a id="g-ed7c37d9c0"></a>
 
-> 按干员（不分阶段）存放的原始低清卡面，407 张 JPEG、命名 `{干员id}.jpg`，与 `data/catalog.json` 的 407 个干员一一对应：400 张是 187×375 的源站通行证小图（带 `RHODES ISLAND` 侧标和彩色姓名牌的模糊扫描），另 7 张最新干员（`char_4169_caledo`、`char_4170_hdbell`、`char_4230_mcnist`、`char_4244_tocka`、`char_4245_alga`、`char_4246_dminon`、`char_4247_oxi`）只有 137×136 的头像占位图。在线上只作最后一级兜底：`app.js` 的 `cardImageFallback(card)` 返回 `./media/cards/${card.id}.jpg`，被 `cardArtHtml`/`cardFaceHtml` 写进 `<img>` 的 `onerror`，主图加载失败时才换成它；`design/card3d-all/resolve-art.mjs` 也把它当作素材解析失败时的回退地址，`media/thumbs` 里 249 张精一缩略图是它的逐字节拷贝。
+> 按干员（不分阶段）存放的原始低清卡面，407 张 JPEG、命名 `{干员id}.jpg`，与 `data/catalog.json` 的 407 个干员一一对应：400 张是 187×375 的源站通行证小图（带 `RHODES ISLAND` 侧标和彩色姓名牌的模糊扫描），另 7 张最新干员（`char_4169_caledo`、`char_4170_hdbell`、`char_4230_mcnist`、`char_4244_tocka`、`char_4245_alga`、`char_4246_dminon`、`char_4247_oxi`）只有 137×136 的头像占位图。在线上只作最后一级兜底：`app.js` 的 `cardImageFallback(card)` 返回 `./media/cards/${card.id}.jpg`，被 `cardFaceHtml` 写进 `<img>` 的 `onerror`，卡面加载失败时才换成它，抽卡结果也把它作为备用图；`design/card3d-all/resolve-art.mjs` 也把它当作素材解析失败时的回退地址。
 
 - 数量 407 · 总字节 15,797,832 · 格式 jpg×407
 - 尺寸分布：187x375×400、137x136×7
 - 命名形态（数字记作 #）：`char_#_chen#.jpg`×2、`char_#_amiya.jpg`×1、`char_#_kalts.jpg`×1、`char_#_#fce.jpg`×1、`char_#_chen.jpg`×1、`char_#_huang.jpg`×1
 - 首尾文件名：`char_002_amiya.jpg` `char_003_kalts.jpg` `char_009_12fce.jpg` … `char_502_nblade.jpg` `char_503_rang.jpg`
-- 引用来源：`public/_v024/minigames/pass/app.js :: 模板 ./media/cards/${card.id}.jpg (L482)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L126)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L212)`（407 张）
+- 引用来源：`public/_v024/minigames/pass/app.js :: 模板 ./media/cards/${card.id}.jpg (L478)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L127)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L214)`（407 张）
 
 ## `public/_v024/minigames/pass/media/showcase` <a id="g-a7128e5d40"></a>
 
@@ -126,22 +126,21 @@
 
 ## `public/_v024/minigames/pass/media/thumbs` <a id="g-3b47fcdf48"></a>
 
-> 每个卡牌 key 一张的小缩略图，784 张 JPEG、命名 `{干员id}_{stage}.jpg`（407 张精一 + 377 张精二，约 23.5 MB）：535 张是 180×360 的源站带边框通行证小卡（`RHODES ISLAND` 侧标、姓名牌、条码，id/阶段集合与 `media/card-art` 完全一致），其余 249 张精一图是 `media/cards/{id}.jpg` 的逐字节拷贝（244 张 187×375，5 张 137×136 头像）。在 `app.js` 里是旧版主图、现为回退路径：`cardArtSrc()`/`cardFaceSrc()` 仅在卡牌没有 `art`/`face` 字段时使用（即服务端缺少可选的 `data/card-assets.json` 时），另外，`performDraw()` 把它作为 `thumb` 传给 `reveal.js`，十连以上张数多时盒墙用小图代替成品卡面。
+> 每个卡牌 key 一张的小缩略图，784 张 180×360 的 JPEG，命名 `{干员id}_{stage}.jpg`，由 `design/card3d-all/make-cutout.py` 从 `media/card-faces/` 缩小而来，画面和成品卡面一致。`app/catalog.js` 把带版本号的地址放在 `card.thumb`，前端 `performDraw()` 传给开盒动画：连抽进度条和张数多的卡墙用它代替大图；卡片没有 `face` 时 `cardFaceSrc()` 也用它。
 
-- 数量 784 · 总字节 23,455,891 · 格式 jpg×784
-- 尺寸分布：180x360×535、187x375×244、137x136×5
+- 数量 784 · 总字节 17,823,922 · 格式 jpg×784
+- 尺寸分布：180x360×784
 - 命名形态（数字记作 #）：`char_#_chen#_#.jpg`×4、`char_#_amiya_#.jpg`×2、`char_#_kalts_#.jpg`×2、`char_#_chen_#.jpg`×2、`char_#_huang_#.jpg`×2、`char_#_lava#_#.jpg`×2
 - 首尾文件名：`char_002_amiya_1.jpg` `char_002_amiya_2.jpg` `char_003_kalts_1.jpg` … `char_502_nblade_1.jpg` `char_503_rang_1.jpg`
-- 引用来源：`public/_v024/minigames/pass/app.js :: 模板 ./media/thumbs/${card.id}_${card.stage}.jpg (L474)`（784 张）；`public/_v024/minigames/pass/app.js :: 模板 ./media/thumbs/${card.id}_${card.stage}.jpg (L478)`（784 张）；`public/_v024/minigames/pass/app.js :: 模板 ./media/thumbs/${card.id}_${card.stage}.jpg (L1615)`（784 张）；`public/_v024/minigames/pass/index.html :: html:img[src]`（5 张）
+- 引用来源：`app/catalog.js :: 模板 ./media/thumbs/${operator.id}_${stage}.jpg (L57)`（784 张）；`public/_v024/minigames/pass/index.html :: html:img[src]`（5 张）
 
 ## 内容完全相同的图片
 
-共 253 组（按 git blob 判定，字节级相同）。按所在目录归类：
+共 4 组（按 git blob 判定，字节级相同）。按所在目录归类：
 
 | 目录组合 | 组数 | 示例 |
 |---|---|---|
 | `design/card3d/assets ＝ public/_v024/minigames/pass/media/cards` | 1 | `amiya_card.jpg` ＝ `char_002_amiya.jpg` |
 | `design/card3d/assets ＝ public/_v024/minigames/pass/media/showcase` | 1 | `amiya_hd.webp` ＝ `char_002_amiya_2.webp` |
 | `design/card3d` | 2 | `card3d-v2-desktop-back.png` ＝ `card3d-v3-desktop-back.png` ＝ `card3d-v4-desktop-back.png` ＝ `card3d-v5-desktop-back.png` |
-| `public/_v024/minigames/pass/media/cards ＝ public/_v024/minigames/pass/media/thumbs` | 249 | `char_003_kalts.jpg` ＝ `char_003_kalts_1.jpg` |
 

@@ -1,6 +1,6 @@
 # 代码索引 · 缘缘庄通行证（ark-pass-game）
 
-这是整个仓库的索引：每个文件、每个函数 / 样式规则 / 页面区块 / 数据字段 / 数据库对象都有一条带源码位置的条目，重要条目附中文说明。对应提交 `2da25ed43b`（main），加上 1 个文件的未提交改动。
+这是整个仓库的索引：每个文件、每个函数 / 样式规则 / 页面区块 / 数据字段 / 数据库对象都有一条带源码位置的条目，重要条目附中文说明。对应提交 `46eefaa867`（main），加上 2145 个文件的未提交改动。
 
 「有没有漏」不靠人看，靠程序比对：见 **[完整性证据](EVIDENCE.md)**（当前：校验 21/21 通过，变异自测 17/17 被检出）。
 
@@ -37,12 +37,12 @@ app/server.js（Fastify，41 条路由）
 | 卡池数据 | 56 期 / 407 名干员 / 784 张通行证，卡的 key 是 `<干员id>:<stage>`；稀有度由 `core` 与阶段推算 | [运行时数据](08-data.md) |
 | 前端结构 | `index.html` 静态声明全部区域，`app.js` 按 id 取节点后填充，首页卡片交给 `home.js`，抽卡页的待机盒子交给 `draw-stage.js`（先放平面盒面，再换成 `unbox.js` 的 3D 盒子），开盒动画交给 `reveal.js`：按需加载 `unbox.js`（three.js 画的 3D 纸盒），玩家只撕一次盒顶的易撕条，之后自动播放；单抽拆单盒出通行证，十连和百连拆整盒后一张张翻开（`playBox` 的 `dealAll`），全部翻完或点跳过才在卡墙摊开全部结果。盒面由 `box-art.js` 对照实物照用 canvas 现画，不含素材图片文件，开盒里的立体通行证来自 `pass-model.js`，音效由 `foley.js` 合成，样式在 `reveal.css`；没有 WebGL2 或加载失败时改用平面盒面，仍可划开，按顺序一盒盒拆。切换页面的过渡、导航滑块和系统栏颜色在 `motion.js`；主题没选过时跟随系统明暗。导航栏有首页、抽卡、农庄、股市、我的五项（手机在底部，宽屏在顶栏中间），仓库和图鉴是「我的」下的二级页。基础样式在 `style.css`，界面层外观和手机布局在 `ui.css`，抽卡页在 `draw.css`；配色是冷灰中性底加镭射渐变 `--foil`，彩色主要来自卡面和盒子 | [前端页面](04-frontend-html.md)、[前端样式](05-frontend-css.md) |
 | 模拟股市 | `startMarket()` 每 2 秒调一次 `tickMarket()`：推进价格 → 聚合 K 线 → 杠杆与囤股的成交、强平和结算 → 跨周时结算资金池 → 一个事务内落库，成功后才替换内存状态。玩法有杠杆（`market_positions`）和囤股（`market_holdings`，订单在 `market_spot_orders`）。下单和平仓只登记，按下一跳价格成交。余额仍在 `players.state_json`，用 `json_set` 增减；账目恒等式是 余额 + 零头 + 押金 + 资金池 + 已销毁 + 返还基金 不变。前端 `market.js` 每 2 秒轮询 `POST /api/market_snapshot`，图表和技术指标在 `market-chart.js`，样式在 `market.css`；宽屏三栏，手机分列表和详情两级 | [后端](02-backend.md)、[前端脚本](03-frontend-js.md) |
-| 通行证检视 | 仓库、图鉴、抽卡结果和公开展示页共用 `card-viewer.js`（样式 `card-viewer.css`），按需加载 `pass-inspect.js` 的检视舞台；立体模型与着色器在 `pass-model.js`，与开盒动画共用。品质分级、磨损等级和伤痕生成是 `pass-traits.js` 里的纯函数：磨损值决定磨边、掉漆和划痕的程度，卡号加钢印号决定位置，所以同一张在哪里看都一样。普通卡没有特效；稀有、史诗、传说各有四种卡面工艺（`FINISHES`），由种子决定，同一张永远不变。有特效的卡由 `box-art.js` 的 `passLayers` 拆成底、没印字的立绘和不动的前景（边框、品质标、文字栏），着色器按 `media/card-depth/` 的深度图让整幅立绘各处错开（深度图里人物保持高度，旁边的背景从轮廓往外按有上限的坡降下去，侧看不会扯开；明暗和影子也按它算；循环和分叉里取图一律写明层级，否则部分手机显卡会画出虚线），特效避开靠前的部分；光栅卡倾斜时翻到同一位干员另一阶段的卡面（目录里的 `pair`）。背景光和亮相闪光在 `pass-glow.js`。分享由 `share-card.js` 把当前这张画成图片，再走系统分享、保存或复制文字。没有 WebGL 时改用可翻面的平面版 | [前端脚本](03-frontend-js.md) |
+| 通行证检视 | 仓库、图鉴、抽卡结果和公开展示页共用 `card-viewer.js`（样式 `card-viewer.css`），按需加载 `pass-inspect.js` 的检视舞台；立体模型与着色器在 `pass-model.js`，与开盒动画共用。品质分级、磨损等级和伤痕生成是 `pass-traits.js` 里的纯函数：磨损值决定磨边、掉漆和划痕的程度，卡号加钢印号决定位置，所以同一张在哪里看都一样。款式由服务器在抽到时决定，记在藏品的 `finish` 里（`draw.js` 的 `rollFinish`，概率在 `catalog.js`）：多数是素面，只有反光和品质色边框；小概率是特殊款式，每档品质各四种（`FINISHES`），普通卡的只是简单光效，磨损最高 50%，也不会被自动售卖。早先没记款式的卡由 `finishOf` 按种子算，和原来一样。特殊款式由 `box-art.js` 的 `passLayers` 拆成底、没印字的立绘和不动的前景（边框、品质标、文字栏），稀有以上的着色器按 `media/card-depth/` 的深度图让整幅立绘各处错开（深度图里人物保持高度，旁边的背景从轮廓往外按有上限的坡降下去，侧看不会扯开；明暗和影子也按它算；循环和分叉里取图一律写明层级，否则部分手机显卡会画出虚线），特效避开靠前的部分；光栅卡倾斜时翻到同一位干员另一阶段的卡面（目录里的 `pair`）。背景光和亮相闪光在 `pass-glow.js`。分享由 `share-card.js` 把当前这张画成图片，再走系统分享、保存或复制文字。没有 WebGL 时改用可翻面的平面版 | [前端脚本](03-frontend-js.md) |
 | 农庄 | 存档是 `players.state_json` 里的 `farm`（只认 `version: 1`），与抽卡、股市共用 `balance`；`farm-engine.js` 是纯规则，每次读取或动作先用 `advance` 把进度推到当前时间，不需要后台任务。收入没有每日上限，靠生长、产出和用餐的时间限制，时间不走就赚不到钱（有测试守着）。好友关系在 `follows` 表，互相关注才能串门。客栈的客人由 `takeOrder` 只点现有条件做得出来的菜。农庄数据只由 `/api/farm/*` 下发，其他接口用 `publicState` 去掉。前端 `farm.js` 按格更新画面，图形在 `farm-art.js` 和 `farm/` 目录，样式在 `farm.css` | [后端](02-backend.md)、[前端脚本](03-frontend-js.md) |
 | 安卓 APP | `android/` 是 WebView 外壳，界面仍从服务器加载，所以网页更新后不用重装。网页通过 `window.ArkApp` 调 APP（状态栏颜色、断网重试、读系统明暗、分享图片、存进相册；分享的文件由 `ShareProvider.java` 提供），APP 的返回键调网页的 `window.arkBack()`。用 `android/build.mjs` 打包，网址和签名文件由参数传入，不进仓库。在线更新：`update.js` 查 `GET /api/app_release`，有新版就提示，确认后由 `Updater.java` 下载 `/api/app_download` 并调起系统安装；`update.js` 同时检查页面自身是否过期 | [部署与元文件](10-deploy-meta.md) |
 | 测试 | `npm test` 运行 `test/` 下的股市测试（引擎性质 + 临时库流程）、农庄规则与接口测试和安装包发布测试 | [部署与元文件](10-deploy-meta.md) |
-| 素材 | `media/` 下 6 个目录共 2,924 张（卡面 784、立绘 535、缩略图 784、小卡图 407、展示图 36，以及稀有以上卡面的深度图 `card-depth/`）；另有设计用图 70 张 | [图片素材](11-assets.md) |
-| 设计流水线（离线） | `build-cards.mjs` → `resolve-art.mjs` → `resolve-print.mjs` → `render-cards*.mjs`（Playwright 截图）→ `manifest.csv/json`；产出的文件名与 `media/card-faces/` 一一同名；`make-depth.py` 用立绘生成 `media/card-depth/` | [设计脚本](06-design-code.md)、[设计数据](07-design-data.md) |
+| 素材 | `media/` 下 6 个目录共 3,311 张（卡面 784、立绘 784、缩略图 784、小卡图 407、展示图 36，以及稀有以上卡面的深度图 `card-depth/`）；另有设计用图 70 张 | [图片素材](11-assets.md) |
+| 设计流水线（离线） | `build-cards.mjs` → `resolve-art.mjs` → `resolve-print.mjs` → `render-cards*.mjs`（Playwright 截图）→ `manifest.csv/json`；产出的文件名与 `media/card-faces/` 一一同名，但现在的卡面是另外成套换入的。换卡面后依次运行 `make-cutout.py`（从精一卡面抠出 `media/card-art/` 的立绘，并给全部卡面做 `media/thumbs/`）和 `make-depth.py`（用立绘生成 `media/card-depth/`），再把 `app/catalog.js` 的 `ART_VERSION` 加 1 | [设计脚本](06-design-code.md)、[设计数据](07-design-data.md) |
 | 部署 | `deploy/bootstrap.sh` 安装 systemd 单元与 nginx 配置，环境变量放 `/etc/ark-game.env` | [部署与元文件](10-deploy-meta.md) |
 
 一次典型的访问：`boot()` → `POST /api/session` 探测会话 →（未登录则走登录或游客入口）→ `POST /api/state` 取存档、`GET /api/catalog` 取卡池 → `POST /api/draw` 抽卡 → 点开卡片进入 3D 检视器。完整的「前端调用 ↔ 后端路由」对照见 [交叉引用 · HTTP 路由](13-xref.md#http-路由)。
@@ -67,32 +67,32 @@ app/server.js（Fastify，41 条路由）
 
 | 项 | 数量 |
 |---|---|
-| 文件 | 3,151（图片 2,994 + 非图片 157） |
-| 文本行 | 106,022 |
-| 索引单元 | 6,648，其中附文字说明 2,554 |
+| 文件 | 3,539（图片 3,381 + 非图片 158） |
+| 文本行 | 106,273 |
+| 索引单元 | 6,693，其中附文字说明 2,578 |
 | HTTP 路由 | 41 |
 | 数据库表（SQLite） | 21 |
 | 事件绑定 / DOM 选择器调用 | 158 / 297 |
-| CSS 规则 | 1939 |
+| CSS 规则 | 1941 |
 
 ## 文档目录
 
 | 文档 | 内容 | 行数 |
 |---|---|---|
-| [01-files.md](01-files.md) | 文件清单：全部文件一览 | 202 |
-| [02-backend.md](02-backend.md) | 后端 app/：逐文件、逐函数 | 1,139 |
-| [03-frontend-js.md](03-frontend-js.md) | 前端脚本：app.js、card-viewer.js、showcase.js | 1,620 |
+| [01-files.md](01-files.md) | 文件清单：全部文件一览 | 203 |
+| [02-backend.md](02-backend.md) | 后端 app/：逐文件、逐函数 | 1,143 |
+| [03-frontend-js.md](03-frontend-js.md) | 前端脚本：app.js、card-viewer.js、showcase.js | 1,618 |
 | [04-frontend-html.md](04-frontend-html.md) | 前端页面：index.html、showcase.html、图标、PWA 清单 | 556 |
-| [05-frontend-css.md](05-frontend-css.md) | 前端样式：分段说明 + 全部规则 | 2,106 |
-| [06-design-code.md](06-design-code.md) | 设计脚本与原型页 | 1,518 |
+| [05-frontend-css.md](05-frontend-css.md) | 前端样式：分段说明 + 全部规则 | 2,108 |
+| [06-design-code.md](06-design-code.md) | 设计脚本与原型页 | 1,555 |
 | [07-design-data.md](07-design-data.md) | 设计数据与文档 | 380 |
 | [08-data.md](08-data.md) | 运行时数据：卡池、资源映射、种子存档 | 997 |
 | [09-sql.md](09-sql.md) | 数据库结构 | 332 |
-| [10-deploy-meta.md](10-deploy-meta.md) | 部署与仓库元文件 | 908 |
-| [11-assets.md](11-assets.md) | 图片素材：按目录 | 148 |
-| [12-assets-list.md](12-assets-list.md) | 图片素材：逐条清单 | 3,073 |
-| [13-xref.md](13-xref.md) | 交叉引用：路由、环境变量、SQL、事件、DOM、依赖… | 2,261 |
-| [14-css-classes.md](14-css-classes.md) | CSS 类索引、变量、动画、断点 | 919 |
+| [10-deploy-meta.md](10-deploy-meta.md) | 部署与仓库元文件 | 924 |
+| [11-assets.md](11-assets.md) | 图片素材：按目录 | 147 |
+| [12-assets-list.md](12-assets-list.md) | 图片素材：逐条清单 | 3,458 |
+| [13-xref.md](13-xref.md) | 交叉引用：路由、环境变量、SQL、事件、DOM、依赖… | 2,279 |
+| [14-css-classes.md](14-css-classes.md) | CSS 类索引、变量、动画、断点 | 921 |
 | [EVIDENCE.md](EVIDENCE.md) | 完整性证据：校验结果、变异自测、复现方法 | — |
 
 ## 索引粒度
@@ -101,14 +101,14 @@ app/server.js（Fastify，41 条路由）
 
 | 类型 | 数量 | 含义 |
 |---|---|---|
-| 规则 | 1939 | CSS 规则 |
+| 规则 | 1941 | CSS 规则 |
 | 字段 | 1205 | JSON 字段路径；浅层的 ✎ 有说明 |
-| 函数 | 936 | ✎ 具名函数（声明、赋值给变量 / 属性的函数） |
-| 回调 | 742 | 匿名回调；3 行及以上的 ✎ 有说明 |
-| const | 324 | ✎ 模块级 const |
-| 语句 | 216 | ✎ 模块级语句（路由注册、启动调用等） |
+| 函数 | 947 | ✎ 具名函数（声明、赋值给变量 / 属性的函数） |
+| 回调 | 753 | 匿名回调；3 行及以上的 ✎ 有说明 |
+| const | 328 | ✎ 模块级 const |
+| 语句 | 220 | ✎ 模块级语句（路由注册、启动调用等） |
 | 区块 | 213 | HTML 区块（带 id 或语义标签）；跨多行的 ✎ 有说明 |
-| import | 202 | import 语句 |
+| import | 210 | import 语句 |
 | 列 | 189 | ✎ 数据库列 / CSV 列 |
 | 段 | 119 | ✎ CSS 段（按注释划分） |
 | @规则 | 88 | CSS @规则（@media、@keyframes…） |
@@ -122,10 +122,10 @@ app/server.js（Fastify，41 条路由）
 | 表 | 30 | ✎ 数据库表 |
 | 约束 | 30 | 表级约束 |
 | 忽略规则 | 18 | .gitignore 规则 |
+| 赋值 | 15 | ✎ Python 模块级赋值 |
 | script | 14 | <script> |
 | 步骤 | 11 | ✎ shell 脚本步骤 |
 | 环境变量 | 10 | ✎ 环境变量 |
-| 赋值 | 10 | ✎ Python 模块级赋值 |
 | 索引 | 9 | ✎ 数据库索引 |
 | 类 | 5 | ✎ 类 |
 | style | 2 | ✎ 内联 <style> |

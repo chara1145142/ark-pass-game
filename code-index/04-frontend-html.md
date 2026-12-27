@@ -247,7 +247,7 @@
 
 > 主应用的单页骨架，线上由 nginx 在 `/_v024/minigames/pass/` 以 `Cache-Control: no-store` 提供。它静态声明了全部顶层区域：启动屏 `#boot`、登录入口 `#entry`、游戏主壳 `#game`（顶栏、导航栏、七个视图）、通用弹窗 `#modal`、抽卡确认框 `#drawConfirm`、`#toast` 和 `#themeWash`，不含内联样式；`body` 开头有一段内联脚本（先定明暗，并在主脚本下载失败时自动重载），随后内联了一份 SVG 图标库。所有动态内容由文件末尾的模块脚本 `./app.js` 通过 `refs` 表按 id 抓取节点后填充，股市视图由 `./market.js` 填充，首页卡片由 `./home.js` 填充，下载与更新入口由 `./update.js` 控制，样式依次来自 `./style.css`、`./market.css`、`./ui.css`、`./farm.css`、`./draw.css`、`./reveal.css` 和 `./card-viewer.css`；manifest、样式、脚本的 URL 都带版本戳 `?v=<版本>`，改前端时要更新，`./update.js` 靠 `app.js` 的版本戳判断页面是否有新版。
 
-- 类型 html · 506 行 · 29,884 字节 · blob `d07ddb9d33` · 解析：parse5 · 带 BOM · 索引单元 206
+- 类型 html · 506 行 · 29,884 字节 · blob `e95f2d0e7e` · 解析：parse5 · 带 BOM · 索引单元 206
 - 被引用：[`deploy/bootstrap.sh`](10-deploy-meta.md#f-f6fa93b13c)
 - 引用：[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`public/_v024/minigames/pass/card-viewer.css`](05-frontend-css.md#f-1199764fdd)、[`public/_v024/minigames/pass/draw.css`](05-frontend-css.md#f-900fc6774e)、[`public/_v024/minigames/pass/farm.css`](05-frontend-css.md#f-64792203d4)、[`public/_v024/minigames/pass/favicon.svg`](#f-6aa6de3e21)、[`public/_v024/minigames/pass/manifest.webmanifest`](#f-496277817a)、[`public/_v024/minigames/pass/market.css`](05-frontend-css.md#f-dfdbc2d1e1)、[`public/_v024/minigames/pass/reveal.css`](05-frontend-css.md#f-b22b48b1ea)、[`public/_v024/minigames/pass/style.css`](05-frontend-css.md#f-a56c69a095)、[`public/_v024/minigames/pass/ui.css`](05-frontend-css.md#f-bcb1fd8276)
 
@@ -261,16 +261,16 @@
 | <a id="u-1a3ad7942b"></a>L6 | head | `meta color-scheme=light dark` |  |
 | <a id="u-c68c381dea"></a>L7 | head | `meta theme-color=#16191e` |  |
 | <a id="u-599aa668ec"></a>L8 | head | `title: 缘缘庄通行证` |  |
-| <a id="u-ace392a97a"></a>L9 | head | `link[rel=icon] ./favicon.svg?v=20261227-54` |  |
-| <a id="u-70bff8ba40"></a>L10 | head | `link[rel=apple-touch-icon] ./icon-180.png?v=20261227-54` |  |
-| <a id="u-8ebcf299fa"></a>L11 | head | `link[rel=manifest] ./manifest.webmanifest?v=20261227-54` |  |
-| <a id="u-aa7a3f110f"></a>L12 | head | `link[rel=stylesheet] ./style.css?v=20261227-54` |  |
-| <a id="u-b13973fb9d"></a>L13 | head | `link[rel=stylesheet] ./market.css?v=20261227-54` |  |
-| <a id="u-c7620611b9"></a>L14 | head | `link[rel=stylesheet] ./ui.css?v=20261227-54` |  |
-| <a id="u-67db49f9b7"></a>L15 | head | `link[rel=stylesheet] ./farm.css?v=20261227-54` |  |
-| <a id="u-93d9b7f899"></a>L16 | head | `link[rel=stylesheet] ./draw.css?v=20261227-54` |  |
-| <a id="u-643e733b3a"></a>L17 | head | `link[rel=stylesheet] ./reveal.css?v=20261227-54` |  |
-| <a id="u-9e0561d1fb"></a>L18 | head | `link[rel=stylesheet] ./card-viewer.css?v=20261227-54` |  |
+| <a id="u-78ed6d2eee"></a>L9 | head | `link[rel=icon] ./favicon.svg?v=20261227-55` |  |
+| <a id="u-ae1ebddf58"></a>L10 | head | `link[rel=apple-touch-icon] ./icon-180.png?v=20261227-55` |  |
+| <a id="u-8a44e161f1"></a>L11 | head | `link[rel=manifest] ./manifest.webmanifest?v=20261227-55` |  |
+| <a id="u-bca03f8593"></a>L12 | head | `link[rel=stylesheet] ./style.css?v=20261227-55` |  |
+| <a id="u-71668c06ad"></a>L13 | head | `link[rel=stylesheet] ./market.css?v=20261227-55` |  |
+| <a id="u-75e72e921b"></a>L14 | head | `link[rel=stylesheet] ./ui.css?v=20261227-55` |  |
+| <a id="u-d7bd9b41a7"></a>L15 | head | `link[rel=stylesheet] ./farm.css?v=20261227-55` |  |
+| <a id="u-8a80e16d86"></a>L16 | head | `link[rel=stylesheet] ./draw.css?v=20261227-55` |  |
+| <a id="u-0e4fcba19b"></a>L17 | head | `link[rel=stylesheet] ./reveal.css?v=20261227-55` |  |
+| <a id="u-53ee989cee"></a>L18 | head | `link[rel=stylesheet] ./card-viewer.css?v=20261227-55` |  |
 | <a id="u-46752f96b6"></a>L19 | 结构 | `</head>` |  |
 | <a id="u-9c6ce106c2"></a>L20 | 结构 | `<body>` |  |
 | <a id="u-838c86f70f"></a>L21–52 | script | `script (inline)` | 放在 `body` 最前面的内联脚本：样式出来之前按 `ark-theme` 或系统明暗给 `body` 加上主题类，免得闪一下；并提供 `window.arkLoaded` 与 `window.arkLoadFailed`，处理主脚本没下载完整的情况。 |
@@ -451,7 +451,7 @@
 | <a id="u-1777e9c3fb"></a>L483 | 区块 | ↳ `button#drawConfirmOk.btn.primary` | 文本「确认抽卡」 |
 | <a id="u-142147d454"></a>L488 | 区块 | `div#toast.toast.hidden` | 全局轻提示条，初始 `hidden`，固定在屏幕底部居中（`z-index: 80`，`role="status"`）。`showToast(message, tone)` 写入文案并把 `className` 重设为 `toast` 加可选的 `error` 或 `success`，3800ms 后由 `toastTimer` 重新加上 `hidden`；连续调用会重置计时。 |
 | <a id="u-8db4e8920e"></a>L490 | 区块 | `div#themeWash.theme-wash` | 切换明暗主题时的全屏过渡蒙层（`position: fixed`，`z-index: 70`，`pointer-events: none`，平时 `opacity: 0`）。`animateThemeWash(targetTheme)` 按目标主题给它设置一条渐变背景并加上 `active` 类，触发 `theme-wash` 和 `theme-pan` 两个 0.92s 的关键帧动画，980ms 后由 `themeWashTimer` 移除 `active`。 |
-| <a id="u-7435100d92"></a>L492 | script | `script ./app.js?v=20261227-54 [type=module]` |  |
+| <a id="u-1604b1968a"></a>L492 | script | `script ./app.js?v=20261227-55 [type=module]` |  |
 | <a id="u-d097176820"></a>L493 | 结构 | `</body>` |  |
 | <a id="u-8d25282120"></a>L494 | 结构 | `</html>` |  |
 
@@ -496,7 +496,7 @@
 
 > 公开展示页骨架：打开 `showcase.html?u=<玩家号>` 查看某玩家的展示通行证，链接由 `app.js` 的 `copyShowcaseLink` 生成。引入 `showcase.css`、`card-viewer.css` 和模块脚本 `showcase.js`。
 
-- 类型 html · 25 行 · 1,115 字节 · blob `78b1b14dc2` · 解析：parse5 · 带 BOM · 索引单元 19
+- 类型 html · 25 行 · 1,115 字节 · blob `38bfde1e39` · 解析：parse5 · 带 BOM · 索引单元 19
 - 被引用：[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`public/_v024/minigames/pass/showcase.css`](05-frontend-css.md#f-3ebf5c792a)
 - 引用：[`public/_v024/minigames/pass/card-viewer.css`](05-frontend-css.md#f-1199764fdd)、[`public/_v024/minigames/pass/favicon.svg`](#f-6aa6de3e21)、[`public/_v024/minigames/pass/showcase.css`](05-frontend-css.md#f-3ebf5c792a)、[`public/_v024/minigames/pass/showcase.js`](03-frontend-js.md#f-eebb43dc84)
 
@@ -510,15 +510,15 @@
 | <a id="u-c34f33599c"></a>L6 | head | `meta theme-color=#eef0f3` |  |
 | <a id="u-5b30ebf997"></a>L7 | head | `meta theme-color=#0e1013` |  |
 | <a id="u-5af846fab7"></a>L8 | head | `title: 缘缘庄通行证 · 展示` |  |
-| <a id="u-6ae9ca8e43"></a>L9 | head | `link[rel=icon] ./favicon.svg?v=20261227-54` |  |
-| <a id="u-6bf0a4b9d9"></a>L10 | head | `link[rel=stylesheet] ./showcase.css?v=20261227-54` |  |
-| <a id="u-fe0b8197aa"></a>L11 | head | `link[rel=stylesheet] ./card-viewer.css?v=20261227-54` |  |
+| <a id="u-45e7a57eb5"></a>L9 | head | `link[rel=icon] ./favicon.svg?v=20261227-55` |  |
+| <a id="u-4e8695ea78"></a>L10 | head | `link[rel=stylesheet] ./showcase.css?v=20261227-55` |  |
+| <a id="u-0b86c1c4a7"></a>L11 | head | `link[rel=stylesheet] ./card-viewer.css?v=20261227-55` |  |
 | <a id="u-f351fa134f"></a>L12 | 结构 | `</head>` |  |
 | <a id="u-aaaa4afbf4"></a>L13 | 结构 | `<body>` |  |
 | <a id="u-6c7e40d560"></a>L14–22 | 区块 | `main.showcase-shell` | 公开展示页的整页容器，撑满一屏，含品牌页眉和内容区 `#showcaseContent`。 |
 | <a id="u-fa153b6da2"></a>L15–18 | 区块 | ↳ `header.showcase-brand` | 展示页页眉：左侧图标加站名、右侧「我也要抽」，都链接回 `./`。 |
 | <a id="u-daa5a87c29"></a>L19–21 | 区块 | ↳ `section#showcaseContent.showcase-content` | 展示页的内容容器（`aria-live="polite"`），初始只有一行「正在读取展示…」。`showcase.js` 的 `load()` 读取查询参数 `u`，请求 `./api/public_showcase/{玩家号}` 后把它的 `innerHTML` 整体替换为 `.showcase-card`（卡名、期数、钢印号、磨损、展示号，以及 `#showcaseOpen3d` 和 `#showcaseCopyLink` 两个按钮），并在 120ms 后自动打开 3D 检视器。缺少 `u`、网络失败、接口报错或展示为空时，由 `renderError()` 换成 `.showcase-error` 提示。 |
-| <a id="u-4dc8cbd0f0"></a>L23 | script | `script ./showcase.js?v=20261227-54 [type=module]` |  |
+| <a id="u-4a0bbb67e4"></a>L23 | script | `script ./showcase.js?v=20261227-55 [type=module]` |  |
 | <a id="u-024faaccd6"></a>L24 | 结构 | `</body>` |  |
 | <a id="u-21ed2828ab"></a>L25 | 结构 | `</html>` |  |
 

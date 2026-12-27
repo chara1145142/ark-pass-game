@@ -12,6 +12,14 @@ try {
 
 export const TIERS = ['common', 'rare', 'epic', 'legendary'];
 
+/** 每抽出特殊款式的概率，和品质无关；其余是素面。每档品质各有 FINISH_KINDS 种特殊款式，机会均等，名字在前端 pass-traits.js 的 FINISHES。 */
+export const FINISH_ODDS = 0.1;
+export const FINISH_KINDS = 4;
+
+/** 卡面、立绘、缩略图和深度图换过之后加 1，否则浏览器会接着用旧缓存。 */
+const ART_VERSION = 4;
+const versioned = (url) => (url ? `${url}?v=${ART_VERSION}` : url);
+
 /** "char_002_amiya:1" -> card metadata, issue number -> card keys */
 const cards = new Map();
 const issueCards = new Map();
@@ -28,6 +36,7 @@ for (const issue of catalog) {
       // the top two tiers, everything else the bottom two, and stage shifts
       // the card one tier up.
       const rarity = TIERS[(operator.core ? 2 : 0) + stage - 1];
+      const assets = cardAssets[key] || {};
       keys.push(key);
       cards.set(key, {
         key,
@@ -42,7 +51,10 @@ for (const issue of catalog) {
         profession: operator.profession || '',
         team: operator.team || '',
         tint: issue.tint || '#888888',
-        ...(cardAssets[key] || {}),
+        ...assets,
+        face: versioned(assets.face),
+        art: versioned(assets.art),
+        thumb: versioned(`./media/thumbs/${operator.id}_${stage}.jpg`),
       });
     }
   }
@@ -50,10 +62,10 @@ for (const issue of catalog) {
   issues.push({ number, tint: issue.tint || '#888888', cards: keys });
 }
 
-// 光栅卡倾斜时翻到同一位干员另一阶段的卡面。精英二借用精英一立绘的（print-e2-fallback）两面一样，不给 pair。
+// 光栅卡倾斜时翻到同一位干员另一阶段的卡面。
 for (const card of cards.values()) {
   const other = cards.get(`${card.id}:${3 - card.stage}`);
-  if (other?.face && ![card, other].some((one) => one.artKind === 'print-e2-fallback')) card.pair = other.face;
+  if (other?.face) card.pair = other.face;
 }
 
 export function quoteKeysForSeries(series) {
@@ -82,6 +94,7 @@ export function getCards() {
 export function getCatalogPayload() {
   return {
     tiers: TIERS,
+    finish_odds: FINISH_ODDS,
     issues: issues.map((issue) => ({ ...issue })),
     cards: [...cards.values()],
   };

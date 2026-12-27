@@ -1,11 +1,11 @@
 // 3D 盒子：撕开盒顶的易撕条就自动开盖出卡，十连和百连拆整盒，再一张张落下来翻开；抽卡页的待机盒子也用同一个模型。
 // 只负责画面和手势，结果由服务端决定；需要 WebGL2，不支持时抛错，由调用方换成平面版。
 import * as THREE from './vendor/three.module.min.js';
-import { CASE, PACK, TEAR, caseFront, caseInside, caseSide, caseTop, coatOf, innerFlap, packFront, packRear, packSide, packTop, toothAt } from './box-art.js?v=20261227-54';
-import { Stage, add, block, clamp, ease, makePass, passArt, pivot, release, textureOf } from './pass-model.js?v=20261227-54';
-import { makeGlow } from './pass-glow.js?v=20261227-54';
-import { TIERS, TIER_COLOR } from './pass-traits.js?v=20261227-54';
-import { foley } from './foley.js?v=20261227-54';
+import { CASE, PACK, TEAR, caseFront, caseInside, caseSide, caseTop, coatOf, innerFlap, packFront, packRear, packSide, packTop, toothAt } from './box-art.js?v=20261227-55';
+import { Stage, add, block, clamp, ease, makePass, passArt, pivot, release, textureOf } from './pass-model.js?v=20261227-55';
+import { makeGlow } from './pass-glow.js?v=20261227-55';
+import { TIERS, TIER_COLOR } from './pass-traits.js?v=20261227-55';
+import { foley } from './foley.js?v=20261227-55';
 
 const settle = (value) => 1 - (1 - clamp(value)) ** 3;
 /** 带一点回弹的缓动，盒盖弹开时用。 */
@@ -253,7 +253,7 @@ function curlStrip(box, peel, dir) {
 // ---------- 拆盒 ----------
 
 /** 亮相闪光放多久（毫秒），按品质。 */
-const FLASH = [0, 800, 1100, 1500];
+const FLASH = [600, 800, 1100, 1500];
 
 class Unbox extends Stage {
   /** on: { open(), lost(), seam?(位置) }；kind 是 pack（单盒）或 case（整盒）；color 是漏出来的光的颜色。 */
@@ -303,7 +303,7 @@ class Unbox extends Stage {
   warm(art) {
     if (this.disposed || this.pass) return;
     this.ready = { art, pass: makePass(art) };
-    this.lamp = makeGlow({ tier: 3, finish: 0 }, '#ffffff');
+    this.lamp = makeGlow({ tier: 3, finish: 1 }, '#ffffff');
     for (const group of [this.ready.pass, this.lamp.group]) this.renderer.compile(group, this.camera, this.scene);
   }
 

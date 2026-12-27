@@ -1,7 +1,7 @@
-﻿import { openCardViewer, passSeed } from './card-viewer.js?v=20261227-54';
-import { FINISHES, TIER_COLOR, TIER_NAME, finishOf, wearGrade } from './pass-traits.js?v=20261227-54';
-import { avatarHtml } from './avatar.js?v=20261227-54';
-import { copyText } from './copy.js?v=20261227-54';
+﻿import { openCardViewer, passSeed } from './card-viewer.js?v=20261227-55';
+import { FINISHES, TIER_COLOR, TIER_NAME, finishOf, wearGrade } from './pass-traits.js?v=20261227-55';
+import { avatarHtml } from './avatar.js?v=20261227-55';
+import { copyText } from './copy.js?v=20261227-55';
 
 const content = document.querySelector('#showcaseContent');
 
@@ -59,9 +59,9 @@ async function load() {
   const item = data.item;
   const wear = Math.min(1, Math.max(0, Number(item.wear_float) || 0));
   const title = String(card.title || card.name || card.key).toUpperCase();
-  const finish = FINISHES[card.rarity]?.[finishOf(card.rarity, passSeed(card.key, item.serial_number))];
+  const finish = FINISHES[card.rarity]?.[finishOf(card.rarity, item, passSeed(card.key, item.serial_number))];
   content.innerHTML = `<section class="showcase-card" style="--tier:${TIER_COLOR[card.rarity] || TIER_COLOR.common}">
-    <button class="showcase-art" type="button" id="showcaseOpen3d" aria-label="查看 ${esc(title)} 的 3D 通行证"><img src="${esc(card.art || '')}" alt="" decoding="async"></button>
+    <button class="showcase-art" type="button" id="showcaseOpen3d" aria-label="查看 ${esc(title)} 的 3D 通行证"><img src="${esc(card.face || card.art || '')}" alt="" decoding="async"></button>
     <p class="showcase-kicker">${avatarHtml(data.owner)}${esc(data.owner?.label || 'PASS-OWNER')} ${data.custom ? '自选的通行证' : '成色最好的一张'}</p>
     <h1>${esc(title)}</h1>
     <p class="showcase-details"><b>${esc(TIER_NAME[card.rarity] || '')}${finish ? ` · ${finish}` : ''}</b><span>${wearGrade(wear)} ${(wear * 100).toFixed(2)}%</span><span>No.${esc(pad(item.serial_number, 4))}</span><span>第 ${esc(pad(card.issue || card.number, 2))} 期</span></p>

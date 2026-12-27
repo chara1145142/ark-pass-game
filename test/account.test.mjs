@@ -1,5 +1,5 @@
 /**
- * 账号测试：游客、绑定、换新存档时缘元不凭空变多，以及昵称头像和磨损分布。npm test 运行。
+ * 账号测试：游客、绑定、换新存档时缘元不凭空变多，以及昵称头像、款式和磨损分布。npm test 运行。
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -13,7 +13,8 @@ process.env.ARK_FX_ENABLED = 'false';
 
 const { createGuest, deleteGuestAccount, registerAccount, requestDeviceHash } = await import('../app/auth.js');
 const { closeDb, one, query } = await import('../app/db.js');
-const { rollWear } = await import('../app/draw.js');
+const { TIERS } = await import('../app/catalog.js');
+const { draw, rollFinish, rollWear, setAutoSell } = await import('../app/draw.js');
 const { stopMarket } = await import('../app/market.js');
 const { clearProfile, ownerLabel, saveProfile, sendAvatar } = await import('../app/profile.js');
 const { claimCheckin, claimRelief, welfareStatus } = await import('../app/welfare.js');
@@ -107,12 +108,43 @@ test('头像：只收小的正方形 JPEG，换图换编号，删存档一起删
   await assert.rejects(sendAvatar(last, reply), /不存在/);
 });
 
-test('磨损：单抽偏旧，连抽成色更好，两种都覆盖全部范围', () => {
+test('磨损：素面单抽偏旧，连抽成色更好，两种都覆盖全部范围', () => {
   const random = seeded(3);
-  const sample = (count) => Array.from({ length: 20000 }, () => rollWear(count, random()));
+  const sample = (count) => Array.from({ length: 20000 }, () => rollWear(count, 0, random()));
   const mean = (list) => list.reduce((sum, value) => sum + value, 0) / list.length;
   const [single, many] = [sample(1), sample(10)];
   assert.ok(Math.abs(mean(single) - 0.645) < 0.01, mean(single));
   assert.ok(Math.abs(mean(many) - 0.435) < 0.01, mean(many));
   for (const list of [single, many]) assert.ok(list.some((wear) => wear < 0.07) && list.some((wear) => wear > 0.95) && list.every((wear) => wear >= 0 && wear <= 1));
+});
+
+test('特殊款式：约一成概率，四种均等，磨损偏低且不超过 50%', () => {
+  const random = seeded(5);
+  const styles = Array.from({ length: 40000 }, () => rollFinish(random()));
+  const share = (finish) => styles.filter((one) => one === finish).length / styles.length;
+  assert.ok(Math.abs(share(0) - 0.9) < 0.006, share(0));
+  for (const finish of [1, 2, 3, 4]) assert.ok(Math.abs(share(finish) - 0.025) < 0.004, share(finish));
+  assert.ok([0, 0.0999999, 0.1, 0.999999].every((unit, index) => rollFinish(unit) === [1, 4, 0, 0][index]));
+  for (const count of [1, 100]) {
+    const wears = Array.from({ length: 20000 }, () => rollWear(count, 1 + Math.floor(random() * 4), random()));
+    assert.ok(wears.every((wear) => wear >= 0 && wear <= 0.5) && wears.some((wear) => wear > 0.47));
+    assert.ok(Math.abs(wears.reduce((sum, wear) => sum + wear, 0) / wears.length - 0.2) < 0.01);
+  }
+});
+
+test('抽卡：每张都记下款式，特殊款式磨损不超过 50%，也不会被自动售卖', async () => {
+  const { session } = await enter('e');
+  await setBalance(session.player_id, 100000);
+  await query("UPDATE players SET state_json = json_set(state_json, '$.mixed_max_draws', 0) WHERE player_id = ?", [session.player_id]);
+  const tiers = Object.fromEntries(TIERS.map((tier) => [tier, { enabled: true, keep_wear_lt: 0 }]));
+  await setAutoSell(session, { request_id: 'sell', config: { enabled: true, protect_serial_lte: 0, tiers } });
+  const { results, state } = await draw(session, { request_id: 'draw', series: 0, mode: 'many', count: 1000 });
+  const special = results.filter(({ drawn }) => drawn.finish > 0);
+  assert.ok(special.length > 50 && special.length < 160, special.length);
+  for (const { drawn, auto_sold } of results) {
+    assert.ok(Number.isInteger(drawn.finish) && drawn.finish >= 0 && drawn.finish <= 4);
+    assert.equal(auto_sold > 0, drawn.finish === 0);
+    if (drawn.finish) assert.ok(drawn.wear_float <= 0.5 && drawn.protected);
+  }
+  assert.equal(state.instances.filter((item) => item.finish > 0).length, special.length);
 });

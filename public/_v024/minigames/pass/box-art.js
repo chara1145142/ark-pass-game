@@ -646,8 +646,8 @@ export function passRear(card, color) {
 
 /** 卡面图左下角印的是样卡编号，换成这一张自己的钢印号。所有卡面的版式一致，底色取自号码上方的空白。 */
 function stampSerial(ctx, serial) {
-  ctx.drawImage(ctx.canvas, 28, 1298, 76, 28, 28, 1338, 76, 28);
-  type(ctx, String(serial).padStart(4, '0'), 32, 1361, 26, { font: 'Arial, sans-serif', weight: 700, color: '#f4efe2', width: 66 });
+  ctx.drawImage(ctx.canvas, 28, 1282, 76, 28, 28, 1338, 76, 28);
+  type(ctx, String(serial).padStart(4, '0'), 32.5, 1361, 26.5, { font: NARROW, weight: 400, color: '#f4efe2', width: 59, spacing: 3 });
 }
 
 async function readImage(url) {
@@ -690,10 +690,10 @@ function typeStrips(face) {
 /**
  * 把卡面拆成可以错开的几层：figure 是没印字的立绘（透明处露出底），back 是补好洞的底，
  * cover 是盖在最前面不动的边框、品质标和底部文字栏，strips 用来描出画面上的小字，relief 是深度图（越亮越靠前，media/card-depth/）。
- * 立绘读不到或不是 1:2 的，figure 用整张卡面；没有深度图时整幅一起浮起来。
+ * 立绘读不到或不是 1:2 的，figure 用整张卡面；raised 为假（普通卡）时不读深度图，整幅在同一层。
  */
-export async function passLayers(face, cutout) {
-  const [image, relief] = await Promise.all(cutout ? [readBitmap(cutout), readBitmap(`${cutout.replace('/card-art/', '/card-depth/')}?v=3`)] : []);
+export async function passLayers(face, cutout, raised) {
+  const [image, relief] = await Promise.all(cutout ? [readBitmap(cutout), raised ? readBitmap(cutout.replace('/card-art/', '/card-depth/')) : null] : []);
   const usable = image && Math.abs(image.width / image.height - 0.5) <= 0.01;
   const figure = spread(usable ? image : face);
   image?.close();
@@ -714,7 +714,7 @@ export async function passLayers(face, cutout) {
   cover.beginPath();
   cover.rect(0, 0, 700, 1400);
   cover.roundRect(17, 17, 666, 1366, 9);
-  cover.roundRect(572, 72, 94, 42, 9);
+  cover.roundRect(574, 71, 93, 46, 9);
   cover.clip('evenodd');
   cover.drawImage(face, 0, 0);
   cover.restore();
@@ -743,6 +743,7 @@ export async function passLayers(face, cutout) {
 
 /** 把卡面图铺满到贴图画布，给了 serial 就印上钢印号；图片读不到时返回 null。 */
 export async function passFront(card) {
+  await artFonts();
   for (const url of [card.image, card.fallback]) {
     const image = await readImage(url);
     if (!image) continue;

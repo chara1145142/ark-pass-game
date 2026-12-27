@@ -1,16 +1,16 @@
-﻿import { closeCardViewer, isCardViewerOpen, openCardViewer, passSeed } from './card-viewer.js?v=20261227-54';
-import { createMarketView } from './market.js?v=20261227-54';
-import { createFarmView } from './farm.js?v=20261227-54';
-import { createHomeView } from './home.js?v=20261227-54';
-import { coatOf } from './box-art.js?v=20261227-54';
-import { createDrawStage } from './draw-stage.js?v=20261227-54';
-import { playReveal, preloadReveal } from './reveal.js?v=20261227-54';
-import { createUpdater } from './update.js?v=20261227-54';
-import { avatarElement } from './avatar.js?v=20261227-54';
-import { openProfileEditor } from './profile-edit.js?v=20261227-54';
-import { copyText } from './copy.js?v=20261227-54';
-import { createTabGlide, glide, setSystemBars } from './motion.js?v=20261227-54';
-import { FINISHES, finishOf, wearGrade } from './pass-traits.js?v=20261227-54';
+﻿import { closeCardViewer, isCardViewerOpen, openCardViewer, passSeed } from './card-viewer.js?v=20261227-55';
+import { createMarketView } from './market.js?v=20261227-55';
+import { createFarmView } from './farm.js?v=20261227-55';
+import { createHomeView } from './home.js?v=20261227-55';
+import { coatOf } from './box-art.js?v=20261227-55';
+import { createDrawStage } from './draw-stage.js?v=20261227-55';
+import { playReveal, preloadReveal } from './reveal.js?v=20261227-55';
+import { createUpdater } from './update.js?v=20261227-55';
+import { avatarElement } from './avatar.js?v=20261227-55';
+import { openProfileEditor } from './profile-edit.js?v=20261227-55';
+import { copyText } from './copy.js?v=20261227-55';
+import { createTabGlide, glide, setSystemBars } from './motion.js?v=20261227-55';
+import { FINISHES, finishOf, wearGrade } from './pass-traits.js?v=20261227-55';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 
@@ -470,21 +470,12 @@ function poolInfo(series = S.selectedSeries) {
   };
 }
 
-function cardArtSrc(card) {
-  return (card && (card.art || `./media/thumbs/${card.id}_${card.stage}.jpg`)) || '';
-}
-
 function cardFaceSrc(card) {
-  return (card && (card.face || `./media/thumbs/${card.id}_${card.stage}.jpg`)) || '';
+  return (card && (card.face || card.thumb)) || '';
 }
 
 function cardImageFallback(card) {
   return card ? `./media/cards/${card.id}.jpg` : '';
-}
-
-function cardArtHtml(card, lazy = true, className = '') {
-  if (!card) return '';
-  return `<img${className ? ` class="${esc(className)}"` : ''} src="${esc(cardArtSrc(card))}" alt="${esc(card.title || card.name || '')}" loading="${lazy ? 'lazy' : 'eager'}" decoding="async" draggable="false" onerror="this.onerror=null;this.src='${esc(cardImageFallback(card))}'">`;
 }
 
 function cardFaceHtml(card, lazy = true) {
@@ -840,8 +831,9 @@ function renderActions() {
 function passTile(card, item, { key, attrs, fresh = false, sold = 0, lazy = true }) {
   const rarity = item.rarity || (card && card.rarity) || 'common';
   const name = displayName(card, key);
+  const finish = finishOf(rarity, item, passSeed(key, item.serial_number));
   return `<article class="pass-tile r-${esc(rarity)}" tabindex="0" role="button" ${attrs} aria-label="查看 ${esc(name)} 的 3D 通行证">
-    <div class="art">${cardArtHtml(card, lazy)}${fresh ? '<span class="tag-new">新</span>' : ''}${sold ? `<span class="tile-sold">已回收 +${sold}</span>` : ''}</div>
+    <div class="art">${cardFaceHtml(card, lazy)}${fresh ? '<span class="tag-new">新</span>' : ''}${finish ? `<span class="tile-finish">${FINISHES[rarity][finish]}</span>` : ''}${sold ? `<span class="tile-sold">已回收 +${sold}</span>` : ''}</div>
     <h3 title="${esc(name)}">${esc(name)}</h3>
     <p><b>${TIER_LABEL[rarity]}</b><span>${wearGrade(Number(item.wear_float) || 0)}</span></p>
     <p class="tile-serial">No.${pad(Number(item.serial_number || 0), 4)}</p>
@@ -941,7 +933,7 @@ function renderCodexShowcase() {
     return;
   }
   const title = displayName(card, item.key);
-  const finish = FINISHES[card.rarity]?.[finishOf(card.rarity, passSeed(item.key, item.serial_number))];
+  const finish = FINISHES[card.rarity]?.[finishOf(card.rarity, item, passSeed(item.key, item.serial_number))];
   refs.collectionShowcase.innerHTML = `<section class="showcase-panel r-${esc(card.rarity)}">
     <button class="showcase-card" type="button" data-showcase-action="view" aria-label="查看 ${esc(title)} 的 3D 通行证">${cardFaceHtml(card, true)}</button>
     <div class="showcase-copy">
@@ -1607,19 +1599,22 @@ async function performDraw(mode, extra = {}) {
       const card = S.cardMap.get(result.key);
       const rarity = (result.drawn && result.drawn.rarity) || (card && card.rarity) || 'common';
       const item = result.drawn || {};
+      const seed = passSeed(result.key, item.serial_number);
+      const finish = finishOf(rarity, item, seed);
       return {
         rarity,
+        finish,
         name: displayName(card, result.key),
-        sub: `#${pad(Number(item.serial_number || 0), 4)} · 磨损 ${wearText(item.wear_float)}`,
+        sub: `${finish ? `${FINISHES[rarity][finish]} · ` : ''}#${pad(Number(item.serial_number || 0), 4)} · 磨损 ${wearText(item.wear_float)}`,
         image: cardFaceSrc(card),
-        thumb: card ? `./media/thumbs/${card.id}_${card.stage}.jpg` : '',
+        thumb: card?.thumb || '',
         fallback: cardImageFallback(card),
         cutout: card?.art,
         pair: card?.pair,
         fresh: Boolean(result.new),
         serial: Number(item.serial_number || 0),
         wear: Number(item.wear_float || 0),
-        seed: passSeed(result.key, item.serial_number),
+        seed,
       };
     }), { esc, pool });
     if (S.state) renderActiveView();
@@ -1744,7 +1739,8 @@ function openOddsModal() {
       <tbody>${rows}</tbody>
     </table>
     <p class="odds-note">每次抽取相互独立，先按品质绝对概率决定品质，再在该品质的通行证中等概率抽取；不设盒位或托盘机制。图鉴与持有记录会按实际结果更新。</p>
-    <p class="odds-note">磨损与品质无关。单抽容易出磨损高的旧卡，平均约 65%；十连以上成色更好，平均约 44%。两种抽法都有机会抽到崭新或战痕累累的。</p>
+    <p class="odds-note">款式与品质无关：每抽有 ${formatPercent(S.catalog?.finish_odds || 0)} 的概率出特殊款式，每档品质四种，机会均等；其余是素面。特殊款式不会被自动售卖。</p>
+    <p class="odds-note">磨损与品质无关。素面单抽容易出磨损高的旧卡，平均约 65%；十连以上成色更好，平均约 44%，都有机会抽到崭新或战痕累累的。特殊款式成色更好，平均约 20%，最高 50%。</p>
     <div class="modal-actions"><button id="oddsClose" class="btn" type="button">关闭</button></div>
   `);
   refs.modalBody.querySelector('#oddsClose').addEventListener('click', closeModal);

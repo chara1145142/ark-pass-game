@@ -1,4 +1,4 @@
-// 通行证背后的光和飘动的光点。稀有只有一圈柔光；史诗、传说按工艺（pass-traits.js 的 FINISHES）各有四种样子。
+// 通行证背后的光和飘动的光点。素面和稀有只有一圈柔光；史诗、传说的特殊款式（pass-traits.js 的 FINISHES）各有四种样子。
 // 检视和开盒亮相共用。
 import * as THREE from './vendor/three.module.min.js';
 
@@ -17,16 +17,16 @@ void main() {
   float soft = pow(max(0., 1. - far), 2.2);
   vec3 color = mix(tint, vec3(1.), .25 * soft);
   float glow = soft * (tier > 2.5 ? .6 : tier > 1.5 ? .5 : .3);
-  if (tier > 2.5) {
-    if (finish < .5) {
+  if (finish > .5 && tier > 2.5) {
+    if (finish < 1.5) {
       // 日冕：两层反向转的放射光
       glow += (pow(.5 + .5 * sin(angle * 11. + time * .16), 5.) + .6 * pow(.5 + .5 * sin(angle * 17. - time * .23), 7.)) * soft * .62;
-    } else if (finish < 1.5) {
+    } else if (finish < 2.5) {
       // 熔金：一圈圈往外荡开的金环
       float ring = pow(.5 + .5 * sin(far * 24. - time * 1.5 + noise(p * 3. + time * .2) * 3.), 9.);
       glow += ring * soft * 1.1;
       color = mix(color, vec3(1., .9, .55), ring * .6);
-    } else if (finish < 2.5) {
+    } else if (finish < 3.5) {
       // 流火：往上窜的火舌
       float flame = noise(vec2(p.x * 5., p.y * 2.6 - time * 1.3)) * .65 + noise(vec2(p.x * 11., p.y * 5. - time * 2.2)) * .35;
       float body = smoothstep(.34, .95, flame + .34 - abs(p.x) * .9 - (p.y + .5) * .34) * (1. - smoothstep(.5, 1., far));
@@ -38,14 +38,14 @@ void main() {
       color = mix(color, rainbow(angle / 6.2832 + far * .8 - time * .06), .72);
       glow += pow(swirl, 3.) * soft * .75;
     }
-  } else if (tier > 1.5) {
-    if (finish < .5) glow *= .75 + .55 * pow(.5 + .5 * sin(angle * 6. + sin(time * .4) * 2.), 6.);
-    else if (finish < 1.5) {
+  } else if (finish > .5 && tier > 1.5) {
+    if (finish < 1.5) glow *= .75 + .55 * pow(.5 + .5 * sin(angle * 6. + sin(time * .4) * 2.), 6.);
+    else if (finish < 2.5) {
       // 极光：竖着飘的光幕
       float veil = pow(.5 + .5 * sin(p.x * 13. + noise(vec2(p.x * 3., time * .3)) * 7. + time * .5), 3.);
       glow = soft * .32 + veil * (1. - smoothstep(.2, .95, far)) * .4;
       color = mix(vec3(.24, 1., .76), tint, smoothstep(-.4, .5, p.y));
-    } else if (finish < 2.5) {
+    } else if (finish < 3.5) {
       // 星河：慢慢转的旋臂
       glow = soft * .4 + pow(.5 + .5 * sin(angle * 2. - far * 9. + time * .35), 4.) * soft * .6;
       color = mix(vec3(.36, .5, 1.), tint, smoothstep(0., .6, far));
@@ -90,11 +90,11 @@ void main() {
   float star = max(0., 1. - length(p)) * .5 + pow(max(0., 1. - p.x), 9.) * (1. - p.y) + pow(max(0., 1. - p.y), 9.) * (1. - p.x);
   gl_FragColor = vec4(mix(tint, vec3(1.), .5), clamp(star * life * power, 0., 1.));
 }`;
-const FLOW = { 2: [1, 0, 2, 0], 3: [0, 1, 3, 2] };
+const FLOW = { 2: [0, 1, 0, 2, 0], 3: [0, 0, 1, 3, 2] };
 
-/** 一张卡的背景光。art 来自 passArt()，color 是品质色；普通卡返回 null。用完要 dispose()。 */
+/** 一张卡的背景光。art 来自 passArt()，color 是品质色；普通的素面卡没有，返回 null。用完要 dispose()。 */
 export function makeGlow({ tier, finish }, color) {
-  if (!tier) return null;
+  if (!tier && !finish) return null;
   const group = new THREE.Group();
   const tint = { value: new THREE.Color(color).convertLinearToSRGB() };
   const time = { value: 0 };
@@ -106,7 +106,7 @@ export function makeGlow({ tier, finish }, color) {
   const aura = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), glowing(FLAT_VERTEX, AURA_FRAGMENT, { tier: { value: tier }, finish: { value: finish } }));
   aura.position.z = -1.6;
   group.add(aura);
-  if (tier > 1) {
+  if (tier > 1 && finish) {
     const count = tier === 3 ? 120 : 52;
     const position = new Float32Array(count * 3);
     const born = new Float32Array(count * 4);

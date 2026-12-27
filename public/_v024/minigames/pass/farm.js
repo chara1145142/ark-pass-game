@@ -4,9 +4,9 @@
  * 规则和数值都在服务器（app/farm-engine.js），这里只显示和发动作。倒计时按服务器时间在本地走，
  * 到点后再同步一次。画面按格更新：内容没变的格子不动，动画和焦点不会被打断。
  */
-import { avatarHtml } from './avatar.js?v=20261227-54';
-import { copyText } from './copy.js?v=20261227-54';
-import { SCENE, SPROUTS, art, icon, pool, yard } from './farm-art.js?v=20261227-54';
+import { avatarHtml } from './avatar.js?v=20261227-55';
+import { copyText } from './copy.js?v=20261227-55';
+import { SCENE, SPROUTS, art, icon, pool, yard } from './farm-art.js?v=20261227-55';
 
 const $ = (selector) => document.querySelector(selector);
 const TABS = [['field', '田地'], ['ranch', '牧场'], ['pond', '鱼塘'], ['inn', '客栈'], ['store', '仓房'], ['social', '好友']];

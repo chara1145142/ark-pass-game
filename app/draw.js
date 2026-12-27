@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import { withTransaction } from './db.js';
 import { HttpError } from './errors.js';
-import { TIERS, getCard, getPoolKeys } from './catalog.js';
+import { FINISH_KINDS, FINISH_ODDS, TIERS, getCard, getPoolKeys } from './catalog.js';
 import { applyDynamicState, publicState } from './state.js';
 import { nowSec, sha256Hex } from './util.js';
 
@@ -23,11 +23,18 @@ function randomUnit() {
   return crypto.randomInt(0, 1_000_000) / 1_000_000;
 }
 
+/** 款式：0 是素面，1–4 是特殊款式。 */
+export function rollFinish(unit = randomUnit()) {
+  return unit < FINISH_ODDS ? 1 + Math.floor((unit / FINISH_ODDS) * FINISH_KINDS) : 0;
+}
+
 /**
- * 磨损值，0 最新、1 最旧。单抽偏旧，十连以上成色更好一些；两种都能出到任何磨损。
+ * 磨损值，0 最新、1 最旧。素面单抽偏旧，十连以上成色更好一些，两种都能出到任何磨损；
+ * 特殊款式不分单抽连抽，都偏新，最高 0.5。
  */
-export function rollWear(count, unit = randomUnit()) {
-  return Math.round(unit ** (count < 10 ? 0.55 : 1.3) * 1_000_000) / 1_000_000;
+export function rollWear(count, finish = 0, unit = randomUnit()) {
+  const wear = finish ? 0.5 * unit ** 1.5 : unit ** (count < 10 ? 0.55 : 1.3);
+  return Math.round(wear * 1_000_000) / 1_000_000;
 }
 
 function absoluteOdds(state, series) {
@@ -95,6 +102,7 @@ function valuation(card, item) {
   if (card.core) reasons.push('core');
   if (wear < 0.15) reasons.push(wear < 0.07 ? 'flawless' : 'near_flawless');
   if (heavy) reasons.push('heavy');
+  if (item.finish) reasons.push('finish');
   if (item.serial_number <= 10) reasons.push('low_serial');
   return { resale, protected: reasons.length > 0 };
 }
@@ -133,6 +141,7 @@ function normalizeAutoSellConfig(input, previous) {
 
 function shouldAutoSell(cfg, card, item, ownedBefore) {
   if (!cfg || !cfg.enabled) return false;
+  if (item.finish) return false; // 特殊款式少见，不自动卖
   if (cfg.protect_serial_lte > 0 && item.serial_number <= cfg.protect_serial_lte) return false;
   if (cfg.protect_heavy && item.wear_float > 0.85) return false;
   if (cfg.keep_last && ownedBefore === 0) return false;
@@ -264,8 +273,9 @@ async function drawCore(conn, state, body) {
   for (let index = 0; index < count; index++) {
     const card = pickFromPool(pool);
     const serial = await nextSerial(conn, card.key);
-    const wear = rollWear(count);
-    const value = valuation(card, { serial_number: serial, wear_float: wear });
+    const finish = rollFinish();
+    const wear = rollWear(count, finish);
+    const value = valuation(card, { serial_number: serial, wear_float: wear, finish });
     const ownedBefore = Number(state.counts[card.key] || 0);
     const isNew = !unlockedSet.has(card.key);
 
@@ -275,6 +285,7 @@ async function drawCore(conn, state, body) {
       rarity: card.rarity,
       serial_number: serial,
       wear_float: wear,
+      finish,
       resale: value.resale,
       protected: value.protected,
       locked: false,

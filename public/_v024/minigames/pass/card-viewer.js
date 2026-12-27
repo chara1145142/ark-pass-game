@@ -4,12 +4,12 @@
  * 用的是开盒时那张立体通行证（pass-model.js）。拖动旋转，点一下翻面，双指或滚轮放大；
  * 放大后拖动是平移，用来看磨损。没有 WebGL2 时换成平面版，仍能翻面和看到划痕。
  */
-import { FINISHES, TIER_COLOR, TIER_NAME, WEAR_GRADES, finishOf, flatMarks, seedOf, wearGrade } from './pass-traits.js?v=20261227-54';
-import { coverSystemBars } from './motion.js?v=20261227-54';
-import { openShare } from './share-card.js?v=20261227-54';
+import { FINISHES, TIER_COLOR, TIER_NAME, WEAR_GRADES, finishOf, flatMarks, seedOf, wearGrade } from './pass-traits.js?v=20261227-55';
+import { coverSystemBars } from './motion.js?v=20261227-55';
+import { openShare } from './share-card.js?v=20261227-55';
 
 const STAGE_NAME = { 1: '精英一', 2: '精英二' };
-const loadStage = () => Promise.all([import('./pass-inspect.js?v=20261227-54'), import('./pass-model.js?v=20261227-54')]);
+const loadStage = () => Promise.all([import('./pass-inspect.js?v=20261227-55'), import('./pass-model.js?v=20261227-55')]);
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const svg = (path) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
 const ICON = {
@@ -82,7 +82,8 @@ export function openCardViewer({ card, item = null, context = {}, onClose = null
   const wear = held ? Number(held.wear_float) || 0 : 0;
   const image = card.face || card.art;
   const seed = passSeed(card.key, held?.serial_number);
-  const finish = FINISHES[rarity][finishOf(rarity, seed)];
+  const style = finishOf(rarity, held, seed);
+  const finish = FINISHES[rarity][style];
 
   const root = document.createElement('div');
   root.className = 'cv';
@@ -205,6 +206,7 @@ export function openCardViewer({ card, item = null, context = {}, onClose = null
     const [{ createInspect }, { passArt }] = await loadStage();
     const art = await passArt({
       rarity,
+      finish: style,
       name: title,
       sub: held ? `No.${pad(held.serial_number, 4)}` : '',
       image,

@@ -6,7 +6,7 @@
   在仓库根目录运行：python design/card3d-all/make-depth.py model.onnx [第几份/共几份]
 
 输出 media/card-depth/，文件名与 media/card-art/ 里的立绘相同；越亮越靠前。已经有的会跳过，要重做先删掉，
-并把 box-art.js 里深度图地址的版本号加 1，否则浏览器会用旧缓存。
+并把 app/catalog.js 的 ART_VERSION 加 1，否则浏览器会用旧缓存。
 """
 import json
 import sys

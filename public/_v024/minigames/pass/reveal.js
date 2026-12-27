@@ -1,9 +1,9 @@
 // 开卡演出。玩家只需要撕一次封条，之后自动播放：单抽拆一盒亮出通行证；
 // 十连和百连拆整盒，一张张翻开，点一下看下一张，全部看完或点「跳过」才摊开整面卡墙。3D 盒子在 unbox.js；只做展示，结果由服务端决定。
-import { artFonts, raysUrl, wallPackUrls } from './box-art.js?v=20261227-54';
-import { coverSystemBars } from './motion.js?v=20261227-54';
-import { foley } from './foley.js?v=20261227-54';
-import { TIERS, TIER_COLOR, TIER_NAME, rankOf } from './pass-traits.js?v=20261227-54';
+import { artFonts, raysUrl, wallPackUrls } from './box-art.js?v=20261227-55';
+import { coverSystemBars } from './motion.js?v=20261227-55';
+import { foley } from './foley.js?v=20261227-55';
+import { TIERS, TIER_COLOR, TIER_NAME, rankOf } from './pass-traits.js?v=20261227-55';
 
 const BOX_TIMEOUT = 8000;
 /** 连抽逐张翻开的节奏，四个数对应普通到传说：hold 是亮相后停多久，charge 是翻开前抖多久（毫秒）。 */
@@ -12,7 +12,7 @@ const PACE = {
   many: { speed: [0.36, 0.42, 0.75, 1], charge: [0, 0, 220, 700], hold: [90, 220, 800, 2000] },
 };
 
-const loadBox = () => import('./unbox.js?v=20261227-54');
+const loadBox = () => import('./unbox.js?v=20261227-55');
 
 /** 提前把 3D 开盒的代码取回来，弹出确认框时就可以开始。失败了没关系，正式播放时会再试。 */
 export function preloadReveal() {
@@ -299,7 +299,7 @@ async function playWall(ui, cards, waiting) {
   stage.innerHTML = `<div class="rv-wall${cards.length === 1 ? ' one' : few ? ' few' : ''}">${cards.map((card, index) => `
     <button class="hb" type="button" data-index="${index}" style="--art:var(--pack${index % 8})" aria-label="第 ${index + 1} 盒，还没拆">
       <i class="hb-halo"></i>
-      <span class="hb-face"><img src="${esc(few ? card.image : card.thumb)}" data-fallback="${esc(card.fallback)}" alt="" decoding="async" draggable="false">${card.fresh ? '<b class="hb-new">新</b>' : ''}</span>
+      <span class="hb-face"><img src="${esc(few ? card.image : card.thumb)}" data-fallback="${esc(card.fallback)}" alt="" decoding="async" draggable="false">${card.fresh ? '<b class="hb-new">新</b>' : ''}${card.finish ? '<b class="hb-style">✦</b>' : ''}</span>
       <span class="hb-pack"><i></i><i></i></span>
       ${few ? `<span class="hb-name">${esc(card.name)}</span>` : ''}
     </button>`).join('')}</div><div class="rv-spot"></div>`;
@@ -422,7 +422,7 @@ async function playWall(ui, cards, waiting) {
 
 /**
  * 播放开盒动画，玩家看完或跳过后返回。系统设置了减少动态效果时直接跳过。
- * cards: [{ rarity, name, sub, image, thumb, fallback, fresh, serial, wear, seed }]，wear 是 0–1 的磨损值，seed 决定伤痕长在哪；
+ * cards: [{ rarity, name, sub, image, thumb, fallback, fresh, finish, serial, wear, seed }]，wear 是 0–1 的磨损值，seed 决定伤痕长在哪；
  * pool: { name, number, tint, issues, cards, operators: [{ name, editions }] }，number 为 0 表示混盒池。
  */
 export async function playReveal(cards, { esc, pool }) {

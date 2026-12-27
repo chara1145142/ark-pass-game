@@ -57,6 +57,7 @@ export function showcasePayload(state) {
       rarity: item.rarity || card?.rarity || 'common',
       serial_number: Number(item.serial_number || 0),
       wear_float: Number(item.wear_float || 0),
+      finish: item.finish,
     },
     card: card ? {
       key: card.key,

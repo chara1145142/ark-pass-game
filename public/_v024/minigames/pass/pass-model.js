@@ -1,8 +1,8 @@
 // 通行证模型：外形、正反两面的印刷、挂带、磨损和品质特效，以及画布舞台 Stage。
 // 开盒（unbox.js）和检视（card-viewer.js）共用，保证抽到的和仓库里看到的是同一张卡。
 import * as THREE from './vendor/three.module.min.js';
-import { artFonts, labelArt, passFront, passLayers, passPair, passRear, strapArt } from './box-art.js?v=20261227-54';
-import { TIER_COLOR, finishOf, marksOf, rankOf } from './pass-traits.js?v=20261227-54';
+import { labelArt, passFront, passLayers, passPair, passRear, strapArt } from './box-art.js?v=20261227-55';
+import { TIER_COLOR, marksOf, rankOf } from './pass-traits.js?v=20261227-55';
 
 export const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
 export const ease = (value) => {
@@ -68,8 +68,8 @@ const PRINT_VERTEX = `
 varying vec2 coord; varying vec3 plane;
 void main() { coord = uv; plane = normalMatrix * normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`;
 // 印刷面，从下往上：底图、立绘、不动的边框和文字栏、品质特效、磨损。特效避开画面里靠前的部分，正着看不会挡住人物，倾斜时才扫过去。
-// 普通卡没有特效，只有塑料的一点反光。稀有是镭射膜、立体或光栅；史诗是整面的光效；传说另有流动的金边。
-// 三档各有四种工艺，由 finish 选，名字在 pass-traits.js 的 FINISHES。
+// finish 是款式，名字在 pass-traits.js 的 FINISHES：0 是素面，只有塑料的一点反光，稀有以上再加一圈品质色的边框；
+// 1–4 是特殊款式：普通是一层淡淡的光，稀有是镭射膜、立体或光栅，史诗是整面的光效，传说另有流动的金边。
 // split 表示已经分层（box-art.js 的 passLayers）：整幅立绘按深度图 relief 各浮各的，一直伸到文字栏后面，没有固定的凸起区域；
 // 总的高低差由 depth 决定。cover 盖在最前面，不跟着动。
 // 光栅卡往两侧转过去会翻到 pair 那张；没有 pair 的翻成同一张的银蓝单色版。
@@ -107,9 +107,21 @@ float stars(vec2 p, float size, float keep, float tilt) {
   float glint = pow(max(0., cos(6.2832 * (hash(cell) + tilt * 2.3 + time * .07 * (hash(cell + 5.) - .5)))), 60.);
   return glint * step(1. - keep, hash(cell + 9.)) * (1. - smoothstep(.08, .4, length(seat)));
 }
-vec3 rare(vec2 p, float band, float tilt, float wave, float shine) {
-  if (finish < .5) return rainbow(band * 1.3 + .2) * (shine * .34 + pow(.5 + .5 * cos((band - .2) * 12.6), 14.) * .12);
+vec3 simple(vec2 p, float band, float tilt, float wave) {
   if (finish < 1.5) {
+    // 流光：一宽一窄两道光斜着扫过
+    float at = p.x * .5 + p.y * .32 + tilt * 1.5 - time * .16;
+    return vec3(.78, .9, 1.) * (pow(.5 + .5 * cos(at * 6.2832), 16.) * .6 + pow(.5 + .5 * cos((at - .11) * 6.2832), 120.) * .55);
+  }
+  if (finish < 2.5) return mix(vec3(1.), rainbow(band * .7 + fbm(p * .9 + seed) * .5), .7) * (.2 + .42 * wave * wave); // 珠光
+  if (finish < 3.5) return vec3(.94, .97, 1.) * (stars(p, 9., .5, tilt) + stars(p + 3.7, 18., .4, tilt)) * 1.6; // 星点
+  // 柔晕：人物背后一团慢慢起伏的暖光
+  float far = length((p - vec2(0., .35)) * vec2(1., .72));
+  return vec3(1., .66, .26) * exp(-far * far * 1.1) * (.72 + .12 * sin(time * .9) + .16 * wave);
+}
+vec3 rare(vec2 p, float band, float tilt, float wave, float shine) {
+  if (finish < 1.5) return rainbow(band * 1.3 + .2) * (shine * .34 + pow(.5 + .5 * cos((band - .2) * 12.6), 14.) * .12);
+  if (finish < 2.5) {
     // 立体：底上几层越来越深的取景框，跟着角度错开
     vec3 glow = vec3(0.);
     for (int i = 1; i < 5; i++) {
@@ -120,24 +132,24 @@ vec3 rare(vec2 p, float band, float tilt, float wave, float shine) {
     }
     return glow;
   }
-  if (finish < 2.5) return vec3(0.);
+  if (finish < 3.5) return vec3(0.);
   float r = length(p - vec2(-.3, .8));
   return rainbow(r * .5 + band * .6) * pow(.5 + .5 * sin(r * 30. - tilt * 9. - time * .7), 7.) * (.08 + .32 * wave);
 }
 vec3 epic(vec2 p, float band, float tilt, float wave, bool gold) {
-  if (gold || finish < .5) {
+  if (gold || finish < 1.5) {
     vec2 ice = shard(p * (gold ? 5.2 : 3.8) + vec2(p.y * .5, 0.));
     float flash = pow(max(0., cos(6.2832 * (ice.x + tilt * 1.35 + coord.y * .3))), 9.);
     vec3 tint = gold ? mix(vec3(1., .82, .42), rainbow(ice.x + band), .45) : rainbow(ice.x * .7 + band * .8);
     return tint * (flash * .27 + (1. - smoothstep(0., .035, ice.y)) * (.05 + .3 * flash));
   }
-  if (finish < 1.5) {
+  if (finish < 2.5) {
     float drift = fbm(vec2(p.x * 1.4, p.y * .6 - time * .1) + seed) * 6.;
     float veil = pow(.5 + .5 * sin(p.x * 5. + drift + time * .35 + tilt * 5.), 3.);
     vec3 tint = mix(vec3(.16, 1., .72), vec3(.66, .34, 1.), smoothstep(-1.1, 1.3, p.y + sin(p.x * 3. + time * .3) * .3));
     return tint * veil * (.16 + .34 * smoothstep(-1.7, .9, p.y));
   }
-  if (finish < 2.5) {
+  if (finish < 3.5) {
     float cloud = fbm(p * 1.5 + vec2(time * .025, tilt * .5) + seed);
     vec3 tint = mix(vec3(.2, .36, 1.), vec3(.86, .34, 1.), smoothstep(.35, .7, fbm(p * 1.1 - time * .02 + 4.)));
     return tint * pow(cloud, 2.2) * .85 + vec3(.9, .94, 1.) * (stars(p + tilt * .1, 15., .34, tilt) * 1.3 + stars(p + tilt * .22, 30., .22, tilt));
@@ -149,12 +161,12 @@ vec3 epic(vec2 p, float band, float tilt, float wave, bool gold) {
   return rainbow(id * .4 + band) * (flash * .36 + seam * (.05 + .25 * wave));
 }
 vec3 legend(vec2 p, float band, float tilt, float wave) {
-  if (finish < .5) {
+  if (finish < 1.5) {
     vec2 from = p - vec2(0., .5);
     float ray = pow(.5 + .5 * sin(atan(from.y, from.x) * 26. + tilt * 9.), 6.) * smoothstep(.25, 1.1, length(from));
     return vec3(1., .78, .36) * ray * (.05 + .28 * wave) + epic(p, band, tilt, wave, true);
   }
-  if (finish < 1.5) {
+  if (finish < 2.5) {
     // 熔金：金脉在卡面上慢慢流
     vec2 q = p * 1.3 + seed;
     float melt = fbm(q + 2.1 * fbm(q + vec2(time * .05, -time * .07)) + tilt * .35);
@@ -162,7 +174,7 @@ vec3 legend(vec2 p, float band, float tilt, float wave) {
     float run = pow(.5 + .5 * sin(melt * 40. + p.y * 3. - time * 1.4 + tilt * 6.), 4.);
     return mix(vec3(.86, .46, .08), vec3(1., .93, .6), run) * (vein * (.2 + .6 * run) + thin * .5);
   }
-  if (finish < 2.5) {
+  if (finish < 3.5) {
     // 流火：火从下沿和两角烧上来，带着火星
     float height = (p.y + 1.8) / 3.6;
     float tongue = fbm(vec2(p.x * 2.6, p.y * 1.5 - time * .75) + seed) * 1.5 + abs(p.x) * .22;
@@ -184,12 +196,12 @@ float gain(vec2 at, vec2 row) {
 }
 /** 印在画面上的小字：和立绘相减，再扣掉两侧没有字的地方量到的底光。返回颜色和浓淡。 */
 vec4 smallType(vec2 at) {
-  bool upright = at.x > 22. && at.x < 40. && at.y > 308. && at.y < 574.;
-  if (!upright && (at.y < 33. || at.y > 47. || at.x < 34. || at.x > 666.)) return vec4(0.);
+  bool upright = at.x > 20. && at.x < 42. && at.y > 310. && at.y < 558.;
+  if (!upright && (at.y < 34. || at.y > 49. || at.x < 34. || at.x > 666.)) return vec4(0.);
   vec4 plain = textureLod(figure, vec2(at.x / 700., 1. - at.y / 1400.), 0.);
   vec3 ink = upright ? vec3(.97, .957, .91) : at.x < 350. ? vec3(.957, .925, .83) : vec3(.95, .784, .294);
   vec2 row = upright ? vec2(at.y - 300., at.x + 11.) : vec2(at.x, at.y - 26.);
-  float near = upright ? 20. - at.x : 30. - at.y, far = upright ? 43. - at.x : 51. - at.y;
+  float near = upright ? 19. - at.x : 31. - at.y, far = upright ? 43. - at.x : 52. - at.y;
   vec2 across = upright ? vec2(1., 0.) : vec2(0., 1.);
   float glow = .5 * (gain(at + across * near, row + vec2(0., near)) + gain(at + across * far, row + vec2(0., far)));
   float over = max(0., gain(at, row) - glow - .04) / max(.2, dot(ink - plain.rgb, vec3(.3333)));
@@ -261,19 +273,21 @@ void main() {
   vec3 rgb = mix(base, metal, mask * foil) + (.055 + .155 * foil) * shine;
 
   float fresh = whole * (1. - wear * .55);
+  bool special = finish > .5;
+  if (special) {
+    vec3 light = tier < .5 ? simple(p, band, tilt, wave) : tier < 1.5 ? rare(p, band, tilt, wave, shine)
+      : rainbow(band * 1.3 + .2) * shine * .2 + (tier < 2.5 ? epic(p, band, tilt, wave, false) : legend(p, band, tilt, wave)) + stars(p, 46., tier > 2.5 ? .2 : .1, tilt) * 1.1;
+    light *= (.45 + .55 * ink) * fresh;
+    // 正看时人物身上几乎不加光，歪过去才泛出一层。
+    rgb = screen(rgb, mix(light, light * mix(.06, .42, slant), person));
+    rgb += ridge * vec3(.05) * fresh;
+  }
   if (tier > .5) {
     float lit = .22 + .78 * wave;
     float frame = smoothstep(.026, .031, rim) * (1. - smoothstep(.041, .046, rim));
     vec3 trim = tier > 2.5 ? mix(vec3(.72, .45, .12), vec3(1., .9, .58), wave) : mix(vec3(.62, .7, .8), rainbow(band * 1.7), tier > 1.5 ? .6 : .3);
     float around = atan(p.y * .5, p.x);
-    float run = tier > 2.5 ? pow(.5 + .5 * cos(around - time * 1.1), 26.) + pow(.5 + .5 * cos(around - time * 1.1 + 3.1416), 26.) : 0.;
-    vec3 light = tier < 1.5 ? rare(p, band, tilt, wave, shine)
-      : rainbow(band * 1.3 + .2) * shine * .2 + (tier < 2.5 ? epic(p, band, tilt, wave, false) : legend(p, band, tilt, wave)) + stars(p, 46., tier > 2.5 ? .2 : .1, tilt) * 1.1;
-    light *= (.45 + .55 * ink) * fresh;
-    // 正看时人物身上几乎不加光，歪过去才泛出一层。
-    vec3 sheen = light * mix(.06, .42, slant);
-    rgb = screen(rgb, mix(light, sheen, person));
-    rgb += ridge * vec3(.05) * fresh;
+    float run = special && tier > 2.5 ? pow(.5 + .5 * cos(around - time * 1.1), 26.) + pow(.5 + .5 * cos(around - time * 1.1 + 3.1416), 26.) : 0.;
     rgb = mix(rgb, trim * (.62 + .6 * lit) + run, frame * fresh * (tier > 1.5 ? .92 : .6));
   }
 
@@ -292,10 +306,10 @@ void main() {
   gl_FragColor = vec4(rgb, 1.);
 }`;
 
-/** 稀有的第三种是光栅卡，两张图叠印在一起，不再分前后层。 */
-const isLens = (tier, finish) => tier === 1 && finish === 2;
-/** 画面最前和最后之间的高低差：立体卡最高，史诗和传说次之，其余稀有卡只有一点。 */
-const depthOf = (tier, finish) => (tier === 1 ? [0.6, 1, 0, 0.6][finish] : [0, 0, 0.85, 0.95][tier]);
+/** 稀有的光栅卡是两张图叠印在一起，不再分前后层。 */
+const isLens = (tier, finish) => tier === 1 && finish === 3;
+/** 画面最前和最后之间的高低差：立体卡最高，史诗和传说次之，其余稀有卡只有一点；普通卡和素面是平的。 */
+const depthOf = (tier, finish) => (!finish ? 0 : tier === 1 ? [0.6, 1, 0, 0.6][finish - 1] : [0, 0, 0.85, 0.95][tier]);
 
 /** 把一面印刷贴到通行证外形上；rear 为真时朝背面。返回材质，检视时要改它的 time。 */
 function print(parent, shape, art, rear = false) {
@@ -330,7 +344,7 @@ function print(parent, shape, art, rear = false) {
       lens: { value: lens ? 1 : 0 },
       paired: { value: lens && art.pair ? 1 : 0 },
       marks: { value: textureOf(marksOf(seed + (rear ? 977 : 0), wear)) },
-      foil: { value: rear ? 0.2 * Math.min(1, tier) : [0, 0.06, 0.14, 0.2][tier] },
+      foil: { value: rear ? 0.2 * Math.min(1, tier) : finish ? [0, 0.06, 0.14, 0.2][tier] : 0 },
       tier: { value: rear ? Math.max(0, tier - 1) : tier },
       finish: { value: finish },
       wear: { value: wear },
@@ -372,14 +386,14 @@ function makeStrap(parent, wear) {
   }
 }
 
-/** 备好通行证两面的贴图。card: { rarity, name, sub, image, fallback, cutout, pair, serial, wear, seed }，wear 不给就是全新的。 */
+/** 备好通行证两面的贴图。card: { rarity, finish, name, sub, image, fallback, cutout, pair, serial, wear, seed }，finish 不给就是素面，wear 不给就是全新的。 */
 export async function passArt(card) {
-  const [front] = await Promise.all([passFront(card), artFonts()]);
+  const front = await passFront(card);
   const rear = passRear(card, TIER_COLOR[card.rarity]);
   const tier = rankOf(card.rarity);
-  const finish = finishOf(card.rarity, card.seed);
+  const finish = card.finish || 0;
   const lens = isLens(tier, finish);
-  const [layers, pair] = await Promise.all([front && tier && !lens ? passLayers(front, card.cutout) : null, lens ? passPair(card) : null]);
+  const [layers, pair] = await Promise.all([front && finish && !lens ? passLayers(front, card.cutout, tier > 0) : null, lens ? passPair(card) : null]);
   return { front: front || rear, rear, layers, pair, tier, finish, wear: clamp(Number(card.wear) || 0), seed: card.seed || 0 };
 }
 
