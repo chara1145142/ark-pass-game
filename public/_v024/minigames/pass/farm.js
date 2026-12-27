@@ -4,9 +4,9 @@
  * 规则和数值都在服务器（app/farm-engine.js），这里只显示和发动作。倒计时按服务器时间在本地走，
  * 到点后再同步一次。画面按格更新：内容没变的格子不动，动画和焦点不会被打断。
  */
-import { avatarHtml } from './avatar.js?v=20261227-51';
-import { copyText } from './copy.js?v=20261227-51';
-import { SCENE, SPROUTS, art, icon, pool, yard } from './farm-art.js?v=20261227-51';
+import { avatarHtml } from './avatar.js?v=20261227-54';
+import { copyText } from './copy.js?v=20261227-54';
+import { SCENE, SPROUTS, art, icon, pool, yard } from './farm-art.js?v=20261227-54';
 
 const $ = (selector) => document.querySelector(selector);
 const TABS = [['field', '田地'], ['ranch', '牧场'], ['pond', '鱼塘'], ['inn', '客栈'], ['store', '仓房'], ['social', '好友']];
@@ -158,7 +158,7 @@ export function createFarmView({ api, esc, showToast, openModal, closeModal, onB
       ...(info ? [{
         key: 'plot',
         html: `<div class="fm-picked" ${timer(plot.readyAt, info.growMs)}><span>${picked + 1} 号田 · ${name(info.id)}</span><b data-left></b>${plot.blessingPct ? `<small>祈福 +${plot.blessingPct}%</small>` : ''}
-          <button class="btn small" type="button" data-act="fertilize" data-index="${picked}">${icon('fert')}施肥催熟 ${catalog.CONFIG.fertilizerCost}</button></div>`,
+          <button class="btn small" type="button" data-act="fertilize" data-index="${picked}"${plot.fertilized ? ' disabled' : ''}>${icon('fert')}${plot.fertilized ? '已施肥' : `施肥加速 ${catalog.CONFIG.fertilizerCost}`}</button></div>`,
       }] : []),
       {
         key: 'batch',
@@ -349,16 +349,14 @@ export function createFarmView({ api, esc, showToast, openModal, closeModal, onB
     }
     patch(refs.status, [{ key: 'rank', html: `<div class="fm-rank">${rank}</div>` }]);
 
-    const { dailyIncome, dailyReward } = catalog.CONFIG;
+    const { dailyReward } = catalog.CONFIG;
     const tasks = catalog.TASKS.map((task) => ({ ...task, count: Math.min(farm.daily[task.key], task.target) }));
     const done = tasks.every((task) => task.count >= task.target);
     patch(refs.today, [{
       key: 'today',
       html: `<div><h2>今日庄务</h2>
         <ul class="fm-tasks">${tasks.map((task) => `<li class="${task.count >= task.target ? 'done' : ''}"><span>${esc(task.detail)}</span><b>${task.count}/${task.target}</b></li>`).join('')}</ul>
-        <button class="btn ${done && !farm.daily.claimed ? 'primary' : ''} wide" type="button" data-act="claim_daily"${done && !farm.daily.claimed ? '' : ' disabled'}>${farm.daily.claimed ? '庄务奖励已领' : `做完领 ${dailyReward} 缘元`}</button>
-        <div class="fm-quota"><span>今天还能净赚</span><b>${data.allowance}</b>${bar(data.allowance / dailyIncome)}</div>
-        <p class="muted">农庄每天最多净赚 ${dailyIncome} 缘元，买种子和扩建花掉的会补回额度。超出的货留在仓房，明天再卖。</p></div>`,
+        <button class="btn ${done && !farm.daily.claimed ? 'primary' : ''} wide" type="button" data-act="claim_daily"${done && !farm.daily.claimed ? '' : ' disabled'}>${farm.daily.claimed ? '庄务奖励已领' : `做完领 ${dailyReward} 缘元`}</button></div>`,
     }]);
   }
 

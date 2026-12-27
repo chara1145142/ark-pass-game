@@ -4,8 +4,8 @@
  * 每个动作拿到一局 game = { farm, wallet, now, random }，直接改 farm 和 wallet，返回一句提示；
  * 不满足条件时抛 HttpError。数值都在 data/farm-catalog.json。
  *
- * 缘元与主站共用。所有进出都走 earn / spend，按北京时间每天的净收入封顶（CONFIG.dailyIncome）：
- * 花出去的能再赚回来，净赚到上限后货只能留着明天卖。
+ * 缘元与主站共用，赚多少没有上限，只受生长、产出和用餐的时间限制。改数值时要保证时间不走就赚不到钱：
+ * 施肥和撒食只能缩短时间，临时采买做菜必须亏，放走牲口不退钱。
  */
 import fs from 'node:fs';
 import { HttpError } from './errors.js';
@@ -26,10 +26,10 @@ const dayOf = (now) => dayStringShanghai(Math.floor(now / 1000));
 
 // ---------- 存档 ----------
 
-const emptyPlot = (blessingPct = 0) => ({ crop: null, plantedAt: 0, readyAt: 0, issue: null, pending: null, issueAt: 0, stoppedAt: 0, visitors: [], blessingPct });
+const emptyPlot = (blessingPct = 0) => ({ crop: null, plantedAt: 0, readyAt: 0, issue: null, pending: null, issueAt: 0, stoppedAt: 0, fertilized: false, visitors: [], blessingPct });
 const emptyPen = (id) => ({ id, animalId: null, state: 'empty', readyAt: 0, clean: 100 });
 const emptyPond = (id) => ({ id, speciesId: null, state: 'empty', readyAt: 0, stockedAt: 0, quality: 90, fed: false, lastWaterAt: 0 });
-const emptyDay = (now) => ({ key: dayOf(now), crop: 0, ranch: 0, pond: 0, inn: 0, claimed: false, net: 0 });
+const emptyDay = (now) => ({ key: dayOf(now), crop: 0, ranch: 0, pond: 0, inn: 0, claimed: false });
 const makeOrder = (slot, customerId, dishId, now, patienceMs) => ({
   slot, customerId, dishId, phase: 'waiting', arrivedAt: now, patienceMs, patienceEnd: now + patienceMs, eatEnd: 0, nextAt: 0, usedBuy: false, reward: 0,
 });
@@ -62,7 +62,7 @@ export function normalizeFarm(raw, now) {
   delete farm.yuan;
   for (const key of ['farmXp', 'ranchXp', 'pondXp', 'innRep', 'served']) farm[key] = Number(farm[key]) || 0;
   for (const key of ['inventory', 'daily']) if (!farm[key] || typeof farm[key] !== 'object') farm[key] = fresh[key];
-  farm.daily.net = Number(farm.daily.net) || 0;
+  delete farm.daily.net;
   for (const key of ['plots', 'pens', 'ponds']) {
     if (!Array.isArray(farm[key])) farm[key] = [];
     farm[key].push(...fresh[key].slice(farm[key].length));
@@ -95,21 +95,9 @@ const requireLevel = (xp, steps, level, place, what) => {
 
 // ---------- 缘元 ----------
 
-/** 今天还能净赚多少。 */
-export const allowance = (farm) => Math.max(0, C.dailyIncome - farm.daily.net);
-
 function spend(game, cost, message) {
   if (game.wallet < cost) fail(message);
   game.wallet -= cost;
-  game.farm.daily.net -= cost;
-}
-
-/** 入账，超过今日上限的部分不发；返回实际到账。 */
-function earn(game, amount) {
-  const paid = Math.min(amount, allowance(game.farm));
-  game.wallet += paid;
-  game.farm.daily.net += paid;
-  return paid;
 }
 
 const addItem = (farm, id, count) => {
@@ -232,7 +220,7 @@ function care(game, plot) {
   plot.readyAt += Math.max(0, game.now - plot.stoppedAt);
   Object.assign(plot, { issue: null, stoppedAt: 0 });
   game.farm.farmXp += 2;
-  earn(game, 1);
+  game.wallet += 1;
 }
 
 function fix(game, { index }) {
@@ -250,13 +238,15 @@ function careAll(game) {
   return `照料了 ${plots.length} 块地`;
 }
 
+/** 施肥：剩下的时间减半，这一茬不再出状况。每茬只能施一次，不能立刻成熟，否则能不等时间反复刷钱。 */
 function fertilize(game, { index }) {
   const plot = plotAt(game.farm, index);
   if (plot.issue) fail(`先处理${plot.issue}，再施肥`);
   if (game.now >= plot.readyAt) fail('已经成熟了，直接收获即可');
+  if (plot.fertilized) fail('这一茬已经施过肥了');
   spend(game, C.fertilizerCost, '缘元不够施肥');
-  Object.assign(plot, { readyAt: game.now, pending: null, issueAt: 0 });
-  return `施肥完成，${productName(plot.crop)}立刻成熟`;
+  Object.assign(plot, { readyAt: game.now + Math.round((plot.readyAt - game.now) / 2), fertilized: true, pending: null, issueAt: 0 });
+  return `${productName(plot.crop)}剩余时间减半`;
 }
 
 const sumPct = (visitors) => visitors.reduce((sum, visitor) => sum + visitor.pct, 0);
@@ -465,14 +455,14 @@ function serveOrder(game, { index }) {
   else need.forEach(([id, count]) => addItem(farm, id, -count));
 
   const tip = Math.round(dish.price * random() * 0.3);
-  const bill = Math.round((dish.price + tip) * (1 + ratingOf(farm.innRep) * 0.1) * (usedBuy ? 0.55 : 1));
-  const reward = earn(game, bill);
+  const reward = Math.round((dish.price + tip) * (1 + ratingOf(farm.innRep) * 0.1) * (usedBuy ? 0.55 : 1));
+  game.wallet += reward;
   const rep = usedBuy ? 4 + Math.round(dish.price / 8) : 8 + Math.round(dish.price / 4);
   farm.innRep += rep;
   farm.served += 1;
   farm.daily.inn += 1;
   Object.assign(order, { phase: 'eating', eatEnd: now + C.eatMs, usedBuy, reward });
-  return `端上「${dish.name}」，${usedBuy ? '临时采买，' : ''}+${reward} 缘元，+${rep} 口碑${reward < bill ? '（今日收入已满）' : ''}`;
+  return `端上「${dish.name}」，${usedBuy ? '临时采买，' : ''}+${reward} 缘元，+${rep} 口碑`;
 }
 
 /** 婉拒客人，马上换下一位，没有惩罚。 */
@@ -488,15 +478,13 @@ function sellProduct(game, { product: id, all, count }) {
   const product = PRODUCTS[id];
   const whole = product ? Math.floor(stockOf(farm, id) + 1e-9) : 0;
   if (whole < 1) fail('没有可以整份出售的货物');
-  const wanted = all ? whole : Math.min(whole, Math.max(1, Math.floor(Number(count) || 1)));
-  const sold = Math.min(wanted, Math.floor(allowance(farm) / product.sell));
-  if (sold < 1) fail('今天的农庄收入已经到上限了，货先留着明天卖');
+  const sold = all ? whole : Math.min(whole, Math.max(1, Math.floor(Number(count) || 1)));
   addItem(farm, id, -sold);
-  earn(game, product.sell * sold);
-  return `卖出 ${product.name} ×${sold}，+${product.sell * sold} 缘元${sold < wanted ? '（今日收入已满，余下的明天再卖）' : ''}`;
+  game.wallet += product.sell * sold;
+  return `卖出 ${product.name} ×${sold}，+${product.sell * sold} 缘元`;
 }
 
-/** 今日庄务做完的一次性奖励，不占每日收入上限。 */
+/** 今日庄务做完的一次性奖励。 */
 function claimDaily(game) {
   const { daily } = game.farm;
   if (daily.claimed) fail('今日庄务奖励已经领过了');

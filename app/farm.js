@@ -8,7 +8,7 @@ import crypto from 'node:crypto';
 import { withTransaction } from './db.js';
 import { HttpError } from './errors.js';
 import { ownerLabel, profileColumns, profileOf } from './profile.js';
-import { ACTIONS, advance, allowance, catalog, normalizeFarm, pilfer, productName } from './farm-engine.js';
+import { ACTIONS, advance, catalog, normalizeFarm, pilfer, productName } from './farm-engine.js';
 
 const { FRIEND_RULES: FRIENDS } = catalog;
 const LIST_MAX = 200;
@@ -44,7 +44,6 @@ function payload(game) {
     label: game.label,
     server_now: game.now,
     balance: game.wallet,
-    allowance: allowance(game.farm),
     unread: unreadOf(game.farm),
     farm,
     events: game.events,

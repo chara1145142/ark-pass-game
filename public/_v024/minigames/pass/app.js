@@ -1,16 +1,16 @@
-﻿import { closeCardViewer, isCardViewerOpen, openCardViewer, passSeed } from './card-viewer.js?v=20261227-51';
-import { createMarketView } from './market.js?v=20261227-51';
-import { createFarmView } from './farm.js?v=20261227-51';
-import { createHomeView } from './home.js?v=20261227-51';
-import { coatOf } from './box-art.js?v=20261227-51';
-import { createDrawStage } from './draw-stage.js?v=20261227-51';
-import { playReveal, preloadReveal } from './reveal.js?v=20261227-51';
-import { createUpdater } from './update.js?v=20261227-51';
-import { avatarElement } from './avatar.js?v=20261227-51';
-import { openProfileEditor } from './profile-edit.js?v=20261227-51';
-import { copyText } from './copy.js?v=20261227-51';
-import { createTabGlide, glide, setSystemBars } from './motion.js?v=20261227-51';
-import { FINISHES, finishOf, wearGrade } from './pass-traits.js?v=20261227-51';
+﻿import { closeCardViewer, isCardViewerOpen, openCardViewer, passSeed } from './card-viewer.js?v=20261227-54';
+import { createMarketView } from './market.js?v=20261227-54';
+import { createFarmView } from './farm.js?v=20261227-54';
+import { createHomeView } from './home.js?v=20261227-54';
+import { coatOf } from './box-art.js?v=20261227-54';
+import { createDrawStage } from './draw-stage.js?v=20261227-54';
+import { playReveal, preloadReveal } from './reveal.js?v=20261227-54';
+import { createUpdater } from './update.js?v=20261227-54';
+import { avatarElement } from './avatar.js?v=20261227-54';
+import { openProfileEditor } from './profile-edit.js?v=20261227-54';
+import { copyText } from './copy.js?v=20261227-54';
+import { createTabGlide, glide, setSystemBars } from './motion.js?v=20261227-54';
+import { FINISHES, finishOf, wearGrade } from './pass-traits.js?v=20261227-54';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 

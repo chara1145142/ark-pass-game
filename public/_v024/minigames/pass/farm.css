@@ -33,8 +33,7 @@
 .fm-rank .fm-bar { grid-column: 1 / -1; }
 .fm-bar { display: block; height: 6px; overflow: hidden; border-radius: 3px; background: var(--line); }
 .fm-bar::before { content: ""; display: block; height: 100%; border-radius: inherit; background: var(--fs-grass); transform: scaleX(var(--done, 0)); transform-origin: left; }
-.fm-rank .fm-bar::before,
-.fm-quota .fm-bar::before { background: var(--foil); }
+.fm-rank .fm-bar::before { background: var(--foil); }
 .fm-stage { min-height: 200px; }
 .fm-tip { padding: 14px 4px; color: var(--muted); font-size: 13px; line-height: 1.6; }
 
@@ -256,9 +255,6 @@
 .fm-tasks li { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
 .fm-tasks .done { color: var(--faint); text-decoration: line-through; }
 .fm-today .btn { min-height: 42px; }
-.fm-quota { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 8px; margin: 18px 0 8px; font-size: 14px; }
-.fm-quota b { font: 700 20px/1 var(--display); }
-.fm-quota .fm-bar { grid-column: 1 / -1; }
 
 @media (max-width: 1000px) {
   .farm-view { grid-template-columns: minmax(0, 1fr); gap: 12px; }

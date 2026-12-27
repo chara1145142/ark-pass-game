@@ -5,7 +5,8 @@
   模型：https://huggingface.co/onnx-community/depth-anything-v2-small 的 onnx/model.onnx
   在仓库根目录运行：python design/card3d-all/make-depth.py model.onnx [第几份/共几份]
 
-输出 media/card-depth/，文件名与 media/card-art/ 里的立绘相同；越亮越靠前。已经有的会跳过，要重做先删掉。
+输出 media/card-depth/，文件名与 media/card-art/ 里的立绘相同；越亮越靠前。已经有的会跳过，要重做先删掉，
+并把 box-art.js 里深度图地址的版本号加 1，否则浏览器会用旧缓存。
 """
 import json
 import sys
@@ -18,6 +19,11 @@ from PIL import Image, ImageFilter
 ROOT = Path('public/_v024/minigames/pass')
 OUT = ROOT / 'media/card-depth'
 SIZE = (196, 392)
+# 下面两个数要和 pass-model.js 着色器里的一致：不动的那一层；歪到底时最前和最后错开多远（占卡面宽度，竖着减半，正好是同样多的像素）。
+STILL = 0.35
+REACH = 0.12 * SIZE[0]
+# 相邻像素最多差多少：到 1 / REACH 时会有两处画面抢同一个像素，侧着看边缘就会扯开。
+SLOPE = 0.75 / REACH
 
 
 def sources():
@@ -51,8 +57,27 @@ def depth_of(session, image, seen):
     body[int(SIZE[1] * 0.8):] = False
     low, high = np.percentile(near[body], [2, 98])
     level = np.where(seen, np.clip((near - low) / max(high - low, 1e-6), 0, 1), 0)
-    # 前景往外扩一点再柔化：人物轮廓整块移动，被拉伸的是旁边的背景。
-    return Image.fromarray((level * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(2))
+    # 前景往外扩一点，人物轮廓整块移动，被拉伸的是旁边的背景。
+    grown = Image.fromarray((level * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7))
+    return ease_down(np.asarray(grown, np.float32) / 255)
+
+
+def ease_down(level):
+    """人物保持原来的高度，旁边的背景从轮廓往外按最陡的坡降下去；整张压平或柔化会让立体感变弱。"""
+    reach = int(np.ceil(1 / SLOPE))
+    padded = np.pad(level, reach, constant_values=0)
+    high, wide = level.shape
+    slope = level.copy()
+    for y in range(-reach, reach + 1):
+        for x in range(-reach, reach + 1):
+            drop = np.hypot(x, y) * SLOPE
+            if 0 < drop < 1:
+                np.maximum(slope, padded[reach + y:reach + y + high, reach + x:reach + x + wide] - drop, out=slope)
+    # 左右和上边挨着边框的地方少错开一些，不然会露出画面外面；底边在文字栏后面，不用管。
+    down, across = np.mgrid[:high, :wide]
+    room = 0.2 + np.minimum(np.minimum(across, wide - 1 - across), down) * SLOPE
+    slope = np.clip(slope, STILL - room, STILL + room)
+    return Image.fromarray((np.clip(slope, 0, 1) * 255).round().astype(np.uint8)).filter(ImageFilter.GaussianBlur(2))
 
 
 def main():
@@ -64,7 +89,7 @@ def main():
     todo = sorted({name: (art, face) for name, art, face in sources()}.items())[part - 1::total]
     for name, (art, face) in todo:
         if not (OUT / name).exists():
-            depth_of(session, *flatten(art, face)).save(OUT / name, quality=82, method=6)
+            depth_of(session, *flatten(art, face)).save(OUT / name, lossless=True, method=6)  # 有损压缩会带进起伏，把压好的坡度又抬过 1
     print(f'第 {part}/{total} 份：{len(todo)} 张')
 
 

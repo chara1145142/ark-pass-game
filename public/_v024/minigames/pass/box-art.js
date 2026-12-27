@@ -693,7 +693,7 @@ function typeStrips(face) {
  * 立绘读不到或不是 1:2 的，figure 用整张卡面；没有深度图时整幅一起浮起来。
  */
 export async function passLayers(face, cutout) {
-  const [image, relief] = await Promise.all(cutout ? [readBitmap(cutout), readBitmap(cutout.replace('/card-art/', '/card-depth/'))] : []);
+  const [image, relief] = await Promise.all(cutout ? [readBitmap(cutout), readBitmap(`${cutout.replace('/card-art/', '/card-depth/')}?v=3`)] : []);
   const usable = image && Math.abs(image.width / image.height - 0.5) <= 0.01;
   const figure = spread(usable ? image : face);
   image?.close();

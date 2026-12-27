@@ -10,7 +10,7 @@ import { after, test } from 'node:test';
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ark-farm-'));
 process.env.ARK_DB_PATH = path.join(dir, 'test.sqlite');
 
-const { ACTIONS, advance, allowance, catalog, createFarm, normalizeFarm } = await import('../app/farm-engine.js');
+const { ACTIONS, advance, catalog, createFarm, normalizeFarm } = await import('../app/farm-engine.js');
 const farm = await import('../app/farm.js');
 const { closeDb, one, query } = await import('../app/db.js');
 const { publicState } = await import('../app/state.js');
@@ -22,7 +22,6 @@ after(async () => {
 });
 
 const START = Date.UTC(2027, 0, 4, 2);
-const CAP = catalog.CONFIG.dailyIncome;
 const calm = () => 0.99;
 const newGame = (extra = {}) => ({ farm: createFarm(START), wallet: 1000, now: START, random: calm, ...extra });
 const run = (game, action, body = {}) => ACTIONS[action](game, body);
@@ -66,6 +65,19 @@ test('杂草从出现那一刻起停止生长，离线多久都一样', () => {
   assert.equal(plot.issue, '杂草');
   run(game, 'fix', { index: 0 });
   assert.equal(plot.readyAt - game.now, 13000);
+});
+
+test('施肥：剩下的时间减半，每茬一次，下一茬重新计', () => {
+  const game = newGame();
+  run(game, 'plant', { index: 0, seed: 'nuomi' });
+  run(game, 'fertilize', { index: 0 });
+  assert.equal(game.farm.plots[0].readyAt - game.now, 10000);
+  assert.throws(() => run(game, 'fertilize', { index: 0 }), /施过肥/);
+  assert.throws(() => run(game, 'harvest', { index: 0 }), /还没成熟/);
+  pass(game, 10000);
+  run(game, 'harvest', { index: 0 });
+  run(game, 'plant', { index: 0, seed: 'nuomi' });
+  run(game, 'fertilize', { index: 0 });
 });
 
 test('牧场和鱼塘走完一轮', () => {
@@ -168,34 +180,29 @@ test('婉拒客人：不扣东西，吃饭中的不能婉拒', () => {
   assert.throws(() => run(game, 'dismiss_order', { index: 9 }), /不用婉拒/);
 });
 
-test('每日净收入封顶，花掉的能赚回来，次日恢复', () => {
+test('卖货没有每日上限，庄务奖励每天领一次', () => {
   const game = newGame();
-  Object.assign(game.farm.inventory, { pearl: 1000, nuomi: 2, milk: 1 });
+  game.farm.inventory.pearl = 1000;
   run(game, 'sell_product', { product: 'pearl', all: true });
-  assert.equal(game.wallet, 1000 + CAP);
-  assert.equal(game.farm.inventory.pearl, 1000 - CAP / 60);
-  assert.throws(() => run(game, 'sell_product', { product: 'pearl' }), /上限/);
-  assert.match(run(game, 'serve_order', { index: 0 }), /\+0 缘元/);
-  run(game, 'expand');
-  run(game, 'sell_product', { product: 'pearl', all: true });
-  assert.ok(game.wallet <= 1000 + CAP);
-  Object.assign(game.farm.daily, { crop: 5, ranch: 3, pond: 2, inn: 3 });
+  assert.equal(game.wallet, 1000 + 1000 * catalog.PRODUCTS.pearl.sell);
+  assert.equal(game.farm.inventory.pearl, 0);
+  const done = { crop: 5, ranch: 3, pond: 2, inn: 3 };
+  Object.assign(game.farm.daily, done);
   const before = game.wallet;
   run(game, 'claim_daily');
   assert.equal(game.wallet, before + catalog.CONFIG.dailyReward);
   assert.throws(() => run(game, 'claim_daily'), /领过/);
   pass(game, 86400_000);
-  assert.equal(allowance(game.farm), CAP);
+  Object.assign(game.farm.daily, done);
+  run(game, 'claim_daily');
 });
 
-test('随便怎么操作一整天，净赚都不超过上限加庄务奖励', () => {
-  const random = seeded(7);
-  const game = newGame({ random });
+/** 随机乱点 steps 次，每步之后调用 check。 */
+function mash(game, steps, check) {
   const actions = Object.keys(ACTIONS);
-  const ids = (list) => list.map((item) => item.id);
-  const any = (list) => list[Math.floor(random() * list.length)];
-  for (let step = 0; step < 40000; step += 1) {
-    const body = { index: Math.floor(random() * 12), seed: any(ids(catalog.CROPS)), animal: any(ids(catalog.ANIMALS)), species: any(ids(catalog.SPECIES)), product: any(Object.keys(catalog.PRODUCTS)), all: true };
+  const any = (list) => list[Math.floor(game.random() * list.length)];
+  for (let step = 0; step < steps; step += 1) {
+    const body = { index: Math.floor(game.random() * 12), seed: any(catalog.CROPS).id, animal: any(catalog.ANIMALS).id, species: any(catalog.SPECIES).id, product: any(Object.keys(catalog.PRODUCTS)), all: true };
     try {
       run(game, any(actions), body);
     } catch (error) {
@@ -203,10 +210,30 @@ test('随便怎么操作一整天，净赚都不超过上限加庄务奖励', ()
     }
     assert.ok(game.wallet >= 0 && Number.isInteger(game.wallet));
     assert.ok(Object.values(game.farm.inventory).every((count) => count >= 0));
-    if (step % 3 === 0) pass(game, 1000);
+    check?.(step);
   }
+}
+
+test('随便怎么操作一整天，缘元和库存都不会变成负数或小数', () => {
+  const game = newGame({ random: seeded(7) });
+  mash(game, 40000, (step) => {
+    if (step % 3 === 0) pass(game, 1000);
+  });
   assert.ok(game.farm.farmXp > 3000);
-  assert.ok(game.wallet - 1000 <= CAP + catalog.CONFIG.dailyReward);
+});
+
+test('时间不走就赚不到钱：手头的东西处理完，再怎么操作缘元都不增加', () => {
+  for (const seed of [1, 2, 3, 4, 5]) {
+    const random = seeded(seed);
+    const game = newGame({ random, wallet: 1e6 });
+    Object.assign(game.farm, { farmXp: 1e6, ranchXp: 1e6, pondXp: 1e6, innRep: 1e6 });
+    mash(game, 4000);
+    let last = game.wallet;
+    mash(game, 4000, () => {
+      assert.ok(game.wallet <= last);
+      last = game.wallet;
+    });
+  }
 });
 
 test('旧存档补齐字段，去掉重复记账的 yuan', () => {
@@ -214,7 +241,7 @@ test('旧存档补齐字段，去掉重复记账的 yuan', () => {
   assert.equal(fixed.yuan, undefined);
   assert.equal(fixed.plots.length, catalog.CONFIG.initialPlots);
   assert.deepEqual(fixed.plots[0].visitors, []);
-  assert.equal(fixed.daily.net, 0);
+  assert.equal(fixed.daily.crop, 2);
   assert.equal(fixed.farmXp, 70);
   const { farm: placeholder } = JSON.parse(fs.readFileSync(new URL('../data/seed-state.json', import.meta.url), 'utf8'));
   assert.deepEqual(normalizeFarm(placeholder, START), createFarm(START));

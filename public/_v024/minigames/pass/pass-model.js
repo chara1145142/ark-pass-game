@@ -1,8 +1,8 @@
 // 通行证模型：外形、正反两面的印刷、挂带、磨损和品质特效，以及画布舞台 Stage。
 // 开盒（unbox.js）和检视（card-viewer.js）共用，保证抽到的和仓库里看到的是同一张卡。
 import * as THREE from './vendor/three.module.min.js';
-import { artFonts, labelArt, passFront, passLayers, passPair, passRear, strapArt } from './box-art.js?v=20261227-51';
-import { TIER_COLOR, finishOf, marksOf, rankOf } from './pass-traits.js?v=20261227-51';
+import { artFonts, labelArt, passFront, passLayers, passPair, passRear, strapArt } from './box-art.js?v=20261227-54';
+import { TIER_COLOR, finishOf, marksOf, rankOf } from './pass-traits.js?v=20261227-54';
 
 export const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
 export const ease = (value) => {
@@ -180,7 +180,7 @@ vec3 legend(vec2 p, float band, float tilt, float wave) {
 }
 /** 卡面比没印字的立绘亮出多少。at 是卡面像素坐标，row 是它在 strips 里的位置。 */
 float gain(vec2 at, vec2 row) {
-  return dot(texture2D(strips, vec2(row.x / 700., 1. - row.y / 56.)).rgb - textureLod(figure, vec2(at.x / 700., 1. - at.y / 1400.), 0.).rgb, vec3(.3333));
+  return dot(textureLod(strips, vec2(row.x / 700., 1. - row.y / 56.), 0.).rgb - textureLod(figure, vec2(at.x / 700., 1. - at.y / 1400.), 0.).rgb, vec3(.3333));
 }
 /** 印在画面上的小字：和立绘相减，再扣掉两侧没有字的地方量到的底光。返回颜色和浓淡。 */
 vec4 smallType(vec2 at) {
@@ -206,20 +206,21 @@ void main() {
   // 画面里靠前的部分，特效要避开；没分层的按中间一个椭圆算。
   float person = (1. - smoothstep(.55, 1.15, length((p - vec2(0., .2)) * vec2(1.05, .62)))) * inside;
   if (split > .5) {
-    // 顺着视线从最前往后找第一处碰到的画面；比 .35 靠前的往外浮，靠后的往里沉。
-    vec2 lean = clamp(plane.xy, -.55, .55) * vec2(1., .5) * depth * .11;
-    float level = 1., above = 0., gap = 0.;
-    for (int i = 0; i < 16; i++) {
-      gap = level - texture2D(relief, coord - lean * (level - .35)).r;
-      if (gap <= 0.) break;
-      above = gap;
-      level -= .0667;
-    }
-    level = clamp(level + .0667 * clamp(-gap / max(above - gap, .001), 0., 1.) * step(level, .999), 0., 1.);
+    // 找出正好错开到这个像素的那一处画面：比 .35 靠前的往外浮，靠后的往里沉。稍微一歪就错开不少，歪到底不超过 .12 个卡宽。
+    // 深度图的坡度有上限（make-depth.py），所以答案只有一个，对半找就行，侧着看也不会扯开。步数固定、不提前跳出，取图也都写明层级：
+    // 在分叉里让显卡自己推算层级，结果不确定，部分手机会沿等深线画出一圈圈虚线。
+    float far = length(plane.xy);
+    vec2 lean = plane.xy / max(far, .001) * tanh(far / .35) * vec2(1., .5) * depth * .12;
+    float level = .5;
+    for (float pace = .25; pace > .001; pace *= .5) level += textureLod(relief, coord - lean * (level - .35), 0.).r > level ? pace : -pace;
     vec2 at = coord - lean * (level - .35);
-    vec4 body = texture2D(figure, at);
-    float over = texture2D(relief, at + lean * .3 + vec2(-.007, .005) * depth).r - texture2D(relief, at).r;
-    base = (base * (1. - body.a) + body.rgb) * (1. - .42 * smoothstep(.06, .6, over));
+    // 人物往背景上盖的那一侧画面挤得很密，要按挤过之后的密度取图，不然轮廓上会有锯齿。
+    vec4 body = textureGrad(figure, at, dFdx(at), dFdy(at));
+    // 光从左上来，歪过去时跟着变：朝光的坡亮一点，背光的坡和人物旁边的背景落下影子；远处略暗，人物就从画面里站出来。
+    float slope = textureLod(relief, at + lean * .5 + vec2(-.022, .014) * depth, 0.).r - level;
+    base = base * (1. - body.a) + body.rgb;
+    base *= 1. - depth * (vec3(.3, .25, .17) * smoothstep(0., .5, slope) + .14 * (1. - smoothstep(.1, .6, level)));
+    base += base * (1. - base) * depth * .4 * smoothstep(.02, .35, -slope);
     vec4 front = texture2D(cover, coord);
     base = base * (1. - front.a) + front.rgb;
     vec4 type = smallType(vec2(coord.x * 700., (1. - coord.y) * 1400.));
@@ -294,7 +295,7 @@ void main() {
 /** 稀有的第三种是光栅卡，两张图叠印在一起，不再分前后层。 */
 const isLens = (tier, finish) => tier === 1 && finish === 2;
 /** 画面最前和最后之间的高低差：立体卡最高，史诗和传说次之，其余稀有卡只有一点。 */
-const depthOf = (tier, finish) => (tier === 1 ? [0.3, 1.15, 0, 0.3][finish] : [0, 0, 0.7, 0.85][tier]);
+const depthOf = (tier, finish) => (tier === 1 ? [0.6, 1, 0, 0.6][finish] : [0, 0, 0.85, 0.95][tier]);
 
 /** 把一面印刷贴到通行证外形上；rear 为真时朝背面。返回材质，检视时要改它的 time。 */
 function print(parent, shape, art, rear = false) {
