@@ -1,9 +1,11 @@
 {
  "meta": {
-  "generatedAt": "2026-12-27T08:52:07.221Z",
-  "commit": "7afc7c3f0bb2a40f137c404c64dad34aa1bc6350",
-  "branch": "feat/ui-mobile",
-  "uncommitted": [],
+  "generatedAt": "2026-12-27T10:03:23.745Z",
+  "commit": "2da25ed43b115b4f60206aec03cef2b036f805f7",
+  "branch": "main",
+  "uncommitted": [
+   "M README.md"
+  ],
   "selfDir": "code-index",
   "tools": {
    "node": "v26.14.0",
@@ -80,10 +82,10 @@
    "mode": "100644",
    "oid": "418240d1e10ad8764a9b82ba3959cab1d7403248",
    "blobBytes": 221,
-   "bytes": 236,
+   "bytes": 239,
    "eol": {
     "index": "lf",
-    "worktree": "mixed"
+    "worktree": "crlf"
    },
    "lines": 18,
    "parser": "逐行",
@@ -100,10 +102,10 @@
    "mode": "100644",
    "oid": "5aeb40c12e3d5c9462e2a3feddc5d9c38cca831e",
    "blobBytes": 2522,
-   "bytes": 2522,
+   "bytes": 2556,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 34,
    "parser": "Markdown 标题",
@@ -138,9 +140,9 @@
    "type": "markdown",
    "ext": "md",
    "mode": "100644",
-   "oid": "c78374bb865de5ba955e71ee51b90d1f8c03c5a2",
-   "blobBytes": 13763,
-   "bytes": 13763,
+   "oid": "ab419bd3828bc7cf57b338df1c9f144ea387b84a",
+   "blobBytes": 13758,
+   "bytes": 13758,
    "eol": {
     "index": "lf",
     "worktree": "lf"
@@ -176,7 +178,7 @@
     "public/_v024/minigames/pass/app.js",
     "sql/sqlite-schema.sql"
    ],
-   "hash": "3fb39ec90276"
+   "hash": "68d3f2bb663f"
   },
   {
    "path": "android/AndroidManifest.xml",
@@ -186,10 +188,10 @@
    "mode": "100644",
    "oid": "ae0e19314f05a73c2100bcd0bd3a6ad1e43c5a06",
    "blobBytes": 1336,
-   "bytes": 1337,
+   "bytes": 1366,
    "eol": {
     "index": "lf",
-    "worktree": "mixed"
+    "worktree": "crlf"
    },
    "lines": 30,
    "parser": "整文件",
@@ -209,10 +211,10 @@
    "mode": "100644",
    "oid": "4a6176f2770d148e75b44b9b8233608f48bb4841",
    "blobBytes": 1162,
-   "bytes": 1162,
+   "bytes": 1183,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 21,
    "parser": "parse5",
@@ -229,10 +231,10 @@
    "mode": "100644",
    "oid": "4d128c55f9b76770541bbbc06cb1b6f973638690",
    "blobBytes": 5553,
-   "bytes": 5553,
+   "bytes": 5634,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 81,
    "parser": "acorn (module)",
@@ -256,10 +258,10 @@
    "mode": "100644",
    "oid": "25431a94c955270b15a896aead2a0889aef243e3",
    "blobBytes": 883,
-   "bytes": 883,
+   "bytes": 898,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 15,
    "parser": "整文件",
@@ -276,10 +278,10 @@
    "mode": "100644",
    "oid": "aa7d12621df6109103c16a026afdb372daafd2db",
    "blobBytes": 7208,
-   "bytes": 7208,
+   "bytes": 7265,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 57,
    "parser": "整文件",
@@ -296,10 +298,10 @@
    "mode": "100644",
    "oid": "9090ec19bca6abe2a1b12aacc26ab0278521f84b",
    "blobBytes": 3864,
-   "bytes": 3864,
+   "bytes": 3871,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 7,
    "parser": "整文件",
@@ -316,10 +318,10 @@
    "mode": "100644",
    "oid": "3677c4d7b1c5c34905395bade06704806f873153",
    "blobBytes": 290,
-   "bytes": 290,
+   "bytes": 295,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 5,
    "parser": "整文件",
@@ -336,10 +338,10 @@
    "mode": "100644",
    "oid": "30e4336a65063a36f60213829c07fb8efd41552d",
    "blobBytes": 305,
-   "bytes": 305,
+   "bytes": 311,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 6,
    "parser": "整文件",
@@ -356,10 +358,10 @@
    "mode": "100644",
    "oid": "5c3884bc0e91ad08ab02d50e55f2d89a354a0388",
    "blobBytes": 215,
-   "bytes": 215,
+   "bytes": 221,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 6,
    "parser": "整文件",
@@ -376,10 +378,10 @@
    "mode": "100644",
    "oid": "0e2f43a30c6856f61c57d701d378a0cec608a33b",
    "blobBytes": 526,
-   "bytes": 526,
+   "bytes": 537,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 11,
    "parser": "整文件",
@@ -396,10 +398,10 @@
    "mode": "100644",
    "oid": "e38381be9f2b8b1f12974fb39a6fa89ae2bd3002",
    "blobBytes": 910,
-   "bytes": 910,
+   "bytes": 927,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 17,
    "parser": "整文件",
@@ -436,10 +438,10 @@
    "mode": "100644",
    "oid": "16c58534a50ee95690f0f3848653c1f234dc25f7",
    "blobBytes": 3878,
-   "bytes": 3878,
+   "bytes": 3976,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 98,
    "parser": "整文件",
@@ -456,10 +458,10 @@
    "mode": "100644",
    "oid": "e52efe60efec15704c82bc52758dfb4f3e66a3cd",
    "blobBytes": 5888,
-   "bytes": 5888,
+   "bytes": 6040,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 152,
    "parser": "整文件",
@@ -709,10 +711,10 @@
    "mode": "100644",
    "oid": "14f62c5ce01bd1599779a86423602b9415233c7c",
    "blobBytes": 23125,
-   "bytes": 23125,
+   "bytes": 23665,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 540,
    "parser": "acorn (module)",
@@ -739,10 +741,10 @@
    "mode": "100644",
    "oid": "77beaa0c3fd96221de40821641cf481f8825ea89",
    "blobBytes": 8104,
-   "bytes": 8104,
+   "bytes": 8288,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 184,
    "parser": "acorn (module)",
@@ -795,10 +797,10 @@
    "mode": "100644",
    "oid": "62a7741ef889c4e9d680f1e0fc9b489230cf7810",
    "blobBytes": 10731,
-   "bytes": 10731,
+   "bytes": 10981,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 250,
    "parser": "acorn (module)",
@@ -822,10 +824,10 @@
    "mode": "100644",
    "oid": "3a885019aae7b30f7963d433c0c54850376595b9",
    "blobBytes": 2401,
-   "bytes": 2401,
+   "bytes": 2450,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 49,
    "parser": "acorn (module)",
@@ -849,10 +851,10 @@
    "mode": "100644",
    "oid": "3009aeee4f53074bd4bc29ba6f372643fe4bbb33",
    "blobBytes": 7016,
-   "bytes": 7016,
+   "bytes": 7175,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 159,
    "parser": "acorn (module)",
@@ -876,10 +878,10 @@
    "mode": "100644",
    "oid": "884fd3dc3d6f65b111a68989dcb30292cc53e1e7",
    "blobBytes": 42778,
-   "bytes": 42778,
+   "bytes": 43761,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 983,
    "parser": "acorn (module)",
@@ -937,10 +939,10 @@
    "mode": "100644",
    "oid": "57ec80f846ce920fd3cb469f3c788047cd44cda5",
    "blobBytes": 4710,
-   "bytes": 4710,
+   "bytes": 4797,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 87,
    "parser": "acorn (module)",
@@ -972,10 +974,10 @@
    "mode": "100644",
    "oid": "0d3b18303e1846e3cac3983d8c158da916c5e4fe",
    "blobBytes": 1547,
-   "bytes": 1547,
+   "bytes": 1585,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 38,
    "parser": "acorn (module)",
@@ -1002,10 +1004,10 @@
    "mode": "100644",
    "oid": "b9122fae572b6093832c8db9928750597fe9cef7",
    "blobBytes": 11925,
-   "bytes": 11925,
+   "bytes": 12284,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 359,
    "parser": "acorn (module)",
@@ -1160,10 +1162,10 @@
    "mode": "100644",
    "oid": "6c677a080f88ae9dcad06f96da24832af49b4c42",
    "blobBytes": 4336,
-   "bytes": 4336,
+   "bytes": 4431,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 95,
    "parser": "acorn (module)",
@@ -1244,10 +1246,10 @@
    "mode": "100644",
    "oid": "07e1cf3330df272979f8c70b9abd44d06bdd3eee",
    "blobBytes": 6449,
-   "bytes": 6449,
+   "bytes": 6561,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 112,
    "parser": "JSON.parse + 结构推断",
@@ -1293,10 +1295,10 @@
    "mode": "100644",
    "oid": "0017985568260224d76f848e59104488cd5f7a4f",
    "blobBytes": 2249,
-   "bytes": 2249,
+   "bytes": 2327,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 78,
    "parser": "nginx 花括号/分号",
@@ -1860,10 +1862,10 @@
    "mode": "100644",
    "oid": "a9af341b50c9fe157946febe4a722cf1696f0739",
    "blobBytes": 4853,
-   "bytes": 4853,
+   "bytes": 4949,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 96,
    "parser": "python ast",
@@ -3119,10 +3121,10 @@
    "mode": "100644",
    "oid": "63f572eb0ec747ad13cad10e12e03df79ca9c381",
    "blobBytes": 89228,
-   "bytes": 89228,
+   "bytes": 91530,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 2302,
    "bom": true,
@@ -3163,10 +3165,10 @@
    "mode": "100644",
    "oid": "84aea885bb75fe52d4cf2840ab9dce2966bc9976",
    "blobBytes": 868,
-   "bytes": 868,
+   "bytes": 893,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 25,
    "parser": "acorn (module)",
@@ -3190,10 +3192,10 @@
    "mode": "100644",
    "oid": "8494f4b029c602e121b16266e9c56a95c561d63a",
    "blobBytes": 32618,
-   "bytes": 32618,
+   "bytes": 33400,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 782,
    "parser": "acorn (module)",
@@ -3221,10 +3223,10 @@
    "mode": "100644",
    "oid": "126d5294f4c22c120bc467d8c9b0f7b545c3aa31",
    "blobBytes": 8650,
-   "bytes": 8650,
+   "bytes": 8766,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 116,
    "parser": "postcss",
@@ -3245,10 +3247,10 @@
    "mode": "100644",
    "oid": "01267cc64bf00f0fe95884c8da7b4418af2eddcc",
    "blobBytes": 10991,
-   "bytes": 10991,
+   "bytes": 11236,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 245,
    "parser": "acorn (module)",
@@ -3277,10 +3279,10 @@
    "mode": "100644",
    "oid": "98709dbe77067f6ad8ebce89c6182b75668cb770",
    "blobBytes": 912,
-   "bytes": 912,
+   "bytes": 940,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 28,
    "parser": "acorn (module)",
@@ -3303,10 +3305,10 @@
    "mode": "100644",
    "oid": "ccd2991b8fc6bf05e86f8e27392678cf8be48b98",
    "blobBytes": 1821,
-   "bytes": 1821,
+   "bytes": 1877,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 56,
    "parser": "acorn (module)",
@@ -3331,10 +3333,10 @@
    "mode": "100644",
    "oid": "6d39098b8ad9018bc586c7fbfd3b23673fb147d3",
    "blobBytes": 10188,
-   "bytes": 10188,
+   "bytes": 10360,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 172,
    "parser": "postcss",
@@ -3355,10 +3357,10 @@
    "mode": "100644",
    "oid": "1b7e7c179995ac91b232fc0128dcc9548ee72543",
    "blobBytes": 7557,
-   "bytes": 7557,
+   "bytes": 7624,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 67,
    "parser": "acorn (module)",
@@ -3378,10 +3380,10 @@
    "mode": "100644",
    "oid": "707bb7fb4d09334c7b143cef596c0ba9f60fc732",
    "blobBytes": 21151,
-   "bytes": 21151,
+   "bytes": 21452,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 301,
    "parser": "postcss",
@@ -3404,10 +3406,10 @@
    "mode": "100644",
    "oid": "708df9a9db0163d10403b6a85a1e8f54b9a986e1",
    "blobBytes": 35623,
-   "bytes": 35623,
+   "bytes": 36309,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 686,
    "parser": "acorn (module)",
@@ -3448,10 +3450,10 @@
    "mode": "100644",
    "oid": "f5a00764e4cfc266f1adf520a0e57b031084eb0a",
    "blobBytes": 1992,
-   "bytes": 1992,
+   "bytes": 1993,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 1,
    "parser": "整文件",
@@ -3498,10 +3500,10 @@
    "mode": "100644",
    "oid": "70076494293081781b3bfc8722d57dad64e8b52e",
    "blobBytes": 1424,
-   "bytes": 1424,
+   "bytes": 1425,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 1,
    "parser": "整文件",
@@ -3533,10 +3535,10 @@
    "mode": "100644",
    "oid": "5283ab931ede87432b414d35c216516a5ed2d07d",
    "blobBytes": 3861,
-   "bytes": 3861,
+   "bytes": 3862,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 1,
    "parser": "整文件",
@@ -3568,10 +3570,10 @@
    "mode": "100644",
    "oid": "dcefc1aa3a330b8ee8ccf33c6e7a0a7f340b7129",
    "blobBytes": 2015,
-   "bytes": 2015,
+   "bytes": 2016,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 1,
    "parser": "整文件",
@@ -3648,10 +3650,10 @@
    "mode": "100644",
    "oid": "a8010a922f3a4c2b48bdb1a06ee31b0b7d12c32e",
    "blobBytes": 1583,
-   "bytes": 1583,
+   "bytes": 1584,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 1,
    "parser": "整文件",
@@ -3698,10 +3700,10 @@
    "mode": "100644",
    "oid": "42a6ad066a03973e70aac5c6f96249728e357862",
    "blobBytes": 1641,
-   "bytes": 1641,
+   "bytes": 1642,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 1,
    "parser": "整文件",
@@ -3763,10 +3765,10 @@
    "mode": "100644",
    "oid": "3bd2f09f062eb7a212b1d25f42add2ff23ba28e6",
    "blobBytes": 2302,
-   "bytes": 2302,
+   "bytes": 2303,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 1,
    "parser": "整文件",
@@ -3798,10 +3800,10 @@
    "mode": "100644",
    "oid": "13e6aecfad6941a0ce35d28fa9934ccc068f414f",
    "blobBytes": 2010,
-   "bytes": 2010,
+   "bytes": 2011,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 1,
    "parser": "整文件",
@@ -3818,10 +3820,10 @@
    "mode": "100644",
    "oid": "ef8a3f6d4d9f35492f4f0cef778032e5fac59ead",
    "blobBytes": 1464,
-   "bytes": 1464,
+   "bytes": 1465,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 1,
    "parser": "整文件",
@@ -3853,10 +3855,10 @@
    "mode": "100644",
    "oid": "e1168e77ccf170cbc6a1c4a7d935e68c2c00da15",
    "blobBytes": 1589,
-   "bytes": 1589,
+   "bytes": 1590,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 1,
    "parser": "整文件",
@@ -3918,10 +3920,10 @@
    "mode": "100644",
    "oid": "d233fa6b30823199a54b2787f514a098abd5559b",
    "blobBytes": 1976,
-   "bytes": 1976,
+   "bytes": 1977,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 1,
    "parser": "整文件",
@@ -3983,10 +3985,10 @@
    "mode": "100644",
    "oid": "a4e1a8e49d0a66ff8a66a01952fed83615d4f4c5",
    "blobBytes": 1873,
-   "bytes": 1873,
+   "bytes": 1874,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 1,
    "parser": "整文件",
@@ -4018,10 +4020,10 @@
    "mode": "100644",
    "oid": "2f3d2c023b1488dd8818ed60086fa062949cee4d",
    "blobBytes": 1010,
-   "bytes": 1010,
+   "bytes": 1011,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 1,
    "parser": "整文件",
@@ -4068,10 +4070,10 @@
    "mode": "100644",
    "oid": "4b11db43bc31391741b9f9c5dbcd814382267138",
    "blobBytes": 2033,
-   "bytes": 2033,
+   "bytes": 2034,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 1,
    "parser": "整文件",
@@ -4088,10 +4090,10 @@
    "mode": "100644",
    "oid": "089fa61dfedf423ea0e7003d776c9e1176f1868f",
    "blobBytes": 5854,
-   "bytes": 5854,
+   "bytes": 5871,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 17,
    "parser": "整文件",
@@ -4112,10 +4114,10 @@
    "mode": "100644",
    "oid": "b32f5e5cf8682929d28a3c4a2f0e49736e14dcd7",
    "blobBytes": 9166,
-   "bytes": 9166,
+   "bytes": 9415,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 249,
    "parser": "acorn (module)",
@@ -4137,10 +4139,10 @@
    "mode": "100644",
    "oid": "8e6b56fbbb58b4214776d7b197e944b79be5a77d",
    "blobBytes": 4819,
-   "bytes": 4819,
+   "bytes": 4919,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 100,
    "parser": "整文件",
@@ -4263,10 +4265,10 @@
    "mode": "100644",
    "oid": "33c3fd84173e74012b9243deaeb3c4a9484ea989",
    "blobBytes": 7404,
-   "bytes": 7404,
+   "bytes": 7581,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 177,
    "parser": "acorn (module)",
@@ -4326,10 +4328,10 @@
    "mode": "100644",
    "oid": "d07ddb9d33c4cb35619c3dda9a2406a16ef15347",
    "blobBytes": 29884,
-   "bytes": 29884,
+   "bytes": 30390,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 506,
    "bom": true,
@@ -4362,10 +4364,10 @@
    "mode": "100644",
    "oid": "d849178ab06bea6826b9c60816649a33c5d3e611",
    "blobBytes": 438,
-   "bytes": 438,
+   "bytes": 451,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 13,
    "parser": "JSON.parse + 结构推断",
@@ -4385,10 +4387,10 @@
    "mode": "100644",
    "oid": "b671dcb6ae6440636c82c7134b6802a290b39997",
    "blobBytes": 26448,
-   "bytes": 26448,
+   "bytes": 27148,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 700,
    "parser": "acorn (module)",
@@ -4408,10 +4410,10 @@
    "mode": "100644",
    "oid": "e396dbd7f9340d24223a8e4f0142820d0416be73",
    "blobBytes": 23270,
-   "bytes": 23270,
+   "bytes": 23745,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 475,
    "parser": "postcss",
@@ -4432,10 +4434,10 @@
    "mode": "100644",
    "oid": "e601d2c775073a807cb183013cda4ea4dff37809",
    "blobBytes": 41906,
-   "bytes": 41906,
+   "bytes": 42820,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 914,
    "parser": "acorn (module)",
@@ -61055,10 +61057,10 @@
    "mode": "100644",
    "oid": "e1b69449b98cb1664e1449fca94a3517b6b25899",
    "blobBytes": 2764,
-   "bytes": 2764,
+   "bytes": 2846,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 82,
    "parser": "acorn (module)",
@@ -61081,10 +61083,10 @@
    "mode": "100644",
    "oid": "c8965d379f31c493f0b3b74a30f9608e74530666",
    "blobBytes": 7385,
-   "bytes": 7385,
+   "bytes": 7525,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 140,
    "parser": "acorn (module)",
@@ -61109,10 +61111,10 @@
    "mode": "100644",
    "oid": "8e5e0bf636f1bbfc1c3f86187125ae0932bb0164",
    "blobBytes": 6766,
-   "bytes": 6766,
+   "bytes": 6959,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 193,
    "parser": "acorn (module)",
@@ -61137,10 +61139,10 @@
    "mode": "100644",
    "oid": "6967181efd0f59166f942f00e36fa5e28e05e53f",
    "blobBytes": 27060,
-   "bytes": 27060,
+   "bytes": 27572,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 512,
    "parser": "acorn (module)",
@@ -61171,10 +61173,10 @@
    "mode": "100644",
    "oid": "8219ccc03641038ae170fe186ad168bc20dcad2d",
    "blobBytes": 5701,
-   "bytes": 5701,
+   "bytes": 5827,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 126,
    "parser": "acorn (module)",
@@ -61200,10 +61202,10 @@
    "mode": "100644",
    "oid": "68fbac98adce44a5889fd3df1815b4304e5e70f7",
    "blobBytes": 6481,
-   "bytes": 6481,
+   "bytes": 6643,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 162,
    "parser": "acorn (module)",
@@ -61226,10 +61228,10 @@
    "mode": "100644",
    "oid": "470cec6e794ba4e2370d60ba173b2ce91d3cfe32",
    "blobBytes": 11228,
-   "bytes": 11228,
+   "bytes": 11396,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 168,
    "parser": "postcss",
@@ -61252,10 +61254,10 @@
    "mode": "100644",
    "oid": "a400f9ba7d7b335ca332451df626bae2ddc73796",
    "blobBytes": 17074,
-   "bytes": 17074,
+   "bytes": 17516,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 442,
    "parser": "acorn (module)",
@@ -61284,10 +61286,10 @@
    "mode": "100644",
    "oid": "bb44ec5bbebe96e600f948483009fc88b31fad99",
    "blobBytes": 4662,
-   "bytes": 4662,
+   "bytes": 4766,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 104,
    "parser": "acorn (module)",
@@ -61310,10 +61312,10 @@
    "mode": "100644",
    "oid": "3b2b04883bc555dc5a2e2ea23ab0af8e5197214e",
    "blobBytes": 3834,
-   "bytes": 3834,
+   "bytes": 3870,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 36,
    "parser": "postcss",
@@ -61340,10 +61342,10 @@
    "mode": "100644",
    "oid": "78b1b14dc226e82fd244914bc50946924f429cb7",
    "blobBytes": 1115,
-   "bytes": 1115,
+   "bytes": 1140,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 25,
    "bom": true,
@@ -61371,10 +61373,10 @@
    "mode": "100644",
    "oid": "1d2ecb3f9b28968e6beb0a0de923f6c741793efc",
    "blobBytes": 3740,
-   "bytes": 3740,
+   "bytes": 3822,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 82,
    "bom": true,
@@ -61401,10 +61403,10 @@
    "mode": "100644",
    "oid": "cb027874e3e9165d8c33df8246e2885024878f1b",
    "blobBytes": 32186,
-   "bytes": 32186,
+   "bytes": 33189,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 1003,
    "parser": "postcss",
@@ -61426,10 +61428,10 @@
    "mode": "100644",
    "oid": "8af0005274cf44f1a881e8bcc5c834054e751f1b",
    "blobBytes": 26767,
-   "bytes": 26767,
+   "bytes": 27229,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 462,
    "parser": "postcss",
@@ -61459,10 +61461,10 @@
    "mode": "100644",
    "oid": "49f5166c84a7abcf0dd7bb85a0b9be3e0757082a",
    "blobBytes": 31320,
-   "bytes": 31320,
+   "bytes": 32095,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 775,
    "parser": "acorn (module)",
@@ -61493,10 +61495,10 @@
    "mode": "100644",
    "oid": "fc3461dfca638a50751a75a5a67779ffe006d411",
    "blobBytes": 6094,
-   "bytes": 6094,
+   "bytes": 6249,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 155,
    "parser": "acorn (module)",
@@ -61519,10 +61521,10 @@
    "mode": "100644",
    "oid": "cf781430404b0ae0ba7d8dea3457a3515dd7c9b9",
    "blobBytes": 1081,
-   "bytes": 1081,
+   "bytes": 1102,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 21,
    "parser": "整文件",
@@ -61539,10 +61541,10 @@
    "mode": "100644",
    "oid": "70c40977daa0f6e1e312c6b58e9bfe49cb5a87a4",
    "blobBytes": 381124,
-   "bytes": 381124,
+   "bytes": 381130,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 6,
    "parser": "整文件",
@@ -61559,10 +61561,10 @@
    "mode": "100644",
    "oid": "20d3c112761a519c7780a5ccc9f72a40937fa83b",
    "blobBytes": 338908,
-   "bytes": 338908,
+   "bytes": 338914,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 6,
    "parser": "整文件",
@@ -61679,10 +61681,10 @@
    "mode": "100644",
    "oid": "b7e077b90eaa550280456357e1cef9afe8159577",
    "blobBytes": 8008,
-   "bytes": 8008,
+   "bytes": 8243,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 235,
    "parser": "手写 SQL 分词",
@@ -61704,10 +61706,10 @@
    "mode": "100644",
    "oid": "7856c416080c9d0d41c58e513674c42530b38973",
    "blobBytes": 6151,
-   "bytes": 6151,
+   "bytes": 6269,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 118,
    "parser": "acorn (module)",
@@ -61733,10 +61735,10 @@
    "mode": "100644",
    "oid": "d27db90b5dbd388e0813c9e82843e52ad785e333",
    "blobBytes": 13510,
-   "bytes": 13510,
+   "bytes": 13801,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 291,
    "parser": "acorn (module)",
@@ -61761,10 +61763,10 @@
    "mode": "100644",
    "oid": "d3199290b36aecb43df1636db51bd19c7b2a3f11",
    "blobBytes": 6852,
-   "bytes": 6852,
+   "bytes": 7008,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 156,
    "parser": "acorn (module)",
@@ -61787,10 +61789,10 @@
    "mode": "100644",
    "oid": "a675317644d5ced90bdee5de8b8255950a81211a",
    "blobBytes": 16761,
-   "bytes": 16761,
+   "bytes": 17081,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 320,
    "parser": "acorn (module)",
@@ -61815,10 +61817,10 @@
    "mode": "100644",
    "oid": "c61db000520140b183136c371aa51e0d9e6fa6bd",
    "blobBytes": 2389,
-   "bytes": 2389,
+   "bytes": 2448,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 59,
    "parser": "acorn (module)",
@@ -61838,10 +61840,10 @@
    "mode": "100644",
    "oid": "ed9e33bf8dee0431d9542a7aa71ad7a4170895e7",
    "blobBytes": 305,
-   "bytes": 305,
+   "bytes": 315,
    "eol": {
     "index": "lf",
-    "worktree": "lf"
+    "worktree": "crlf"
    },
    "lines": 10,
    "parser": "acorn (module)",
@@ -233666,7 +233668,7 @@
     "file": "README.md",
     "count": 1,
     "firstLine": 72,
-    "sample": "https://github.com/chara1145142/ark-pass-game.git"
+    "sample": "https://github.com/zerogzy/ark-pass-game.git"
    },
    {
     "host": "your-domain.example",

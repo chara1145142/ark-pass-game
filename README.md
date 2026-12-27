@@ -69,7 +69,7 @@ design/                      3D 卡面视觉原型、卡面生成/渲染脚本�
 
 ```bash
 # 1. 取仓库到 /opt/ark-game（bootstrap 默认使用此路径）
-sudo git clone https://github.com/chara1145142/ark-pass-game.git /opt/ark-game
+sudo git clone https://github.com/zerogzy/ark-pass-game.git /opt/ark-game
 cd /opt/ark-game
 
 # 2. 如有已有网站的默认 nginx 站点，可先关闭；否则会与你自己的域名绑定冲突

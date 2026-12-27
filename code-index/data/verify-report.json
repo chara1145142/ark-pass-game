@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-27T08:52:23.904Z",
- "commit": "7afc7c3f0bb2a40f137c404c64dad34aa1bc6350",
+ "generatedAt": "2026-12-27T10:04:01.135Z",
+ "commit": "2da25ed43b115b4f60206aec03cef2b036f805f7",
  "pass": true,
  "mutationsDetected": true,
  "results": [
@@ -40,9 +40,9 @@
    "numbers": {
     "HEAD文件": 3151,
     "索引": 3151,
-    "与HEAD一致": 3151,
-    "未提交改动": 0,
-    "commit": "7afc7c3"
+    "与HEAD一致": 3150,
+    "未提交改动": 1,
+    "commit": "2da25ed"
    },
    "problems": [],
    "problemCount": 0
@@ -54,8 +54,8 @@
    "pass": true,
    "numbers": {
     "已哈希": 3151,
-    "原始字节一致": 3094,
-    "仅换行符不同": 57,
+    "原始字节一致": 3008,
+    "仅换行符不同": 143,
     "不一致": 0
    },
    "problems": [],
