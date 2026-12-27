@@ -4,25 +4,25 @@
    Pass Print / Pass Narrow 是盒面印刷体，界面里用来排数字和期号；宋体只留给品牌字。 */
 @font-face {
   font-family: "YYZ Serif";
-  src: url("./fonts/yyz-serif.woff2?v=20261227-56") format("woff2");
+  src: url("./fonts/yyz-serif.woff2?v=20261227-57") format("woff2");
   font-weight: 700;
   font-display: swap;
 }
 @font-face {
   font-family: "Pass Print";
-  src: url("./fonts/print-latin.woff2?v=20261227-56") format("woff2");
+  src: url("./fonts/print-latin.woff2?v=20261227-57") format("woff2");
   font-weight: 500 900;
   font-display: swap;
 }
 @font-face {
   font-family: "Pass Print SC";
-  src: url("./fonts/print-sc.woff2?v=20261227-56") format("woff2");
+  src: url("./fonts/print-sc.woff2?v=20261227-57") format("woff2");
   font-weight: 400 800;
   font-display: swap;
 }
 @font-face {
   font-family: "Pass Narrow";
-  src: url("./fonts/print-narrow.woff2?v=20261227-56") format("woff2");
+  src: url("./fonts/print-narrow.woff2?v=20261227-57") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
@@ -345,6 +345,7 @@ body.game-open.theme-dark { --rise: #f0625c; --fall: #35ba86; }
 .r-epic { --rarity-line: #a678e2; }
 .r-legendary { --rarity-line: #e9bf55; }
 .r-ultimate { --rarity-line: #f0463c; }
+.prism { --rarity-line: #a99bff; }
 
 .notice-row { min-height: 48px; }
 .notice-title { font-size: 14px; }
@@ -408,15 +409,19 @@ button.me-row:hover { color: var(--accent); }
 .r-epic { --rarity-ink: #8453c2; }
 .r-legendary { --rarity-ink: #9a6b00; }
 .r-ultimate { --rarity-ink: #c9241b; }
+.prism { --rarity-ink: #6a55d9; }
 .theme-dark .r-rare { --rarity-ink: #7bb3ff; }
 .theme-dark .r-epic { --rarity-ink: #c79bff; }
 .theme-dark .r-legendary { --rarity-ink: #f2c84b; }
 .theme-dark .r-ultimate { --rarity-ink: #ff7168; }
+.theme-dark .prism { --rarity-ink: #c4baff; }
 /* 4 星以上的缩略图隔几秒扫过一道光 */
 .pass-tile:is(.r-epic, .r-legendary, .r-ultimate) .art::after { content: ""; position: absolute; inset: -20% -60%; background: linear-gradient(112deg, transparent 42%, rgb(255 255 255 / .16) 47%, rgb(200 190 255 / .5) 50%, rgb(255 200 220 / .18) 53%, transparent 58%); transform: translateX(-70%); animation: tile-sweep 5.5s ease-in-out infinite; pointer-events: none; }
 .pass-tile.r-legendary .art::after { background: linear-gradient(112deg, transparent 40%, rgb(255 236 170 / .2) 46%, rgb(255 226 130 / .66) 50%, rgb(255 180 90 / .22) 54%, transparent 60%); animation-duration: 4s; }
 .pass-tile.r-ultimate .art::after { background: linear-gradient(112deg, transparent 40%, rgb(255 170 150 / .2) 46%, rgb(255 110 90 / .66) 50%, rgb(255 60 40 / .22) 54%, transparent 60%); animation-duration: 3.4s; }
 .pass-tile.r-ultimate .art { box-shadow: 0 0 0 1.5px var(--rarity-line), 0 6px 22px -4px rgb(240 50 40 / .7); }
+.pass-tile.prism .art::after { background: linear-gradient(112deg, transparent 38%, rgb(255 120 200 / .3) 44%, rgb(150 120 255 / .5) 49%, rgb(90 200 255 / .5) 53%, rgb(120 255 200 / .25) 57%, transparent 62%); }
+.pass-tile.prism .art { box-shadow: 0 0 0 1.5px var(--rarity-line), 0 6px 22px -4px rgb(150 130 255 / .75); }
 .pass-tile.r-legendary .art { box-shadow: 0 0 0 1.5px var(--rarity-line), 0 6px 20px -4px rgb(233 180 60 / .6); }
 .pass-tile.r-epic .art { box-shadow: 0 0 0 1.5px var(--rarity-line), 0 6px 18px -6px rgb(150 100 230 / .6); }
 @keyframes tile-sweep { 0%, 55% { transform: translateX(-70%); } 100% { transform: translateX(70%); } }

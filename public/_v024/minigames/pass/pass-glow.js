@@ -1,10 +1,10 @@
-// 通行证背后的光和飘动的光点。素面和 3 星只有一圈柔光；4 星以上的特殊款式（pass-traits.js 的 FINISHES）各有四种样子，6 星是 5 星那四种的红色版。
+// 通行证背后的光和飘动的光点。素面和 3 星只有一圈柔光；4 星以上的特殊款式（pass-traits.js 的 FINISHES）各有四种样子，6 星是 5 星那四种的红色版，棱彩版则是彩虹色。
 // 检视和开盒亮相共用。
 import * as THREE from './vendor/three.module.min.js';
 
 const FLAT_VERTEX = 'varying vec2 coord; void main() { coord = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }';
 const AURA_FRAGMENT = `
-uniform vec3 tint; uniform float tier, finish, time, power, burst; varying vec2 coord;
+uniform vec3 tint; uniform float tier, finish, prism, time, power, burst; varying vec2 coord;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 71.7))) * 4375.5); }
 float noise(vec2 p) {
   vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
@@ -56,7 +56,8 @@ void main() {
       color = mix(color, rainbow(angle * .48 + far), beam * .8);
     }
   }
-  if (tier > 3.5) {
+  if (prism > .5) color = mix(rainbow(angle / 6.2832 + far * .7 - time * .05), vec3(1.), .3 + .4 * soft);
+  else if (tier > 3.5) {
     float heat = max(color.r, max(color.g, color.b));
     color = mix(vec3(1., .05, .04), vec3(1., .62, .45), heat * heat * soft);
   }
@@ -69,8 +70,9 @@ void main() {
 }`;
 // flow：0 往上飘，1 往下落，2 绕着卡转，3 火星，往上窜得快。
 const MOTE_VERTEX = `
-attribute vec4 born; uniform float time, scale, flow, burst; varying float life;
+attribute vec4 born; uniform float time, scale, flow, burst; varying float life, own;
 void main() {
+  own = born.z;
   float t = fract(time * born.w * (flow > 2.5 ? 2.6 : 1.) + born.z);
   life = sin(t * 3.1416) * (.55 + .45 * sin(time * 3. + born.z * 40.));
   float sway = .16 * sin(time * (flow > 2.5 ? 2.4 : .6) + born.z * 20.);
@@ -88,16 +90,17 @@ void main() {
   gl_PointSize = scale * (.5 + born.z) * (1. + 1.4 * (1. - burst)) / -place.z;
 }`;
 const MOTE_FRAGMENT = `
-uniform vec3 tint; uniform float power; varying float life;
+uniform vec3 tint; uniform float power, prism; varying float life, own;
 void main() {
   vec2 p = abs(gl_PointCoord - .5) * 2.;
   float star = max(0., 1. - length(p)) * .5 + pow(max(0., 1. - p.x), 9.) * (1. - p.y) + pow(max(0., 1. - p.y), 9.) * (1. - p.x);
-  gl_FragColor = vec4(mix(tint, vec3(1.), .5), clamp(star * life * power, 0., 1.));
+  vec3 color = prism > .5 ? .5 + .5 * cos(6.2832 * (own + vec3(.1, .39, .67))) : tint;
+  gl_FragColor = vec4(mix(color, vec3(1.), .5), clamp(star * life * power, 0., 1.));
 }`;
 const FLOW = { 2: [0, 1, 0, 2, 0], 3: [0, 0, 1, 3, 2], 4: [0, 0, 1, 3, 2] };
 
 /** 一张卡的背景光。art 来自 passArt()，color 是品质色；普通的素面卡没有，返回 null。用完要 dispose()。 */
-export function makeGlow({ tier, finish }, color) {
+export function makeGlow({ tier, finish, prism }, color) {
   if (!tier && !finish) return null;
   const group = new THREE.Group();
   const tint = { value: new THREE.Color(color).convertLinearToSRGB() };
@@ -105,7 +108,7 @@ export function makeGlow({ tier, finish }, color) {
   const power = { value: 1 };
   const burst = { value: 1 };
   const glowing = (vertexShader, fragmentShader, extra) => new THREE.ShaderMaterial({
-    uniforms: { tint, time, power, burst, ...extra }, vertexShader, fragmentShader, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { tint, time, power, burst, prism: { value: prism ? 1 : 0 }, ...extra }, vertexShader, fragmentShader, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
   });
   const aura = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), glowing(FLAT_VERTEX, AURA_FRAGMENT, { tier: { value: tier }, finish: { value: finish } }));
   aura.position.z = -1.6;

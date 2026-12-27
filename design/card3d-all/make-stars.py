@@ -1,12 +1,13 @@
-"""把成品卡面上的品质标换成星星，并从传说卡做出究极卡。
+"""把成品卡面上的品质标换成星星，并从 5 星卡做出两种 6 星卡。
 
   pip install numpy pillow opencv-python-headless onnxruntime
   模型和 make-cutout.py 用的一样：https://huggingface.co/skytnt/anime-seg 的 isnetis.onnx
-  在仓库根目录运行：python design/card3d-all/make-stars.py isnetis.onnx 临时目录
+  在仓库根目录运行：python design/card3d-all/make-stars.py isnetis.onnx 临时目录 [--only-ultimate]，加上最后一项就只做 6 星卡
 
 1. 品质标：框和底色不动，抹掉里面的字，按品质画 2–5 颗星，直接改写 media/card-faces/ 和 media/thumbs/。重复运行结果一样。
-2. 究极卡：data/catalog.json 里带 "ultimate": true 的干员，用精二的画面，人物不变，背景换成红色调，六颗红星；
-   输出 card-faces、card-art、card-depth、thumbs 四张图，并写进两份 card-assets.json。
+2. 6 星卡：data/catalog.json 里带 "ultimate": true 的干员，用精二的画面，人物不变，各做两张：
+   _3 背景换成红色调；_4 是棱彩版，人物抠出来放在白底的炫彩鳞片上，文字栏也是白的。
+   每张输出 card-faces、card-art、card-depth、thumbs 四张图，并写进两份 card-assets.json。已经有的不重做，要重做先删掉卡面。
 外来的整套新卡面要先跑 make-cutout.py 和 make-depth.py，再跑这个。跑完把 app/catalog.js 的 ART_VERSION 加 1。
 """
 import importlib
@@ -14,6 +15,7 @@ import json
 import shutil
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from functools import cache
 from pathlib import Path
 
 import cv2
@@ -26,6 +28,7 @@ MEDIA, WIDE, TALL, PANEL = cut.MEDIA, cut.WIDE, cut.TALL, cut.PANEL
 LABEL = (581, 78, 661, 110)
 # 蓝色的火焰和斗篷被一起认成人物的干员，蓝的部分也算背景。
 COLD = {'char_172_svrash'}
+SCALE = 64  # 棱彩版的鳞片有多宽，和 pass-model.js 的 pearl() 一致
 SERIAL = (1335, 1366)  # 编号所在的行
 # 2–6 星的颜色，前四个取自原来的字。
 INK = [(200, 204, 208), (150, 197, 255), (207, 175, 253), (250, 225, 150), (255, 104, 98)]
@@ -112,8 +115,23 @@ def numerals(assets):
     return found
 
 
-def ultimate(name, asset, serial, digits, people, mask):
-    source = MEDIA / 'card-faces' / Path(asset['face']).name
+def record(name, stage, serial, source):
+    stem = f'{serial:04d}_{source.stem.split("_", 1)[1][:-1]}{stage}'
+    return {'face': f'./media/card-faces/{stem}.jpg', 'art': f'./media/card-art/{name}_{stage}.webp', 'artKind': 'print', 'previewSerial': f'{serial:04d}'}
+
+
+def number(face, serial, digits):
+    """抹掉原来的编号，换上新的。字用现成的，剪下来的底是纯黑，取亮的一方就看不出接缝。"""
+    face[SERIAL[0]:SERIAL[1], 28:94] = face[SERIAL[0]:SERIAL[1], 95:96]
+    x = 32
+    for digit in f'{serial:04d}':
+        glyph = digits[digit]
+        spot = face[SERIAL[0]:SERIAL[1], x:x + glyph.shape[1]]
+        np.maximum(spot, glyph, out=spot)
+        x += glyph.shape[1] + 3
+
+
+def ultimate(name, source, serial, digits, people, mask):
     page = Image.open(source).convert('RGB')
     left, top, right, bottom = LABEL
     face = np.asarray(page).copy()
@@ -124,14 +142,7 @@ def ultimate(name, asset, serial, digits, people, mask):
         blue = (face[..., 2] - face[..., 0]) / np.maximum(face[..., 2], 40)
         person *= 1 - np.clip(cv2.GaussianBlur(blue, (0, 0), 2) * 3 - 0.45, 0, 1)
     fade = np.clip((np.arange(TALL) - PANEL[0]) / (PANEL[1] - PANEL[0]), 0, 1)[:, None, None]
-    # 原来的编号抹掉，换上新的；字用现成的，剪下来的底是纯黑，取亮的一方就看不出接缝。
-    face[SERIAL[0]:SERIAL[1], 28:94] = face[SERIAL[0]:SERIAL[1], 95:96]
-    x = 32
-    for digit in f'{serial:04d}':
-        glyph = digits[digit]
-        spot = face[SERIAL[0]:SERIAL[1], x:x + glyph.shape[1]]
-        np.maximum(spot, glyph, out=spot)
-        x += glyph.shape[1] + 3
+    number(face, serial, digits)
     result = bleed(face, person) * (1 - fade) + recolor(face) * fade
     page = Image.fromarray(result.clip(0, 255).astype(np.uint8))
     # 四周的细线和品质标的框也换成红色。
@@ -139,8 +150,7 @@ def ultimate(name, asset, serial, digits, people, mask):
     ImageDraw.Draw(page).rounded_rectangle((575, 72, 665, 115), 7, outline=(214, 66, 60), width=2)
     stars = label(4)
     page.paste(stars, LABEL[:2], stars)
-    stem = f'{serial:04d}_{source.stem.split("_", 1)[1][:-1]}3'
-    page.save(MEDIA / f'card-faces/{stem}.jpg', quality=93, subsampling=0)
+    page.save(MEDIA / 'card-faces' / Path(record(name, 3, serial, source)['face']).name, quality=93, subsampling=0)
     thumb(page, MEDIA / f'thumbs/{name}_3.jpg')
 
     art = Image.open(MEDIA / f'card-art/{name}_2.webp').convert('RGBA').resize((WIDE, TALL), Image.LANCZOS)
@@ -148,13 +158,122 @@ def ultimate(name, asset, serial, digits, people, mask):
     colored = bleed(art[..., :3], person)
     Image.fromarray(np.dstack([colored, art[..., 3]]).clip(0, 255).astype(np.uint8), 'RGBA').save(MEDIA / f'card-art/{name}_3.webp', quality=90, method=4)
     shutil.copyfile(MEDIA / f'card-depth/{name}_2.webp', MEDIA / f'card-depth/{name}_3.webp')
-    return {'face': f'./media/card-faces/{stem}.jpg', 'art': f'./media/card-art/{name}_3.webp', 'artKind': 'print', 'previewSerial': f'{serial:04d}'}
+
+
+def rainbow(turn):
+    return 0.5 + 0.5 * np.cos(2 * np.pi * (turn[..., None] + np.array([0.1, 0.39, 0.67])))
+
+
+@cache
+def pearl():
+    """棱彩版的底：珠光白的鳞片，一片压一片，颜色顺着卡面慢慢转。算法和 pass-model.js 的 pearl() 一致，网页里才能让它跟着角度变色。"""
+    # 放大一倍算再缩回来，鳞片边上才没有锯齿。
+    y, x = (np.mgrid[0:TALL * 2, 0:WIDE * 2] + 0.5) / 2
+    qx, qy = x / SCALE, y / SCALE
+    row = np.floor(qy * 2)
+    def nearest(row):
+        shift = np.mod(row, 2) * 0.5
+        cx = np.floor(qx - shift) + 0.5 + shift
+        return cx, row * 0.5, np.hypot(qx - cx, qy - row * 0.5)
+    cx, cy, far = nearest(row)
+    under = nearest(row + 1)
+    out = far > 0.5
+    cx, cy, far = np.where(out, under[0], cx), np.where(out, under[1], cy), np.where(out, under[2], far)
+    seed = np.mod(np.sin(cx * 41.3 + cy * 71.7) * 437.5, 1)
+    # 大半片是白的，越靠边越有颜色；每片的颜色和浓淡都不一样，挨着的也能看出差别。
+    turn = cx * 0.05 + cy * 0.07 + seed * 0.5 + far * 0.5
+    strong = 0.05 + 0.17 * seed * seed + (0.2 + 0.16 * seed) * np.clip((far - 0.12) / 0.38, 0, 1) ** 2
+    color = 1 - strong[..., None] * (1 - rainbow(turn))
+    line = np.clip((far - 0.462) / 0.02, 0, 1)
+    color = np.clip(color * (1 - line[..., None] * np.array([0.13, 0.13, 0.07])) + 0.02, 0, 1) * 255
+    return cv2.resize(color, (WIDE, TALL), interpolation=cv2.INTER_AREA)
+
+
+def gleam(turn):
+    """边框和星星的颜色：粉、紫、蓝、青循环，不经过黄绿，在白底上看得清。"""
+    ring = np.array([(247, 84, 160), (150, 92, 246), (66, 126, 250), (24, 178, 208), (247, 84, 160)], np.float32)
+    at = np.mod(turn, 1) * 4
+    low = np.floor(at).astype(int)
+    part = (at - low)[..., None]
+    return Image.fromarray((ring[low] * (1 - part) + ring[low + 1] * part).astype(np.uint8))
+
+
+def lettering(faces):
+    """顶上和左侧小字的浓淡。同一期的精一卡面字都一样、底是同一张深蓝，取中位数就只剩字。"""
+    layers = []
+    for path in faces:
+        light = cut.read(path).astype(np.float32).mean(2)
+        around = cv2.medianBlur(light.clip(0, 255).astype(np.uint8), 25).astype(np.float32)
+        layers.append(np.clip((light - around) / np.maximum(215 - around, 1), 0, 1))
+    alpha = np.median(layers, 0)
+    keep = np.zeros_like(alpha)
+    for left, top, right, bottom in cut.TYPE[:3]:
+        keep[top:bottom, left:right] = 1
+    return np.where(alpha > 0.06, alpha, 0) * keep
+
+
+def prism(name, source, serial, digits, people, siblings):
+    face = cut.read(source).astype(np.float32)
+    art = Image.open(MEDIA / f'card-art/{name}_2.webp').convert('RGBA').resize((WIDE, TALL), Image.LANCZOS)
+    art = np.asarray(art).astype(np.float32)
+    mask = cut.person(people, source) * art[..., 3] / 255
+    # 只留实打实的人物和紧挨着的发丝，离得远的半透明碎片是原来背景里的东西。
+    core = cv2.morphologyEx((mask > 0.88).astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+    _, parts, stats, _ = cv2.connectedComponentsWithStats(core)
+    big = np.isin(parts, [n for n in range(1, len(stats)) if stats[n, cv2.CC_STAT_AREA] > 1500]).astype(np.uint8)
+    reach = cv2.GaussianBlur(cv2.dilate(big, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25))).astype(np.float32), (0, 0), 4)
+    alpha = np.clip(mask * 1.45 - 0.35, 0, 1) * np.clip(reach * 1.6 - 0.3, 0, 1)
+    # 轮廓上混着原来的深色背景，换成里侧的颜色，不然放到白底上会有一圈黑边。
+    inner = (cv2.erode(mask, np.ones((5, 5), np.uint8)) > 0.9).astype(np.float32)
+    near = cv2.GaussianBlur(inner, (0, 0), 3)
+    spread = cv2.GaussianBlur(art[..., :3] * inner[..., None], (0, 0), 3) / np.maximum(near, 1e-3)[..., None]
+    trade = (np.clip((1 - alpha) * 1.6, 0, 1) * np.clip(near * 6, 0, 1))[..., None]
+    figure = art[..., :3] * (1 - trade) + spread * trade
+
+    fade = np.clip((np.arange(TALL) - PANEL[0]) / (PANEL[1] - PANEL[0]), 0, 1)[:, None]
+    paper = np.array([249, 249, 253], np.float32)
+    ground = pearl() * (1 - fade[..., None]) + paper * fade[..., None]
+    # 人物往鳞片上落一点淡影，不然像贴上去的。
+    shade = cv2.GaussianBlur(np.roll(alpha, (10, 6), (0, 1)), (0, 0), 14)[..., None] * (1 - fade[..., None])
+    ground *= 1 - shade * np.array([0.26, 0.24, 0.16])
+    solid = (alpha * (1 - fade))[..., None]
+    result = ground * (1 - solid) + figure * solid
+
+    number(face, serial, digits)
+    peak, gold = face.max(2), np.clip((face[..., 0] - face[..., 2]) / np.maximum(face[..., 0], 1) * 1.8 - 0.25, 0, 1)[..., None]
+    # 文字栏上沿有些卡还透着一点原画，减掉周围的亮度再取字；最底下一行小字本来就淡，单独放低门槛。
+    around = cv2.medianBlur(peak.clip(0, 255).astype(np.uint8), 61).astype(np.float32)
+    ink = np.clip((peak - 62) / 120, 0, 1)
+    ink[:1190] = np.clip((peak - around - 50) / 100, 0, 1)[:1190]
+    ink[1372:] = np.clip((peak - 34) / 50, 0, 1)[1372:] * 0.75
+    ink[:1128] = 0
+    ink = ink[..., None]
+    color = np.array([34, 36, 54]) * (1 - gold) + np.array([122, 88, 224]) * gold
+    result = result * (1 - ink) + color * ink
+    small = np.clip(lettering(siblings) * 1.4, 0, 1)[..., None] * (1 - solid)
+    result = result * (1 - small) + np.array([58, 52, 104]) * small
+    page = Image.fromarray(result.clip(0, 255).astype(np.uint8))
+
+    # 边框和品质标：一圈彩虹渐变的细线，星星一颗一个颜色。
+    lines = Image.new('L', (WIDE, TALL))
+    draw = ImageDraw.Draw(lines)
+    draw.rounded_rectangle((14, 14, WIDE - 15, TALL - 15), 11, outline=255, width=2)
+    draw.rounded_rectangle((575, 72, 665, 115), 7, outline=255, width=2)
+    y, x = np.mgrid[0:TALL, 0:WIDE]
+    page.paste(Image.new('RGB', page.size, 'white'), (0, 0), Image.fromarray(np.pad(np.full((40, 87), 215, np.uint8), ((74, TALL - 114), (577, WIDE - 664)))))
+    page.paste(gleam(x / WIDE * 0.8 + y / TALL * 1.6), (0, 0), lines)
+    page.paste(gleam((x - LABEL[0]) / (LABEL[2] - LABEL[0]) * 0.75), (0, 0), Image.fromarray(np.pad(np.asarray(label(4))[..., 3], ((LABEL[1], TALL - LABEL[3]), (LABEL[0], WIDE - LABEL[2])))))
+    page.save(MEDIA / 'card-faces' / Path(record(name, 4, serial, source)['face']).name, quality=93, subsampling=0)
+    thumb(page, MEDIA / f'thumbs/{name}_4.jpg')
+    Image.fromarray(np.dstack([figure, alpha * 255]).clip(0, 255).astype(np.uint8), 'RGBA').save(MEDIA / f'card-art/{name}_4.webp', quality=90, method=4)
+    shutil.copyfile(MEDIA / f'card-depth/{name}_2.webp', MEDIA / f'card-depth/{name}_4.webp')
 
 
 def main():
     model, folder = sys.argv[1], Path(sys.argv[2])
-    operators = [one for issue in json.loads(Path('data/catalog.json').read_text('utf8')) for one in issue['operators']]
-    assets = {key: one for key, one in json.loads(Path('data/card-assets.json').read_text('utf8')).items() if not key.endswith(':3')}
+    catalog = json.loads(Path('data/catalog.json').read_text('utf8'))
+    operators = [one for issue in catalog for one in issue['operators']]
+    assets = {key: one for key, one in json.loads(Path('data/card-assets.json').read_text('utf8')).items() if key[-1] in '12'}
     core = {one['id'] for one in operators if one['core']}
     tiers = [[], [], [], []]
     for key, asset in assets.items():
@@ -166,7 +285,22 @@ def main():
     sources = [MEDIA / 'card-faces' / Path(assets[f'{name}:2']['face']).name for name in chosen]
     cut.find_people(model, sources, folder)
     digits = numerals(assets)
-    made = {f'{name}:3': ultimate(name, assets[f'{name}:2'], len(assets) + 1 + n, digits, folder, masks[3]) for n, name in enumerate(chosen)}
+    issues = {one['id']: issue['operators'] for issue in catalog for one in issue['operators']}
+    made = {}
+    jobs = []
+    for stage in (3, 4):
+        for name, source in zip(chosen, sources):
+            serial = len(assets) + 1 + len(made)
+            made[f'{name}:{stage}'] = entry = record(name, stage, serial, source)
+            if (MEDIA / 'card-faces' / Path(entry['face']).name).exists():
+                continue
+            if stage == 3:
+                jobs.append((ultimate, name, source, serial, digits, folder, masks[3]))
+            else:
+                siblings = [MEDIA / 'card-faces' / Path(assets[f"{one['id']}:1"]['face']).name for one in issues[name]]
+                jobs.append((prism, name, source, serial, digits, folder, siblings))
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(lambda job: job[0](*job[1:]), jobs))
 
     if '--only-ultimate' not in sys.argv:
         for tier, group in enumerate(tiers):
@@ -185,7 +319,7 @@ def main():
     text = json.dumps(assets | made, ensure_ascii=False, indent=2) + '\n'
     for path in ('data/card-assets.json', 'design/card3d-all/card-assets.json'):
         Path(path).write_text(text, 'utf8', newline='\n')
-    print(f'{sum(map(len, tiers))} 张换了星星，究极 {len(made)} 张')
+    print(f'{sum(map(len, tiers))} 张 2–5 星，6 星 {len(made)} 张')
 
 
 if __name__ == '__main__':

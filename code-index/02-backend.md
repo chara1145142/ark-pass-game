@@ -10,7 +10,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 |---|---|---|---|
 | [`app/admin.js`](#f-fefad14ecf) | 91 | 9 | 运维用的命令行脚本（`node app/admin.js <子命令> [邮箱]`，也可用 `npm run admin --`），直接读写与服务端同一个 SQLite 库。六个子… |
 | [`app/auth.js`](#f-e8a50a699f) | 414 | 30 | 服务端的账号与会话层：负责会话 Cookie 的写入/清除、按 Cookie 令牌查会话、游客存档与设备（`X-RI-Device` 头）的绑定校验，以及游客入场、登录、绑定邮箱… |
-| [`app/catalog.js`](#f-46d4d69acf) | 107 | 25 | 卡池目录模块：模块加载时把 `data/catalog.json`（期 → 干员）展开成以 `<干员id>:<stage>` 为 key 的卡片元数据并推算稀有度，同时合并可选的… |
+| [`app/catalog.js`](#f-46d4d69acf) | 108 | 25 | 卡池目录模块：模块加载时把 `data/catalog.json`（期 → 干员）展开成以 `<干员id>:<stage>` 为 key 的卡片元数据并推算稀有度，同时合并可选的… |
 | [`app/config.js`](#f-ac5176d362) | 36 | 6 | 集中读取环境变量并导出唯一的 `config` 对象（监听地址、Cookie 名、会话时长、数据目录与各数据文件路径、请求体上限、日志级别、限流参数、恢复码有效期、每日刷新小时、… |
 | [`app/db.js`](#f-c18ecdc614) | 91 | 28 | SQLite 数据访问层：模块加载时用 `better-sqlite3` 打开 `config.sqlitePath`，设置 WAL、外键、`busy_timeout`，并执行 … |
 | [`app/draw.js`](#f-4d730287a9) | 348 | 34 | 抽卡与自动回收的服务端逻辑。导出 `draw`（`POST /api/draw`）和 `setAutoSell`（`POST /api/set_auto_sell`），两者都经内… |
@@ -26,7 +26,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | [`app/profile.js`](#f-cac0d9f37d) | 87 | 16 | 玩家资料：昵称和头像。昵称、头像编号存在存档的 `profile` 字段，图片存在 `avatars` 表。导出 `saveProfile`、`sendAvatar`、`clea… |
 | [`app/release.js`](#f-39429b437c) | 38 | 7 | 安卓安装包的发布信息与下载。读取 `releaseDir` 里的 `release.json` 和安装包，每次请求现读，换文件就算发布，不用重启。由 `server.js` 的两… |
 | [`app/server.js`](#f-75230ab44c) | 359 | 122 | 后端进程入口（`npm start`、systemd 的 `ark-game.service` 都执行 `node app/server.js`）：创建 Fastify 实例，装… |
-| [`app/showcase.js`](#f-0bc54b6e4c) | 113 | 16 | 「展示通行证」功能：从玩家存档里选出要展示的一张实例（手动指定的 `state.showcase.instance_id`，否则自动取磨损最低的一张）并拼出对外展示数据。导出 `… |
+| [`app/showcase.js`](#f-0bc54b6e4c) | 114 | 16 | 「展示通行证」功能：从玩家存档里选出要展示的一张实例（手动指定的 `state.showcase.instance_id`，否则自动取磨损最低的一张）并拼出对外展示数据。导出 `… |
 | [`app/state.js`](#f-607e749407) | 46 | 9 | 玩家存档（`players.state_json`）的辅助模块：加载 `data/seed-state.json` 作为新存档模板，导出 `newGuestState`、`app… |
 | [`app/stubs.js`](#f-1b08db705e) | 70 | 6 | 为旧版客户端启动时会请求、但本服务尚未实现的只读功能（广播、系统库存、持仓脉冲、编号查询）提供结构完整的空响应，让界面能渲染空状态而不是因缺字段报错。导出 `emptyOverv… |
 | [`app/util.js`](#f-232b5e880d) | 92 | 16 | 后端通用小工具集合，无状态、无数据库依赖：Unix 秒时间、随机玩家编号/令牌、SHA-256、Cookie 解析、邮箱与密码格式校验、邮箱打码，以及按 Asia/Shangha… |
@@ -111,7 +111,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 
 > 卡池目录模块：模块加载时把 `data/catalog.json`（期 → 干员）展开成以 `<干员id>:<stage>` 为 key 的卡片元数据并推算稀有度，同时合并可选的 `data/card-assets.json` 卡面路径，图片地址统一带版本号 `ART_VERSION`。6 星的概率、特殊款式的概率和种数也定在这里。导出 `TIERS` 以及 `getCard`、`getPoolKeys`、`quoteKeysForSeries`、`getCatalogPayload` 等只读查询，供 `draw.js`、`showcase.js` 和 `server.js` 的 `/api/catalog`、`/api/quotes` 使用；`allIssueNumbers`、`getCards` 目前没有调用方。
 
-- 类型 js · 107 行 · 3,853 字节 · blob `28bfba5fb0` · 解析：acorn (module) · 索引单元 25
+- 类型 js · 108 行 · 3,920 字节 · blob `e723283e5f` · 解析：acorn (module) · 索引单元 25
 - 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`app/draw.js`](#f-4d730287a9)、[`app/server.js`](#f-75230ab44c)、[`app/showcase.js`](#f-0bc54b6e4c)、[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`test/account.test.mjs`](10-deploy-meta.md#f-1c8d3be68c)
 - 引用：[`app/config.js`](#f-ac5176d362)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`public/_v024/minigames/pass/pass-traits.js`](03-frontend-js.md#f-ecaf34567e)
 
@@ -123,7 +123,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-1b6f17863a"></a>L2 | `node:path` | `path` | 外部模块 |
 | <a id="u-a840534952"></a>L3 | `./config.js` | `config` | [`app/config.js`](#f-ac5176d362) |
 
-**导出**：[`TIERS`](#u-3260208e98)、[`ULTIMATE_ODDS`](#u-6e494d18aa)、[`FINISH_ODDS`](#u-ba24e616cb)、[`FINISH_KINDS`](#u-412a7e4338)、[`quoteKeysForSeries`](#u-bbb6ec474f)、[`allIssueNumbers`](#u-37be6b5597)、[`getPoolKeys`](#u-5f9bec5cd2)、[`getCard`](#u-da8b9f7a16)、[`getCards`](#u-f5a66d8390)、[`getCatalogPayload`](#u-ca20b63370)
+**导出**：[`TIERS`](#u-3260208e98)、[`ULTIMATE_ODDS`](#u-6e494d18aa)、[`FINISH_ODDS`](#u-ba24e616cb)、[`FINISH_KINDS`](#u-412a7e4338)、[`quoteKeysForSeries`](#u-6ae2517f9d)、[`allIssueNumbers`](#u-edf2655091)、[`getPoolKeys`](#u-a9961f2c71)、[`getCard`](#u-9ef8aa484d)、[`getCards`](#u-6079094a88)、[`getCatalogPayload`](#u-3e1600f19e)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
@@ -139,16 +139,16 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-03bdc9f2e4"></a>L28 | const | `cards` | `Map`：卡片 key（`<干员id>:<stage>`，如 `char_002_amiya:1`）→ 卡片元数据 `{ key, id, name, title, number, stage, rarity, core, stars, profession, team, tint }` 外加可选的 `face`/`art`/`artKind`/`previewSerial`。模块加载时由 `for (… of catalog)` 填充（当前 784 张），是 `getCard`、`getCards`、`getPoolKeys(0)`、`getCatalogPayload` 的数据源。 |  |
 | <a id="u-e53c5b9556"></a>L29 | const | `issueCards` | `Map`：期号 `number`（数字）→ 该期全部卡片 key 的数组（按目录中干员顺序，每名干员 stage 1 在前）。供 `quoteKeysForSeries`、`allIssueNumbers`、`getPoolKeys` 按期查询。 |  |
 | <a id="u-a1323954a3"></a>L30 | const | `issues` | 按 `catalog.json` 顺序排列的期列表，每项 `{ number, tint, cards }`，其中 `cards` 与 `issueCards` 里存的是同一个 key 数组引用。只被 `getCatalogPayload` 用来输出响应的 `issues`。 |  |
-| <a id="u-ee553a790a"></a>L32–68 | 语句 | `for (… of catalog)` | 模块加载时把原始目录展开为卡片：每名干员按 `editions`（钳制到 1~2）生成 stage 1/2 的卡，标了 `ultimate` 的再加一张 stage 3，key 为 `${operator.id}:${stage}`，稀有度按 `TIERS[(core ? 2 : 0) + stage - 1]` 计算（非核心 1 阶 `common`、2 阶 `rare`；核心 1 阶 `epic`、2 阶 `legendary`），stage 3 固定为 `ultimate`。结果写入 `cards`、`issueCards`、`issues`；缺省处理：`name` 回退为 `id`、`tint` 回退 `#888888`、`stars` 回退 0，并把 `cardAssets[key]` 的卡面字段合并进去，其中 `face`、`art` 和另外拼出的缩略图 `thumb` 都经 `versioned` 加上版本号。 | → [`versioned`](#u-cacbedce3d) |
-| <a id="u-832e08ffef"></a>L38 | 回调 | ↳ `[1, 2, 3].filter(fn) callback(one)` | （内联小回调） |  |
-| <a id="u-8d205c7fc8"></a>L71–74 | 语句 | `for (… of cards.values())` | 给同一位干员的两张卡互相挂上 `pair`（对方的 `face` 地址），光栅卡倾斜时翻到它；没有另一阶段或对方没有卡面的不挂。 |  |
-| <a id="u-bbb6ec474f"></a>L76–80 | 函数 | `quoteKeysForSeries(series)` | 返回某卡池需要报价的卡片 key 列表：`series` 不是非负整数返回 `null`；`0`（混池）返回所有期的 key 拼接；其余返回该期的 key 数组，期号不存在返回 `null`。被 `server.js` 的 `POST /api/quotes` 使用，返回 `null` 时该接口回 400「期数不存在。」。 | ← [`app.post('/api/quotes')`](#u-2c3c8e1738) |
-| <a id="u-37be6b5597"></a>L82–84 | 函数 | `allIssueNumbers()` | 返回 `issueCards` 中全部期号组成的新数组（按目录顺序）。已导出，但目前 `app/` 内没有任何调用方。 |  |
-| <a id="u-5f9bec5cd2"></a>L86–89 | 函数 | `getPoolKeys(series)` | 返回抽卡池的卡片 key：`series === 0` 为全部卡（混池），否则为该期的 key 数组，期号不存在时返回空数组 `[]`（与 `quoteKeysForSeries` 返回 `null` 不同，也不校验入参类型）。被 `draw.js` 的 `buildPool` 调用，空数组会触发 400「这个卡池不存在。」。 | ← [`buildPool`](#u-09d001e97e) |
-| <a id="u-da8b9f7a16"></a>L91–93 | 函数 | `getCard(key)` | 按卡片 key 从 `cards` 取元数据对象，找不到返回 `null`。返回的是 Map 中的同一对象引用，调用方不应修改；被 `draw.js`（建池）和 `showcase.js`（排序比较、拼展示卡信息）使用。 | ← [`buildPool`](#u-09d001e97e) [`bestInstance`](#u-06ceb5dd7d) [`showcasePayload`](#u-04acfd3ac6) |
-| <a id="u-f5a66d8390"></a>L95–97 | 函数 | `getCards()` | 返回全部卡片元数据组成的新数组（元素仍是 `cards` 里的原对象）。已导出，但目前 `app/` 内没有任何调用方。 |  |
-| <a id="u-ca20b63370"></a>L99–107 | 函数 | `getCatalogPayload()` | 组装 `GET /api/catalog` 的响应 `{ tiers, finish_odds, ultimate_odds, issues, cards }`：`tiers` 即 `TIERS`，`finish_odds` 是每抽出特殊款式的概率，`ultimate_odds` 是两种卡池的 6 星概率，`issues` 是每期 `{ number, tint, cards }` 的浅拷贝，`cards` 是全部卡片元数据数组。该接口不需要登录；前端 `public/_v024/minigames/pass/app.js` 和脚本 `design/card3d-all/build-cards.mjs` 通过它获取卡池目录。 | ← [`app.get('/api/catalog')`](#u-236430ebe0) |
-| <a id="u-09fb729071"></a>L104 | 回调 | ↳ `issues.map(fn) callback(issue)` | （内联小回调） |  |
+| <a id="u-ee553a790a"></a>L32–69 | 语句 | `for (… of catalog)` | 模块加载时把原始目录展开为卡片：每名干员按 `editions`（钳制到 1~2）生成 stage 1/2 的卡，标了 `ultimate` 的再加 stage 3（红色）和 stage 4（白色棱彩）各一张，key 为 `${operator.id}:${stage}`，稀有度按 `TIERS[(core ? 2 : 0) + stage - 1]` 计算（非核心 1 阶 `common`、2 阶 `rare`；核心 1 阶 `epic`、2 阶 `legendary`），stage 3、4 固定为 `ultimate`，stage 4 的 `prism` 为 `true`、其余为 `false`。结果写入 `cards`、`issueCards`、`issues`；缺省处理：`name` 回退为 `id`、`tint` 回退 `#888888`、`stars` 回退 0，并把 `cardAssets[key]` 的卡面字段合并进去，其中 `face`、`art` 和另外拼出的缩略图 `thumb` 都经 `versioned` 加上版本号。 | → [`versioned`](#u-cacbedce3d) |
+| <a id="u-dc99237fb1"></a>L38 | 回调 | ↳ `[1, 2, 3, 4].filter(fn) callback(one)` | （内联小回调） |  |
+| <a id="u-0074f21dd0"></a>L72–75 | 语句 | `for (… of cards.values())` | 给同一位干员的两张卡互相挂上 `pair`（对方的 `face` 地址），光栅卡倾斜时翻到它；没有另一阶段或对方没有卡面的不挂。 |  |
+| <a id="u-6ae2517f9d"></a>L77–81 | 函数 | `quoteKeysForSeries(series)` | 返回某卡池需要报价的卡片 key 列表：`series` 不是非负整数返回 `null`；`0`（混池）返回所有期的 key 拼接；其余返回该期的 key 数组，期号不存在返回 `null`。被 `server.js` 的 `POST /api/quotes` 使用，返回 `null` 时该接口回 400「期数不存在。」。 | ← [`app.post('/api/quotes')`](#u-2c3c8e1738) |
+| <a id="u-edf2655091"></a>L83–85 | 函数 | `allIssueNumbers()` | 返回 `issueCards` 中全部期号组成的新数组（按目录顺序）。已导出，但目前 `app/` 内没有任何调用方。 |  |
+| <a id="u-a9961f2c71"></a>L87–90 | 函数 | `getPoolKeys(series)` | 返回抽卡池的卡片 key：`series === 0` 为全部卡（混池），否则为该期的 key 数组，期号不存在时返回空数组 `[]`（与 `quoteKeysForSeries` 返回 `null` 不同，也不校验入参类型）。被 `draw.js` 的 `buildPool` 调用，空数组会触发 400「这个卡池不存在。」。 | ← [`buildPool`](#u-09d001e97e) |
+| <a id="u-9ef8aa484d"></a>L92–94 | 函数 | `getCard(key)` | 按卡片 key 从 `cards` 取元数据对象，找不到返回 `null`。返回的是 Map 中的同一对象引用，调用方不应修改；被 `draw.js`（建池）和 `showcase.js`（排序比较、拼展示卡信息）使用。 | ← [`buildPool`](#u-09d001e97e) [`bestInstance`](#u-06ceb5dd7d) [`showcasePayload`](#u-04acfd3ac6) |
+| <a id="u-6079094a88"></a>L96–98 | 函数 | `getCards()` | 返回全部卡片元数据组成的新数组（元素仍是 `cards` 里的原对象）。已导出，但目前 `app/` 内没有任何调用方。 |  |
+| <a id="u-3e1600f19e"></a>L100–108 | 函数 | `getCatalogPayload()` | 组装 `GET /api/catalog` 的响应 `{ tiers, finish_odds, ultimate_odds, issues, cards }`：`tiers` 即 `TIERS`，`finish_odds` 是每抽出特殊款式的概率，`ultimate_odds` 是两种卡池的 6 星概率，`issues` 是每期 `{ number, tint, cards }` 的浅拷贝，`cards` 是全部卡片元数据数组。该接口不需要登录；前端 `public/_v024/minigames/pass/app.js` 和脚本 `design/card3d-all/build-cards.mjs` 通过它获取卡池目录。 | ← [`app.get('/api/catalog')`](#u-236430ebe0) |
+| <a id="u-86a51a52fb"></a>L105 | 回调 | ↳ `issues.map(fn) callback(issue)` | （内联小回调） |  |
 
 ### `app/config.js` <a id="f-ac5176d362"></a>
 
@@ -252,7 +252,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-75be683f74"></a>L46 | 回调 | ↳ `source.map(fn) callback(w)` | （内联小回调） |  |
 | <a id="u-9676ee6aae"></a>L47 | 回调 | ↳ `cleaned.reduce(fn) callback(a, b)` | （内联小回调） |  |
 | <a id="u-bf2394b23f"></a>L49 | 回调 | ↳ `cleaned.map(fn) callback(w)` | （内联小回调） |  |
-| <a id="u-09d001e97e"></a>L53–71 | 函数 | `buildPool(state, series)` | 为一次抽卡请求构建卡池：用 `getPoolKeys(series)` 取 key（为空抛 `HttpError(400, '这个卡池不存在。')`），按稀有度把卡片分到 `byTier` 的五个数组；有 6 星卡时按 `ULTIMATE_ODDS` 从 2 星里扣出 6 星的概率，并把没有卡的档位权重置 0；总权重不大于 0 抛 `HttpError(500, '卡池概率数据不完整。')`。返回 `{ byTier, weights, totalWeight }` 供 `pickFromPool` 使用；导出给测试核对概率。 | → [`getPoolKeys`](#u-5f9bec5cd2) [`HttpError`](#u-3d8d4af116) [`getCard`](#u-da8b9f7a16) [`absoluteOdds`](#u-2b5b4d6410)<br>← [`drawCore`](#u-b96abd5dd1) |
+| <a id="u-09d001e97e"></a>L53–71 | 函数 | `buildPool(state, series)` | 为一次抽卡请求构建卡池：用 `getPoolKeys(series)` 取 key（为空抛 `HttpError(400, '这个卡池不存在。')`），按稀有度把卡片分到 `byTier` 的五个数组；有 6 星卡时按 `ULTIMATE_ODDS` 从 2 星里扣出 6 星的概率，并把没有卡的档位权重置 0；总权重不大于 0 抛 `HttpError(500, '卡池概率数据不完整。')`。返回 `{ byTier, weights, totalWeight }` 供 `pickFromPool` 使用；导出给测试核对概率。 | → [`getPoolKeys`](#u-a9961f2c71) [`HttpError`](#u-3d8d4af116) [`getCard`](#u-9ef8aa484d) [`absoluteOdds`](#u-2b5b4d6410)<br>← [`drawCore`](#u-b96abd5dd1) |
 | <a id="u-0549e91618"></a>L56 | 回调 | ↳ `TIERS.map(fn) callback()` | （内联小回调） |  |
 | <a id="u-c7f30b6bd5"></a>L67 | 回调 | ↳ `rawWeights.map(fn) callback(w, index)` | （内联小回调） |  |
 | <a id="u-4c78f344ac"></a>L68 | 回调 | ↳ `weights.reduce(fn) callback(a, b)` | （内联小回调） |  |
@@ -905,9 +905,9 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-2f3b323cb2"></a>L104–108 | 回调 | ↳ `async app.post('/api/profile') callback(req)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-10dd98071a"></a>L109 | 语句 | `app.get('/api/avatar/:token')` | `GET /api/avatar/:token`：按随机编号返回头像图片，不需要登录。 | → [`sendAvatar`](#u-9b393dffc5) |
 | <a id="u-7bc55cbdf5"></a>L109 | 回调 | ↳ `app.get('/api/avatar/:token') callback(req, reply)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-2c3c8e1738"></a>L114–125 | 语句 | `app.post('/api/quotes')` | `POST /api/quotes`：要求有效会话；请求体 `series` 必须是非负整数，否则 400「参数错误。」，期数不存在则 400「期数不存在。」（`0` 表示全部期）。由于市场功能未实现，对该期每个卡牌 key 都返回空报价 `{ trend: [], count: 0, low: null }`，整体为 `{ series, server_time, quotes }`。这是为旧版落地页会话探测和行情页保留的接口，当前仓库里的前端 `app.js` 没有调用它。 | → [`requireSession`](#u-c8483a0a2f) [`HttpError`](#u-3d8d4af116) [`quoteKeysForSeries`](#u-bbb6ec474f) [`nowSec`](#u-7ef54d3d0b) |
+| <a id="u-2c3c8e1738"></a>L114–125 | 语句 | `app.post('/api/quotes')` | `POST /api/quotes`：要求有效会话；请求体 `series` 必须是非负整数，否则 400「参数错误。」，期数不存在则 400「期数不存在。」（`0` 表示全部期）。由于市场功能未实现，对该期每个卡牌 key 都返回空报价 `{ trend: [], count: 0, low: null }`，整体为 `{ series, server_time, quotes }`。这是为旧版落地页会话探测和行情页保留的接口，当前仓库里的前端 `app.js` 没有调用它。 | → [`requireSession`](#u-c8483a0a2f) [`HttpError`](#u-3d8d4af116) [`quoteKeysForSeries`](#u-6ae2517f9d) [`nowSec`](#u-7ef54d3d0b) |
 | <a id="u-577f7997a2"></a>L114–125 | 回调 | ↳ `async app.post('/api/quotes') callback(req, reply)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-236430ebe0"></a>L127 | 语句 | `app.get('/api/catalog')` | `GET /api/catalog`：无需登录，返回 `getCatalogPayload()` 的 `{ tiers, issues, cards }`（四档品质、各期卡牌 key 列表、全部卡牌元数据）。前端 `loadCatalog()` 和设计脚本 `design/card3d-all/build-cards.mjs` 都从这里取卡池资料。 | → [`getCatalogPayload`](#u-ca20b63370) |
+| <a id="u-236430ebe0"></a>L127 | 语句 | `app.get('/api/catalog')` | `GET /api/catalog`：无需登录，返回 `getCatalogPayload()` 的 `{ tiers, issues, cards }`（四档品质、各期卡牌 key 列表、全部卡牌元数据）。前端 `loadCatalog()` 和设计脚本 `design/card3d-all/build-cards.mjs` 都从这里取卡池资料。 | → [`getCatalogPayload`](#u-3e1600f19e) |
 | <a id="u-1689fe0e72"></a>L127 | 回调 | ↳ `async app.get('/api/catalog') callback()` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-0a73ea9224"></a>L130 | 语句 | `app.get('/api/app_release')` | `GET /api/app_release`：查当前发布的安卓版本，不需要登录。由前端 `update.js` 调用。 | → [`releaseInfo`](#u-7ba1f01cee) |
 | <a id="u-5bc35a431f"></a>L130 | 回调 | ↳ `async app.get('/api/app_release') callback()` | （与所在语句同范围，说明见其上级） |  |
@@ -917,9 +917,9 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-2b676f175d"></a>L133–136 | 回调 | ↳ `async app.post('/api/draw') callback(req)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-ea71f12360"></a>L138–141 | 语句 | `app.post('/api/set_auto_sell')` | `POST /api/set_auto_sell`：要求有效会话，调用 `setAutoSell(session, body)`，把规范化后的自动回收配置写入存档的 `auto_sell_cfg`（同样需要 `request_id` 做幂等），返回 `{ state }`。启用自动回收却没有勾选任何品质时返回 400「至少要启用一个自动回收品质。」。 | → [`requireSession`](#u-c8483a0a2f) [`setAutoSell`](#u-8570f17be6) |
 | <a id="u-ece736e8e9"></a>L138–141 | 回调 | ↳ `async app.post('/api/set_auto_sell') callback(req)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-869777da29"></a>L143–146 | 语句 | `app.post('/api/showcase')` | `POST /api/showcase`：要求有效会话，调用 `setShowcase(session, body)` 设置或清除「我的展示」。`instance_id` 为空（`null`、空串或缺省）时删除 `state.showcase`，否则必须是玩家持有的实例（不存在返回 404，非数字返回 400）；写回 `players.state_json` 并把 `version` 加 1，返回 `{ showcase }`。 | → [`requireSession`](#u-c8483a0a2f) [`setShowcase`](#u-ed102a09bb) |
+| <a id="u-869777da29"></a>L143–146 | 语句 | `app.post('/api/showcase')` | `POST /api/showcase`：要求有效会话，调用 `setShowcase(session, body)` 设置或清除「我的展示」。`instance_id` 为空（`null`、空串或缺省）时删除 `state.showcase`，否则必须是玩家持有的实例（不存在返回 404，非数字返回 400）；写回 `players.state_json` 并把 `version` 加 1，返回 `{ showcase }`。 | → [`requireSession`](#u-c8483a0a2f) [`setShowcase`](#u-d146acc65d) |
 | <a id="u-c2a3bb1c96"></a>L143–146 | 回调 | ↳ `async app.post('/api/showcase') callback(req)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-637a13c0dd"></a>L148 | 语句 | `app.get('/api/public_showcase/:player')` | `GET /api/public_showcase/:player`：无需登录的公开展示接口，返回 `getPublicShowcase(req.params.player)` 的展示数据（`owner`、`custom`、`empty`、`item`、`card`）。玩家编号不符合 `/^[a-zA-Z0-9_-]{6,80}$/` 或查无此人时返回 404「没有找到这个展示。」；供公开分享页 `public/_v024/minigames/pass/showcase.js` 使用。 | → [`getPublicShowcase`](#u-3ad8bf3ee5) |
+| <a id="u-637a13c0dd"></a>L148 | 语句 | `app.get('/api/public_showcase/:player')` | `GET /api/public_showcase/:player`：无需登录的公开展示接口，返回 `getPublicShowcase(req.params.player)` 的展示数据（`owner`、`custom`、`empty`、`item`、`card`）。玩家编号不符合 `/^[a-zA-Z0-9_-]{6,80}$/` 或查无此人时返回 404「没有找到这个展示。」；供公开分享页 `public/_v024/minigames/pass/showcase.js` 使用。 | → [`getPublicShowcase`](#u-23e8fcd965) |
 | <a id="u-334cb67b0d"></a>L148 | 回调 | ↳ `async app.get('/api/public_showcase/:player') callback(req)` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-7b59ceffe5"></a>L151–154 | 语句 | `app.post('/api/market_snapshot')` | `POST /api/market_snapshot`：要求有效会话，返回 `marketSnapshot` 的行情页数据，供前端每 2 秒轮询。 | → [`requireSession`](#u-c8483a0a2f) [`marketSnapshot`](#u-ec307bbbea) |
 | <a id="u-aaa7868af0"></a>L151–154 | 回调 | ↳ `async app.post('/api/market_snapshot') callback(req)` | （与所在语句同范围，说明见其上级） |  |
@@ -998,7 +998,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 
 > 「展示通行证」功能：从玩家存档里选出要展示的一张实例（手动指定的 `state.showcase.instance_id`，否则自动取磨损最低的一张）并拼出对外展示数据。导出 `showcasePayload`、`setShowcase`（`POST /api/showcase`，事务内改写存档）和 `getPublicShowcase`（`GET /api/public_showcase/:player`，免登录只读），由 `server.js` 挂到路由上；显示名和头像来自 `profile.js`。
 
-- 类型 js · 113 行 · 4,095 字节 · blob `556b995397` · 解析：acorn (module) · 索引单元 16
+- 类型 js · 114 行 · 4,120 字节 · blob `dd766ab294` · 解析：acorn (module) · 索引单元 16
 - 被引用：[`app/server.js`](#f-75230ab44c)
 - 引用：[`app/catalog.js`](#f-46d4d69acf)、[`app/db.js`](#f-c18ecdc614)、[`app/errors.js`](#f-e9332ddcda)、[`app/profile.js`](#f-cac0d9f37d)、[`app/state.js`](#f-607e749407)
 
@@ -1012,21 +1012,21 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-9684c7b3e1"></a>L4 | `./profile.js` | `ownerLabel, profileOf` | [`app/profile.js`](#f-cac0d9f37d) |
 | <a id="u-6b742fea7a"></a>L5 | `./state.js` | `parseState` | [`app/state.js`](#f-607e749407) |
 
-**导出**：[`showcasePayload`](#u-04acfd3ac6)、[`setShowcase`](#u-ed102a09bb)、[`getPublicShowcase`](#u-3ad8bf3ee5)
+**导出**：[`showcasePayload`](#u-04acfd3ac6)、[`setShowcase`](#u-d146acc65d)、[`getPublicShowcase`](#u-23e8fcd965)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-2bf3ac4bf4"></a>L7–11 | 函数 | `ownedInstances(state)` | 从存档取出有效的持有实例：`state.instances` 不是数组时返回 `[]`，否则过滤出「是对象、有 `key`、`instance_id` 能转成有限数字」的项。被 `bestInstance`、`selectedInstance`、`setShowcase` 共用。 | ← [`bestInstance`](#u-06ceb5dd7d) [`selectedInstance`](#u-8bcdab0aec) [`setShowcase`](#u-ed102a09bb) |
+| <a id="u-2bf3ac4bf4"></a>L7–11 | 函数 | `ownedInstances(state)` | 从存档取出有效的持有实例：`state.instances` 不是数组时返回 `[]`，否则过滤出「是对象、有 `key`、`instance_id` 能转成有限数字」的项。被 `bestInstance`、`selectedInstance`、`setShowcase` 共用。 | ← [`bestInstance`](#u-06ceb5dd7d) [`selectedInstance`](#u-8bcdab0aec) [`setShowcase`](#u-d146acc65d) |
 | <a id="u-dc406aa25c"></a>L9 | 回调 | ↳ `state.instances.filter(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-06ceb5dd7d"></a>L13–27 | 函数 | `bestInstance(state)` | 玩家没有手动指定展示卡时的默认选择：在持有实例里取 `wear_float` 最小的一张；磨损相同取稀有度更高的；仍相同取 `instance_id` 更大（更新获得）的。没有任何实例时返回 `null`。 | → [`ownedInstances`](#u-2bf3ac4bf4) [`getCard`](#u-da8b9f7a16)<br>← [`selectedInstance`](#u-8bcdab0aec) |
+| <a id="u-06ceb5dd7d"></a>L13–27 | 函数 | `bestInstance(state)` | 玩家没有手动指定展示卡时的默认选择：在持有实例里取 `wear_float` 最小的一张；磨损相同取稀有度更高的；仍相同取 `instance_id` 更大（更新获得）的。没有任何实例时返回 `null`。 | → [`ownedInstances`](#u-2bf3ac4bf4) [`getCard`](#u-9ef8aa484d)<br>← [`selectedInstance`](#u-8bcdab0aec) |
 | <a id="u-d567f74a72"></a>L16–26 | 回调 | ↳ `[...items].sort(fn) callback(a, b)` | 排序比较函数：先按 `wear_float` 升序，再按卡在 `TIERS` 里的档位降序（目录里查不到的卡记为 -1），最后按 `instance_id` 降序。 |  |
 | <a id="u-8bcdab0aec"></a>L29–37 | 函数 | `selectedInstance(state)` | 决定展示哪一张实例：`state.showcase.instance_id` 是有限数字且该实例仍在仓库中时返回 `{ item, custom: true }`；否则（未设置或已不再持有）回退为 `{ item: bestInstance(state), custom: false }`，此时 `item` 可能是 `null`。 | → [`ownedInstances`](#u-2bf3ac4bf4) [`bestInstance`](#u-06ceb5dd7d)<br>← [`showcasePayload`](#u-04acfd3ac6) |
 | <a id="u-293ecb06a3"></a>L33 | 回调 | ↳ `items.find(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-04acfd3ac6"></a>L39–75 | 函数 | `showcasePayload(state)` | 由存档生成展示数据 `{ owner: { id, label, avatar }, custom, empty, item, card }`。没有可展示实例时 `custom: false`、`empty: true` 且 `item`/`card` 为 `null`；否则 `item` 为 `{ instance_id, key, rarity, serial_number, wear_float, finish }`（`rarity` 依次回退到目录稀有度、`common`，编号和磨损缺省为 0，早先的卡没有 `finish` 就不带），`card` 取目录元数据里的 `{ key, id, name, title, number, stage, rarity, face, art, artKind }` 并另加一个与 `number` 同值的 `issue`（目录里查不到则为 `null`）。导出，被 `setShowcase` 和 `getPublicShowcase` 使用；注意 `owner.id` 是完整的 `player_id`，会随公开接口返回。 | → [`profileOf`](#u-68fed1d0e2) [`ownerLabel`](#u-3b320a2c77) [`selectedInstance`](#u-8bcdab0aec) [`getCard`](#u-da8b9f7a16)<br>← [`setShowcase`](#u-ed102a09bb) [`getPublicShowcase`](#u-3ad8bf3ee5) |
-| <a id="u-ed102a09bb"></a>L77–102 | 函数 | `async setShowcase(session, body = {})` | `POST /api/showcase` 的处理函数：在事务中设置或清除当前会话玩家的展示通行证，返回 `{ showcase }`（即 `showcasePayload` 的结果）。`body.instance_id` 为 `null`、空串或缺省时删除 `state.showcase`（恢复自动选最佳），否则必须是该玩家持有的实例。它不走幂等表，不需要 `request_id`。 | → [`withTransaction`](#u-a1db5820a4) [`HttpError`](#u-3d8d4af116) [`parseState`](#u-dd31a95096) [`ownedInstances`](#u-2bf3ac4bf4) [`showcasePayload`](#u-04acfd3ac6)<br>← [`app.post('/api/showcase')`](#u-869777da29) |
-| <a id="u-e8e7e5afaf"></a>L78–101 | 回调 | ↳ `async withTransaction(fn) callback(conn)` | 事务体：读 `players.state_json`（无行抛 404「玩家存档不存在。」）；`instance_id` 不是有限数字抛 400「展示通行证参数错误。」，不在持有实例中抛 404「没有找到这张通行证，请刷新仓库后重试。」；写入 `state.showcase = { instance_id }` 或删除该字段后执行 `UPDATE players SET state_json = ?, version = version + 1`，返回 `{ showcase: showcasePayload(state) }`。 |  |
-| <a id="u-fe4fe094e5"></a>L92 | 回调 | 　↳ `ownedInstances(state).find(fn) callback(entry)` | （内联小回调） |  |
-| <a id="u-3ad8bf3ee5"></a>L104–113 | 函数 | `async getPublicShowcase(playerId)` | 公开（免登录）的展示查询，供 `GET /api/public_showcase/:player` 使用：`playerId` 不匹配 `/^[a-zA-Z0-9_-]{6,80}$/` 或在 `players` 表里查不到都抛 404「没有找到这个展示。」，否则只读地解析存档并返回 `showcasePayload`。前端 `public/_v024/minigames/pass/showcase.js` 调用该接口。 | → [`HttpError`](#u-3d8d4af116) [`query`](#u-6b241a7273) [`parseState`](#u-dd31a95096) [`showcasePayload`](#u-04acfd3ac6)<br>← [`app.get('/api/public_showcase/:player')`](#u-637a13c0dd) |
+| <a id="u-04acfd3ac6"></a>L39–76 | 函数 | `showcasePayload(state)` | 由存档生成展示数据 `{ owner: { id, label, avatar }, custom, empty, item, card }`。没有可展示实例时 `custom: false`、`empty: true` 且 `item`/`card` 为 `null`；否则 `item` 为 `{ instance_id, key, rarity, serial_number, wear_float, finish }`（`rarity` 依次回退到目录稀有度、`common`，编号和磨损缺省为 0，早先的卡没有 `finish` 就不带），`card` 取目录元数据里的 `{ key, id, name, title, number, stage, prism, rarity, face, art, artKind }` 并另加一个与 `number` 同值的 `issue`（目录里查不到则为 `null`）。导出，被 `setShowcase` 和 `getPublicShowcase` 使用；注意 `owner.id` 是完整的 `player_id`，会随公开接口返回。 | → [`profileOf`](#u-68fed1d0e2) [`ownerLabel`](#u-3b320a2c77) [`selectedInstance`](#u-8bcdab0aec) [`getCard`](#u-9ef8aa484d)<br>← [`setShowcase`](#u-d146acc65d) [`getPublicShowcase`](#u-23e8fcd965) |
+| <a id="u-d146acc65d"></a>L78–103 | 函数 | `async setShowcase(session, body = {})` | `POST /api/showcase` 的处理函数：在事务中设置或清除当前会话玩家的展示通行证，返回 `{ showcase }`（即 `showcasePayload` 的结果）。`body.instance_id` 为 `null`、空串或缺省时删除 `state.showcase`（恢复自动选最佳），否则必须是该玩家持有的实例。它不走幂等表，不需要 `request_id`。 | → [`withTransaction`](#u-a1db5820a4) [`HttpError`](#u-3d8d4af116) [`parseState`](#u-dd31a95096) [`ownedInstances`](#u-2bf3ac4bf4) [`showcasePayload`](#u-04acfd3ac6)<br>← [`app.post('/api/showcase')`](#u-869777da29) |
+| <a id="u-f308bee711"></a>L79–102 | 回调 | ↳ `async withTransaction(fn) callback(conn)` | 事务体：读 `players.state_json`（无行抛 404「玩家存档不存在。」）；`instance_id` 不是有限数字抛 400「展示通行证参数错误。」，不在持有实例中抛 404「没有找到这张通行证，请刷新仓库后重试。」；写入 `state.showcase = { instance_id }` 或删除该字段后执行 `UPDATE players SET state_json = ?, version = version + 1`，返回 `{ showcase: showcasePayload(state) }`。 |  |
+| <a id="u-6b71c69f52"></a>L93 | 回调 | 　↳ `ownedInstances(state).find(fn) callback(entry)` | （内联小回调） |  |
+| <a id="u-23e8fcd965"></a>L105–114 | 函数 | `async getPublicShowcase(playerId)` | 公开（免登录）的展示查询，供 `GET /api/public_showcase/:player` 使用：`playerId` 不匹配 `/^[a-zA-Z0-9_-]{6,80}$/` 或在 `players` 表里查不到都抛 404「没有找到这个展示。」，否则只读地解析存档并返回 `showcasePayload`。前端 `public/_v024/minigames/pass/showcase.js` 调用该接口。 | → [`HttpError`](#u-3d8d4af116) [`query`](#u-6b241a7273) [`parseState`](#u-dd31a95096) [`showcasePayload`](#u-04acfd3ac6)<br>← [`app.get('/api/public_showcase/:player')`](#u-637a13c0dd) |
 
 ### `app/state.js` <a id="f-607e749407"></a>
 
@@ -1052,14 +1052,14 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | <a id="u-7b55c6c3a8"></a>L7–28 | 函数 | `applyDynamicState(state, { player, email, now })` | 就地给存档补上每次返回前都要重算的字段并返回它：`player`、`account.registered`、`account.email_hint`（`maskEmail` 打码后的邮箱）、缺省的 `account.guest_buy_draws = 15`、`server_time`、`day`（上海时区日期）、`reset_at`（下一次 `config.dailyResetHour` 点的每日刷新，默认 4 点）以及 `battlegrounds.now`。同时删除已废弃的 `trays`、`odds`、`free_refresh_left`、`free_refresh_max`、`refresh_cost`。被 `server.js`（`/api/state`、`/api/guest`）、`draw.js` 的 `runIdempotent` 和 `newGuestState` 调用。 | → [`maskEmail`](#u-ff61cbfb8b) [`dayStringShanghai`](#u-c34320818e) [`nextDailyResetShanghai`](#u-67071e5f51)<br>← [`runIdempotent`](#u-4dcb8d84a2) [`stateForSession`](#u-c6c4c0ad9d) [`app.post('/api/guest')`](#u-9ac5d1631e) [`newGuestState`](#u-1d08d458e6) |
 | <a id="u-1d08d458e6"></a>L30–33 | 函数 | `newGuestState(playerId, now)` | 生成新游客存档：`structuredClone(seedState)` 后以 `email: null` 调用 `applyDynamicState`，填入 `playerId` 和时间相关字段。被 `auth.js` 的 `createGuest` 在插入 `players` 行时使用。 | → [`applyDynamicState`](#u-7b55c6c3a8)<br>← [`createGuest`](#u-ac08392931) |
 | <a id="u-081bed2479"></a>L36–38 | 函数 | `publicState({ farm, ...state })` | 去掉存档里的 `farm` 后返回其余字段。农庄数据较大，由 `/api/farm/*` 单独下发，其他接口的响应都经过它。 | ← [`runIdempotent`](#u-4dcb8d84a2) [`stateForSession`](#u-c6c4c0ad9d) [`app.post('/api/guest')`](#u-9ac5d1631e) |
-| <a id="u-dd31a95096"></a>L40–42 | 函数 | `parseState(json)` | `JSON.parse` 的薄封装，把 `players.state_json` 文本解析成存档对象（非法 JSON 会抛 `SyntaxError`）。被 `server.js` 和 `showcase.js` 使用；`draw.js` 则直接调用 `JSON.parse`。 | ← [`stateForSession`](#u-c6c4c0ad9d) [`app.post('/api/guest')`](#u-9ac5d1631e) [`setShowcase`](#u-ed102a09bb) [`getPublicShowcase`](#u-3ad8bf3ee5) |
+| <a id="u-dd31a95096"></a>L40–42 | 函数 | `parseState(json)` | `JSON.parse` 的薄封装，把 `players.state_json` 文本解析成存档对象（非法 JSON 会抛 `SyntaxError`）。被 `server.js` 和 `showcase.js` 使用；`draw.js` 则直接调用 `JSON.parse`。 | ← [`stateForSession`](#u-c6c4c0ad9d) [`app.post('/api/guest')`](#u-9ac5d1631e) [`setShowcase`](#u-d146acc65d) [`getPublicShowcase`](#u-23e8fcd965) |
 | <a id="u-e8f2555f9d"></a>L44–46 | 函数 | `serializeState(state)` | `JSON.stringify` 的薄封装，把存档对象序列化成写入 `players.state_json` 的文本。目前只有 `auth.js` 的 `createGuest` 使用，`draw.js` 和 `showcase.js` 写库时直接调用 `JSON.stringify`。 | ← [`createGuest`](#u-ac08392931) |
 
 ### `app/stubs.js` <a id="f-1b08db705e"></a>
 
 > 为旧版客户端启动时会请求、但本服务尚未实现的只读功能（广播、系统库存、持仓脉冲、编号查询）提供结构完整的空响应，让界面能渲染空状态而不是因缺字段报错。导出 `emptyOverview`、`serialLookupResponse`、`broadcastsResponse`、`systemStockResponse`、`portfolioPulseResponse`，除 `emptyOverview` 外都由 `server.js` 的对应 `POST /api/*` 路由直接返回。全部是纯函数，不访问数据库；当前仓库里的前端 `public/_v024/minigames/pass/app.js` 并不调用这些接口。
 
-- 类型 js · 70 行 · 1,541 字节 · blob `de294bdc62` · 解析：acorn (module) · 索引单元 6
+- 类型 js · 70 行 · 1,541 字节 · blob `fdc921fffa` · 解析：acorn (module) · 索引单元 6
 - 被引用：[`app/server.js`](#f-75230ab44c)
 
 **导出**：[`emptyOverview`](#u-e60a3b21ae)、[`serialLookupResponse`](#u-769720634a)、[`broadcastsResponse`](#u-bb52faef71)、[`systemStockResponse`](#u-d8ebdfbd29)、[`portfolioPulseResponse`](#u-f1c3f5888b)
@@ -1067,7 +1067,7 @@ Fastify 服务端的全部源码。表格说明：「位置」是源文件中的
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
 | <a id="u-7fab1e5e38"></a>L1–5 | 注释 | `* * Read-only endpoints that the untouched client…` |  |  |
-| <a id="u-e60a3b21ae"></a>L7–30 | 函数 | `emptyOverview()` | 返回全为 0 的全服统计概览：`pass_stats`（各项计数为 0，只有 `total_styles` 固定为 796）、`apple_stats`（`total` 为 0、`by_kind` 为空对象）和空数组 `top_collectors`。虽然被导出，但只在本文件的 `serialLookupResponse` 里用作 `overview` 字段。 | ← [`serialLookupResponse`](#u-769720634a) |
+| <a id="u-e60a3b21ae"></a>L7–30 | 函数 | `emptyOverview()` | 返回全为 0 的全服统计概览：`pass_stats`（各项计数为 0，只有 `total_styles` 固定为 808）、`apple_stats`（`total` 为 0、`by_kind` 为空对象）和空数组 `top_collectors`。虽然被导出，但只在本文件的 `serialLookupResponse` 里用作 `overview` 字段。 | ← [`serialLookupResponse`](#u-769720634a) |
 | <a id="u-769720634a"></a>L32–58 | 函数 | `serialLookupResponse(body)` | 按请求体生成结构完整的「空」编号查询结果：`family` 只有等于 `apple` 时取 `apple`，否则归为 `pass`；`serial` 为整数时原样回显，否则为 `null`；命中数、`items`、`cleanest`、`profiles` 均为空，并附带 `emptyOverview()`。`apple` 分支额外返回 `search_by`（`body.card === 'seed'` 时为 `seed`，否则 `id`）；`pass` 分支额外返回 `mode: 'serial'`、回显的 `card` 和 `default_legendary_only: false`。供 `POST /api/serial_lookup` 使用。 | → [`emptyOverview`](#u-e60a3b21ae)<br>← [`app.post('/api/serial_lookup')`](#u-66e319f650) |
 | <a id="u-bb52faef71"></a>L60–62 | 函数 | `broadcastsResponse()` | 返回空的广播列表 `{ broadcasts: [], profiles: {} }`，供 `POST /api/broadcasts` 使用。 | ← [`app.post('/api/broadcasts')`](#u-6325efd76d) |
 | <a id="u-d8ebdfbd29"></a>L64–66 | 函数 | `systemStockResponse()` | 返回空的系统库存 `{ items: [], total: 0 }`，供 `POST /api/system_stock` 使用。 | ← [`app.post('/api/system_stock')`](#u-c022ca5b41) |

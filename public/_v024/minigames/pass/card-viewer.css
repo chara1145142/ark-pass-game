@@ -26,7 +26,7 @@
 .cv-stage { position: relative; grid-area: 1 / 1; min-height: 0; overflow: hidden; touch-action: none; cursor: grab; -webkit-mask-image: linear-gradient(#000 calc(100% - 26px), transparent); mask-image: linear-gradient(#000 calc(100% - 26px), transparent); }
 .cv-stage:active { cursor: grabbing; }
 .cv-stage > canvas { position: relative; display: block; width: 100%; height: 100%; }
-.cv-word { position: absolute; left: 50%; top: 50%; color: var(--tier); font: 900 min(calc(138vw / var(--n)), 34vw)/1 "Pass Print", "Segoe UI", sans-serif; letter-spacing: -.03em; white-space: nowrap; opacity: .13; translate: -50% -50%; pointer-events: none; }
+.cv-word { position: absolute; left: 50%; top: 50%; color: var(--tier); font: 900 min(calc(138vw / var(--n)), 34vw)/1 "Pass Print", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: -.03em; white-space: nowrap; opacity: .13; translate: -50% -50%; pointer-events: none; }
 .cv-poster { position: absolute; inset: 0; width: auto; height: 78%; max-width: 86%; aspect-ratio: 1 / 2; margin: auto; border-radius: 10px; object-fit: cover; opacity: .35; }
 .cv-hint { margin: 0; padding: 0 16px; color: #b3bac3; font-size: 12px; line-height: 18px; text-align: center; white-space: nowrap; animation: cv-hint 5s ease both; }
 .cv-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: min(calc(100% - 32px), 380px); margin: 8px auto 14px; padding: 4px; border-radius: 26px; background: rgb(255 255 255 / .08); }
@@ -45,7 +45,7 @@
 .cv-title > div { min-width: 0; }
 .cv-tier { display: flex; align-items: center; gap: 8px; color: #a4abb5; font-size: 13px; white-space: nowrap; }
 .cv-tier b { padding: 2px 9px; border-radius: 10px; background: var(--tier); color: #15171b; }
-.cv-info h1 { margin-top: 6px; font: 800 min(28px, calc(340px / var(--w)))/1.12 "Pass Print", "Segoe UI", sans-serif; overflow-wrap: anywhere; }
+.cv-info h1 { margin-top: 6px; font: 800 min(28px, calc(340px / var(--w)))/1.12 "Pass Print", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; overflow-wrap: anywhere; }
 .cv-serial { flex: none; text-align: right; }
 .cv-serial small { display: block; color: #8a919c; font-size: 12px; }
 .cv-serial b { font: 800 26px/1.15 "Pass Print", "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; }

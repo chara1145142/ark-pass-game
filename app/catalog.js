@@ -21,7 +21,7 @@ export const FINISH_ODDS = 0.1;
 export const FINISH_KINDS = 4;
 
 /** 卡面、立绘、缩略图和深度图换过之后加 1，否则浏览器会接着用旧缓存。 */
-const ART_VERSION = 5;
+const ART_VERSION = 6;
 const versioned = (url) => (url ? `${url}?v=${ART_VERSION}` : url);
 
 /** "char_002_amiya:1" -> card metadata, issue number -> card keys */
@@ -34,13 +34,13 @@ for (const issue of catalog) {
   const keys = [];
   for (const operator of issue.operators || []) {
     const editions = Math.min(2, Math.max(1, Number(operator.editions) || 1));
-    // stage 3 是 6 星卡，画面和精英二相同，背景是红的。
-    for (const stage of [1, 2, 3].filter((one) => one <= editions || (one === 3 && operator.ultimate))) {
+    // stage 3 和 4 都是 6 星卡，画面和精英二相同：3 的背景是红的，4 是白底的棱彩版。
+    for (const stage of [1, 2, 3, 4].filter((one) => one <= editions || (one > 2 && operator.ultimate))) {
       const key = `${operator.id}:${stage}`;
       // This is the same rule the original client uses: core operators occupy
       // the top two tiers, everything else the bottom two, and stage shifts
       // the card one tier up.
-      const rarity = stage === 3 ? 'ultimate' : TIERS[(operator.core ? 2 : 0) + stage - 1];
+      const rarity = stage > 2 ? 'ultimate' : TIERS[(operator.core ? 2 : 0) + stage - 1];
       const assets = cardAssets[key] || {};
       keys.push(key);
       cards.set(key, {
@@ -51,6 +51,7 @@ for (const issue of catalog) {
         number,
         stage,
         rarity,
+        prism: stage === 4,
         core: Boolean(operator.core),
         stars: Number(operator.stars) || 0,
         profession: operator.profession || '',

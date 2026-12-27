@@ -4774,5 +4774,77 @@
     "art": "./media/card-art/char_358_lisa_3.webp",
     "artKind": "print",
     "previewSerial": "0796"
+  },
+  "char_002_amiya:4": {
+    "face": "./media/card-faces/0797_issue-01_amiya_e4.jpg",
+    "art": "./media/card-art/char_002_amiya_4.webp",
+    "artKind": "print",
+    "previewSerial": "0797"
+  },
+  "char_113_cqbw:4": {
+    "face": "./media/card-faces/0798_issue-01_w_e4.jpg",
+    "art": "./media/card-art/char_113_cqbw_4.webp",
+    "artKind": "print",
+    "previewSerial": "0798"
+  },
+  "char_180_amgoat:4": {
+    "face": "./media/card-faces/0799_issue-03_eyjafjalla_e4.jpg",
+    "art": "./media/card-art/char_180_amgoat_4.webp",
+    "artKind": "print",
+    "previewSerial": "0799"
+  },
+  "char_172_svrash:4": {
+    "face": "./media/card-faces/0800_issue-07_silverash_e4.jpg",
+    "art": "./media/card-art/char_172_svrash_4.webp",
+    "artKind": "print",
+    "previewSerial": "0800"
+  },
+  "char_103_angel:4": {
+    "face": "./media/card-faces/0801_issue-11_exusiai_e4.jpg",
+    "art": "./media/card-art/char_103_angel_4.webp",
+    "artKind": "print",
+    "previewSerial": "0801"
+  },
+  "char_102_texas:4": {
+    "face": "./media/card-faces/0802_issue-11_texas_e4.jpg",
+    "art": "./media/card-art/char_102_texas_4.webp",
+    "artKind": "print",
+    "previewSerial": "0802"
+  },
+  "char_263_skadi:4": {
+    "face": "./media/card-faces/0803_issue-12_skadi_e4.jpg",
+    "art": "./media/card-art/char_263_skadi_4.webp",
+    "artKind": "print",
+    "previewSerial": "0803"
+  },
+  "char_293_thorns:4": {
+    "face": "./media/card-faces/0804_issue-17_thorns_e4.jpg",
+    "art": "./media/card-art/char_293_thorns_4.webp",
+    "artKind": "print",
+    "previewSerial": "0804"
+  },
+  "char_140_whitew:4": {
+    "face": "./media/card-faces/0805_issue-19_lappland_e4.jpg",
+    "art": "./media/card-art/char_140_whitew_4.webp",
+    "artKind": "print",
+    "previewSerial": "0805"
+  },
+  "char_010_chen:4": {
+    "face": "./media/card-faces/0806_issue-24_chen_e4.jpg",
+    "art": "./media/card-art/char_010_chen_4.webp",
+    "artKind": "print",
+    "previewSerial": "0806"
+  },
+  "char_003_kalts:4": {
+    "face": "./media/card-faces/0807_issue-26_kaltsit_e4.jpg",
+    "art": "./media/card-art/char_003_kalts_4.webp",
+    "artKind": "print",
+    "previewSerial": "0807"
+  },
+  "char_358_lisa:4": {
+    "face": "./media/card-faces/0808_issue-44_suzuran_e4.jpg",
+    "art": "./media/card-art/char_358_lisa_4.webp",
+    "artKind": "print",
+    "previewSerial": "0808"
   }
 }

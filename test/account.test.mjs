@@ -118,10 +118,12 @@ test('磨损：素面单抽偏旧，连抽成色更好，两种都覆盖全部�
   for (const list of [single, many]) assert.ok(list.some((wear) => wear < 0.07) && list.some((wear) => wear > 0.95) && list.every((wear) => wear >= 0 && wear <= 1));
 });
 
-test('六星：只有 12 张，概率从二星里扣，没有六星卡的卡池和原来一样', () => {
+test('六星：12 位干员各有红色和白色棱彩两张，概率从二星里扣，没有六星卡的卡池和原来一样', () => {
   const six = getPoolKeys(0).filter((key) => getCard(key).rarity === 'ultimate');
-  assert.equal(six.length, 12);
-  assert.ok(six.every((key) => getCard(key).face && getCard(key).art && getCard(key.replace(':3', ':2')).rarity === 'legendary'));
+  assert.equal(six.length, 24);
+  assert.equal(six.filter((key) => getCard(key).prism).length, 12);
+  assert.equal(new Set(six.map((key) => getCard(key).face)).size, 24);
+  assert.ok(six.every((key) => getCard(key).face && getCard(key).art && getCard(key.replace(/:[34]$/, ':2')).rarity === 'legendary'));
   const near = (series, expected) => buildPool({}, series).weights.forEach((weight, tier) => assert.ok(Math.abs(weight - expected[tier]) < 1e-9, `${series} ${tier} ${weight}`));
   near(0, [0.731, 0.21, 0.045, 0.012, 0.002]);
   near(getCard(six[0]).number, [0.6995, 0.27, 0.0275, 0.0025, 0.0005]);

@@ -638,16 +638,20 @@ export function passRear(card, color) {
   ctx.globalAlpha = 0.92;
   tower(ctx, 218, 330, 360);
   ctx.restore();
-  type(ctx, card.name, 398, 890, 62, { font: PRINT, weight: 800, align: 'center' });
+  // 长名字在 THE 前面折成两行，再按最长的一行缩到放得下。
+  const lines = (card.title || card.name).toUpperCase().split(/ (?=THE )/);
+  ctx.font = `800 62px ${PRINT}`;
+  const size = Math.min(62, (62 * 540) / Math.max(...lines.map((line) => ctx.measureText(line).width)));
+  lines.reverse().forEach((line, index) => type(ctx, line, 398, 890 - index * size * 1.1, size, { font: PRINT, weight: 800, align: 'center' }));
   type(ctx, card.sub || '', 398, 944, 30, { weight: 500, align: 'center' });
   type(ctx, '© HYPERGRYPH', 398, 1330, 26, { weight: 600, align: 'center' });
   return ctx.canvas;
 }
 
 /** 卡面图左下角印的是样卡编号，换成这一张自己的钢印号。所有卡面的版式一致，底色取自号码上方的空白。 */
-function stampSerial(ctx, serial) {
+function stampSerial(ctx, serial, dark) {
   ctx.drawImage(ctx.canvas, 28, 1282, 76, 28, 28, 1338, 76, 28);
-  type(ctx, String(serial).padStart(4, '0'), 32.5, 1361, 26.5, { font: NARROW, weight: 400, color: '#f4efe2', width: 59, spacing: 3 });
+  type(ctx, String(serial).padStart(4, '0'), 32.5, 1361, 26.5, { font: NARROW, weight: 400, color: dark ? '#222436' : '#f4efe2', width: 59, spacing: 3 });
 }
 
 async function readImage(url) {
@@ -692,7 +696,7 @@ function typeStrips(face) {
  * cover 是盖在最前面不动的边框、品质标和底部文字栏，strips 用来描出画面上的小字，relief 是深度图（越亮越靠前，media/card-depth/）。
  * 立绘读不到或不是 1:2 的，figure 用整张卡面；raised 为假（普通卡）时不读深度图，整幅在同一层。
  */
-export async function passLayers(face, cutout, raised) {
+export async function passLayers(face, cutout, raised, open = false) {
   const [image, relief] = await Promise.all(cutout ? [readBitmap(cutout), raised ? readBitmap(cutout.replace('/card-art/', '/card-depth/')) : null] : []);
   const usable = image && Math.abs(image.width / image.height - 0.5) <= 0.01;
   const figure = spread(usable ? image : face);
@@ -724,8 +728,8 @@ export async function passLayers(face, cutout, raised) {
   back.drawImage(face, 0, 0);
   back.globalCompositeOperation = 'destination-out';
   back.drawImage(figure.canvas, 0, 0);
-  const steps = [back.canvas];
-  for (let size = 350; size >= 5; size = Math.floor(size / 2)) {
+  const steps = open ? [] : [back.canvas];
+  for (let size = 350; !open && size >= 5; size = Math.floor(size / 2)) {
     const small = surface(size, size * 2);
     small.drawImage(steps[steps.length - 1], 0, 0, size, size * 2);
     steps.push(small.canvas);
@@ -748,7 +752,7 @@ export async function passFront(card) {
     const image = await readImage(url);
     if (!image) continue;
     const ctx = spread(image);
-    if (card.serial && url === card.image) stampSerial(ctx, card.serial);
+    if (card.serial && url === card.image) stampSerial(ctx, card.serial, card.prism);
     return ctx.canvas;
   }
   return null;

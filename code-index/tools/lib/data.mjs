@@ -331,7 +331,7 @@ def walk(body, parent):
             continue
         idx = len(out)
         calls = sorted({ast.get_source_segment(src, c.func) or '' for c in ast.walk(node) if isinstance(c, ast.Call)})
-        out.append({'kind': kind, 'name': name, 'start': node.lineno, 'end': node.end_lineno, 'parent': parent, 'calls': [c for c in calls if len(c) < 60]})
+        out.append({'kind': kind, 'name': name, 'start': min([node.lineno] + [d.lineno for d in getattr(node, 'decorator_list', [])]), 'end': node.end_lineno, 'parent': parent, 'calls': [c for c in calls if len(c) < 60]})
         if kind in ('fn', 'class'):
             walk(node.body, idx)
 walk(tree.body, None)

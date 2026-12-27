@@ -1,9 +1,9 @@
 // 开卡演出。玩家只需要撕一次封条，之后自动播放：单抽拆一盒亮出通行证；
 // 十连和百连拆整盒，一张张翻开，点一下看下一张，全部看完或点「跳过」才摊开整面卡墙。3D 盒子在 unbox.js；只做展示，结果由服务端决定。
-import { artFonts, raysUrl, wallPackUrls } from './box-art.js?v=20261227-56';
-import { coverSystemBars } from './motion.js?v=20261227-56';
-import { foley } from './foley.js?v=20261227-56';
-import { TIERS, TIER_COLOR, TIER_NAME, rankOf } from './pass-traits.js?v=20261227-56';
+import { artFonts, raysUrl, wallPackUrls } from './box-art.js?v=20261227-57';
+import { coverSystemBars } from './motion.js?v=20261227-57';
+import { foley } from './foley.js?v=20261227-57';
+import { TIERS, TIER_COLOR, TIER_NAME, rankOf, tierClass, toneOf } from './pass-traits.js?v=20261227-57';
 
 const BOX_TIMEOUT = 8000;
 /** 连抽逐张翻开的节奏，五个数对应 2 星到 6 星：hold 是亮相后停多久，charge 是翻开前抖多久（毫秒）。 */
@@ -12,7 +12,7 @@ const PACE = {
   many: { speed: [0.36, 0.42, 0.75, 1, 1], charge: [0, 0, 220, 700, 1200], hold: [90, 220, 800, 2000, 3200] },
 };
 
-const loadBox = () => import('./unbox.js?v=20261227-56');
+const loadBox = () => import('./unbox.js?v=20261227-57');
 
 /** 提前把 3D 开盒的代码取回来，弹出确认框时就可以开始。失败了没关系，正式播放时会再试。 */
 export function preloadReveal() {
@@ -80,7 +80,7 @@ function createShell(pool, count, esc) {
   return ui;
 }
 
-const captionOf = (card, esc) => `<b class="r-${card.rarity}">${TIER_NAME[card.rarity]}</b><strong>${esc(card.name)}</strong>${card.fresh ? '<em>新点亮</em>' : ''}<small>${esc(card.sub || '')}</small>`;
+const captionOf = (card, esc) => `<b class="${tierClass(card)}">${TIER_NAME[card.rarity]}</b><strong>${esc(card.name)}</strong>${card.fresh ? '<em>新点亮</em>' : ''}<small>${esc(card.sub || '')}</small>`;
 
 // ---------- 撕盒子 ----------
 
@@ -126,7 +126,7 @@ async function playBox(ui, cards) {
     ui.next.focus({ preventScroll: true });
   };
   const reveal = (shown) => {
-    aura.className = `rv-aura rest r-${shown.rarity}`;
+    aura.className = `rv-aura rest ${tierClass(shown)}`;
     foley.play(shown.rarity);
     buzz(shown);
   };
@@ -175,14 +175,14 @@ async function playBox(ui, cards) {
       const art = await arts[index];
       arts[index] = null;
       if (viewer.disposed) return;
-      aura.className = rank > 1 ? `rv-aura on r-${current.rarity}` : 'rv-aura';
+      aura.className = rank > 1 ? `rv-aura on ${tierClass(current)}` : 'rv-aura';
       const shown = () => {
         reveal(current);
         ui.tally(cards.slice(0, index + 1));
         ui.phase('dealing', undefined, captionOf(current, esc));
         if (few) {
           const slot = ui.track.children[index];
-          slot.className = `on r-${current.rarity}`;
+          slot.className = `on ${tierClass(current)}`;
           slot.innerHTML = `<img src="${esc(current.thumb || current.fallback)}" alt="">`;
         } else ui.track.firstChild.style.width = `${((index + 1) / cards.length) * 100}%`;
       };
@@ -209,7 +209,7 @@ async function playBox(ui, cards) {
       dealAll().catch(fail);
       return;
     }
-    aura.className = `rv-aura on r-${card.rarity}`;
+    aura.className = `rv-aura on ${tierClass(card)}`;
     await viewer.suspense(rankOf(card.rarity));
     if (skipped || viewer.disposed) return;
     await viewer.present(viewer.art, () => reveal(card));
@@ -249,7 +249,7 @@ async function playBox(ui, cards) {
   try {
     const build = async () => {
       const [{ createUnbox }] = await Promise.all([loadBox(), artFonts()]);
-      const color = single ? TIER_COLOR[card.rarity] : '#fff3d6';
+      const color = single ? TIER_COLOR[toneOf(card)] : '#fff3d6';
       return createUnbox(view, kind, color, { open, seam, lost: () => fail(new Error('画面丢失')) }, single ? card : null);
     };
     let late = false;
@@ -328,7 +328,7 @@ async function playWall(ui, cards, waiting) {
   /** 把一张卡放大到中间；不给时长就一直显示到再点一下。 */
   function show(index, ms) {
     const card = cards[index];
-    spot.innerHTML = `<div class="spot-card r-${card.rarity}"><span class="spot-face"><img src="${esc(card.image)}" alt="" draggable="false"></span><p>${captionOf(card, esc)}</p></div>`;
+    spot.innerHTML = `<div class="spot-card ${tierClass(card)}"><span class="spot-face"><img src="${esc(card.image)}" alt="" draggable="false"></span><p>${captionOf(card, esc)}</p></div>`;
     spot.querySelector('img').addEventListener('error', (event) => {
       event.target.src = card.fallback;
     }, { once: true });
@@ -341,7 +341,7 @@ async function playWall(ui, cards, waiting) {
   function open(index) {
     const box = boxes[index];
     if (box.classList.contains('opened')) return false;
-    box.classList.add('opened', `r-${cards[index].rarity}`);
+    box.classList.add('opened', ...tierClass(cards[index]).split(' '));
     box.setAttribute('aria-label', `${cards[index].name}，${TIER_NAME[cards[index].rarity].length} 星，点击放大`);
     return true;
   }
@@ -422,7 +422,7 @@ async function playWall(ui, cards, waiting) {
 
 /**
  * 播放开盒动画，玩家看完或跳过后返回。系统设置了减少动态效果时直接跳过。
- * cards: [{ rarity, name, sub, image, thumb, fallback, fresh, finish, serial, wear, seed }]，wear 是 0–1 的磨损值，seed 决定伤痕长在哪；
+ * cards: [{ rarity, prism, name, title, sub, image, thumb, fallback, fresh, finish, serial, wear, seed }]，wear 是 0–1 的磨损值，seed 决定伤痕长在哪；
  * pool: { name, number, tint, issues, cards, operators: [{ name, editions }] }，number 为 0 表示混盒池。
  */
 export async function playReveal(cards, { esc, pool }) {

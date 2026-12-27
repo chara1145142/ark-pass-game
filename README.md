@@ -6,9 +6,9 @@
 
 ## 功能
 
-- 56 期 / 796 张通行证的抽卡与图鉴
+- 56 期 / 808 张通行证的抽卡与图鉴
 - 每次抽取独立按固定绝对概率结算：从 2 星到 5 星，混盒池 73.3/21/4.5/1.2，每日池 70/27/2.75/0.25；同星级内等概率
-- 6 星卡只有 12 张，背景是红色的：混盒池 0.2%，有 6 星卡的每日池 0.05%，从 2 星里扣；名单是 `data/catalog.json` 里标了 `"ultimate": true` 的干员
+- 6 星卡只有 24 张，12 位干员各有红色背景和白色棱彩两种：混盒池 0.2%，有 6 星卡的每日池 0.05%，从 2 星里扣；名单是 `data/catalog.json` 里标了 `"ultimate": true` 的干员
 - 无 8 盒托盘、无换盘机制；单抽/十连/百连直接按抽数结算
 - 通行证仓库、抽卡页仓库入口
 - 同一角色 E1/E2 两形态并排打包，逐个打开 3D 检视
@@ -204,7 +204,7 @@ node app/admin.js market-status
 - `design/card3d/`：3D 检视原型（HTML/CSS、样例素材、截图）。
 - `design/card3d-all/`：卡面数据解析、下载、渲染脚本，运行需要 Node.js + Playwright + Python/Pillow。
 - `design/card3d-all/make-cutout.py`：精一卡面共用一张底图，用它把人物从成品卡面里抠成透明立绘，并给所有卡面做缩略图；换了卡面先跑它，再跑下面的深度图，最后把 `app/catalog.js` 的 `ART_VERSION` 加 1。
-- `design/card3d-all/make-stars.py`：把卡面上的品质标画成星星，并从 5 星卡做出红色的 6 星卡；整套换卡面时在 `make-cutout.py` 和 `make-depth.py` 之后跑，增减 6 星干员后也要跑。
+- `design/card3d-all/make-stars.py`：把卡面上的品质标画成星星，并从 5 星卡做出红色和白色棱彩两种 6 星卡；整套换卡面时在 `make-cutout.py` 和 `make-depth.py` 之后跑，增减 6 星干员后也要跑。
 - `design/card3d-all/make-depth.py`：给 3 星及以上的卡面生成深度图（`media/card-depth/`），换了立绘要重新生成；模型和用法写在脚本开头。
 - 原始 784 张卡面素材已经随 `public/.../media/` 提供，通常不需要重新生成。
 - 预览合集 `ark-pass-card-v6.1-previews.zip` 超过 GitHub 单文件限制，已拆成两个均小于 100 MB 的分卷，放在 `design/card3d-all/`：

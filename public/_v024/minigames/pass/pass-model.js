@@ -1,8 +1,8 @@
 // 通行证模型：外形、正反两面的印刷、挂带、磨损和品质特效，以及画布舞台 Stage。
 // 开盒（unbox.js）和检视（card-viewer.js）共用，保证抽到的和仓库里看到的是同一张卡。
 import * as THREE from './vendor/three.module.min.js';
-import { labelArt, passFront, passLayers, passPair, passRear, strapArt } from './box-art.js?v=20261227-56';
-import { TIER_COLOR, marksOf, rankOf } from './pass-traits.js?v=20261227-56';
+import { labelArt, passFront, passLayers, passPair, passRear, strapArt } from './box-art.js?v=20261227-57';
+import { TIER_COLOR, marksOf, rankOf, toneOf } from './pass-traits.js?v=20261227-57';
 
 export const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
 export const ease = (value) => {
@@ -70,6 +70,8 @@ void main() { coord = uv; plane = normalMatrix * normal; gl_Position = projectio
 // 印刷面，从下往上：底图、立绘、不动的边框和文字栏、品质特效、磨损。特效避开画面里靠前的部分，正着看不会挡住人物，倾斜时才扫过去。
 // finish 是款式，名字在 pass-traits.js 的 FINISHES：0 是素面，只有塑料的一点反光，稀有以上再加一圈品质色的边框；
 // 1–4 是特殊款式：普通是一层淡淡的光，稀有是镭射膜、立体或光栅，史诗是整面的光效，传说另有流动的金边；6 星是传说那四种的红色版。
+// prism 是 6 星的棱彩版：白底上的鳞片一片片随角度变色，素面也有；白底上加光看不出来，所以款式的光是乘上去的颜色。
+// 棱彩版和其余的卡各编译一份（PRISM），都写在一起编译要慢一倍，头一次打开会卡。
 // split 表示已经分层（box-art.js 的 passLayers）：整幅立绘按深度图 relief 各浮各的，一直伸到文字栏后面，没有固定的凸起区域；
 // 总的高低差由 depth 决定。cover 盖在最前面，不跟着动。
 // 光栅卡往两侧转过去会翻到 pair 那张；没有 pair 的翻成同一张的银蓝单色版。
@@ -190,6 +192,45 @@ vec3 legend(vec2 p, float band, float tilt, float wave) {
   float halo = 1. - smoothstep(0., .05, abs(fract(r * 1.6 - time * .12) - .5) * .5);
   return rainbow(around / 6.2832 + r * .45 - time * .05 + tilt) * smoothstep(.1, .8, r) * (swirl * .42 + halo * .2);
 }
+/** 棱彩版的珠光鳞片，at 是卡面像素坐标。rest 是印在卡面上的样子（算法同 make-stars.py 的 pearl()），turned 是歪过去 tilt 之后的，每片各变各的颜色。两个一起累加。 */
+void pearl(vec2 at, float tilt, inout vec3 rest, inout vec3 turned) {
+  vec2 q = at / 64.;
+  float row = floor(q.y * 2.), shift = mod(row, 2.) * .5;
+  vec2 seat = vec2(floor(q.x - shift) + .5 + shift, row * .5);
+  // 不在这一行的圆里，就是下一行露出来的。
+  if (length(q - seat) > .5) seat = vec2(floor(q.x - .5 + shift) + 1. - shift, seat.y + .5);
+  float far = length(q - seat), own = fract(sin(seat.x * 41.3 + seat.y * 71.7) * 437.5), edge = clamp((far - .12) / .38, 0., 1.);
+  float flash = pow(.5 + .5 * cos(6.2832 * (own * 5. + tilt * 1.7)), 6.) * min(1., abs(tilt) * 5.);
+  float hue = seat.x * .05 + seat.y * .07 + own * .5 + far * .5, strong = .05 + .17 * own * own + (.2 + .16 * own) * edge * edge;
+  vec3 line = 1. - clamp((far - .462) / .02, 0., 1.) * vec3(.13, .13, .07);
+  rest += min((1. - strong * (1. - rainbow(hue))) * line + .02, 1.);
+  turned += min((1. - (strong + flash * (.24 + .2 * edge * edge)) * (1. - rainbow(hue + tilt * (.7 + .9 * own)))) * line + .02, 1.);
+}
+/** 棱彩版的四种特殊款式：颜色和浓淡。 */
+vec4 prismatic(vec2 p, float band, float tilt, float wave) {
+  if (finish < 1.5) {
+    // 虹光：人物背后放射出去的彩光
+    vec2 from = p - vec2(0., .5);
+    float around = atan(from.y, from.x), far = length(from);
+    float ray = pow(.5 + .5 * sin(around * 14. + tilt * 8. + time * .12), 2.5) * smoothstep(.1, .8, far);
+    return vec4(rainbow(around / 3.1416 + far * .35 + tilt - time * .04), ray * (.62 + .3 * wave));
+  }
+  if (finish < 2.5) {
+    // 星尘：彩色的亮片
+    float big = stars(p, 8., .6, tilt), small = stars(p + 3.7, 15., .5, tilt) + stars(p + 1.3, 27., .4, tilt);
+    return vec4(rainbow(hash(floor(p * 8.)) + hash(floor((p + 3.7) * 15.)) + band * .5), min(.9, 1.3 * big + 1.1 * small));
+  }
+  if (finish < 3.5) {
+    // 流彩：油膜一样慢慢流的彩色
+    vec2 q = p * 1.1 + seed;
+    float melt = fbm(q + 2.1 * fbm(q + vec2(time * .05, -time * .07)) + tilt * .3);
+    return vec4(rainbow(melt * 3.4 + tilt * .8 - time * .05), .3 + .5 * pow(.5 + .5 * sin(melt * 30. - time * .6 + tilt * 5.), 2.));
+  }
+  // 幻晶：切成一块块的晶面，转到哪块哪块亮
+  vec2 ice = shard(p * 4.2 + vec2(p.y * .5, 0.));
+  float lit = pow(.5 + .5 * cos(6.2832 * (ice.x + tilt * 1.35 + coord.y * .3 + time * .02)), 4.);
+  return vec4(rainbow(ice.x * 1.7 + band * .6), .1 + .5 * lit + .34 * (1. - smoothstep(0., .04, ice.y)));
+}
 /** 6 星：把光按亮度换成从深红到橙白。 */
 vec3 crimson(vec3 light) {
   float heat = max(light.r, max(light.g, light.b));
@@ -219,7 +260,22 @@ void main() {
   float tilt = plane.x * .92 - plane.y * .55;
   float slant = smoothstep(.1, .42, length(plane.xy));
   float inside = smoothstep(.02, .24, rim) * smoothstep(-1.12, -.75, p.y);
-  vec3 base = texture2D(art, coord).rgb;
+  vec4 under = texture2D(art, coord);
+  vec3 base = under.rgb;
+  #ifdef PRISM
+    vec2 at = vec2(coord.x, 1. - coord.y) * vec2(700., 1400.), dx = dFdx(at), dy = dFdy(at);
+    vec3 rest = vec3(0.), turned = vec3(0.);
+    // 一个屏幕像素里取四处平均，鳞片边上才没有锯齿。
+    pearl(at + dx * .125 + dy * .375, tilt, rest, turned);
+    pearl(at - dx * .125 - dy * .375, tilt, rest, turned);
+    pearl(at + dx * .375 - dy * .125, tilt, rest, turned);
+    pearl(at - dx * .375 + dy * .125, tilt, rest, turned);
+    // 正面印的就是鳞片，只乘上变化的部分；人物底下是空的，补上带影子的鳞片。背面在色块上铺一层。
+    if (split > .5) {
+      float shown = 1. - smoothstep(1057., 1106., at.y);
+      base = base * mix(vec3(1.), turned / rest, shown) + (1. - under.a) * mix(vec3(.98), turned * vec3(.205, .2075, .22), shown);
+    } else base *= mix(vec3(1.), turned * .25, step(96., at.x));
+  #endif
   // 画面里靠前的部分，特效要避开；没分层的按中间一个椭圆算。
   float person = (1. - smoothstep(.55, 1.15, length((p - vec2(0., .2)) * vec2(1.05, .62)))) * inside;
   if (split > .5) {
@@ -236,15 +292,23 @@ void main() {
     // 光从左上来，歪过去时跟着变：朝光的坡亮一点，背光的坡和人物旁边的背景落下影子；远处略暗，人物就从画面里站出来。
     float slope = textureLod(relief, at + lean * .5 + vec2(-.022, .014) * depth, 0.).r - level;
     base = base * (1. - body.a) + body.rgb;
-    base *= 1. - depth * (vec3(.3, .25, .17) * smoothstep(0., .5, slope) + .14 * (1. - smoothstep(.1, .6, level)));
+    base *= 1. - depth * vec3(.3, .25, .17) * smoothstep(0., .5, slope);
+    #ifndef PRISM
+      base *= 1. - depth * .14 * (1. - smoothstep(.1, .6, level));
+    #endif
     base += base * (1. - base) * depth * .4 * smoothstep(.02, .35, -slope);
     vec4 front = texture2D(cover, coord);
     base = base * (1. - front.a) + front.rgb;
-    vec4 type = smallType(vec2(coord.x * 700., (1. - coord.y) * 1400.));
-    base = mix(base, type.rgb, type.a);
-    person = body.a * smoothstep(.25, .55, level);
+    #ifdef PRISM
+      person = body.a;
+    #else
+      vec4 type = smallType(vec2(coord.x * 700., (1. - coord.y) * 1400.));
+      base = mix(base, type.rgb, type.a);
+      person = body.a * smoothstep(.25, .55, level);
+    #endif
   }
   float ridge = 0.;
+  #ifndef PRISM
   if (lens > .5) {
     float row = coord.x * 84., at = fract(row) - .5;
     float view = abs(plane.x + (coord.x - .5) * .05) + at * .07;
@@ -256,6 +320,7 @@ void main() {
     ridge = cos(at * 6.2832) * smoothstep(.08, .3, abs(plane.x)) * inside;
     person = 1.;
   }
+  #endif
   float band = coord.x * .62 + coord.y * .64 + tilt * 1.6;
   float wave = sin(band * 7.4 + 1.7) * .5 + .5;
   float shine = pow(max(0., cos((band - .63) * 6.28)), 28.) * (tier > .5 ? mix(1. - person, 1., slant) : 1.);
@@ -279,6 +344,15 @@ void main() {
 
   float fresh = whole * (1. - wear * .55);
   bool special = finish > .5;
+  #ifdef PRISM
+  if (special) {
+    vec4 gem = prismatic(p, band, tilt, wave);
+    float dose = clamp(gem.a, 0., 1.) * fresh * inside * smoothstep(0., .014, length(max(abs(p - vec2(.687, 1.56)) - vec2(.112, .046), 0.))); // 不盖住星星
+    // 先把鳞片原来的颜色退成白的再上色，不然两种颜色乘在一起会发灰。
+    vec3 pale = mix(rgb, vec3(max(rgb.r, max(rgb.g, rgb.b))), min(1., dose * 1.8));
+    rgb = mix(pale * mix(vec3(1.), .35 + .65 * gem.rgb, dose), screen(rgb, gem.rgb * gem.a * fresh * mix(.04, .3, slant)), person);
+  }
+  #else
   if (special) {
     vec3 light = tier < .5 ? simple(p, band, tilt, wave) : tier < 1.5 ? rare(p, band, tilt, wave, shine)
       : rainbow(band * 1.3 + .2) * shine * .2 + (tier < 2.5 ? epic(p, band, tilt, wave, false) : legend(p, band, tilt, wave)) + stars(p, 46., tier > 2.5 ? .2 : .1, tilt) * 1.1;
@@ -288,10 +362,15 @@ void main() {
     rgb = screen(rgb, mix(light, light * mix(.06, .42, slant), person));
     rgb += ridge * vec3(.05) * fresh;
   }
+  #endif
   if (tier > .5) {
     float lit = .22 + .78 * wave;
     float frame = smoothstep(.026, .031, rim) * (1. - smoothstep(.041, .046, rim));
+    #ifdef PRISM
+    vec3 trim = vec3(.56, .46, .97) + vec3(.4, -.16, -.1) * cos(6.2832 * (band * .8 + time * .05));
+    #else
     vec3 trim = tier > 3.5 ? mix(vec3(.62, .05, .05), vec3(1., .5, .4), wave) : tier > 2.5 ? mix(vec3(.72, .45, .12), vec3(1., .9, .58), wave) : mix(vec3(.62, .7, .8), rainbow(band * 1.7), tier > 1.5 ? .6 : .3);
+    #endif
     float around = atan(p.y * .5, p.x);
     float run = special && tier > 2.5 ? pow(.5 + .5 * cos(around - time * 1.1), 26.) + pow(.5 + .5 * cos(around - time * 1.1 + 3.1416), 26.) : 0.;
     rgb = mix(rgb, trim * (.62 + .6 * lit) + run, frame * fresh * (tier > 1.5 ? .92 : .6));
@@ -337,9 +416,11 @@ function print(parent, shape, art, rear = false) {
   for (const texture of layers ? [figure, cover] : []) texture.premultiplyAlpha = true;
   // 错开后边上会露出立绘以外的地方，用镜像接上。
   for (const texture of layers ? [figure, relief] : []) texture.wrapS = texture.wrapT = THREE.MirroredRepeatWrapping;
+  const base = textureOf(rear ? art.rear : layers?.back || art.front);
+  if (art.prism && layers) base.premultiplyAlpha = true;
   const material = new THREE.ShaderMaterial({
     uniforms: {
-      art: { value: textureOf(rear ? art.rear : layers?.back || art.front) },
+      art: { value: base },
       figure: { value: figure },
       relief: { value: relief },
       cover: { value: cover },
@@ -350,13 +431,14 @@ function print(parent, shape, art, rear = false) {
       lens: { value: lens ? 1 : 0 },
       paired: { value: lens && art.pair ? 1 : 0 },
       marks: { value: textureOf(marksOf(seed + (rear ? 977 : 0), wear)) },
-      foil: { value: rear ? 0.2 * Math.min(1, tier) : finish ? [0, 0.06, 0.14, 0.2, 0.2][tier] : 0 },
+      foil: { value: art.prism ? 0 : rear ? 0.2 * Math.min(1, tier) : finish ? [0, 0.06, 0.14, 0.2, 0.2][tier] : 0 },
       tier: { value: rear && tier < 4 ? Math.max(0, tier - 1) : tier },
       finish: { value: finish },
       wear: { value: wear },
       seed: { value: (seed % 997) + (rear ? 41 : 0) },
       time: { value: 0 },
     },
+    defines: art.prism ? { PRISM: 1 } : {},
     vertexShader: PRINT_VERTEX,
     fragmentShader: PRINT_FRAGMENT,
   });
@@ -392,15 +474,15 @@ function makeStrap(parent, wear) {
   }
 }
 
-/** 备好通行证两面的贴图。card: { rarity, finish, name, sub, image, fallback, cutout, pair, serial, wear, seed }，finish 不给就是素面，wear 不给就是全新的。 */
+/** 备好通行证两面的贴图。card: { rarity, prism, finish, name, title, sub, image, fallback, cutout, pair, serial, wear, seed }，title 是印在卡背上的英文名，finish 不给就是素面，wear 不给就是全新的。 */
 export async function passArt(card) {
   const front = await passFront(card);
-  const rear = passRear(card, TIER_COLOR[card.rarity]);
+  const rear = passRear(card, card.prism ? '#f3f3fb' : TIER_COLOR[toneOf(card)]);
   const tier = rankOf(card.rarity);
   const finish = card.finish || 0;
   const lens = isLens(tier, finish);
-  const [layers, pair] = await Promise.all([front && finish && !lens ? passLayers(front, card.cutout, tier > 0) : null, lens ? passPair(card) : null]);
-  return { front: front || rear, rear, layers, pair, tier, finish, wear: clamp(Number(card.wear) || 0), seed: card.seed || 0 };
+  const [layers, pair] = await Promise.all([front && (finish || card.prism) && !lens ? passLayers(front, card.cutout, tier > 0, card.prism) : null, lens ? passPair(card) : null]);
+  return { front: front || rear, rear, layers, pair, tier, prism: Boolean(card.prism), finish, wear: clamp(Number(card.wear) || 0), seed: card.seed || 0 };
 }
 
 /** 按 passArt() 的结果搭出通行证。userData 里 faces 是两面的材质，fitting 是挂带。 */

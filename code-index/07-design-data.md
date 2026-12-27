@@ -13,7 +13,7 @@
 | [`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00`](#f-39f2b7eb54) | — | 1 | 预览合集 `ark-pass-card-v6.1-previews.zip` 按字节硬切出的第 1 分卷（94,371,840 字节 = 90 MiB），因为完整 ZIP 超过 … |
 | [`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-01`](#f-c2cf671d37) | — | 1 | 同一预览 ZIP 的第 2（最后）分卷，81,275,265 字节，包含后半部分卡面 JPEG 以及 ZIP 的中央目录和结尾记录，单独无法解压。与 `.part-00` 拼接后… |
 | [`design/card3d-all/art-list.txt`](#f-7ff3a37f97) | 535 | 1 | 卡面 2D 立绘文件名清单：535 行、每行一个 `{id}_{stage}.webp`，无重复，是 784 张卡去重后实际用到的素材文件集合。它与线上 `public/_v02… |
-| [`design/card3d-all/card-assets.json`](#f-0189182de6) | 4,778 | 7 | （与 `data/card-assets.json` 内容完全相同的副本。）卡片 key（`<干员id>:<stage>`）到卡面资源的映射，共 796 条、多行格式化 JSON… |
+| [`design/card3d-all/card-assets.json`](#f-0189182de6) | 4,850 | 7 | （与 `data/card-assets.json` 内容完全相同的副本。）卡片 key（`<干员id>:<stage>`）到卡面资源的映射，共 808 条、多行格式化 JSON… |
 | [`design/card3d-all/cards-print.json`](#f-95590cf659) | 16,466 | 22 | 印刷图解析的遗留中间数据：784 项，前 17 个字段与 `cards-resolved.json` 逐项相同（`art`/`artKind` 仍是 full/portrait … |
 | [`design/card3d-all/cards-resolved-print.js`](#f-c5a9674f84) | 1 | 22 | v6.1 当前使用的数据型 JS：单行把 784 张卡的数组赋给全局 `window.CARDS`，内容与 `cards-resolved-print.json` 相同，结构比 … |
 | [`design/card3d-all/cards-resolved-print.json`](#f-c98537b68b) | 16,466 | 22 | 当前（v6.1）实际使用的卡面数据：在 `cards-resolved.json` 基础上把 `art`/`artKind` 换成源站 1:2 印刷图（`print` 534、`… |
@@ -90,24 +90,24 @@
 
 ### `design/card3d-all/card-assets.json` <a id="f-0189182de6"></a>
 
-> （与 `data/card-assets.json` 内容完全相同的副本。）卡片 key（`<干员id>:<stage>`）到卡面资源的映射，共 796 条、多行格式化 JSON，为每张卡补上成品卡面 `face`、立绘 `art`、立绘类型 `artKind` 和预览序号 `previewSerial`。`app/catalog.js` 启动时从 `config.dataDir` 可选加载（读不到就当空对象），把每条记录摊平进卡片元数据，再经 `GET /api/catalog` 的 `cards[]` 和展示接口下发给前端 `app.js`、`card-viewer.js`、`showcase.js`。所有路径都相对前端目录 `public/_v024/minigames/pass/`；`design/card3d-all/card-assets.json` 是内容完全相同的副本。
+> （与 `data/card-assets.json` 内容完全相同的副本。）卡片 key（`<干员id>:<stage>`）到卡面资源的映射，共 808 条、多行格式化 JSON，为每张卡补上成品卡面 `face`、立绘 `art`、立绘类型 `artKind` 和预览序号 `previewSerial`。`app/catalog.js` 启动时从 `config.dataDir` 可选加载（读不到就当空对象），把每条记录摊平进卡片元数据，再经 `GET /api/catalog` 的 `cards[]` 和展示接口下发给前端 `app.js`、`card-viewer.js`、`showcase.js`。所有路径都相对前端目录 `public/_v024/minigames/pass/`；`design/card3d-all/card-assets.json` 是内容完全相同的副本。
 
-- 类型 json · 4,778 行 · 159,009 字节 · blob `be3222a843` · 解析：JSON.parse + 结构推断 · 索引单元 7
+- 类型 json · 4,850 行 · 161,365 字节 · blob `71e3600213` · 解析：JSON.parse + 结构推断 · 索引单元 7
 - 被引用：[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)
 - 内容完全相同的副本：[`data/card-assets.json`](08-data.md#f-38644af639)
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
-| <a id="u-34c6a480b4"></a>L1–4778 | 文件 | `(整个文件)` |  |
+| <a id="u-34c6a480b4"></a>L1–4850 | 文件 | `(整个文件)` |  |
 
 | 路径 | 类型 | 出现次数 | 取值 | 说明 |
 |---|---|---|---|---|
-| <a id="u-baa3bbf303"></a>`$` | object | 1 | 映射表，键例：`char_002_amiya:1` `char_002_amiya:2` `char_113_cqbw:1` | 顶层是一个对象映射：键为卡片 key `<干员id>:<stage>`（如 `char_002_amiya:1`，`stage` 1 为精一、2 为精二、3 为 6 星卡），值为该卡的卡面资源记录，共 796 条，与 `data/catalog.json` 展开后的卡片一一对应；6 星的 12 条由 `make-stars.py` 写在最后。`app/catalog.js` 模块加载时读取它（可选：读取或解析失败就用空对象 `{}`，服务照常启动），并把每条记录合并进卡片元数据，随 `GET /api/catalog` 的 `cards[]` 下发。 |
-| <a id="u-b34617ff45"></a>`$.*` | object | 796 | 4 个键 | 单张卡的资源记录，固定 4 个字符串字段 `face`、`art`、`artKind`、`previewSerial`。`app/catalog.js` 把它摊平到卡片对象上，并给 `face`、`art` 加上版本号，所以前端直接读 `card.face`、`card.art`；某张卡没有记录时，前端 `cardFaceSrc()` 回退到缩略图 `card.thumb`。 |
-| <a id="u-ce1407c6a7"></a>`$.*.face` | string | 796 | 例：`./media/card-faces/0001_issue-01_amiya_e1.jpg` `./media/card-faces/0002_issue-01_amiya_e2.jpg` `./media/card-faces/0003_issue-01_w_e1.jpg`（不同值 >40） | 预渲染成品卡面（700×1400 的 JPG，已含边框、星星标、英文名和 `NO.` 编号）的路径，相对前端目录 `public/_v024/minigames/pass/`，指向 `media/card-faces/`，命名为 `<previewSerial>_issue-<两位期号>_<英文名 slug>_e<stage>.jpg`，796 条互不重复；英文名是西里尔字母等非拉丁字符时 slug 为空（如 `0029_issue-03__e1.jpg`，共 28 条）。前端 `app.js` 的 `cardFaceSrc()`/`cardFaceHtml()` 用它渲染小卡片、图鉴格子、展示通行证预览和自定义展示候选项，`card-viewer.js` 用它做 3D 卡的正面，`app/showcase.js` 的 `showcasePayload` 原样返回。 |
-| <a id="u-10b8e6256b"></a>`$.*.art` | string | 796 | 例：`./media/card-art/char_002_amiya_1.webp` `./media/card-art/char_002_amiya_2.webp` `./media/card-art/char_113_cqbw_1.webp`（不同值 >40） | 不带卡框和文字的立绘路径，形如 `./media/card-art/<干员id>_<stage>.webp`，796 条各指向自己的文件：精一 407 张是 `make-cutout.py` 从成品卡面抠出的 700×1400 透明图，精二除 `char_4037_demetr_2.webp`（2048×2048，唯一 `artKind` 为 `full`）外是 768×1536，6 星 12 张是 `make-stars.py` 做的 700×1400 红色背景版。前端把它当作 `cutout` 传给 `box-art.js` 的 `passLayers`，用来把卡面拆成能前后错开的几层；检视器和展示页缺 `face` 时也用它垫底。`app/showcase.js` 的 `showcasePayload` 原样透传。 |
-| <a id="u-6828d65054"></a>`$.*.artKind` | string | 796 | `print`×795 `full`×1 | 立绘来源类型：`print`（783 条，1:2 的印刷版式立绘）、`full`（仅 `char_4037_demetr:2` 一条，方形立绘）。取值最初由 `design/card3d-all/` 下的 `resolve-art.mjs`、`resolve-print.mjs` 标注，精一换成抠图后统一为 `print`；运行时只由 `app/showcase.js` 的 `showcasePayload` 透传给展示页，前端不据此分支。 |
-| <a id="u-f054222b05"></a>`$.*.previewSerial` | string | 796 | 例：`0001` `0002` `0003`（不同值 >40） | 四位补零的预览序号字符串，取值 `0001`~`0784`，即该卡在整个目录中的顺序号，与 `face` 文件名前缀以及成品卡面上印的 `NO.` 一致。`card-viewer.js` 在没有实际持有实例（图鉴预览）时用它充当卡面编号，有实例时改用实例自己的 `serial_number`；它不是全服铸造编号（后者由 `pass_serials` 表在抽卡时分配）。 |
+| <a id="u-baa3bbf303"></a>`$` | object | 1 | 映射表，键例：`char_002_amiya:1` `char_002_amiya:2` `char_113_cqbw:1` | 顶层是一个对象映射：键为卡片 key `<干员id>:<stage>`（如 `char_002_amiya:1`，`stage` 1 为精一、2 为精二、3、4 为 6 星卡的红色版和白色棱彩版），值为该卡的卡面资源记录，共 808 条，与 `data/catalog.json` 展开后的卡片一一对应；6 星的 24 条由 `make-stars.py` 写在最后。`app/catalog.js` 模块加载时读取它（可选：读取或解析失败就用空对象 `{}`，服务照常启动），并把每条记录合并进卡片元数据，随 `GET /api/catalog` 的 `cards[]` 下发。 |
+| <a id="u-b34617ff45"></a>`$.*` | object | 808 | 4 个键 | 单张卡的资源记录，固定 4 个字符串字段 `face`、`art`、`artKind`、`previewSerial`。`app/catalog.js` 把它摊平到卡片对象上，并给 `face`、`art` 加上版本号，所以前端直接读 `card.face`、`card.art`；某张卡没有记录时，前端 `cardFaceSrc()` 回退到缩略图 `card.thumb`。 |
+| <a id="u-ce1407c6a7"></a>`$.*.face` | string | 808 | 例：`./media/card-faces/0001_issue-01_amiya_e1.jpg` `./media/card-faces/0002_issue-01_amiya_e2.jpg` `./media/card-faces/0003_issue-01_w_e1.jpg`（不同值 >40） | 预渲染成品卡面（700×1400 的 JPG，已含边框、星星标、英文名和 `NO.` 编号）的路径，相对前端目录 `public/_v024/minigames/pass/`，指向 `media/card-faces/`，命名为 `<previewSerial>_issue-<两位期号>_<英文名 slug>_e<stage>.jpg`，808 条互不重复；英文名是西里尔字母等非拉丁字符时 slug 为空（如 `0029_issue-03__e1.jpg`，共 28 条）。前端 `app.js` 的 `cardFaceSrc()`/`cardFaceHtml()` 用它渲染小卡片、图鉴格子、展示通行证预览和自定义展示候选项，`card-viewer.js` 用它做 3D 卡的正面，`app/showcase.js` 的 `showcasePayload` 原样返回。 |
+| <a id="u-10b8e6256b"></a>`$.*.art` | string | 808 | 例：`./media/card-art/char_002_amiya_1.webp` `./media/card-art/char_002_amiya_2.webp` `./media/card-art/char_113_cqbw_1.webp`（不同值 >40） | 不带卡框和文字的立绘路径，形如 `./media/card-art/<干员id>_<stage>.webp`，808 条各指向自己的文件：精一 407 张是 `make-cutout.py` 从成品卡面抠出的 700×1400 透明图，精二除 `char_4037_demetr_2.webp`（2048×2048，唯一 `artKind` 为 `full`）外是 768×1536，6 星 24 张是 `make-stars.py` 做的 700×1400 图：`_3` 是红色背景版，`_4` 只有人物、底是透明的。前端把它当作 `cutout` 传给 `box-art.js` 的 `passLayers`，用来把卡面拆成能前后错开的几层；检视器和展示页缺 `face` 时也用它垫底。`app/showcase.js` 的 `showcasePayload` 原样透传。 |
+| <a id="u-6828d65054"></a>`$.*.artKind` | string | 808 | `print`×807 `full`×1 | 立绘来源类型：`print`（783 条，1:2 的印刷版式立绘）、`full`（仅 `char_4037_demetr:2` 一条，方形立绘）。取值最初由 `design/card3d-all/` 下的 `resolve-art.mjs`、`resolve-print.mjs` 标注，精一换成抠图后统一为 `print`；运行时只由 `app/showcase.js` 的 `showcasePayload` 透传给展示页，前端不据此分支。 |
+| <a id="u-f054222b05"></a>`$.*.previewSerial` | string | 808 | 例：`0001` `0002` `0003`（不同值 >40） | 四位补零的预览序号字符串，取值 `0001`~`0784`，即该卡在整个目录中的顺序号，与 `face` 文件名前缀以及成品卡面上印的 `NO.` 一致。`card-viewer.js` 在没有实际持有实例（图鉴预览）时用它充当卡面编号，有实例时改用实例自己的 `serial_number`；它不是全服铸造编号（后者由 `pass_serials` 表在抽卡时分配）。 |
 
 ### `design/card3d-all/cards-print.json` <a id="f-95590cf659"></a>
 

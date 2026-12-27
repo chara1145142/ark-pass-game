@@ -4,12 +4,12 @@
  * 用的是开盒时那张立体通行证（pass-model.js）。拖动旋转，点一下翻面，双指或滚轮放大；
  * 放大后拖动是平移，用来看磨损。没有 WebGL2 时换成平面版，仍能翻面和看到划痕。
  */
-import { FINISHES, TIER_COLOR, TIER_NAME, WEAR_GRADES, finishOf, flatMarks, seedOf, wearGrade } from './pass-traits.js?v=20261227-56';
-import { coverSystemBars } from './motion.js?v=20261227-56';
-import { openShare } from './share-card.js?v=20261227-56';
+import { FINISHES, TIER_COLOR, TIER_NAME, WEAR_GRADES, finishOf, flatMarks, seedOf, toneOf, wearGrade } from './pass-traits.js?v=20261227-57';
+import { coverSystemBars } from './motion.js?v=20261227-57';
+import { openShare } from './share-card.js?v=20261227-57';
 
-const STAGE_NAME = { 1: '精英一', 2: '精英二', 3: '精英二' };
-const loadStage = () => Promise.all([import('./pass-inspect.js?v=20261227-56'), import('./pass-model.js?v=20261227-56')]);
+const STAGE_NAME = { 1: '精英一', 2: '精英二', 3: '精英二', 4: '精英二' };
+const loadStage = () => Promise.all([import('./pass-inspect.js?v=20261227-57'), import('./pass-model.js?v=20261227-57')]);
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const svg = (path) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
 const ICON = {
@@ -51,6 +51,9 @@ function flatStage(stage, art) {
   };
 }
 
+/** 文字大约多宽，以一个英文字母为 1，用来定字号；汉字更宽。 */
+const spanOf = (text) => [...text].reduce((sum, char) => sum + (char > '\u2e80' ? 1.6 : 1), 0);
+
 function factsOf({ card, context, owned }) {
   const issue = Number(card.issue || card.number || 0);
   return [
@@ -77,13 +80,14 @@ export function openCardViewer({ card, item = null, context = {}, onClose = null
   active?.close(false);
   const held = item && (item.instance_id != null || item.serial_number != null) ? item : null;
   const owned = context.owned ?? Boolean(held);
-  const title = String(card.title || card.name || '').toUpperCase();
+  const title = card.name || '';
   const rarity = card.rarity in TIER_NAME ? card.rarity : 'common';
   const wear = held ? Number(held.wear_float) || 0 : 0;
   const image = card.face || card.art;
   const seed = passSeed(card.key, held?.serial_number);
   const style = finishOf(rarity, held, seed);
-  const finish = FINISHES[rarity][style];
+  const tone = toneOf({ ...card, rarity });
+  const finish = FINISHES[tone][style];
 
   const root = document.createElement('div');
   root.className = 'cv';
@@ -91,13 +95,13 @@ export function openCardViewer({ card, item = null, context = {}, onClose = null
   root.setAttribute('role', 'dialog');
   root.setAttribute('aria-modal', 'true');
   root.setAttribute('aria-label', `${title} 通行证检视`);
-  root.style.setProperty('--tier', TIER_COLOR[rarity]);
+  root.style.setProperty('--tier', TIER_COLOR[tone]);
   root.innerHTML = `
     <header class="cv-head">
       <button type="button" data-close aria-label="返回">${ICON.back}</button>
       <button type="button" data-share aria-label="分享">${ICON.share}</button>
     </header>
-    <div class="cv-stage"><span class="cv-word" style="--n:${Math.max(4, title.length)}" aria-hidden="true">${esc(title)}</span><img class="cv-poster" src="${esc(image)}" alt=""></div>
+    <div class="cv-stage"><span class="cv-word" style="--n:${Math.max(4, spanOf(title))}" aria-hidden="true">${esc(title)}</span><img class="cv-poster" src="${esc(image)}" alt=""></div>
     <p class="cv-hint" aria-hidden="true">拖动旋转 · 点击翻面 · 双指放大</p>
     <div class="cv-tools" role="group" aria-label="检视方式">
       <button type="button" data-tool="flip">${ICON.flip}翻面</button>
@@ -108,7 +112,7 @@ export function openCardViewer({ card, item = null, context = {}, onClose = null
       <div class="cv-title">
         <div>
           <p class="cv-tier"><b>${TIER_NAME[rarity]}</b><span>${finish}</span>${owned ? '' : `<span>${held ? '已自动售卖' : '未拥有'}</span>`}</p>
-          <h1 style="--w:${Math.max(...title.split(/\s+/).map((word) => word.length))}">${esc(title)}</h1>
+          <h1 style="--w:${Math.max(...title.split(/\s+/).map(spanOf))}">${esc(title)}</h1>
         </div>
         ${held ? `<p class="cv-serial"><small>钢印</small><b>${pad(held.serial_number, 4)}</b></p>` : ''}
       </div>
@@ -157,7 +161,7 @@ export function openCardViewer({ card, item = null, context = {}, onClose = null
     if (closeShare || !viewer) return;
     const state = held ? `No.${pad(held.serial_number, 4)} · ${wearGrade(wear)} ${(wear * 100).toFixed(2)}%` : '图鉴预览';
     closeShare = openShare(root, {
-      title, tier: `${TIER_NAME[rarity]} · ${finish}`, color: TIER_COLOR[rarity], lines: [state, '缘缘庄通行证'],
+      title, tier: `${TIER_NAME[rarity]} · ${finish}`, color: TIER_COLOR[tone], lines: [state, '缘缘庄通行证'],
     }, `${title} · ${TIER_NAME[rarity]}（${finish}） · ${state} | 缘缘庄通行证`, (width, height) => viewer.snapshot(width, height), {
       toast,
       onClose() {
@@ -206,8 +210,10 @@ export function openCardViewer({ card, item = null, context = {}, onClose = null
     const [{ createInspect }, { passArt }] = await loadStage();
     const art = await passArt({
       rarity,
+      prism: card.prism,
       finish: style,
       name: title,
+      title: card.title,
       sub: held ? `No.${pad(held.serial_number, 4)}` : '',
       image,
       serial: held?.serial_number,
@@ -223,7 +229,7 @@ export function openCardViewer({ card, item = null, context = {}, onClose = null
       for (const tool of ['light', 'close']) find(`[data-tool="${tool}"]`).disabled = true;
     };
     try {
-      viewer = createInspect(stage, art, { color: TIER_COLOR[rarity], onZoom: (on) => press('close', on), lost: flat });
+      viewer = createInspect(stage, art, { color: TIER_COLOR[tone], onZoom: (on) => press('close', on), lost: flat });
       poster.remove();
     } catch (error) {
       console.warn('3D 检视不可用，改用平面版：', error.message);

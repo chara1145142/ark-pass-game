@@ -1,6 +1,6 @@
 # 图片素材逐条清单
 
-全部 3,429 张图片，每行一个文件。分组说明见 [图片素材（按目录）](11-assets.md)。
+全部 3,477 张图片，每行一个文件。分组说明见 [图片素材（按目录）](11-assets.md)。
 
 [← 返回索引首页](README.md)
 
@@ -14,9 +14,9 @@
 - **R6**：`data/card-assets.json :: $.*.face`
 - **R7**：`design/card3d-all/card-assets.json :: $.*.face`
 - **R8**：`public/_v024/minigames/pass/app.js :: 模板 ./media/cards/${card.id}.jpg (L482)`
-- **R9**：`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L127)`
-- **R10**：`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L214)`
-- **R11**：`app/catalog.js :: 模板 ./media/thumbs/${operator.id}_${stage}.jpg (L62)`
+- **R9**：`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L131)`
+- **R10**：`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L220)`
+- **R11**：`app/catalog.js :: 模板 ./media/thumbs/${operator.id}_${stage}.jpg (L63)`
 - **R12**：`public/_v024/minigames/pass/index.html :: html:img[src]`
 
 ## `design/card3d-all`（3）
@@ -114,20 +114,23 @@
 | <a id="f-3a7188fc90"></a>`icon-180.png` | 180×180 | 22,383 | `7dbef502` | R2 R3 |  |
 | <a id="f-086248ed94"></a>`icon-512.png` | 512×512 | 129,940 | `3976e8d8` | R2 |  |
 
-## `public/_v024/minigames/pass/media/card-art`（796）
+## `public/_v024/minigames/pass/media/card-art`（808）
 
 | 文件 | 尺寸 | 字节 | blob | 引用 | 内容相同的文件 |
 |---|---|---|---|---|---|
 | <a id="f-036d7871d7"></a>`char_002_amiya_1.webp` | 700×1400 | 93,944 | `99a14f15` | R4 R5 |  |
 | <a id="f-eace8e7144"></a>`char_002_amiya_2.webp` | 768×1536 | 268,022 | `612d12f5` | R4 R5 |  |
 | <a id="f-9bc612e845"></a>`char_002_amiya_3.webp` | 700×1400 | 246,864 | `136c7ebe` | R4 R5 |  |
+| <a id="f-b861d534ac"></a>`char_002_amiya_4.webp` | 700×1400 | 100,190 | `454d6573` | R4 R5 |  |
 | <a id="f-009d08b6b6"></a>`char_003_kalts_1.webp` | 700×1400 | 92,556 | `e62bb546` | R4 R5 |  |
 | <a id="f-ec1d4117e8"></a>`char_003_kalts_2.webp` | 768×1536 | 249,956 | `7a977ff8` | R4 R5 |  |
 | <a id="f-e378094686"></a>`char_003_kalts_3.webp` | 700×1400 | 236,960 | `55df096e` | R4 R5 |  |
+| <a id="f-8836cbcb64"></a>`char_003_kalts_4.webp` | 700×1400 | 86,096 | `c92af518` | R4 R5 |  |
 | <a id="f-3c98c62ecb"></a>`char_009_12fce_1.webp` | 700×1400 | 87,378 | `212113a3` | R4 R5 |  |
 | <a id="f-df00d675a2"></a>`char_010_chen_1.webp` | 700×1400 | 100,510 | `dae7f9a8` | R4 R5 |  |
 | <a id="f-09470f7f2d"></a>`char_010_chen_2.webp` | 768×1536 | 279,672 | `43b938f6` | R4 R5 |  |
 | <a id="f-32039fc493"></a>`char_010_chen_3.webp` | 700×1400 | 268,368 | `55924aa3` | R4 R5 |  |
+| <a id="f-764624c145"></a>`char_010_chen_4.webp` | 700×1400 | 97,118 | `a6f6a713` | R4 R5 |  |
 | <a id="f-318d908fac"></a>`char_017_huang_1.webp` | 700×1400 | 202,294 | `51a63de9` | R4 R5 |  |
 | <a id="f-1d83d7092f"></a>`char_017_huang_2.webp` | 768×1536 | 230,560 | `d9c8debd` | R4 R5 |  |
 | <a id="f-90ae60c270"></a>`char_1011_lava2_1.webp` | 700×1400 | 116,648 | `900e3b8c` | R4 R5 |  |
@@ -165,6 +168,7 @@
 | <a id="f-a834ced12c"></a>`char_102_texas_1.webp` | 700×1400 | 90,240 | `bea3f10c` | R4 R5 |  |
 | <a id="f-3e166b9a9a"></a>`char_102_texas_2.webp` | 768×1536 | 395,438 | `71a57377` | R4 R5 |  |
 | <a id="f-9de8c1a435"></a>`char_102_texas_3.webp` | 700×1400 | 382,308 | `ba598a9e` | R4 R5 |  |
+| <a id="f-bfd30fa235"></a>`char_102_texas_4.webp` | 700×1400 | 119,260 | `b1a2e059` | R4 R5 |  |
 | <a id="f-53c9e99218"></a>`char_1031_slent2_1.webp` | 700×1400 | 178,692 | `90f5c328` | R4 R5 |  |
 | <a id="f-28095f85d1"></a>`char_1031_slent2_2.webp` | 768×1536 | 216,792 | `56439fe7` | R4 R5 |  |
 | <a id="f-746c674340"></a>`char_1032_excu2_1.webp` | 700×1400 | 162,186 | `505c1b37` | R4 R5 |  |
@@ -184,6 +188,7 @@
 | <a id="f-5db77a7b27"></a>`char_103_angel_1.webp` | 700×1400 | 104,972 | `254128be` | R4 R5 |  |
 | <a id="f-2624e9949c"></a>`char_103_angel_2.webp` | 768×1536 | 348,190 | `e4dd01b2` | R4 R5 |  |
 | <a id="f-6efdeb3150"></a>`char_103_angel_3.webp` | 700×1400 | 355,106 | `90254439` | R4 R5 |  |
+| <a id="f-1ee025d83a"></a>`char_103_angel_4.webp` | 700×1400 | 99,474 | `bf4a1fc2` | R4 R5 |  |
 | <a id="f-c88b9a04c4"></a>`char_1040_blaze2_1.webp` | 700×1400 | 194,860 | `e8d1ff1b` | R4 R5 |  |
 | <a id="f-14d7a684ef"></a>`char_1040_blaze2_2.webp` | 768×1536 | 254,536 | `32611128` | R4 R5 |  |
 | <a id="f-c7b04e6505"></a>`char_1041_angel2_1.webp` | 700×1400 | 176,144 | `e5e8d7c6` | R4 R5 |  |
@@ -221,6 +226,7 @@
 | <a id="f-bbd9b7db18"></a>`char_113_cqbw_1.webp` | 700×1400 | 146,518 | `ed152330` | R4 R5 |  |
 | <a id="f-efe46d99bf"></a>`char_113_cqbw_2.webp` | 768×1536 | 402,782 | `766cb801` | R4 R5 |  |
 | <a id="f-1582a71870"></a>`char_113_cqbw_3.webp` | 700×1400 | 385,142 | `1de1f6ac` | R4 R5 |  |
+| <a id="f-0458f0eb3a"></a>`char_113_cqbw_4.webp` | 700×1400 | 92,296 | `7a98e760` | R4 R5 |  |
 | <a id="f-99f5510f7b"></a>`char_115_headbr_1.webp` | 700×1400 | 115,546 | `48f4b585` | R4 R5 |  |
 | <a id="f-7e0259db29"></a>`char_115_headbr_2.webp` | 768×1536 | 201,246 | `170bc630` | R4 R5 |  |
 | <a id="f-9203ea0d29"></a>`char_117_myrrh_1.webp` | 700×1400 | 103,520 | `f727265b` | R4 R5 |  |
@@ -257,6 +263,7 @@
 | <a id="f-bc683ffd69"></a>`char_140_whitew_1.webp` | 700×1400 | 128,508 | `f2407edd` | R4 R5 |  |
 | <a id="f-60a670285f"></a>`char_140_whitew_2.webp` | 768×1536 | 367,196 | `4f976506` | R4 R5 |  |
 | <a id="f-58dc03f191"></a>`char_140_whitew_3.webp` | 700×1400 | 355,998 | `86b5502b` | R4 R5 |  |
+| <a id="f-5d19164400"></a>`char_140_whitew_4.webp` | 700×1400 | 118,950 | `afbab73c` | R4 R5 |  |
 | <a id="f-4a71122306"></a>`char_141_nights_1.webp` | 700×1400 | 119,686 | `202254cd` | R4 R5 |  |
 | <a id="f-6b609b0714"></a>`char_141_nights_2.webp` | 768×1536 | 221,758 | `9db41b93` | R4 R5 |  |
 | <a id="f-f2ac5c3f6b"></a>`char_143_ghost_1.webp` | 700×1400 | 116,858 | `90f434e7` | R4 R5 |  |
@@ -298,6 +305,7 @@
 | <a id="f-ef21e87cd6"></a>`char_172_svrash_1.webp` | 700×1400 | 120,756 | `a610afbf` | R4 R5 |  |
 | <a id="f-739f867148"></a>`char_172_svrash_2.webp` | 768×1536 | 354,200 | `2b6fa0b3` | R4 R5 |  |
 | <a id="f-e3a2d90b0d"></a>`char_172_svrash_3.webp` | 700×1400 | 324,968 | `fbac165c` | R4 R5 |  |
+| <a id="f-afb604158c"></a>`char_172_svrash_4.webp` | 700×1400 | 195,230 | `fe9b12dc` | R4 R5 |  |
 | <a id="f-4e45c855e4"></a>`char_173_slchan_1.webp` | 700×1400 | 116,070 | `4eb524fc` | R4 R5 |  |
 | <a id="f-caa697fd65"></a>`char_173_slchan_2.webp` | 768×1536 | 265,694 | `e507467a` | R4 R5 |  |
 | <a id="f-33b8c206cf"></a>`char_174_slbell_1.webp` | 700×1400 | 154,894 | `5ed7f919` | R4 R5 |  |
@@ -307,6 +315,7 @@
 | <a id="f-871603ecec"></a>`char_180_amgoat_1.webp` | 700×1400 | 135,226 | `8999743a` | R4 R5 |  |
 | <a id="f-76bc253f08"></a>`char_180_amgoat_2.webp` | 768×1536 | 412,834 | `fc1644b8` | R4 R5 |  |
 | <a id="f-e943fce32d"></a>`char_180_amgoat_3.webp` | 700×1400 | 379,512 | `b289181b` | R4 R5 |  |
+| <a id="f-816234fba9"></a>`char_180_amgoat_4.webp` | 700×1400 | 108,908 | `72b02898` | R4 R5 |  |
 | <a id="f-bf3fd84698"></a>`char_181_flower_1.webp` | 700×1400 | 122,188 | `d58060be` | R4 R5 |  |
 | <a id="f-ef2cde7f83"></a>`char_181_flower_2.webp` | 768×1536 | 220,822 | `c0815611` | R4 R5 |  |
 | <a id="f-1fea00b11e"></a>`char_183_skgoat_1.webp` | 700×1400 | 101,812 | `d6c118a7` | R4 R5 |  |
@@ -421,6 +430,7 @@
 | <a id="f-1f2b573aa8"></a>`char_263_skadi_1.webp` | 700×1400 | 118,638 | `0634aa92` | R4 R5 |  |
 | <a id="f-12d3721f90"></a>`char_263_skadi_2.webp` | 768×1536 | 243,230 | `cf757008` | R4 R5 |  |
 | <a id="f-4a4887c244"></a>`char_263_skadi_3.webp` | 700×1400 | 235,008 | `cfd2e299` | R4 R5 |  |
+| <a id="f-ce526b924f"></a>`char_263_skadi_4.webp` | 700×1400 | 120,068 | `934f30cd` | R4 R5 |  |
 | <a id="f-3bd019f50a"></a>`char_264_f12yin_1.webp` | 700×1400 | 121,864 | `9978899c` | R4 R5 |  |
 | <a id="f-cb54779f6e"></a>`char_264_f12yin_2.webp` | 768×1536 | 209,844 | `0ae02f32` | R4 R5 |  |
 | <a id="f-f792e4e26f"></a>`char_265_sophia_1.webp` | 700×1400 | 90,646 | `e725776a` | R4 R5 |  |
@@ -453,6 +463,7 @@
 | <a id="f-2240d6e060"></a>`char_293_thorns_1.webp` | 700×1400 | 135,816 | `04a2cfd1` | R4 R5 |  |
 | <a id="f-1aae96f736"></a>`char_293_thorns_2.webp` | 768×1536 | 210,886 | `96073ff0` | R4 R5 |  |
 | <a id="f-fea28cb2ee"></a>`char_293_thorns_3.webp` | 700×1400 | 211,926 | `82861bf7` | R4 R5 |  |
+| <a id="f-71dcdb06b5"></a>`char_293_thorns_4.webp` | 700×1400 | 84,164 | `51c4ba3f` | R4 R5 |  |
 | <a id="f-b1134ceb83"></a>`char_294_ayer_1.webp` | 700×1400 | 156,352 | `28ce0678` | R4 R5 |  |
 | <a id="f-e4716cf1cd"></a>`char_294_ayer_2.webp` | 768×1536 | 310,502 | `1cae9468` | R4 R5 |  |
 | <a id="f-561de6a0ae"></a>`char_297_hamoni_1.webp` | 700×1400 | 126,752 | `256bc32a` | R4 R5 |  |
@@ -518,6 +529,7 @@
 | <a id="f-dc53685829"></a>`char_358_lisa_1.webp` | 700×1400 | 158,114 | `5ad70f83` | R4 R5 |  |
 | <a id="f-73e3802489"></a>`char_358_lisa_2.webp` | 768×1536 | 223,388 | `c83d9f04` | R4 R5 |  |
 | <a id="f-a7761444ef"></a>`char_358_lisa_3.webp` | 700×1400 | 230,488 | `ffd009e9` | R4 R5 |  |
+| <a id="f-97e5443391"></a>`char_358_lisa_4.webp` | 700×1400 | 136,628 | `305fe215` | R4 R5 |  |
 | <a id="f-965ef2750b"></a>`char_362_saga_1.webp` | 700×1400 | 115,032 | `7f4d2d24` | R4 R5 |  |
 | <a id="f-781d2e360b"></a>`char_362_saga_2.webp` | 768×1536 | 185,566 | `86caefa1` | R4 R5 |  |
 | <a id="f-ad5ce6fa8c"></a>`char_363_toddi_1.webp` | 700×1400 | 147,296 | `a39d2973` | R4 R5 |  |
@@ -915,19 +927,22 @@
 | <a id="f-c40a1c49cf"></a>`char_502_nblade_1.webp` | 700×1400 | 72,450 | `a92fa270` | R4 R5 |  |
 | <a id="f-3b6351ddf0"></a>`char_503_rang_1.webp` | 700×1400 | 108,196 | `60a43b34` | R4 R5 |  |
 
-## `public/_v024/minigames/pass/media/card-depth`（528）
+## `public/_v024/minigames/pass/media/card-depth`（540）
 
 | 文件 | 尺寸 | 字节 | blob | 引用 | 内容相同的文件 |
 |---|---|---|---|---|---|
 | <a id="f-b1070f074b"></a>`char_002_amiya_1.webp` | 196×392 | 7,128 | `8522c236` | — |  |
-| <a id="f-90c309ead7"></a>`char_002_amiya_2.webp` | 196×392 | 12,150 | `506f95c6` | — | `card-depth/char_002_amiya_3.webp` |
-| <a id="f-36efdd6c47"></a>`char_002_amiya_3.webp` | 196×392 | 12,150 | `506f95c6` | — | `card-depth/char_002_amiya_2.webp` |
+| <a id="f-90c309ead7"></a>`char_002_amiya_2.webp` | 196×392 | 12,150 | `506f95c6` | — | `card-depth/char_002_amiya_3.webp` `card-depth/char_002_amiya_4.webp` |
+| <a id="f-36efdd6c47"></a>`char_002_amiya_3.webp` | 196×392 | 12,150 | `506f95c6` | — | `card-depth/char_002_amiya_2.webp` `card-depth/char_002_amiya_4.webp` |
+| <a id="f-f6bf6ce608"></a>`char_002_amiya_4.webp` | 196×392 | 12,150 | `506f95c6` | — | `card-depth/char_002_amiya_2.webp` `card-depth/char_002_amiya_3.webp` |
 | <a id="f-00b389d40f"></a>`char_003_kalts_1.webp` | 196×392 | 6,862 | `898c3783` | — |  |
-| <a id="f-060e9c8b24"></a>`char_003_kalts_2.webp` | 196×392 | 10,902 | `e293312b` | — | `card-depth/char_003_kalts_3.webp` |
-| <a id="f-554eabd44d"></a>`char_003_kalts_3.webp` | 196×392 | 10,902 | `e293312b` | — | `card-depth/char_003_kalts_2.webp` |
+| <a id="f-060e9c8b24"></a>`char_003_kalts_2.webp` | 196×392 | 10,902 | `e293312b` | — | `card-depth/char_003_kalts_3.webp` `card-depth/char_003_kalts_4.webp` |
+| <a id="f-554eabd44d"></a>`char_003_kalts_3.webp` | 196×392 | 10,902 | `e293312b` | — | `card-depth/char_003_kalts_2.webp` `card-depth/char_003_kalts_4.webp` |
+| <a id="f-f0832ff961"></a>`char_003_kalts_4.webp` | 196×392 | 10,902 | `e293312b` | — | `card-depth/char_003_kalts_2.webp` `card-depth/char_003_kalts_3.webp` |
 | <a id="f-5d6f0645bf"></a>`char_010_chen_1.webp` | 196×392 | 8,290 | `45c06e36` | — |  |
-| <a id="f-fdf6d0c2c1"></a>`char_010_chen_2.webp` | 196×392 | 11,864 | `f5068bec` | — | `card-depth/char_010_chen_3.webp` |
-| <a id="f-7f65d87f4e"></a>`char_010_chen_3.webp` | 196×392 | 11,864 | `f5068bec` | — | `card-depth/char_010_chen_2.webp` |
+| <a id="f-fdf6d0c2c1"></a>`char_010_chen_2.webp` | 196×392 | 11,864 | `f5068bec` | — | `card-depth/char_010_chen_3.webp` `card-depth/char_010_chen_4.webp` |
+| <a id="f-7f65d87f4e"></a>`char_010_chen_3.webp` | 196×392 | 11,864 | `f5068bec` | — | `card-depth/char_010_chen_2.webp` `card-depth/char_010_chen_4.webp` |
+| <a id="f-47c9d773c8"></a>`char_010_chen_4.webp` | 196×392 | 11,864 | `f5068bec` | — | `card-depth/char_010_chen_2.webp` `card-depth/char_010_chen_3.webp` |
 | <a id="f-5c6721c4a0"></a>`char_017_huang_1.webp` | 196×392 | 8,674 | `41b07432` | — |  |
 | <a id="f-bff7314aea"></a>`char_017_huang_2.webp` | 196×392 | 12,188 | `c1d3b856` | — |  |
 | <a id="f-55af411614"></a>`char_1011_lava2_2.webp` | 196×392 | 11,970 | `cb91e674` | — |  |
@@ -957,8 +972,9 @@
 | <a id="f-220b7b3777"></a>`char_1028_texas2_1.webp` | 196×392 | 9,778 | `8062e787` | — |  |
 | <a id="f-a4b83cb73f"></a>`char_1028_texas2_2.webp` | 196×392 | 10,758 | `2e7bcda5` | — |  |
 | <a id="f-80899eef52"></a>`char_102_texas_1.webp` | 196×392 | 6,866 | `a98412ad` | — |  |
-| <a id="f-49f4a0d68a"></a>`char_102_texas_2.webp` | 196×392 | 12,276 | `e1879f96` | — | `card-depth/char_102_texas_3.webp` |
-| <a id="f-768e539432"></a>`char_102_texas_3.webp` | 196×392 | 12,276 | `e1879f96` | — | `card-depth/char_102_texas_2.webp` |
+| <a id="f-49f4a0d68a"></a>`char_102_texas_2.webp` | 196×392 | 12,276 | `e1879f96` | — | `card-depth/char_102_texas_3.webp` `card-depth/char_102_texas_4.webp` |
+| <a id="f-768e539432"></a>`char_102_texas_3.webp` | 196×392 | 12,276 | `e1879f96` | — | `card-depth/char_102_texas_2.webp` `card-depth/char_102_texas_4.webp` |
+| <a id="f-efe6437b74"></a>`char_102_texas_4.webp` | 196×392 | 12,276 | `e1879f96` | — | `card-depth/char_102_texas_2.webp` `card-depth/char_102_texas_3.webp` |
 | <a id="f-bb3cb45f94"></a>`char_1031_slent2_1.webp` | 196×392 | 10,658 | `6f0e3cd8` | — |  |
 | <a id="f-f740a1156d"></a>`char_1031_slent2_2.webp` | 196×392 | 12,452 | `8327f1ef` | — |  |
 | <a id="f-72bd86b214"></a>`char_1032_excu2_1.webp` | 196×392 | 9,906 | `2f07742a` | — |  |
@@ -975,8 +991,9 @@
 | <a id="f-f5e04777bc"></a>`char_1039_thorn2_1.webp` | 196×392 | 9,638 | `6f25cf60` | — |  |
 | <a id="f-4b38b101bb"></a>`char_1039_thorn2_2.webp` | 196×392 | 12,354 | `e9c89546` | — |  |
 | <a id="f-9d48dbe5d0"></a>`char_103_angel_1.webp` | 196×392 | 7,392 | `b6202393` | — |  |
-| <a id="f-b9e753b8b7"></a>`char_103_angel_2.webp` | 196×392 | 11,756 | `64439b16` | — | `card-depth/char_103_angel_3.webp` |
-| <a id="f-52f5477005"></a>`char_103_angel_3.webp` | 196×392 | 11,756 | `64439b16` | — | `card-depth/char_103_angel_2.webp` |
+| <a id="f-b9e753b8b7"></a>`char_103_angel_2.webp` | 196×392 | 11,756 | `64439b16` | — | `card-depth/char_103_angel_3.webp` `card-depth/char_103_angel_4.webp` |
+| <a id="f-52f5477005"></a>`char_103_angel_3.webp` | 196×392 | 11,756 | `64439b16` | — | `card-depth/char_103_angel_2.webp` `card-depth/char_103_angel_4.webp` |
+| <a id="f-3ec171c8bb"></a>`char_103_angel_4.webp` | 196×392 | 11,756 | `64439b16` | — | `card-depth/char_103_angel_2.webp` `card-depth/char_103_angel_3.webp` |
 | <a id="f-096ff66035"></a>`char_1040_blaze2_1.webp` | 196×392 | 10,298 | `fc21879f` | — |  |
 | <a id="f-31d3009510"></a>`char_1040_blaze2_2.webp` | 196×392 | 13,882 | `c2d17abd` | — |  |
 | <a id="f-ed8784da87"></a>`char_1041_angel2_1.webp` | 196×392 | 10,126 | `171314f6` | — |  |
@@ -1007,8 +1024,9 @@
 | <a id="f-355c9ccced"></a>`char_112_siege_1.webp` | 196×392 | 8,970 | `12a6dd0b` | — |  |
 | <a id="f-11d16593f7"></a>`char_112_siege_2.webp` | 196×392 | 9,884 | `27ef76e5` | — |  |
 | <a id="f-f53b65dce3"></a>`char_113_cqbw_1.webp` | 196×392 | 9,356 | `9e9cfdc5` | — |  |
-| <a id="f-6d4f5dd4d6"></a>`char_113_cqbw_2.webp` | 196×392 | 13,186 | `b656d6f5` | — | `card-depth/char_113_cqbw_3.webp` |
-| <a id="f-eeb8cc13ed"></a>`char_113_cqbw_3.webp` | 196×392 | 13,186 | `b656d6f5` | — | `card-depth/char_113_cqbw_2.webp` |
+| <a id="f-6d4f5dd4d6"></a>`char_113_cqbw_2.webp` | 196×392 | 13,186 | `b656d6f5` | — | `card-depth/char_113_cqbw_3.webp` `card-depth/char_113_cqbw_4.webp` |
+| <a id="f-eeb8cc13ed"></a>`char_113_cqbw_3.webp` | 196×392 | 13,186 | `b656d6f5` | — | `card-depth/char_113_cqbw_2.webp` `card-depth/char_113_cqbw_4.webp` |
+| <a id="f-c67316cd2a"></a>`char_113_cqbw_4.webp` | 196×392 | 13,186 | `b656d6f5` | — | `card-depth/char_113_cqbw_2.webp` `card-depth/char_113_cqbw_3.webp` |
 | <a id="f-5d8aa4d295"></a>`char_115_headbr_2.webp` | 196×392 | 12,068 | `ed8b44cd` | — |  |
 | <a id="f-e2fee521b4"></a>`char_117_myrrh_2.webp` | 196×392 | 12,152 | `2cb65ae2` | — |  |
 | <a id="f-0ff1a8bb78"></a>`char_118_yuki_2.webp` | 196×392 | 12,488 | `b2be554d` | — |  |
@@ -1026,8 +1044,9 @@
 | <a id="f-1096990d13"></a>`char_136_hsguma_2.webp` | 196×392 | 12,280 | `64a4f9e3` | — |  |
 | <a id="f-0e5579a0a2"></a>`char_137_brownb_2.webp` | 196×392 | 10,938 | `fcc8f950` | — |  |
 | <a id="f-daf33615f1"></a>`char_140_whitew_1.webp` | 196×392 | 8,594 | `e40600ff` | — |  |
-| <a id="f-0bfebc79cd"></a>`char_140_whitew_2.webp` | 196×392 | 12,368 | `84d84a06` | — | `card-depth/char_140_whitew_3.webp` |
-| <a id="f-32c2bf8353"></a>`char_140_whitew_3.webp` | 196×392 | 12,368 | `84d84a06` | — | `card-depth/char_140_whitew_2.webp` |
+| <a id="f-0bfebc79cd"></a>`char_140_whitew_2.webp` | 196×392 | 12,368 | `84d84a06` | — | `card-depth/char_140_whitew_3.webp` `card-depth/char_140_whitew_4.webp` |
+| <a id="f-32c2bf8353"></a>`char_140_whitew_3.webp` | 196×392 | 12,368 | `84d84a06` | — | `card-depth/char_140_whitew_2.webp` `card-depth/char_140_whitew_4.webp` |
+| <a id="f-bc5eb66d86"></a>`char_140_whitew_4.webp` | 196×392 | 12,368 | `84d84a06` | — | `card-depth/char_140_whitew_2.webp` `card-depth/char_140_whitew_3.webp` |
 | <a id="f-79d7f91722"></a>`char_141_nights_2.webp` | 196×392 | 12,308 | `b04921bb` | — |  |
 | <a id="f-9fd20e004b"></a>`char_143_ghost_2.webp` | 196×392 | 11,820 | `06a36c11` | — |  |
 | <a id="f-59e3c5546e"></a>`char_144_red_2.webp` | 196×392 | 10,688 | `0360a511` | — |  |
@@ -1050,15 +1069,17 @@
 | <a id="f-a16fe1e2f2"></a>`char_166_skfire_2.webp` | 196×392 | 8,796 | `c43672d3` | — |  |
 | <a id="f-2c6fd7812a"></a>`char_171_bldsk_2.webp` | 196×392 | 10,190 | `e94932c9` | — |  |
 | <a id="f-7469a4ce2e"></a>`char_172_svrash_1.webp` | 196×392 | 9,552 | `c20de33a` | — |  |
-| <a id="f-b65752ab4b"></a>`char_172_svrash_2.webp` | 196×392 | 11,580 | `af024e18` | — | `card-depth/char_172_svrash_3.webp` |
-| <a id="f-aff5c506b8"></a>`char_172_svrash_3.webp` | 196×392 | 11,580 | `af024e18` | — | `card-depth/char_172_svrash_2.webp` |
+| <a id="f-b65752ab4b"></a>`char_172_svrash_2.webp` | 196×392 | 11,580 | `af024e18` | — | `card-depth/char_172_svrash_3.webp` `card-depth/char_172_svrash_4.webp` |
+| <a id="f-aff5c506b8"></a>`char_172_svrash_3.webp` | 196×392 | 11,580 | `af024e18` | — | `card-depth/char_172_svrash_2.webp` `card-depth/char_172_svrash_4.webp` |
+| <a id="f-39e36dae47"></a>`char_172_svrash_4.webp` | 196×392 | 11,580 | `af024e18` | — | `card-depth/char_172_svrash_2.webp` `card-depth/char_172_svrash_3.webp` |
 | <a id="f-72d555ca53"></a>`char_173_slchan_2.webp` | 196×392 | 11,800 | `cf303547` | — |  |
 | <a id="f-7b182104c5"></a>`char_174_slbell_2.webp` | 196×392 | 12,066 | `2fdfa068` | — |  |
 | <a id="f-18d7f7e716"></a>`char_179_cgbird_1.webp` | 196×392 | 9,568 | `378f40cb` | — |  |
 | <a id="f-da618e6502"></a>`char_179_cgbird_2.webp` | 196×392 | 11,004 | `7f87168b` | — |  |
 | <a id="f-71847fb241"></a>`char_180_amgoat_1.webp` | 196×392 | 9,848 | `84d5edca` | — |  |
-| <a id="f-f014c73c26"></a>`char_180_amgoat_2.webp` | 196×392 | 11,990 | `eb5016ed` | — | `card-depth/char_180_amgoat_3.webp` |
-| <a id="f-0bd936e00c"></a>`char_180_amgoat_3.webp` | 196×392 | 11,990 | `eb5016ed` | — | `card-depth/char_180_amgoat_2.webp` |
+| <a id="f-f014c73c26"></a>`char_180_amgoat_2.webp` | 196×392 | 11,990 | `eb5016ed` | — | `card-depth/char_180_amgoat_3.webp` `card-depth/char_180_amgoat_4.webp` |
+| <a id="f-0bd936e00c"></a>`char_180_amgoat_3.webp` | 196×392 | 11,990 | `eb5016ed` | — | `card-depth/char_180_amgoat_2.webp` `card-depth/char_180_amgoat_4.webp` |
+| <a id="f-12cc159d89"></a>`char_180_amgoat_4.webp` | 196×392 | 11,990 | `eb5016ed` | — | `card-depth/char_180_amgoat_2.webp` `card-depth/char_180_amgoat_3.webp` |
 | <a id="f-8914ec2a48"></a>`char_181_flower_2.webp` | 196×392 | 13,106 | `db6dc401` | — |  |
 | <a id="f-62c75758a1"></a>`char_183_skgoat_2.webp` | 196×392 | 12,632 | `8584083d` | — |  |
 | <a id="f-dc02b30e21"></a>`char_185_frncat_2.webp` | 196×392 | 11,518 | `28d5c486` | — |  |
@@ -1132,8 +1153,9 @@
 | <a id="f-02ab9a4135"></a>`char_260_durnar_2.webp` | 196×392 | 9,862 | `29dc3f5a` | — |  |
 | <a id="f-18404028a1"></a>`char_261_sddrag_2.webp` | 196×392 | 7,980 | `dbe5b869` | — |  |
 | <a id="f-cfdfa3193e"></a>`char_263_skadi_1.webp` | 196×392 | 9,776 | `731885ae` | — |  |
-| <a id="f-e58ed44db0"></a>`char_263_skadi_2.webp` | 196×392 | 10,912 | `dc13fe5f` | — | `card-depth/char_263_skadi_3.webp` |
-| <a id="f-c01d2a6ef5"></a>`char_263_skadi_3.webp` | 196×392 | 10,912 | `dc13fe5f` | — | `card-depth/char_263_skadi_2.webp` |
+| <a id="f-e58ed44db0"></a>`char_263_skadi_2.webp` | 196×392 | 10,912 | `dc13fe5f` | — | `card-depth/char_263_skadi_3.webp` `card-depth/char_263_skadi_4.webp` |
+| <a id="f-c01d2a6ef5"></a>`char_263_skadi_3.webp` | 196×392 | 10,912 | `dc13fe5f` | — | `card-depth/char_263_skadi_2.webp` `card-depth/char_263_skadi_4.webp` |
+| <a id="f-5e1d569072"></a>`char_263_skadi_4.webp` | 196×392 | 10,912 | `dc13fe5f` | — | `card-depth/char_263_skadi_2.webp` `card-depth/char_263_skadi_3.webp` |
 | <a id="f-7728b010e1"></a>`char_264_f12yin_1.webp` | 196×392 | 9,720 | `c333300b` | — |  |
 | <a id="f-4404ab0105"></a>`char_264_f12yin_2.webp` | 196×392 | 12,062 | `52c8cf08` | — |  |
 | <a id="f-e0ce4764cd"></a>`char_265_sophia_2.webp` | 196×392 | 9,904 | `a310c654` | — |  |
@@ -1148,8 +1170,9 @@
 | <a id="f-b55bc74e49"></a>`char_291_aglina_1.webp` | 196×392 | 9,218 | `9dbedfd5` | — |  |
 | <a id="f-17b2eccd6b"></a>`char_291_aglina_2.webp` | 196×392 | 11,448 | `ab4ee893` | — |  |
 | <a id="f-b76b0c8b1a"></a>`char_293_thorns_1.webp` | 196×392 | 9,128 | `e7b35055` | — |  |
-| <a id="f-93aea1019e"></a>`char_293_thorns_2.webp` | 196×392 | 10,510 | `f3cac849` | — | `card-depth/char_293_thorns_3.webp` |
-| <a id="f-8f288965b8"></a>`char_293_thorns_3.webp` | 196×392 | 10,510 | `f3cac849` | — | `card-depth/char_293_thorns_2.webp` |
+| <a id="f-93aea1019e"></a>`char_293_thorns_2.webp` | 196×392 | 10,510 | `f3cac849` | — | `card-depth/char_293_thorns_3.webp` `card-depth/char_293_thorns_4.webp` |
+| <a id="f-8f288965b8"></a>`char_293_thorns_3.webp` | 196×392 | 10,510 | `f3cac849` | — | `card-depth/char_293_thorns_2.webp` `card-depth/char_293_thorns_4.webp` |
+| <a id="f-8e231cbacd"></a>`char_293_thorns_4.webp` | 196×392 | 10,510 | `f3cac849` | — | `card-depth/char_293_thorns_2.webp` `card-depth/char_293_thorns_3.webp` |
 | <a id="f-90be81ae07"></a>`char_294_ayer_1.webp` | 196×392 | 9,152 | `9054793e` | — |  |
 | <a id="f-bbfb574e4d"></a>`char_294_ayer_2.webp` | 196×392 | 12,770 | `51ccd8c6` | — |  |
 | <a id="f-98b5c4fb3a"></a>`char_297_hamoni_2.webp` | 196×392 | 11,420 | `212b3062` | — |  |
@@ -1189,8 +1212,9 @@
 | <a id="f-ba417417e5"></a>`char_355_ethan_2.webp` | 196×392 | 8,770 | `5794c420` | — |  |
 | <a id="f-f7b6395f82"></a>`char_356_broca_2.webp` | 196×392 | 12,238 | `11d037c4` | — |  |
 | <a id="f-18fd2d3150"></a>`char_358_lisa_1.webp` | 196×392 | 10,638 | `459a1748` | — |  |
-| <a id="f-53633e9631"></a>`char_358_lisa_2.webp` | 196×392 | 12,530 | `3f7cf46d` | — | `card-depth/char_358_lisa_3.webp` |
-| <a id="f-63bcd2401a"></a>`char_358_lisa_3.webp` | 196×392 | 12,530 | `3f7cf46d` | — | `card-depth/char_358_lisa_2.webp` |
+| <a id="f-53633e9631"></a>`char_358_lisa_2.webp` | 196×392 | 12,530 | `3f7cf46d` | — | `card-depth/char_358_lisa_3.webp` `card-depth/char_358_lisa_4.webp` |
+| <a id="f-63bcd2401a"></a>`char_358_lisa_3.webp` | 196×392 | 12,530 | `3f7cf46d` | — | `card-depth/char_358_lisa_2.webp` `card-depth/char_358_lisa_4.webp` |
+| <a id="f-c644351cd3"></a>`char_358_lisa_4.webp` | 196×392 | 12,530 | `3f7cf46d` | — | `card-depth/char_358_lisa_2.webp` `card-depth/char_358_lisa_3.webp` |
 | <a id="f-c54a7e1e0d"></a>`char_362_saga_1.webp` | 196×392 | 8,734 | `3ff2c256` | — |  |
 | <a id="f-e3d88e1e0e"></a>`char_362_saga_2.webp` | 196×392 | 11,262 | `384a6965` | — |  |
 | <a id="f-3b4efc429f"></a>`char_363_toddi_2.webp` | 196×392 | 11,298 | `c9ac6524` | — |  |
@@ -1448,7 +1472,7 @@
 | <a id="f-98fabdec0d"></a>`char_498_inside_2.webp` | 196×392 | 10,018 | `872408e2` | — |  |
 | <a id="f-1ec2aab2c2"></a>`char_499_kaitou_2.webp` | 196×392 | 12,446 | `c1e3ec5f` | — |  |
 
-## `public/_v024/minigames/pass/media/card-faces`（796）
+## `public/_v024/minigames/pass/media/card-faces`（808）
 
 | 文件 | 尺寸 | 字节 | blob | 引用 | 内容相同的文件 |
 |---|---|---|---|---|---|
@@ -2248,6 +2272,18 @@
 | <a id="f-78dd221d4c"></a>`0794_issue-24_chen_e3.jpg` | 700×1400 | 339,277 | `efbddfe8` | R6 R7 |  |
 | <a id="f-3c8bd76893"></a>`0795_issue-26_kaltsit_e3.jpg` | 700×1400 | 279,019 | `dffe340e` | R6 R7 |  |
 | <a id="f-811d6ae1b1"></a>`0796_issue-44_suzuran_e3.jpg` | 700×1400 | 379,635 | `5dadf45d` | R6 R7 |  |
+| <a id="f-4fbe365a4e"></a>`0797_issue-01_amiya_e4.jpg` | 700×1400 | 359,958 | `e9bf21f7` | R6 R7 |  |
+| <a id="f-35eb9579f7"></a>`0798_issue-01_w_e4.jpg` | 700×1400 | 366,995 | `9802d62c` | R6 R7 |  |
+| <a id="f-4b58f172ac"></a>`0799_issue-03_eyjafjalla_e4.jpg` | 700×1400 | 377,101 | `fbc590b2` | R6 R7 |  |
+| <a id="f-cb496bd32a"></a>`0800_issue-07_silverash_e4.jpg` | 700×1400 | 389,990 | `217e9284` | R6 R7 |  |
+| <a id="f-fd6975be8c"></a>`0801_issue-11_exusiai_e4.jpg` | 700×1400 | 358,980 | `fa8f9671` | R6 R7 |  |
+| <a id="f-a553753e3f"></a>`0802_issue-11_texas_e4.jpg` | 700×1400 | 360,749 | `293e7978` | R6 R7 |  |
+| <a id="f-2b7dd7d2ca"></a>`0803_issue-12_skadi_e4.jpg` | 700×1400 | 365,355 | `ba9e2911` | R6 R7 |  |
+| <a id="f-9ff5c5762d"></a>`0804_issue-17_thorns_e4.jpg` | 700×1400 | 352,856 | `af668e19` | R6 R7 |  |
+| <a id="f-e8dacbf5bb"></a>`0805_issue-19_lappland_e4.jpg` | 700×1400 | 358,210 | `91e5a828` | R6 R7 |  |
+| <a id="f-de94d737e4"></a>`0806_issue-24_chen_e4.jpg` | 700×1400 | 368,001 | `a64fdcfd` | R6 R7 |  |
+| <a id="f-b57d3e710b"></a>`0807_issue-26_kaltsit_e4.jpg` | 700×1400 | 363,982 | `921ae579` | R6 R7 |  |
+| <a id="f-4f591be0ec"></a>`0808_issue-44_suzuran_e4.jpg` | 700×1400 | 390,316 | `9a9b037b` | R6 R7 |  |
 
 ## `public/_v024/minigames/pass/media/cards`（407）
 
@@ -2702,20 +2738,23 @@
 | <a id="f-0ba9e6361b"></a>`char_4247_oxi_2.webp` | 900×900 | 142,420 | `706c9cc6` | — |  |
 | <a id="f-6964d5c8ca"></a>`char_433_windft_2.webp` | 900×900 | 158,458 | `9097b57f` | — |  |
 
-## `public/_v024/minigames/pass/media/thumbs`（796）
+## `public/_v024/minigames/pass/media/thumbs`（808）
 
 | 文件 | 尺寸 | 字节 | blob | 引用 | 内容相同的文件 |
 |---|---|---|---|---|---|
 | <a id="f-be878941b3"></a>`char_002_amiya_1.jpg` | 180×360 | 16,819 | `7cb4937c` | R11 |  |
 | <a id="f-fcd27b87c6"></a>`char_002_amiya_2.jpg` | 180×360 | 23,467 | `e759cb52` | R11 R12 |  |
 | <a id="f-b291e9af28"></a>`char_002_amiya_3.jpg` | 180×360 | 21,108 | `9acbbcf0` | R11 |  |
+| <a id="f-b0f36742e2"></a>`char_002_amiya_4.jpg` | 180×360 | 26,343 | `79753ef2` | R11 |  |
 | <a id="f-25d9a075e5"></a>`char_003_kalts_1.jpg` | 180×360 | 17,781 | `e075b87f` | R11 |  |
 | <a id="f-8e96394be7"></a>`char_003_kalts_2.jpg` | 180×360 | 22,294 | `0a1c1e6b` | R11 |  |
 | <a id="f-eb03e33ed3"></a>`char_003_kalts_3.jpg` | 180×360 | 21,340 | `604f846f` | R11 |  |
+| <a id="f-bae7614d74"></a>`char_003_kalts_4.jpg` | 180×360 | 26,423 | `ca563730` | R11 |  |
 | <a id="f-ca30993e4d"></a>`char_009_12fce_1.jpg` | 180×360 | 16,553 | `a3bf94a3` | R11 |  |
 | <a id="f-b4a366971f"></a>`char_010_chen_1.jpg` | 180×360 | 17,080 | `e6a760fb` | R11 |  |
 | <a id="f-bf170d4056"></a>`char_010_chen_2.jpg` | 180×360 | 26,059 | `c73ba78e` | R11 R12 |  |
 | <a id="f-f54ca6aa6b"></a>`char_010_chen_3.jpg` | 180×360 | 23,808 | `93b19dc6` | R11 |  |
+| <a id="f-308a453935"></a>`char_010_chen_4.jpg` | 180×360 | 26,362 | `d7934970` | R11 |  |
 | <a id="f-6e9ab25a46"></a>`char_017_huang_1.jpg` | 180×360 | 19,784 | `fcb1b7c3` | R11 |  |
 | <a id="f-53bb8f2650"></a>`char_017_huang_2.jpg` | 180×360 | 30,224 | `044d912f` | R11 |  |
 | <a id="f-1742a6d5d8"></a>`char_1011_lava2_1.jpg` | 180×360 | 19,581 | `989f00b3` | R11 |  |
@@ -2753,6 +2792,7 @@
 | <a id="f-855907dc0d"></a>`char_102_texas_1.jpg` | 180×360 | 16,725 | `531937ad` | R11 |  |
 | <a id="f-dc1bd7f0ac"></a>`char_102_texas_2.jpg` | 180×360 | 24,983 | `27b6d8eb` | R11 |  |
 | <a id="f-8a60f9a38c"></a>`char_102_texas_3.jpg` | 180×360 | 24,463 | `8e84890d` | R11 |  |
+| <a id="f-e90559d36c"></a>`char_102_texas_4.jpg` | 180×360 | 25,525 | `f9cd10f7` | R11 |  |
 | <a id="f-df18614381"></a>`char_1031_slent2_1.jpg` | 180×360 | 23,395 | `eac91929` | R11 |  |
 | <a id="f-4f7b4f6b13"></a>`char_1031_slent2_2.jpg` | 180×360 | 26,907 | `23d6492f` | R11 |  |
 | <a id="f-e18bb5c9f1"></a>`char_1032_excu2_1.jpg` | 180×360 | 22,487 | `c00bc741` | R11 |  |
@@ -2772,6 +2812,7 @@
 | <a id="f-601d1391ec"></a>`char_103_angel_1.jpg` | 180×360 | 17,993 | `c732b1d6` | R11 |  |
 | <a id="f-6a519b88b2"></a>`char_103_angel_2.jpg` | 180×360 | 28,524 | `b1879e3c` | R11 |  |
 | <a id="f-c8de053cf4"></a>`char_103_angel_3.jpg` | 180×360 | 27,544 | `ac3935af` | R11 |  |
+| <a id="f-cf9585438f"></a>`char_103_angel_4.jpg` | 180×360 | 26,052 | `980c12d2` | R11 |  |
 | <a id="f-35b1082f43"></a>`char_1040_blaze2_1.jpg` | 180×360 | 23,959 | `4656c831` | R11 |  |
 | <a id="f-2f85e3d23a"></a>`char_1040_blaze2_2.jpg` | 180×360 | 30,137 | `944070f1` | R11 |  |
 | <a id="f-d218c9a136"></a>`char_1041_angel2_1.jpg` | 180×360 | 24,776 | `7ecdb286` | R11 |  |
@@ -2809,6 +2850,7 @@
 | <a id="f-16f4590ded"></a>`char_113_cqbw_1.jpg` | 180×360 | 18,670 | `58fff30c` | R11 |  |
 | <a id="f-a57b065712"></a>`char_113_cqbw_2.jpg` | 180×360 | 30,360 | `fca96161` | R11 R12 |  |
 | <a id="f-9fa800202a"></a>`char_113_cqbw_3.jpg` | 180×360 | 28,649 | `c88044ee` | R11 |  |
+| <a id="f-c46c11dcf7"></a>`char_113_cqbw_4.jpg` | 180×360 | 25,418 | `2ecbe6cc` | R11 |  |
 | <a id="f-376c887a59"></a>`char_115_headbr_1.jpg` | 180×360 | 19,748 | `280304f2` | R11 |  |
 | <a id="f-bd0c5e7027"></a>`char_115_headbr_2.jpg` | 180×360 | 22,255 | `b78c890a` | R11 |  |
 | <a id="f-9bf728bec8"></a>`char_117_myrrh_1.jpg` | 180×360 | 19,538 | `c20395ea` | R11 |  |
@@ -2845,6 +2887,7 @@
 | <a id="f-fdfb064e14"></a>`char_140_whitew_1.jpg` | 180×360 | 19,414 | `2f43f880` | R11 |  |
 | <a id="f-f0e2a0c5d3"></a>`char_140_whitew_2.jpg` | 180×360 | 22,969 | `ebf40ecb` | R11 |  |
 | <a id="f-cde5e51afb"></a>`char_140_whitew_3.jpg` | 180×360 | 22,776 | `1b83d553` | R11 |  |
+| <a id="f-0d3b537e95"></a>`char_140_whitew_4.jpg` | 180×360 | 25,652 | `53f4eb45` | R11 |  |
 | <a id="f-cd92e17526"></a>`char_141_nights_1.jpg` | 180×360 | 19,183 | `3e1adf1a` | R11 |  |
 | <a id="f-05fade238d"></a>`char_141_nights_2.jpg` | 180×360 | 23,873 | `18441ec4` | R11 |  |
 | <a id="f-24cb5b988c"></a>`char_143_ghost_1.jpg` | 180×360 | 19,359 | `bf3db925` | R11 |  |
@@ -2886,6 +2929,7 @@
 | <a id="f-bf2cba917f"></a>`char_172_svrash_1.jpg` | 180×360 | 17,693 | `910c3e57` | R11 |  |
 | <a id="f-2eedb1cdbc"></a>`char_172_svrash_2.jpg` | 180×360 | 24,414 | `655bb7d6` | R11 |  |
 | <a id="f-8f434cc222"></a>`char_172_svrash_3.jpg` | 180×360 | 23,803 | `2622bb79` | R11 |  |
+| <a id="f-1cbd232b9e"></a>`char_172_svrash_4.jpg` | 180×360 | 27,084 | `59eaf050` | R11 |  |
 | <a id="f-c79b84fb69"></a>`char_173_slchan_1.jpg` | 180×360 | 19,046 | `dc54f46c` | R11 |  |
 | <a id="f-bf00c393db"></a>`char_173_slchan_2.jpg` | 180×360 | 27,385 | `e7c41626` | R11 |  |
 | <a id="f-23aac782f5"></a>`char_174_slbell_1.jpg` | 180×360 | 25,178 | `ea372a3d` | R11 |  |
@@ -2895,6 +2939,7 @@
 | <a id="f-c3173daa50"></a>`char_180_amgoat_1.jpg` | 180×360 | 21,849 | `e6200b3d` | R11 |  |
 | <a id="f-c83f7b8b81"></a>`char_180_amgoat_2.jpg` | 180×360 | 25,401 | `26e8a0a9` | R11 |  |
 | <a id="f-feefedd37c"></a>`char_180_amgoat_3.jpg` | 180×360 | 23,983 | `83d34c27` | R11 |  |
+| <a id="f-93d65580c1"></a>`char_180_amgoat_4.jpg` | 180×360 | 26,278 | `b6fb084b` | R11 |  |
 | <a id="f-ab6e1ef02f"></a>`char_181_flower_1.jpg` | 180×360 | 21,885 | `2b4d1139` | R11 |  |
 | <a id="f-d04e759598"></a>`char_181_flower_2.jpg` | 180×360 | 26,327 | `60706e23` | R11 |  |
 | <a id="f-adf65e1ab1"></a>`char_183_skgoat_1.jpg` | 180×360 | 17,296 | `33125299` | R11 |  |
@@ -3009,6 +3054,7 @@
 | <a id="f-c63816e290"></a>`char_263_skadi_1.jpg` | 180×360 | 18,643 | `e783f770` | R11 |  |
 | <a id="f-135c8d099d"></a>`char_263_skadi_2.jpg` | 180×360 | 24,486 | `a3a3e7bc` | R11 |  |
 | <a id="f-424210ecb3"></a>`char_263_skadi_3.jpg` | 180×360 | 24,356 | `042f307a` | R11 |  |
+| <a id="f-a0fd5c3371"></a>`char_263_skadi_4.jpg` | 180×360 | 25,306 | `6c7464d9` | R11 |  |
 | <a id="f-d4955c3cec"></a>`char_264_f12yin_1.jpg` | 180×360 | 22,908 | `342971ec` | R11 |  |
 | <a id="f-dcc8ebed67"></a>`char_264_f12yin_2.jpg` | 180×360 | 24,375 | `937cf173` | R11 |  |
 | <a id="f-8652d87771"></a>`char_265_sophia_1.jpg` | 180×360 | 18,017 | `d96d098c` | R11 |  |
@@ -3041,6 +3087,7 @@
 | <a id="f-68dc3847e5"></a>`char_293_thorns_1.jpg` | 180×360 | 20,189 | `091fe6a6` | R11 |  |
 | <a id="f-04bee27303"></a>`char_293_thorns_2.jpg` | 180×360 | 21,493 | `c97c9035` | R11 |  |
 | <a id="f-ecfde9d7db"></a>`char_293_thorns_3.jpg` | 180×360 | 20,386 | `03500aba` | R11 |  |
+| <a id="f-b2b9d07b02"></a>`char_293_thorns_4.jpg` | 180×360 | 25,252 | `14bcc142` | R11 |  |
 | <a id="f-92d82b4e34"></a>`char_294_ayer_1.jpg` | 180×360 | 22,170 | `5ea12e6c` | R11 |  |
 | <a id="f-957617d1d9"></a>`char_294_ayer_2.jpg` | 180×360 | 25,246 | `f5989901` | R11 |  |
 | <a id="f-ac150702b2"></a>`char_297_hamoni_1.jpg` | 180×360 | 20,503 | `4ca0c1b9` | R11 |  |
@@ -3106,6 +3153,7 @@
 | <a id="f-878973eb50"></a>`char_358_lisa_1.jpg` | 180×360 | 25,272 | `61620906` | R11 |  |
 | <a id="f-6586d08b01"></a>`char_358_lisa_2.jpg` | 180×360 | 27,514 | `6ed1605e` | R11 |  |
 | <a id="f-8464707ad0"></a>`char_358_lisa_3.jpg` | 180×360 | 27,237 | `01935595` | R11 |  |
+| <a id="f-604ca1eca0"></a>`char_358_lisa_4.jpg` | 180×360 | 27,723 | `bcedef0f` | R11 |  |
 | <a id="f-79687a21ba"></a>`char_362_saga_1.jpg` | 180×360 | 18,309 | `2b6b8148` | R11 |  |
 | <a id="f-02b73eb4dc"></a>`char_362_saga_2.jpg` | 180×360 | 21,393 | `86fb005a` | R11 |  |
 | <a id="f-97321862a9"></a>`char_363_toddi_1.jpg` | 180×360 | 22,243 | `95fa1435` | R11 |  |

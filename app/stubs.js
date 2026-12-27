@@ -9,7 +9,7 @@ export function emptyOverview() {
     pass_stats: {
       total_minted: 0,
       styles_minted: 0,
-      total_styles: 796,
+      total_styles: 808,
       active_total: 0,
       retired_total: 0,
       active_firsts: 0,

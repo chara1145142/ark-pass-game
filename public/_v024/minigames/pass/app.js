@@ -1,16 +1,16 @@
-﻿import { closeCardViewer, isCardViewerOpen, openCardViewer, passSeed } from './card-viewer.js?v=20261227-56';
-import { createMarketView } from './market.js?v=20261227-56';
-import { createFarmView } from './farm.js?v=20261227-56';
-import { createHomeView } from './home.js?v=20261227-56';
-import { coatOf } from './box-art.js?v=20261227-56';
-import { createDrawStage } from './draw-stage.js?v=20261227-56';
-import { playReveal, preloadReveal } from './reveal.js?v=20261227-56';
-import { createUpdater } from './update.js?v=20261227-56';
-import { avatarElement } from './avatar.js?v=20261227-56';
-import { openProfileEditor } from './profile-edit.js?v=20261227-56';
-import { copyText } from './copy.js?v=20261227-56';
-import { createTabGlide, glide, setSystemBars } from './motion.js?v=20261227-56';
-import { FINISHES, TIERS, TIER_NAME, finishOf, rankOf, wearGrade } from './pass-traits.js?v=20261227-56';
+﻿import { closeCardViewer, isCardViewerOpen, openCardViewer, passSeed } from './card-viewer.js?v=20261227-57';
+import { createMarketView } from './market.js?v=20261227-57';
+import { createFarmView } from './farm.js?v=20261227-57';
+import { createHomeView } from './home.js?v=20261227-57';
+import { coatOf } from './box-art.js?v=20261227-57';
+import { createDrawStage } from './draw-stage.js?v=20261227-57';
+import { playReveal, preloadReveal } from './reveal.js?v=20261227-57';
+import { createUpdater } from './update.js?v=20261227-57';
+import { avatarElement } from './avatar.js?v=20261227-57';
+import { openProfileEditor } from './profile-edit.js?v=20261227-57';
+import { copyText } from './copy.js?v=20261227-57';
+import { createTabGlide, glide, setSystemBars } from './motion.js?v=20261227-57';
+import { FINISHES, TIERS, TIER_NAME, finishOf, rankOf, tierClass, toneOf, wearGrade } from './pass-traits.js?v=20261227-57';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 
@@ -76,9 +76,9 @@ const GUIDE_SLIDES = [
 const GUIDE_NOTICES = [
   {
     kind: '更新',
-    title: '卡面换新，改为 2–6 星，新增红色六星卡',
+    title: '卡面换新，改为 2–6 星，新增六星卡',
     date: '12.27',
-    detail: '通行证改用星级，从 ★★ 到 ★★★★★★。\n新增 12 张红色六星卡，混盒池和有六星卡的单期池都能抽到，概率见抽卡页的概率说明。\n全部卡面换新；每抽有小概率出特殊款式，成色更好，磨损最高 50%。',
+    detail: '通行证改用星级，从 ★★ 到 ★★★★★★。\n新增 24 张六星卡：12 位干员各有红色和白色棱彩两种，混盒池和有六星卡的单期池都能抽到，概率见抽卡页的概率说明。\n全部卡面换新；每抽有小概率出特殊款式，成色更好，磨损最高 50%。\n仓库、图鉴等处的干员名字改用中文。',
   },
   {
     kind: '更新',
@@ -484,7 +484,7 @@ function cardImageFallback(card) {
 
 function cardFaceHtml(card, lazy = true) {
   if (!card) return '';
-  return `<img src="${esc(cardFaceSrc(card))}" alt="${esc(card.title || card.name || '')}" loading="${lazy ? 'lazy' : 'eager'}" decoding="async" draggable="false" onerror="this.onerror=null;this.src='${esc(cardImageFallback(card))}'">`;
+  return `<img src="${esc(cardFaceSrc(card))}" alt="${esc(displayName(card))}" loading="${lazy ? 'lazy' : 'eager'}" decoding="async" draggable="false" onerror="this.onerror=null;this.src='${esc(cardImageFallback(card))}'">`;
 }
 
 function wearParts(wearFloat) {
@@ -493,8 +493,9 @@ function wearParts(wearFloat) {
   return { raw: raw.toFixed(6), percent: `${(raw / 5 * 100).toFixed(2)}%`, rawNumber: raw };
 }
 
+/** 界面上一律用干员的中文名；英文名 card.title 只印在卡面和卡背上。 */
 function displayName(card, fallback = '') {
-  return card ? (card.title || card.name || fallback) : fallback;
+  return card?.name || fallback;
 }
 
 function ownedInstances() {
@@ -699,7 +700,7 @@ function setBalance(balance) {
 function codexProgress() {
   return {
     unlocked: Array.isArray(S.state?.unlocked) ? S.state.unlocked.length : 0,
-    total: Array.isArray(S.catalog?.cards) ? S.catalog.cards.length : 796,
+    total: Array.isArray(S.catalog?.cards) ? S.catalog.cards.length : 808,
   };
 }
 
@@ -724,7 +725,7 @@ function recentCards(limit) {
     .slice(0, limit)
     .map((item) => {
       const card = S.cardMap.get(item.key);
-      return { id: item.instance_id, name: displayName(card, item.key), rarity: item.rarity || (card && card.rarity) || 'common', html: cardFaceHtml(card, false) };
+      return { id: item.instance_id, name: displayName(card, item.key), tier: tierClass(card, item.rarity || card?.rarity), html: cardFaceHtml(card, false) };
     });
 }
 
@@ -809,7 +810,7 @@ function renderDrawShowcase() {
   refs.drawRoster.textContent = `本池 ${pool.cards} 款`;
   refs.drawRosterLit.textContent = `已点亮 ${lit}`;
   refs.drawCodexBtn.setAttribute('aria-label', `本池 ${pool.cards} 款，已点亮 ${lit} 款，打开图鉴`);
-  refs.drawShowcase.innerHTML = showcaseCards().map((card) => `<span class="r-${esc(card.rarity)}">${cardFaceHtml(card, false)}</span>`).join('');
+  refs.drawShowcase.innerHTML = showcaseCards().map((card) => `<span class="${esc(tierClass(card))}">${cardFaceHtml(card, false)}</span>`).join('');
   if (S.view === 'draw') drawStage.show(pool);
 }
 
@@ -838,8 +839,8 @@ function passTile(card, item, { key, attrs, fresh = false, sold = 0, lazy = true
   const rarity = item.rarity || (card && card.rarity) || 'common';
   const name = displayName(card, key);
   const finish = finishOf(rarity, item, passSeed(key, item.serial_number));
-  return `<article class="pass-tile r-${esc(rarity)}" tabindex="0" role="button" ${attrs} aria-label="查看 ${esc(name)} 的 3D 通行证">
-    <div class="art">${cardFaceHtml(card, lazy)}${fresh ? '<span class="tag-new">新</span>' : ''}${finish ? `<span class="tile-finish">${FINISHES[rarity][finish]}</span>` : ''}${sold ? `<span class="tile-sold">已回收 +${sold}</span>` : ''}</div>
+  return `<article class="pass-tile ${esc(tierClass(card, rarity))}" tabindex="0" role="button" ${attrs} aria-label="查看 ${esc(name)} 的 3D 通行证">
+    <div class="art">${cardFaceHtml(card, lazy)}${fresh ? '<span class="tag-new">新</span>' : ''}${finish ? `<span class="tile-finish">${FINISHES[toneOf(card || { rarity })][finish]}</span>` : ''}${sold ? `<span class="tile-sold">已回收 +${sold}</span>` : ''}</div>
     <h3 title="${esc(name)}">${esc(name)}</h3>
     <p><b>${TIER_NAME[rarity]}</b></p>
     <p class="tile-serial"><span>${wearGrade(Number(item.wear_float) || 0)}</span><span>#${pad(Number(item.serial_number || 0), 4)}</span></p>
@@ -884,7 +885,7 @@ function renderInventoryView() {
   if (!S.state) return;
   const instances = Array.isArray(S.state.instances) ? S.state.instances : [];
   const unlocked = Array.isArray(S.state.unlocked) ? S.state.unlocked.length : 0;
-  const total = S.catalog && Array.isArray(S.catalog.cards) ? S.catalog.cards.length : 796;
+  const total = S.catalog && Array.isArray(S.catalog.cards) ? S.catalog.cards.length : 808;
   refs.inventorySummary.textContent = `已点亮 ${unlocked} / ${total} · 持有 ${instances.length} 张`;
   if (!instances.length) {
     refs.inventoryList.innerHTML = '<div class="empty">还没有通行证。去“抽通行证”抽一发吧。</div>';
@@ -939,8 +940,8 @@ function renderCodexShowcase() {
     return;
   }
   const title = displayName(card, item.key);
-  const finish = FINISHES[card.rarity]?.[finishOf(card.rarity, item, passSeed(item.key, item.serial_number))];
-  refs.collectionShowcase.innerHTML = `<section class="showcase-panel r-${esc(card.rarity)}">
+  const finish = FINISHES[toneOf(card)]?.[finishOf(card.rarity, item, passSeed(item.key, item.serial_number))];
+  refs.collectionShowcase.innerHTML = `<section class="showcase-panel ${esc(tierClass(card))}">
     <button class="showcase-card" type="button" data-showcase-action="view" aria-label="查看 ${esc(title)} 的 3D 通行证">${cardFaceHtml(card, true)}</button>
     <div class="showcase-copy">
       <p class="showcase-kicker">我的展示 · ${selected.custom ? '自选' : '成色最好'}</p>
@@ -1044,7 +1045,7 @@ function renderCollectionView() {
   buildCollectionSelect();
   renderCodexShowcase();
   const unlocked = new Set(Array.isArray(S.state.unlocked) ? S.state.unlocked : []);
-  const total = Array.isArray(S.catalog.cards) ? S.catalog.cards.length : 796;
+  const total = Array.isArray(S.catalog.cards) ? S.catalog.cards.length : 808;
   const issueNumber = Number(S.collectionIssue || 0);
   const issueList = issueNumber === 0
     ? [...(S.catalog.issues || [])].sort((a, b) => Number(a.number) - Number(b.number))
@@ -1077,8 +1078,8 @@ function renderCollectionView() {
         </button>`;
       }).join('');
       return `<article class="dex-pair">
-        <div class="dex-pair-head"><strong>${esc(group.title)}</strong><span>${['单', '双', '三'][group.cards.length - 1]}形态</span></div>
-        <div class="dex-forms${group.cards.length > 2 ? ' three' : ''}">${forms}</div>
+        <div class="dex-pair-head"><strong>${esc(group.title)}</strong><span>${['单', '双', '三', '四'][group.cards.length - 1]}形态</span></div>
+        <div class="dex-forms">${forms}</div>
       </article>`;
     }).join('');
     return `<details class="dex-source" open data-source="${issue.number}">
@@ -1608,9 +1609,11 @@ async function performDraw(mode, extra = {}) {
       const finish = finishOf(rarity, item, seed);
       return {
         rarity,
+        prism: card?.prism,
         finish,
         name: displayName(card, result.key),
-        sub: `${finish ? `${FINISHES[rarity][finish]} · ` : ''}#${pad(Number(item.serial_number || 0), 4)} · 磨损 ${wearParts(item.wear_float).percent}`,
+        title: card?.title,
+        sub: `${finish ? `${FINISHES[toneOf(card || { rarity })][finish]} · ` : ''}#${pad(Number(item.serial_number || 0), 4)} · 磨损 ${wearParts(item.wear_float).percent}`,
         image: cardFaceSrc(card),
         thumb: card?.thumb || '',
         fallback: cardImageFallback(card),

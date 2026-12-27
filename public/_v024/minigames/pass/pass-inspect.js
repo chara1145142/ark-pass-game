@@ -1,7 +1,7 @@
 // 检视用的舞台：拖动旋转、点一下翻面、双指或滚轮放大。背景光在 pass-glow.js。
-import { Stage, clamp, ease, makePass } from './pass-model.js?v=20261227-56';
-import { makeGlow } from './pass-glow.js?v=20261227-56';
-import { foley } from './foley.js?v=20261227-56';
+import { Stage, clamp, ease, makePass } from './pass-model.js?v=20261227-57';
+import { makeGlow } from './pass-glow.js?v=20261227-57';
+import { foley } from './foley.js?v=20261227-57';
 
 
 const ZOOM_MAX = 3.4;

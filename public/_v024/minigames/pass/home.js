@@ -70,7 +70,7 @@ export function createHomeView({ api, esc, showToast, onBalance, onAuthError, op
   function renderRecent() {
     const cards = recentCards(10);
     refs.recent.innerHTML = cards.length
-      ? cards.map((card) => `<button class="home-card r-${esc(card.rarity)}" type="button" data-instance-id="${esc(card.id)}" aria-label="查看 ${esc(card.name)}">${card.html}<span>${esc(card.name)}</span></button>`).join('')
+      ? cards.map((card) => `<button class="home-card ${esc(card.tier)}" type="button" data-instance-id="${esc(card.id)}" aria-label="查看 ${esc(card.name)}">${card.html}<span>${esc(card.name)}</span></button>`).join('')
       : '<div class="home-empty"><p>还没有通行证，第一张会是谁？</p><button class="btn primary" type="button" data-home-view="draw">去抽卡</button></div>';
   }
 

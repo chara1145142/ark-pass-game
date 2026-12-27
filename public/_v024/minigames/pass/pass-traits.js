@@ -2,7 +2,10 @@
 /** 五档从低到高。界面上不写品质名，只显示星星。 */
 export const TIERS = ['common', 'rare', 'epic', 'legendary', 'ultimate'];
 export const TIER_NAME = { common: '★★', rare: '★★★', epic: '★★★★', legendary: '★★★★★', ultimate: '★★★★★★' };
-export const TIER_COLOR = { common: '#d5dae1', rare: '#6ea6ee', epic: '#b988f2', legendary: '#ffc64d', ultimate: '#ff4038' };
+export const TIER_COLOR = { common: '#d5dae1', rare: '#6ea6ee', epic: '#b988f2', legendary: '#ffc64d', ultimate: '#ff4038', prism: '#a99bff' };
+/** 6 星卡有红色和白色棱彩两种，棱彩版的颜色和款式另有一套：FINISHES、TIER_COLOR 用 toneOf() 的结果去查，class 用 tierClass()。card 是图鉴里的卡。 */
+export const toneOf = (card) => (card?.prism ? 'prism' : card?.rarity || 'common');
+export const tierClass = (card, rarity = card?.rarity || 'common') => `r-${rarity}${card?.prism ? ' prism' : ''}`;
 export const rankOf = (rarity) => Math.max(0, TIERS.indexOf(rarity));
 
 /** 卡面款式。第一种是素面，后面四种是小概率抽到的特殊款式；普通卡的只是简单光效。顺序对应着色器里的 finish。 */
@@ -12,6 +15,7 @@ export const FINISHES = {
   epic: ['素面', '碎冰', '极光', '星河', '棱镜'],
   legendary: ['素面', '日冕', '熔金', '流火', '虹彩'],
   ultimate: ['素面', '赤冕', '熔岩', '业火', '红莲'],
+  prism: ['素面', '虹光', '星尘', '流彩', '幻晶'],
 };
 
 /**
