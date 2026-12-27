@@ -56,7 +56,7 @@ void main() {
       color = mix(color, rainbow(angle * .48 + far), beam * .8);
     }
   }
-  if (prism > .5) color = mix(rainbow(angle / 6.2832 + far * .7 - time * .05), vec3(1.), .3 + .4 * soft);
+  if (prism > .5) color = mix(rainbow(angle / 6.2832 + far * .7 - time * .05), vec3(1.), (finish < .5 ? .72 : .45) + .25 * soft);
   else if (tier > 3.5) {
     float heat = max(color.r, max(color.g, color.b));
     color = mix(vec3(1., .05, .04), vec3(1., .62, .45), heat * heat * soft);

@@ -6,7 +6,7 @@
 
 1. 品质标：框和底色不动，抹掉里面的字，按品质画 2–5 颗星，直接改写 media/card-faces/ 和 media/thumbs/。重复运行结果一样。
 2. 6 星卡：data/catalog.json 里带 "ultimate": true 的干员，用精二的画面，人物不变，各做两张：
-   _3 背景换成红色调；_4 是棱彩版，人物抠出来放在白底的炫彩鳞片上，文字栏也是白的。
+   _3 背景换成红色调；_4 是棱彩版，原画的场景都留着，深色的底换成白底加几道棱镜分出来的彩光，文字栏也是白的。
    每张输出 card-faces、card-art、card-depth、thumbs 四张图，并写进两份 card-assets.json。已经有的不重做，要重做先删掉卡面。
 外来的整套新卡面要先跑 make-cutout.py 和 make-depth.py，再跑这个。跑完把 app/catalog.js 的 ART_VERSION 加 1。
 """
@@ -28,8 +28,10 @@ MEDIA, WIDE, TALL, PANEL = cut.MEDIA, cut.WIDE, cut.TALL, cut.PANEL
 LABEL = (581, 78, 661, 110)
 # 蓝色的火焰和斗篷被一起认成人物的干员，蓝的部分也算背景。
 COLD = {'char_172_svrash'}
-SCALE = 64  # 棱彩版的鳞片有多宽，和 pass-model.js 的 pearl() 一致
 SERIAL = (1335, 1366)  # 编号所在的行
+# 棱彩版的白底、画面上小字的深浅两种颜色，和 pass-model.js 里的一致。
+PAPER, DARK, LIGHT = 0.985, np.array([0.17, 0.18, 0.24]), np.array([1, 1, 1])
+PRISM = [(238, 66, 108), (246, 128, 38), (232, 178, 0), (22, 176, 118), (36, 138, 240), (138, 92, 232)]  # 棱彩版的六颗星，一颗一个颜色
 # 2–6 星的颜色，前四个取自原来的字。
 INK = [(200, 204, 208), (150, 197, 255), (207, 175, 253), (250, 225, 150), (255, 104, 98)]
 
@@ -40,15 +42,15 @@ def star(draw, x, y, size, color):
     draw.polygon([(x + r * np.cos(a), y + r * np.sin(a)) for r, a in zip(reach, turn)], fill=color)
 
 
-def label(tier):
-    """一档的星星，透明底，和 LABEL 一样大。"""
+def label(tier, colors=None):
+    """一档的星星，透明底，和 LABEL 一样大。colors 给每颗星各指定一个颜色。"""
     left, top, right, bottom = LABEL
     width, height, count, zoom = right - left, bottom - top, tier + 2, 8
     pitch = min(15.5, 78 / count)
     layer = Image.new('RGBA', (width * zoom, height * zoom), (*INK[tier], 0))
     draw = ImageDraw.Draw(layer)
     for n in range(count):
-        star(draw, (width / 2 + (n - (count - 1) / 2) * pitch) * zoom, (height / 2 + 0.6) * zoom, pitch * 0.5 * zoom, (*INK[tier], 255))
+        star(draw, (width / 2 + (n - (count - 1) / 2) * pitch) * zoom, (height / 2 + 0.6) * zoom, pitch * 0.5 * zoom, (*(colors[n] if colors else INK[tier]), 255))
     return layer.resize((width, height), Image.LANCZOS)
 
 
@@ -131,16 +133,22 @@ def number(face, serial, digits):
         x += glyph.shape[1] + 3
 
 
+def figure(name, source, face, people):
+    """0–1 的人物蒙版，边上稍微柔一点。"""
+    person = cv2.GaussianBlur(cut.person(people, source), (0, 0), 1.2)
+    if name in COLD:
+        blue = (face[..., 2] - face[..., 0]) / np.maximum(face[..., 2], 40)
+        person *= 1 - np.clip(cv2.GaussianBlur(blue, (0, 0), 2) * 3 - 0.45, 0, 1)
+    return person
+
+
 def ultimate(name, source, serial, digits, people, mask):
     page = Image.open(source).convert('RGB')
     left, top, right, bottom = LABEL
     face = np.asarray(page).copy()
     face[top:bottom, left:right] = cv2.inpaint(face[top:bottom, left:right].copy(), mask, 3, cv2.INPAINT_TELEA)
     face = face.astype(np.float32)
-    person = cv2.GaussianBlur(cut.person(people, source), (0, 0), 1.2)
-    if name in COLD:
-        blue = (face[..., 2] - face[..., 0]) / np.maximum(face[..., 2], 40)
-        person *= 1 - np.clip(cv2.GaussianBlur(blue, (0, 0), 2) * 3 - 0.45, 0, 1)
+    person = figure(name, source, face, people)
     fade = np.clip((np.arange(TALL) - PANEL[0]) / (PANEL[1] - PANEL[0]), 0, 1)[:, None, None]
     number(face, serial, digits)
     result = bleed(face, person) * (1 - fade) + recolor(face) * fade
@@ -160,39 +168,27 @@ def ultimate(name, source, serial, digits, people, mask):
     shutil.copyfile(MEDIA / f'card-depth/{name}_2.webp', MEDIA / f'card-depth/{name}_3.webp')
 
 
-def rainbow(turn):
-    return 0.5 + 0.5 * np.cos(2 * np.pi * (turn[..., None] + np.array([0.1, 0.39, 0.67])))
+def spread(turn, width):
+    """一道白光穿过棱镜分成的彩带：粉、橙、黄、青、蓝、紫。turn 每过 1 重复一道，返回每种颜色被吸掉多少。"""
+    at = np.mod(turn, 1) / width
+    bump = lambda center, wide: np.exp(-((at - center) / wide) ** 2)
+    ends = np.clip(at / 0.3, 0, 1) * np.clip((1 - at) / 0.3, 0, 1)
+    return np.dstack([bump(0.74, 0.24), bump(0.04, 0.24) + 0.62 * bump(1, 0.26), bump(0.34, 0.24)]) * ends[..., None]
 
 
 @cache
-def pearl():
-    """棱彩版的底：珠光白的鳞片，一片压一片，颜色顺着卡面慢慢转。算法和 pass-model.js 的 pearl() 一致，网页里才能让它跟着角度变色。"""
-    # 放大一倍算再缩回来，鳞片边上才没有锯齿。
-    y, x = (np.mgrid[0:TALL * 2, 0:WIDE * 2] + 0.5) / 2
-    qx, qy = x / SCALE, y / SCALE
-    row = np.floor(qy * 2)
-    def nearest(row):
-        shift = np.mod(row, 2) * 0.5
-        cx = np.floor(qx - shift) + 0.5 + shift
-        return cx, row * 0.5, np.hypot(qx - cx, qy - row * 0.5)
-    cx, cy, far = nearest(row)
-    under = nearest(row + 1)
-    out = far > 0.5
-    cx, cy, far = np.where(out, under[0], cx), np.where(out, under[1], cy), np.where(out, under[2], far)
-    seed = np.mod(np.sin(cx * 41.3 + cy * 71.7) * 437.5, 1)
-    # 大半片是白的，越靠边越有颜色；每片的颜色和浓淡都不一样，挨着的也能看出差别。
-    turn = cx * 0.05 + cy * 0.07 + seed * 0.5 + far * 0.5
-    strong = 0.05 + 0.17 * seed * seed + (0.2 + 0.16 * seed) * np.clip((far - 0.12) / 0.38, 0, 1) ** 2
-    color = 1 - strong[..., None] * (1 - rainbow(turn))
-    line = np.clip((far - 0.462) / 0.02, 0, 1)
-    color = np.clip(color * (1 - line[..., None] * np.array([0.13, 0.13, 0.07])) + 0.02, 0, 1) * 255
-    return cv2.resize(color, (WIDE, TALL), interpolation=cv2.INTER_AREA)
+def beams():
+    """棱彩版的彩光：两组斜着交叉的光带，乘到画面上。算法和 pass-model.js 的 beams() 一致，网页里才能让它跟着角度移动。"""
+    y, x = (np.mgrid[0:TALL, 0:WIDE] + 0.5) / WIDE
+    along, across = x * 0.83 + y * 0.56, x * 0.92 - y * 0.33
+    haze = 0.5 - 0.5 * np.cos(2 * np.pi * (along[..., None] * 0.8 + np.array([0.1, 0.39, 0.67])))
+    return 1 - np.clip(haze * 0.05 + spread(along / 1.02 + 0.52, 0.52) * 0.4 + spread(across / 0.71 + 0.3, 0.26) * 0.26, 0, 1)
 
 
 def gleam(turn):
-    """边框和星星的颜色：粉、紫、蓝、青循环，不经过黄绿，在白底上看得清。"""
-    ring = np.array([(247, 84, 160), (150, 92, 246), (66, 126, 250), (24, 178, 208), (247, 84, 160)], np.float32)
-    at = np.mod(turn, 1) * 4
+    """边框的颜色：整圈彩虹，压暗一点在白底上才看得清。"""
+    ring = np.array([*PRISM, PRISM[0]], np.float32)
+    at = np.mod(turn, 1) * len(PRISM)
     low = np.floor(at).astype(int)
     part = (at - low)[..., None]
     return Image.fromarray((ring[low] * (1 - part) + ring[low + 1] * part).astype(np.uint8))
@@ -215,29 +211,16 @@ def lettering(faces):
 def prism(name, source, serial, digits, people, siblings):
     face = cut.read(source).astype(np.float32)
     art = Image.open(MEDIA / f'card-art/{name}_2.webp').convert('RGBA').resize((WIDE, TALL), Image.LANCZOS)
-    art = np.asarray(art).astype(np.float32)
-    mask = cut.person(people, source) * art[..., 3] / 255
-    # 只留实打实的人物和紧挨着的发丝，离得远的半透明碎片是原来背景里的东西。
-    core = cv2.morphologyEx((mask > 0.88).astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
-    _, parts, stats, _ = cv2.connectedComponentsWithStats(core)
-    big = np.isin(parts, [n for n in range(1, len(stats)) if stats[n, cv2.CC_STAT_AREA] > 1500]).astype(np.uint8)
-    reach = cv2.GaussianBlur(cv2.dilate(big, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25))).astype(np.float32), (0, 0), 4)
-    alpha = np.clip(mask * 1.45 - 0.35, 0, 1) * np.clip(reach * 1.6 - 0.3, 0, 1)
-    # 轮廓上混着原来的深色背景，换成里侧的颜色，不然放到白底上会有一圈黑边。
-    inner = (cv2.erode(mask, np.ones((5, 5), np.uint8)) > 0.9).astype(np.float32)
-    near = cv2.GaussianBlur(inner, (0, 0), 3)
-    spread = cv2.GaussianBlur(art[..., :3] * inner[..., None], (0, 0), 3) / np.maximum(near, 1e-3)[..., None]
-    trade = (np.clip((1 - alpha) * 1.6, 0, 1) * np.clip(near * 6, 0, 1))[..., None]
-    figure = art[..., :3] * (1 - trade) + spread * trade
-
-    fade = np.clip((np.arange(TALL) - PANEL[0]) / (PANEL[1] - PANEL[0]), 0, 1)[:, None]
-    paper = np.array([249, 249, 253], np.float32)
-    ground = pearl() * (1 - fade[..., None]) + paper * fade[..., None]
-    # 人物往鳞片上落一点淡影，不然像贴上去的。
-    shade = cv2.GaussianBlur(np.roll(alpha, (10, 6), (0, 1)), (0, 0), 14)[..., None] * (1 - fade[..., None])
-    ground *= 1 - shade * np.array([0.26, 0.24, 0.16])
-    solid = (alpha * (1 - fade))[..., None]
-    result = ground * (1 - solid) + figure * solid
+    art = np.asarray(art).astype(np.float32) / 255
+    person = figure(name, source, face, people)[..., None]
+    # 场景提亮，像印在白卡上；人物保持原样。往下慢慢淡进白色的文字栏。
+    drawn = art[..., :3] * person + (1 - (1 - art[..., :3] ** 0.75) * 0.74) * (1 - person)
+    fall = np.clip((np.arange(TALL) - 1000) / (PANEL[1] - 1000), 0, 1)[:, None, None]
+    fall = fall * fall * (3 - 2 * fall)
+    alpha = art[..., 3:] * (1 - fall)
+    # 彩光在空白处最浓，场景上淡一些，人物身上没有。
+    amount = (1 - person * alpha) * (1 - 0.55 * alpha) * (1 - 0.6 * fall)
+    result = (PAPER * (1 - alpha) + drawn * alpha) * (1 - (1 - beams()) * amount) * 255
 
     number(face, serial, digits)
     peak, gold = face.max(2), np.clip((face[..., 0] - face[..., 2]) / np.maximum(face[..., 0], 1) * 1.8 - 0.25, 0, 1)[..., None]
@@ -248,25 +231,31 @@ def prism(name, source, serial, digits, people, siblings):
     ink[1372:] = np.clip((peak - 34) / 50, 0, 1)[1372:] * 0.75
     ink[:1128] = 0
     ink = ink[..., None]
-    color = np.array([34, 36, 54]) * (1 - gold) + np.array([122, 88, 224]) * gold
+    color = np.array([30, 32, 42]) * (1 - gold) + np.array([92, 100, 118]) * gold
     result = result * (1 - ink) + color * ink
-    small = np.clip(lettering(siblings) * 1.4, 0, 1)[..., None] * (1 - solid)
-    result = result * (1 - small) + np.array([58, 52, 104]) * small
+    # 画面上的小字：底下亮就印深色，底下暗就印白色。
+    small = np.clip(lettering(siblings) * 1.4, 0, 1)[..., None]
+    bright = cv2.GaussianBlur(result.astype(np.float32).mean(2), (0, 0), 40)[..., None] > 118
+    result = result * (1 - small) + np.where(bright, DARK, LIGHT) * 255 * small
     page = Image.fromarray(result.clip(0, 255).astype(np.uint8))
 
-    # 边框和品质标：一圈彩虹渐变的细线，星星一颗一个颜色。
+    # 边框是一圈彩虹渐变的细线，品质标白底，六颗星一颗一个颜色。
     lines = Image.new('L', (WIDE, TALL))
     draw = ImageDraw.Draw(lines)
     draw.rounded_rectangle((14, 14, WIDE - 15, TALL - 15), 11, outline=255, width=2)
     draw.rounded_rectangle((575, 72, 665, 115), 7, outline=255, width=2)
     y, x = np.mgrid[0:TALL, 0:WIDE]
-    page.paste(Image.new('RGB', page.size, 'white'), (0, 0), Image.fromarray(np.pad(np.full((40, 87), 215, np.uint8), ((74, TALL - 114), (577, WIDE - 664)))))
-    page.paste(gleam(x / WIDE * 0.8 + y / TALL * 1.6), (0, 0), lines)
-    page.paste(gleam((x - LABEL[0]) / (LABEL[2] - LABEL[0]) * 0.75), (0, 0), Image.fromarray(np.pad(np.asarray(label(4))[..., 3], ((LABEL[1], TALL - LABEL[3]), (LABEL[0], WIDE - LABEL[2])))))
+    ImageDraw.Draw(page).rounded_rectangle((575, 72, 665, 115), 7, fill='white')
+    page.paste(gleam(x / WIDE * 0.7 + y / TALL * 1.3), (0, 0), lines)
+    stars = label(4, PRISM)
+    page.paste(stars, LABEL[:2], stars)
     page.save(MEDIA / 'card-faces' / Path(record(name, 4, serial, source)['face']).name, quality=93, subsampling=0)
     thumb(page, MEDIA / f'thumbs/{name}_4.jpg')
-    Image.fromarray(np.dstack([figure, alpha * 255]).clip(0, 255).astype(np.uint8), 'RGBA').save(MEDIA / f'card-art/{name}_4.webp', quality=90, method=4)
-    shutil.copyfile(MEDIA / f'card-depth/{name}_2.webp', MEDIA / f'card-depth/{name}_4.webp')
+    Image.fromarray((np.dstack([drawn, alpha]) * 255).clip(0, 255).astype(np.uint8), 'RGBA').save(MEDIA / f'card-art/{name}_4.webp', quality=90, method=4)
+    # 深度图的绿色通道存人物蒙版，着色器靠它让彩光避开人物。
+    relief = np.asarray(Image.open(MEDIA / f'card-depth/{name}_2.webp').convert('RGB')).copy()
+    relief[..., 1] = cv2.resize(person[..., 0], relief.shape[1::-1], interpolation=cv2.INTER_AREA) * 255
+    Image.fromarray(relief).save(MEDIA / f'card-depth/{name}_4.webp', lossless=True, quality=100, method=6)
 
 
 def main():

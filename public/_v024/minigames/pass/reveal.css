@@ -20,7 +20,7 @@
 .rv .r-epic { --g: 178 122 244; }
 .rv .r-legendary { --g: 255 190 60; }
 .rv .r-ultimate { --g: 255 64 56; }
-.rv .prism { --g: 178 166 255; }
+.rv .prism { --g: 240 245 255; }
 .rv-bar,
 .rv-tally,
 .rv-foot { position: relative; z-index: 1; flex: none; }
@@ -43,6 +43,8 @@
 .rv-tip small { flex-basis: 100%; }
 .rv-tip b,
 .spot-card p b { color: rgb(var(--g)); font-weight: 600; }
+.rv-tip b.prism,
+.spot-card p b.prism { background: linear-gradient(90deg, #ff9dbd, #ffc08a, #ffe88c, #8eebc4, #8fcaff, #c9b1ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .rv-tip em,
 .spot-card em { padding: 0 6px; border-radius: 4px; background: #f2f3ef; color: #121417; font-size: 12px; font-style: normal; }
 .rv .rv-next,
@@ -86,11 +88,11 @@
 }
 :is(.rv-aura.r-legendary, .rv-aura.r-ultimate)::after { width: min(150cqh, 210cqw); aspect-ratio: 1; background: var(--rays) 50% / 100% 100% no-repeat; animation: hb-spin 18s linear infinite; }
 
-/* 光芒图是金色的，6 星转成红色，棱彩版转成淡紫。 */
+/* 光芒图是金色的，6 星转成红色，棱彩版退成银白。 */
 .rv-aura.r-ultimate::after,
 .spot-card.r-ultimate::before { filter: hue-rotate(-42deg) saturate(1.8); }
 .rv-aura.prism::after,
-.spot-card.prism::before { filter: hue-rotate(205deg) saturate(.8) brightness(1.3); }
+.spot-card.prism::before { filter: grayscale(1) brightness(1.25); }
 
 /* 撕条提示：跟着盒顶易撕条的位置走，从右端往左滑过去。坐标由 reveal.js 每帧写入。 */
 .rv-hint { position: absolute; left: 0; top: 0; transform: translate(var(--x, 0), var(--y, 0)); color: #fff; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .25s; }

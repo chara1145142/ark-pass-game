@@ -1,13 +1,13 @@
 // 分享通行证：把当前这张画成一张图，能调系统分享就调，不能就保存图片或复制文字。
 // 安卓 APP 由外壳提供 ArkApp.shareImage / saveImage（1.5.0 起）。
-import { copyText } from './copy.js?v=20261227-57';
+import { copyText } from './copy.js?v=20261228-59';
 
 const WIDTH = 900;
 const HEIGHT = 1350;
 const NUMERALS = '"Pass Print", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
 
-/** 画分享图。card: { title, tier, color, lines: [左, 右] }；picture(宽, 高) 返回透明底的卡片画布。 */
-function paint({ title, tier, color, lines }, picture) {
+/** 画分享图。card: { title, tier, color, tints, lines: [左, 右] }，tints 有值时星级那行印成渐变；picture(宽, 高) 返回透明底的卡片画布。 */
+function paint({ title, tier, color, tints, lines }, picture) {
   const canvas = Object.assign(document.createElement('canvas'), { width: WIDTH, height: HEIGHT });
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = '#0e1013';
@@ -27,6 +27,11 @@ function paint({ title, tier, color, lines }, picture) {
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = color;
   ctx.font = `700 30px ${NUMERALS}`;
+  if (tints) {
+    const band = ctx.createLinearGradient(60, 0, 60 + ctx.measureText(tier).width, 0);
+    tints.forEach((tint, index) => band.addColorStop(index / (tints.length - 1), tint));
+    ctx.fillStyle = band;
+  }
   ctx.fillText(tier, 60, 1136);
   ctx.fillStyle = '#f2f3f1';
   let size = 76;

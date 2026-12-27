@@ -44,7 +44,7 @@
 .cv-title { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; }
 .cv-title > div { min-width: 0; }
 .cv-tier { display: flex; align-items: center; gap: 8px; color: #a4abb5; font-size: 13px; white-space: nowrap; }
-.cv-tier b { padding: 2px 9px; border-radius: 10px; background: var(--tier); color: #15171b; }
+.cv-tier b { padding: 2px 9px; border-radius: 10px; background: var(--badge, var(--tier)); color: #15171b; }
 .cv-info h1 { margin-top: 6px; font: 800 min(28px, calc(340px / var(--w)))/1.12 "Pass Print", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; overflow-wrap: anywhere; }
 .cv-serial { flex: none; text-align: right; }
 .cv-serial small { display: block; color: #8a919c; font-size: 12px; }

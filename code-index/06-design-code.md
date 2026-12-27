@@ -16,7 +16,7 @@
 | [`design/card3d-all/gallery.js`](#f-c7e09e310e) | 64 | 24 | 本地全卡面预览页 `gallery.html` 的脚本（普通 `<script>`，无导出）。从 `window.CARDS` 读取 784 张卡的数据，动态填充期数下拉，按搜索… |
 | [`design/card3d-all/make-cutout.py`](#f-c17ab7df34) | 167 | 25 | 离线脚本：精一只有成品卡面，用它求出共用底图，把人物抠成透明立绘写到 `media/card-art/`，并给全部卡面做缩略图写到 `media/thumbs/`。人物识别用 a… |
 | [`design/card3d-all/make-depth.py`](#f-2c3ea336fb) | 96 | 19 | 离线脚本：用 Depth Anything V2 Small 给稀有及以上的卡面生成 196×392 的深度图，写到 `media/card-depth/`，文件名与立绘相同，可… |
-| [`design/card3d-all/make-stars.py`](#f-65bb56b07f) | 326 | 38 | 离线脚本：把 784 张成品卡面上的品质标换成 2–5 颗星，重做缩略图；再给 `data/catalog.json` 里标了 `ultimate` 的干员从精二卡面做出红色背景… |
+| [`design/card3d-all/make-stars.py`](#f-65bb56b07f) | 315 | 39 | 离线脚本：把 784 张成品卡面上的品质标换成 2–5 颗星，重做缩略图；再给 `data/catalog.json` 里标了 `ultimate` 的干员从精二卡面做出红色背景… |
 | [`design/card3d-all/render-cards-fast.mjs`](#f-1567f6a653) | 73 | 32 | `render-cards.mjs` 的并发「快速」变体：同样用 Playwright 逐期打开 `render.html?issue=N` 并把 `.render-card` … |
 | [`design/card3d-all/render-cards-print.mjs`](#f-6456f9a6ca) | 46 | 31 | v6.1 印刷版（1:2 print 素材、人物居中修复）卡面的并发导出脚本：读取 `cards-resolved-print.json`，按期打开 `render-print.… |
 | [`design/card3d-all/render-cards-skip.mjs`](#f-8ab3360f2f) | 49 | 34 | v6 卡面批量导出的「断点续跑」版：读取 `cards-resolved.json`（784 张，full/portrait 素材），按 `fileName` 逐张检查 `car… |
@@ -299,13 +299,13 @@
 
 > 离线脚本：把 784 张成品卡面上的品质标换成 2–5 颗星，重做缩略图；再给 `data/catalog.json` 里标了 `ultimate` 的干员从精二卡面做出红色背景和白色棱彩两种六颗星的 6 星卡，并更新两份 `card-assets.json`。人物识别复用 `make-cutout.py`。
 
-- 类型 python · 326 行 · 17,430 字节 · blob `b07db12e18` · 解析：python ast · 索引单元 38
+- 类型 python · 315 行 · 16,646 字节 · blob `f77d55f2e8` · 解析：python ast · 索引单元 39
 - 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`public/_v024/minigames/pass/pass-model.js`](03-frontend-js.md#f-176f0e65b8)
 - 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`design/card3d-all/card-assets.json`](07-design-data.md#f-0189182de6)、[`design/card3d-all/make-cutout.py`](#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](#f-2c3ea336fb)、[`public/_v024/minigames/pass/pass-model.js`](03-frontend-js.md#f-176f0e65b8)
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-f48cf154b7"></a>L1–12 | 语句 | `"""把成品卡面上的品质标换成星星，并从 5 星卡做出两种 6 星卡。 pip install numpy pillow opencv-py` | 文件头说明：依赖、模型来源、运行命令，两件事（换星星；给标了 `ultimate` 的干员做红色 `_3` 和棱彩 `_4` 两种 6 星卡），已有的 6 星卡面不重做，以及整套换卡面时的先后顺序和要加 1 的 `ART_VERSION`。 |  |
+| <a id="u-f48cf154b7"></a>L1–12 | 语句 | `"""把成品卡面上的品质标换成星星，并从 5 星卡做出两种 6 星卡。 pip install numpy pillow opencv-py` | 文件头说明：依赖、模型来源、运行命令，两件事（换星星；给标了 `ultimate` 的干员做红色 `_3` 和棱彩 `_4`（保留原画场景，白底加彩光）两种 6 星卡），已有的 6 星卡面不重做，以及整套换卡面时的先后顺序和要加 1 的 `ART_VERSION`。 |  |
 | <a id="u-2eaffb9f9c"></a>L13 | import | `import importlib` | （仅为副作用导入） |  |
 | <a id="u-964d2f9e8e"></a>L14 | import | `import json` | （仅为副作用导入） |  |
 | <a id="u-e62eaf1c35"></a>L15 | import | `import shutil` | （仅为副作用导入） |  |
@@ -320,29 +320,30 @@
 | <a id="u-38e8651249"></a>L26 | 赋值 | `MEDIA, WIDE, TALL, PANEL` | 从 `make-cutout.py` 取素材目录、卡面宽高和文字栏渐隐的范围。 |  |
 | <a id="u-d34a4e433a"></a>L28 | 赋值 | `LABEL` | 品质标框内写字的区域，换星星时只动这一块。 |  |
 | <a id="u-94a83ff716"></a>L30 | 赋值 | `COLD` | 蓝色火焰和斗篷会被认成人物的干员，这些蓝色部分也按背景换成红色。 |  |
-| <a id="u-c28095db07"></a>L31 | 赋值 | `SCALE` | 棱彩版鳞片的宽度（像素），`pearl` 用它换算坐标；要和 `pass-model.js` 着色器里 `pearl()` 的除数一致。 |  |
-| <a id="u-324fd2d49c"></a>L32 | 赋值 | `SERIAL` | 卡面左下角编号所在的行范围，剪数字和写新编号都用它。 |  |
-| <a id="u-5a5c4907e3"></a>L34 | 赋值 | `INK` | 2–6 星各自的星星颜色，前四个取自原来品质字的颜色。 |  |
-| <a id="u-1080d9cf4c"></a>L37–40 | 函数 | `star` | 在画布上画一颗五角星。 | ← [`label`](#u-78714b3703) |
-| <a id="u-78714b3703"></a>L43–52 | 函数 | `label` | 画出某一档的一排星星，透明底、和 `LABEL` 一样大；先放大 8 倍再缩小，边缘才平滑，星数多时排得更密。 | → [`star`](#u-1080d9cf4c)<br>← [`ultimate`](#u-049a83fe03) [`prism`](#u-12d8cbaf99) [`main`](#u-ca07eb60e5) |
-| <a id="u-465f3e9947"></a>L55–62 | 函数 | `strokes` | 找出一档品质标里旧字的笔画：同一档的字位置都一样，把所有卡面的这一块平均后和周围比，差得多的就是字。 | ← [`main`](#u-ca07eb60e5) |
-| <a id="u-7e500057ce"></a>L65–70 | 函数 | `relabel` | 用周围的颜色抹掉旧字，再贴上星星；直接改传入的图，保存时才能沿用原来的 JPEG 压缩参数。 | ← [`main`](#u-ca07eb60e5) |
-| <a id="u-9b14c702a8"></a>L73–74 | 函数 | `thumb` | 存一张 180×360 的缩略图。 | ← [`ultimate`](#u-049a83fe03) [`prism`](#u-12d8cbaf99) [`main`](#u-ca07eb60e5) |
-| <a id="u-2bfd90fce6"></a>L77–82 | 函数 | `crimson` | 把图按明暗换成黑、红、橙白的色调，保留少量原色。 | ← [`bleed`](#u-c13191efae) |
-| <a id="u-c13191efae"></a>L85–90 | 函数 | `bleed` | 按人物遮罩把背景换成红色调，人物不变，只在轮廓上带一点红光。 | → [`crimson`](#u-2bfd90fce6)<br>← [`ultimate`](#u-049a83fe03) |
-| <a id="u-9847636115"></a>L93–99 | 函数 | `recolor` | 把文字栏和边框里的金色换成红色，黑底往下带一点红。 | ← [`ultimate`](#u-049a83fe03) |
-| <a id="u-aacf67b57e"></a>L102–115 | 函数 | `numerals` | 从现有卡面的编号里按空隙切出 0–9 的字形，给新卡面拼编号用。 | ← [`main`](#u-ca07eb60e5) |
-| <a id="u-779a750adc"></a>L118–120 | 函数 | `record` | 拼出一张 6 星卡在 `card-assets.json` 里的记录：由精二卡面的文件名换上新编号和阶段得到 `face`，另有 `art`、固定为 `print` 的 `artKind` 和 4 位 `previewSerial`。 | ← [`ultimate`](#u-049a83fe03) [`prism`](#u-12d8cbaf99) [`main`](#u-ca07eb60e5) |
-| <a id="u-8d45876c4a"></a>L123–131 | 函数 | `number` | 就地改卡面上的预览编号：先用旁边一列像素盖住旧号码，再把 `numerals` 剪下的数字按亮度取大贴上去。 | ← [`ultimate`](#u-049a83fe03) [`prism`](#u-12d8cbaf99) |
-| <a id="u-049a83fe03"></a>L134–160 | 函数 | `ultimate` | 做一张红色的 6 星卡：取精二卡面，抹掉旧品质标，用 `number` 换编号，背景和文字栏改红，边框和品质标描红，画六颗星；再做同样处理的立绘，深度图照搬精二的，存好卡面和缩略图。没有返回值，资源记录由 `record` 另外生成。 | → [`bleed`](#u-c13191efae) [`label`](#u-78714b3703) [`number`](#u-8d45876c4a) [`recolor`](#u-9847636115) [`record`](#u-779a750adc) [`thumb`](#u-9b14c702a8) |
-| <a id="u-7c3c1e58f5"></a>L163–164 | 函数 | `rainbow` | 余弦彩虹：把相位数组换成 0–1 的 RGB，系数和着色器里的 `rainbow` 相同。 | ← [`pearl`](#u-e8abe9e4ee) |
-| <a id="u-e8abe9e4ee"></a>L167–189 | 函数 | `pearl` | 画棱彩版的珠光鳞片底图，返回 0–255 的浮点图，结果有缓存只算一次。每片大半是白的，越靠边越有颜色，色相和浓淡由格子编号的伪随机数决定，下沿有一道暗边；放大一倍算再缩小来去锯齿。算法和 `pass-model.js` 的 `pearl()` 在倾斜为 0 时一致，改一处要改两处。 | → [`nearest`](#u-f2452eb3d7) [`rainbow`](#u-7c3c1e58f5)<br>← [`prism`](#u-12d8cbaf99) |
-| <a id="u-f2452eb3d7"></a>L174–177 | 函数 | ↳ `nearest` | 求某一行鳞片里离像素最近的圆心，返回圆心坐标和距离；奇数行错开半片。 | ← [`pearl`](#u-e8abe9e4ee) |
-| <a id="u-b089c3802b"></a>L192–198 | 函数 | `gleam` | 把相位换成粉、紫、蓝、青循环渐变的图，给棱彩版的边框和星星上色；不经过黄绿，在白底上看得清。 | ← [`prism`](#u-12d8cbaf99) |
-| <a id="u-2b986a110c"></a>L201–212 | 函数 | `lettering` | 从同一期的精一卡面取出顶上和左侧小字的浓淡：每张减去周围亮度后取中位数，画面不同的部分抵消，只留下位置相同的字，并限制在 `make-cutout.py` 的 `TYPE` 前三块区域内。 | ← [`prism`](#u-12d8cbaf99) |
-| <a id="u-12d8cbaf99"></a>L215–269 | 函数 | `prism` | 做一张白色棱彩的 6 星卡：用人物遮罩抠出精二立绘的人物，只留实心部分和紧挨着的发丝，把轮廓上混进的深色换成里侧颜色；放到 `pearl` 的鳞片上并落淡影，文字栏改白、字改深色和紫色，小字用 `lettering` 重描，边框和六颗星用 `gleam` 上色。存卡面、缩略图和只有人物的透明立绘，深度图照搬精二的。 | → [`gleam`](#u-b089c3802b) [`label`](#u-78714b3703) [`lettering`](#u-2b986a110c) [`number`](#u-8d45876c4a) [`pearl`](#u-e8abe9e4ee) [`record`](#u-779a750adc) …+1 |
-| <a id="u-ca07eb60e5"></a>L272–322 | 函数 | `main` | 入口：按档位分组找出旧字，识别人物、剪出数字，再用四个线程并行做还没有卡面的 6 星卡（先编完红色 `_3`，再编棱彩 `_4`），然后给 784 张卡面换星星并重做缩略图，最后写回两份 `card-assets.json`。带 `--only-ultimate` 时只做 6 星卡。 | → [`label`](#u-78714b3703) [`numerals`](#u-aacf67b57e) [`record`](#u-779a750adc) [`relabel`](#u-7e500057ce) [`strokes`](#u-465f3e9947) [`thumb`](#u-9b14c702a8)<br>← [`if __name__ == '__main__': main()`](#u-1bf368dddc) |
-| <a id="u-1bf368dddc"></a>L325–326 | 语句 | `if __name__ == '__main__': main()` | 直接运行脚本时执行 `main`。 | → [`main`](#u-ca07eb60e5) |
+| <a id="u-b4b4a44fb6"></a>L31 | 赋值 | `SERIAL` | 卡面左下角编号所在的行范围，剪数字和写新编号都用它。 |  |
+| <a id="u-6f18d6c501"></a>L33 | 赋值 | `PAPER, DARK, LIGHT` | 棱彩版的白底亮度，以及画面上小字的深、浅两种颜色，和 `pass-model.js` 着色器里写的一致。 |  |
+| <a id="u-41d13e7ed0"></a>L34 | 赋值 | `PRISM` | 棱彩版六颗星的颜色，从左到右是红、橙、黄、绿、蓝、紫；边框的彩虹渐变也用这一组。 |  |
+| <a id="u-77f4175831"></a>L36 | 赋值 | `INK` | 2–6 星各自的星星颜色，前四个取自原来品质字的颜色。 |  |
+| <a id="u-46e2d8a664"></a>L39–42 | 函数 | `star` | 在画布上画一颗五角星。 | ← [`label`](#u-4a7af42b87) |
+| <a id="u-4a7af42b87"></a>L45–54 | 函数 | `label` | 画出某一档的一排星星，透明底、和 `LABEL` 一样大；先放大 8 倍再缩小，边缘才平滑，星数多时排得更密。`colors` 给每颗星各指定一个颜色，棱彩版用它画彩虹色的星。 | → [`star`](#u-46e2d8a664)<br>← [`ultimate`](#u-1f7aedd0cd) [`prism`](#u-db62a0c1db) [`main`](#u-6a3c03e1fd) |
+| <a id="u-254dc33ea8"></a>L57–64 | 函数 | `strokes` | 找出一档品质标里旧字的笔画：同一档的字位置都一样，把所有卡面的这一块平均后和周围比，差得多的就是字。 | ← [`main`](#u-6a3c03e1fd) |
+| <a id="u-862a95e934"></a>L67–72 | 函数 | `relabel` | 用周围的颜色抹掉旧字，再贴上星星；直接改传入的图，保存时才能沿用原来的 JPEG 压缩参数。 | ← [`main`](#u-6a3c03e1fd) |
+| <a id="u-9f2f60b4df"></a>L75–76 | 函数 | `thumb` | 存一张 180×360 的缩略图。 | ← [`ultimate`](#u-1f7aedd0cd) [`prism`](#u-db62a0c1db) [`main`](#u-6a3c03e1fd) |
+| <a id="u-dfa0dd8649"></a>L79–84 | 函数 | `crimson` | 把图按明暗换成黑、红、橙白的色调，保留少量原色。 | ← [`bleed`](#u-91e46ffe98) |
+| <a id="u-91e46ffe98"></a>L87–92 | 函数 | `bleed` | 按人物遮罩把背景换成红色调，人物不变，只在轮廓上带一点红光。 | → [`crimson`](#u-dfa0dd8649)<br>← [`ultimate`](#u-1f7aedd0cd) |
+| <a id="u-5342420765"></a>L95–101 | 函数 | `recolor` | 把文字栏和边框里的金色换成红色，黑底往下带一点红。 | ← [`ultimate`](#u-1f7aedd0cd) |
+| <a id="u-7098c322e8"></a>L104–117 | 函数 | `numerals` | 从现有卡面的编号里按空隙切出 0–9 的字形，给新卡面拼编号用。 | ← [`main`](#u-6a3c03e1fd) |
+| <a id="u-c836feb4ce"></a>L120–122 | 函数 | `record` | 拼出一张 6 星卡在 `card-assets.json` 里的记录：由精二卡面的文件名换上新编号和阶段得到 `face`，另有 `art`、固定为 `print` 的 `artKind` 和 4 位 `previewSerial`。 | ← [`ultimate`](#u-1f7aedd0cd) [`prism`](#u-db62a0c1db) [`main`](#u-6a3c03e1fd) |
+| <a id="u-a70f18dace"></a>L125–133 | 函数 | `number` | 就地改卡面上的预览编号：先用旁边一列像素盖住旧号码，再把 `numerals` 剪下的数字按亮度取大贴上去。 | ← [`ultimate`](#u-1f7aedd0cd) [`prism`](#u-db62a0c1db) |
+| <a id="u-638964b6f8"></a>L136–142 | 函数 | `figure` | 取一张卡面的人物蒙版（0–1），边缘略微柔化；`COLD` 里的干员把蓝色的火焰和斗篷也算成背景。红色和棱彩两种 6 星卡共用。 | ← [`ultimate`](#u-1f7aedd0cd) [`prism`](#u-db62a0c1db) |
+| <a id="u-1f7aedd0cd"></a>L145–168 | 函数 | `ultimate` | 做一张红色的 6 星卡：取精二卡面，抹掉旧品质标，用 `number` 换编号，背景和文字栏改红，边框和品质标描红，画六颗星；再做同样处理的立绘，深度图照搬精二的，存好卡面和缩略图。没有返回值，资源记录由 `record` 另外生成。 | → [`bleed`](#u-91e46ffe98) [`figure`](#u-638964b6f8) [`label`](#u-4a7af42b87) [`number`](#u-a70f18dace) [`recolor`](#u-5342420765) [`record`](#u-c836feb4ce) …+1 |
+| <a id="u-1ab20100b7"></a>L171–176 | 函数 | `spread` | 算出一道道彩带：白光经棱镜分成粉、橙、黄、青、蓝、紫，`turn` 每过 1 重复一道，`width` 是一道占多宽，返回每种颜色被吸掉多少，两端淡出。 | ← [`beams`](#u-8da316c925) |
+| <a id="u-8da316c925"></a>L179–185 | 函数 | `beams` | 棱彩版印在卡面上的彩光：两组斜着交叉的 `spread` 光带加一层很淡的底色，返回乘到画面上的颜色，结果缓存。算法和 `pass-model.js` 的 `beams` 一致，网页里才能让它随角度移动。 | → [`spread`](#u-1ab20100b7)<br>← [`prism`](#u-db62a0c1db) |
+| <a id="u-0e0659321b"></a>L188–194 | 函数 | `gleam` | 把相位换成 `PRISM` 六色循环的彩虹渐变图，给棱彩版的边框和品质标的框上色。 | ← [`prism`](#u-db62a0c1db) |
+| <a id="u-6d1c6b002e"></a>L197–208 | 函数 | `lettering` | 从同一期的精一卡面取出顶上和左侧小字的浓淡：每张减去周围亮度后取中位数，画面不同的部分抵消，只留下位置相同的字，并限制在 `make-cutout.py` 的 `TYPE` 前三块区域内。 | ← [`prism`](#u-db62a0c1db) |
+| <a id="u-db62a0c1db"></a>L211–258 | 函数 | `prism` | 做一张白色棱彩的 6 星卡：精二立绘的场景提亮后放在白底上，人物保持原样，往下淡进白色的文字栏；再乘上 `beams` 的彩光，空白处最浓、场景上淡一些、人物身上没有。文字栏的字改成深色，画面上的小字用 `lettering` 重描，底下亮印深色、底下暗印白色；边框用 `gleam`，品质标白底、六颗星用 `PRISM` 各一个颜色。存卡面、缩略图和带透明的立绘（不含彩光）；深度图取精二的，绿色通道换成 `figure` 的人物蒙版，无损保存。 | → [`beams`](#u-8da316c925) [`figure`](#u-638964b6f8) [`gleam`](#u-0e0659321b) [`label`](#u-4a7af42b87) [`lettering`](#u-6d1c6b002e) [`number`](#u-a70f18dace) …+2 |
+| <a id="u-6a3c03e1fd"></a>L261–311 | 函数 | `main` | 入口：按档位分组找出旧字，识别人物、剪出数字，再用四个线程并行做还没有卡面的 6 星卡（先编完红色 `_3`，再编棱彩 `_4`），然后给 784 张卡面换星星并重做缩略图，最后写回两份 `card-assets.json`。带 `--only-ultimate` 时只做 6 星卡。 | → [`label`](#u-4a7af42b87) [`numerals`](#u-7098c322e8) [`record`](#u-c836feb4ce) [`relabel`](#u-862a95e934) [`strokes`](#u-254dc33ea8) [`thumb`](#u-9f2f60b4df)<br>← [`if __name__ == '__main__': main()`](#u-5ce367a4d6) |
+| <a id="u-5ce367a4d6"></a>L314–315 | 语句 | `if __name__ == '__main__': main()` | 直接运行脚本时执行 `main`。 | → [`main`](#u-6a3c03e1fd) |
 
 ### `design/card3d-all/render-cards-fast.mjs` <a id="f-1567f6a653"></a>
 

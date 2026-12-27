@@ -1,6 +1,6 @@
 # 代码索引 · 缘缘庄通行证（ark-pass-game）
 
-这是整个仓库的索引：每个文件、每个函数 / 样式规则 / 页面区块 / 数据字段 / 数据库对象都有一条带源码位置的条目，重要条目附中文说明。对应提交 `78d472dd76`（main），加上 80 个文件的未提交改动。
+这是整个仓库的索引：每个文件、每个函数 / 样式规则 / 页面区块 / 数据字段 / 数据库对象都有一条带源码位置的条目，重要条目附中文说明。对应提交 `ff1ee17002`（main），加上 72 个文件的未提交改动。
 
 「有没有漏」不靠人看，靠程序比对：见 **[完整性证据](EVIDENCE.md)**（当前：校验 21/21 通过，变异自测 17/17 被检出）。
 
@@ -68,12 +68,12 @@ app/server.js（Fastify，41 条路由）
 | 项 | 数量 |
 |---|---|
 | 文件 | 3,636（图片 3,477 + 非图片 159） |
-| 文本行 | 107,059 |
-| 索引单元 | 6,762，其中附文字说明 2,610 |
+| 文本行 | 107,083 |
+| 索引单元 | 6,768，其中附文字说明 2,613 |
 | HTTP 路由 | 41 |
 | 数据库表（SQLite） | 21 |
 | 事件绑定 / DOM 选择器调用 | 158 / 297 |
-| CSS 规则 | 1958 |
+| CSS 规则 | 1960 |
 
 ## 文档目录
 
@@ -81,10 +81,10 @@ app/server.js（Fastify，41 条路由）
 |---|---|---|
 | [01-files.md](01-files.md) | 文件清单：全部文件一览 | 204 |
 | [02-backend.md](02-backend.md) | 后端 app/：逐文件、逐函数 | 1,144 |
-| [03-frontend-js.md](03-frontend-js.md) | 前端脚本：app.js、card-viewer.js、showcase.js | 1,621 |
+| [03-frontend-js.md](03-frontend-js.md) | 前端脚本：app.js、card-viewer.js、showcase.js | 1,623 |
 | [04-frontend-html.md](04-frontend-html.md) | 前端页面：index.html、showcase.html、图标、PWA 清单 | 556 |
-| [05-frontend-css.md](05-frontend-css.md) | 前端样式：分段说明 + 全部规则 | 2,132 |
-| [06-design-code.md](06-design-code.md) | 设计脚本与原型页 | 1,605 |
+| [05-frontend-css.md](05-frontend-css.md) | 前端样式：分段说明 + 全部规则 | 2,141 |
+| [06-design-code.md](06-design-code.md) | 设计脚本与原型页 | 1,606 |
 | [07-design-data.md](07-design-data.md) | 设计数据与文档 | 381 |
 | [08-data.md](08-data.md) | 运行时数据：卡池、资源映射、种子存档 | 998 |
 | [09-sql.md](09-sql.md) | 数据库结构 | 332 |
@@ -92,7 +92,7 @@ app/server.js（Fastify，41 条路由）
 | [11-assets.md](11-assets.md) | 图片素材：按目录 | 148 |
 | [12-assets-list.md](12-assets-list.md) | 图片素材：逐条清单 | 3,554 |
 | [13-xref.md](13-xref.md) | 交叉引用：路由、环境变量、SQL、事件、DOM、依赖… | 2,312 |
-| [14-css-classes.md](14-css-classes.md) | CSS 类索引、变量、动画、断点 | 924 |
+| [14-css-classes.md](14-css-classes.md) | CSS 类索引、变量、动画、断点 | 926 |
 | [EVIDENCE.md](EVIDENCE.md) | 完整性证据：校验结果、变异自测、复现方法 | — |
 
 ## 索引粒度
@@ -101,16 +101,16 @@ app/server.js（Fastify，41 条路由）
 
 | 类型 | 数量 | 含义 |
 |---|---|---|
-| 规则 | 1958 | CSS 规则 |
+| 规则 | 1960 | CSS 规则 |
 | 字段 | 1206 | JSON 字段路径；浅层的 ✎ 有说明 |
 | 函数 | 970 | ✎ 具名函数（声明、赋值给变量 / 属性的函数） |
-| 回调 | 763 | 匿名回调；3 行及以上的 ✎ 有说明 |
-| const | 325 | ✎ 模块级 const |
+| 回调 | 764 | 匿名回调；3 行及以上的 ✎ 有说明 |
+| const | 326 | ✎ 模块级 const |
 | 语句 | 223 | ✎ 模块级语句（路由注册、启动调用等） |
 | import | 220 | import 语句 |
 | 区块 | 213 | HTML 区块（带 id 或语义标签）；跨多行的 ✎ 有说明 |
 | 列 | 189 | ✎ 数据库列 / CSV 列 |
-| 段 | 120 | ✎ CSS 段（按注释划分） |
+| 段 | 121 | ✎ CSS 段（按注释划分） |
 | @规则 | 88 | CSS @规则（@media、@keyframes…） |
 | 结构 | 63 | html/head/body 标签行 |
 | head | 54 | <head> 内的元素 |
@@ -121,7 +121,7 @@ app/server.js（Fastify，41 条路由）
 | 章节 | 35 | Markdown 章节 |
 | 表 | 30 | ✎ 数据库表 |
 | 约束 | 30 | 表级约束 |
-| 赋值 | 22 | ✎ Python 模块级赋值 |
+| 赋值 | 23 | ✎ Python 模块级赋值 |
 | 忽略规则 | 18 | .gitignore 规则 |
 | script | 14 | <script> |
 | 步骤 | 11 | ✎ shell 脚本步骤 |

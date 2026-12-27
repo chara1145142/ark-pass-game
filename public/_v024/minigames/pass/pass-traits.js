@@ -2,7 +2,9 @@
 /** 五档从低到高。界面上不写品质名，只显示星星。 */
 export const TIERS = ['common', 'rare', 'epic', 'legendary', 'ultimate'];
 export const TIER_NAME = { common: '★★', rare: '★★★', epic: '★★★★', legendary: '★★★★★', ultimate: '★★★★★★' };
-export const TIER_COLOR = { common: '#d5dae1', rare: '#6ea6ee', epic: '#b988f2', legendary: '#ffc64d', ultimate: '#ff4038', prism: '#a99bff' };
+export const TIER_COLOR = { common: '#d5dae1', rare: '#6ea6ee', epic: '#b988f2', legendary: '#ffc64d', ultimate: '#ff4038', prism: '#f1f5fb' };
+/** 棱彩版的一段彩虹，从左到右。星级标签和分享图上的星星用。 */
+export const PRISM_TINTS = ['#ff9dbd', '#ffc08a', '#ffe88c', '#8eebc4', '#8fcaff', '#c9b1ff'];
 /** 6 星卡有红色和白色棱彩两种，棱彩版的颜色和款式另有一套：FINISHES、TIER_COLOR 用 toneOf() 的结果去查，class 用 tierClass()。card 是图鉴里的卡。 */
 export const toneOf = (card) => (card?.prism ? 'prism' : card?.rarity || 'common');
 export const tierClass = (card, rarity = card?.rarity || 'common') => `r-${rarity}${card?.prism ? ' prism' : ''}`;

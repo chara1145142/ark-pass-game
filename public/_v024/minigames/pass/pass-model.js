@@ -1,8 +1,8 @@
 // 通行证模型：外形、正反两面的印刷、挂带、磨损和品质特效，以及画布舞台 Stage。
 // 开盒（unbox.js）和检视（card-viewer.js）共用，保证抽到的和仓库里看到的是同一张卡。
 import * as THREE from './vendor/three.module.min.js';
-import { labelArt, passFront, passLayers, passPair, passRear, strapArt } from './box-art.js?v=20261227-57';
-import { TIER_COLOR, marksOf, rankOf, toneOf } from './pass-traits.js?v=20261227-57';
+import { labelArt, passFront, passLayers, passPair, passRear, strapArt } from './box-art.js?v=20261228-59';
+import { TIER_COLOR, marksOf, rankOf, toneOf } from './pass-traits.js?v=20261228-59';
 
 export const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
 export const ease = (value) => {
@@ -70,7 +70,7 @@ void main() { coord = uv; plane = normalMatrix * normal; gl_Position = projectio
 // 印刷面，从下往上：底图、立绘、不动的边框和文字栏、品质特效、磨损。特效避开画面里靠前的部分，正着看不会挡住人物，倾斜时才扫过去。
 // finish 是款式，名字在 pass-traits.js 的 FINISHES：0 是素面，只有塑料的一点反光，稀有以上再加一圈品质色的边框；
 // 1–4 是特殊款式：普通是一层淡淡的光，稀有是镭射膜、立体或光栅，史诗是整面的光效，传说另有流动的金边；6 星是传说那四种的红色版。
-// prism 是 6 星的棱彩版：白底上的鳞片一片片随角度变色，素面也有；白底上加光看不出来，所以款式的光是乘上去的颜色。
+// prism 是 6 星的棱彩版：白底原画上有几道棱镜分出来的彩光，转动时跟着移动，还有细闪，素面也有；白底上加光看不出来，所以款式的光是乘上去的颜色。
 // 棱彩版和其余的卡各编译一份（PRISM），都写在一起编译要慢一倍，头一次打开会卡。
 // split 表示已经分层（box-art.js 的 passLayers）：整幅立绘按深度图 relief 各浮各的，一直伸到文字栏后面，没有固定的凸起区域；
 // 总的高低差由 depth 决定。cover 盖在最前面，不跟着动。
@@ -192,20 +192,20 @@ vec3 legend(vec2 p, float band, float tilt, float wave) {
   float halo = 1. - smoothstep(0., .05, abs(fract(r * 1.6 - time * .12) - .5) * .5);
   return rainbow(around / 6.2832 + r * .45 - time * .05 + tilt) * smoothstep(.1, .8, r) * (swirl * .42 + halo * .2);
 }
-/** 棱彩版的珠光鳞片，at 是卡面像素坐标。rest 是印在卡面上的样子（算法同 make-stars.py 的 pearl()），turned 是歪过去 tilt 之后的，每片各变各的颜色。两个一起累加。 */
-void pearl(vec2 at, float tilt, inout vec3 rest, inout vec3 turned) {
-  vec2 q = at / 64.;
-  float row = floor(q.y * 2.), shift = mod(row, 2.) * .5;
-  vec2 seat = vec2(floor(q.x - shift) + .5 + shift, row * .5);
-  // 不在这一行的圆里，就是下一行露出来的。
-  if (length(q - seat) > .5) seat = vec2(floor(q.x - .5 + shift) + 1. - shift, seat.y + .5);
-  float far = length(q - seat), own = fract(sin(seat.x * 41.3 + seat.y * 71.7) * 437.5), edge = clamp((far - .12) / .38, 0., 1.);
-  float flash = pow(.5 + .5 * cos(6.2832 * (own * 5. + tilt * 1.7)), 6.) * min(1., abs(tilt) * 5.);
-  float hue = seat.x * .05 + seat.y * .07 + own * .5 + far * .5, strong = .05 + .17 * own * own + (.2 + .16 * own) * edge * edge;
-  vec3 line = 1. - clamp((far - .462) / .02, 0., 1.) * vec3(.13, .13, .07);
-  rest += min((1. - strong * (1. - rainbow(hue))) * line + .02, 1.);
-  turned += min((1. - (strong + flash * (.24 + .2 * edge * edge)) * (1. - rainbow(hue + tilt * (.7 + .9 * own)))) * line + .02, 1.);
+#ifdef PRISM
+/** 一道白光穿过棱镜分成的彩带，返回每种颜色被吸掉多少。 */
+vec3 spread(float turn, float width) {
+  float at = fract(turn) / width;
+  vec4 far = (vec4(at) - vec4(.74, .04, .34, 1.)) / vec4(.24, .24, .24, .26), bump = exp(-far * far);
+  return vec3(bump.x, bump.y + .62 * bump.w, bump.z) * clamp(at / .3, 0., 1.) * clamp((1. - at) / .3, 0., 1.);
 }
+/** 棱彩版的彩光，乘到画面上。tilt 为 0 就是印在卡面上的样子（算法同 make-stars.py 的 beams()），歪过去两组光带往相反方向移动。 */
+vec3 beams(vec2 at, float tilt) {
+  float along = at.x * .83 + at.y * .56, across = at.x * .92 - at.y * .33;
+  vec3 haze = (1. - rainbow(along * .8 + tilt)) * .05;
+  return 1. - clamp(haze + spread(along / 1.02 + .52 + tilt * .8, .52) * .4 + spread(across / .71 + .3 - tilt * 1.2, .26) * .26, 0., 1.);
+}
+#endif
 /** 棱彩版的四种特殊款式：颜色和浓淡。 */
 vec4 prismatic(vec2 p, float band, float tilt, float wave) {
   if (finish < 1.5) {
@@ -216,9 +216,9 @@ vec4 prismatic(vec2 p, float band, float tilt, float wave) {
     return vec4(rainbow(around / 3.1416 + far * .35 + tilt - time * .04), ray * (.62 + .3 * wave));
   }
   if (finish < 2.5) {
-    // 星尘：彩色的亮片
-    float big = stars(p, 8., .6, tilt), small = stars(p + 3.7, 15., .5, tilt) + stars(p + 1.3, 27., .4, tilt);
-    return vec4(rainbow(hash(floor(p * 8.)) + hash(floor((p + 3.7) * 15.)) + band * .5), min(.9, 1.3 * big + 1.1 * small));
+    // 星尘：一片粉彩的星云，上面的白色亮片在 main 里撒
+    float cloud = fbm(p * 1.3 + vec2(time * .02, tilt * .4) + seed);
+    return vec4(rainbow(cloud * 1.9 + band * .35), .18 + .75 * smoothstep(.3, .7, cloud));
   }
   if (finish < 3.5) {
     // 流彩：油膜一样慢慢流的彩色
@@ -236,20 +236,34 @@ vec3 crimson(vec3 light) {
   float heat = max(light.r, max(light.g, light.b));
   return mix(vec3(1., .06, .04), vec3(1., .7, .52), clamp(heat * heat, 0., 1.)) * heat;
 }
-/** 卡面比没印字的立绘亮出多少。at 是卡面像素坐标，row 是它在 strips 里的位置。 */
+/** 没印字的画面。棱彩版透明的地方是白纸。at 是卡面像素坐标。 */
+vec4 unprinted(vec2 at) {
+  vec4 plain = textureLod(figure, vec2(at.x / 700., 1. - at.y / 1400.), 0.);
+  #ifdef PRISM
+    plain = vec4(plain.rgb + (1. - plain.a) * PAPER, 1.);
+  #endif
+  return plain;
+}
+/** 卡面比没印字的立绘亮出多少。row 是 at 在 strips 里的位置。 */
 float gain(vec2 at, vec2 row) {
-  return dot(textureLod(strips, vec2(row.x / 700., 1. - row.y / 56.), 0.).rgb - textureLod(figure, vec2(at.x / 700., 1. - at.y / 1400.), 0.).rgb, vec3(.3333));
+  return dot(textureLod(strips, vec2(row.x / 700., 1. - row.y / 56.), 0.).rgb - unprinted(at).rgb, vec3(.3333));
 }
 /** 印在画面上的小字：和立绘相减，再扣掉两侧没有字的地方量到的底光。返回颜色和浓淡。 */
 vec4 smallType(vec2 at) {
   bool upright = at.x > 20. && at.x < 42. && at.y > 310. && at.y < 558.;
   if (!upright && (at.y < 34. || at.y > 49. || at.x < 34. || at.x > 666.)) return vec4(0.);
-  vec4 plain = textureLod(figure, vec2(at.x / 700., 1. - at.y / 1400.), 0.);
+  vec4 plain = unprinted(at);
   vec3 ink = upright ? vec3(.97, .957, .91) : at.x < 350. ? vec3(.957, .925, .83) : vec3(.95, .784, .294);
   vec2 row = upright ? vec2(at.y - 300., at.x + 11.) : vec2(at.x, at.y - 26.);
   float near = upright ? 19. - at.x : 31. - at.y, far = upright ? 43. - at.x : 52. - at.y;
   vec2 across = upright ? vec2(1., 0.) : vec2(0., 1.);
   float glow = .5 * (gain(at + across * near, row + vec2(0., near)) + gain(at + across * far, row + vec2(0., far)));
+  #ifdef PRISM
+    // 底下亮的地方印的是深色字。
+    float mark = gain(at, row) - glow;
+    if (mark < 0.) ink = vec3(.17, .18, .24); else ink = vec3(1.);
+    return vec4(ink, min(1., max(0., abs(mark) - .06) / max(.2, abs(dot(ink - plain.rgb, vec3(.3333))))));
+  #endif
   float over = max(0., gain(at, row) - glow - .04) / max(.2, dot(ink - plain.rgb, vec3(.3333)));
   return vec4(ink, min(1., over) * step(.98, plain.a));
 }
@@ -262,19 +276,14 @@ void main() {
   float inside = smoothstep(.02, .24, rim) * smoothstep(-1.12, -.75, p.y);
   vec4 under = texture2D(art, coord);
   vec3 base = under.rgb;
+  float empty = 1.; // 棱彩版：这里有多少是没画东西的白底
   #ifdef PRISM
-    vec2 at = vec2(coord.x, 1. - coord.y) * vec2(700., 1400.), dx = dFdx(at), dy = dFdy(at);
-    vec3 rest = vec3(0.), turned = vec3(0.);
-    // 一个屏幕像素里取四处平均，鳞片边上才没有锯齿。
-    pearl(at + dx * .125 + dy * .375, tilt, rest, turned);
-    pearl(at - dx * .125 - dy * .375, tilt, rest, turned);
-    pearl(at + dx * .375 - dy * .125, tilt, rest, turned);
-    pearl(at - dx * .375 + dy * .125, tilt, rest, turned);
-    // 正面印的就是鳞片，只乘上变化的部分；人物底下是空的，补上带影子的鳞片。背面在色块上铺一层。
-    if (split > .5) {
-      float shown = 1. - smoothstep(1057., 1106., at.y);
-      base = base * mix(vec3(1.), turned / rest, shown) + (1. - under.a) * mix(vec3(.98), turned * vec3(.205, .2075, .22), shown);
-    } else base *= mix(vec3(1.), turned * .25, step(96., at.x));
+    // 分了层的从白纸开始，画面、小字和文字栏一层层放上去，最后再照上彩光；背面在色块上直接铺。
+    vec2 spot = vec2(coord.x, 2. - coord.y * 2.);
+    vec3 still = beams(spot, 0.), moved = beams(spot, tilt);
+    float fall = smoothstep(1000., 1104., spot.y * 700.);
+    if (split > .5) base = vec3(PAPER);
+    else base *= mix(vec3(1.), moved, step(96., spot.x * 700.));
   #endif
   // 画面里靠前的部分，特效要避开；没分层的按中间一个椭圆算。
   float person = (1. - smoothstep(.55, 1.15, length((p - vec2(0., .2)) * vec2(1.05, .62)))) * inside;
@@ -297,15 +306,25 @@ void main() {
       base *= 1. - depth * .14 * (1. - smoothstep(.1, .6, level));
     #endif
     base += base * (1. - base) * depth * .4 * smoothstep(.02, .35, -slope);
-    vec4 front = texture2D(cover, coord);
-    base = base * (1. - front.a) + front.rgb;
     #ifdef PRISM
-      person = body.a;
+      person = body.a * textureLod(relief, at, 0.).g; // 棱彩版的深度图里另存了人物蒙版
     #else
-      vec4 type = smallType(vec2(coord.x * 700., (1. - coord.y) * 1400.));
-      base = mix(base, type.rgb, type.a);
       person = body.a * smoothstep(.25, .55, level);
     #endif
+    vec4 type = smallType(vec2(coord.x * 700., (1. - coord.y) * 1400.));
+    vec4 front = texture2D(cover, coord);
+    #ifdef PRISM
+      // cover 上已经印着不动的彩光，只补上移动后的差别。
+      empty = 1. - body.a;
+      float amount = (1. - person) * (1. - .55 * body.a) * (1. - .6 * fall);
+      base *= 1. - (1. - moved) * amount;
+      front.rgb *= mix(vec3(1.), (1. - (1. - moved) * .4) / (1. - (1. - still) * .4), fall);
+      vec2 dust = p + tilt * .05;
+      float glint = min(1., stars(dust, 17., .5, tilt) + stars(dust + 3.7, 31., .4, tilt)) * (1. - person) * (1. - fall);
+      base = mix(base, vec3(1.), glint);
+    #endif
+    base = base * (1. - front.a) + front.rgb;
+    base = mix(base, type.rgb, type.a);
   }
   float ridge = 0.;
   #ifndef PRISM
@@ -347,10 +366,11 @@ void main() {
   #ifdef PRISM
   if (special) {
     vec4 gem = prismatic(p, band, tilt, wave);
-    float dose = clamp(gem.a, 0., 1.) * fresh * inside * smoothstep(0., .014, length(max(abs(p - vec2(.687, 1.56)) - vec2(.112, .046), 0.))); // 不盖住星星
-    // 先把鳞片原来的颜色退成白的再上色，不然两种颜色乘在一起会发灰。
-    vec3 pale = mix(rgb, vec3(max(rgb.r, max(rgb.g, rgb.b))), min(1., dose * 1.8));
+    float dose = clamp(gem.a, 0., 1.) * mix(.5, 1., empty) * fresh * inside * smoothstep(0., .014, length(max(abs(p - vec2(.687, 1.56)) - vec2(.112, .046), 0.))); // 不盖住星星
+    // 空白处先把底下的彩光退成白的再上色，不然两种颜色乘在一起会发灰。
+    vec3 pale = mix(rgb, vec3(max(rgb.r, max(rgb.g, rgb.b))), min(1., dose * 1.8) * empty);
     rgb = mix(pale * mix(vec3(1.), .35 + .65 * gem.rgb, dose), screen(rgb, gem.rgb * gem.a * fresh * mix(.04, .3, slant)), person);
+    if (finish > 1.5 && finish < 2.5) rgb = mix(rgb, vec3(1.), min(1., stars(p, 8., .7, tilt) + stars(p + 3.7, 14., .6, tilt) + stars(p + 1.3, 25., .5, tilt)) * fresh * inside * (1. - person));
   }
   #else
   if (special) {
@@ -367,7 +387,7 @@ void main() {
     float lit = .22 + .78 * wave;
     float frame = smoothstep(.026, .031, rim) * (1. - smoothstep(.041, .046, rim));
     #ifdef PRISM
-    vec3 trim = vec3(.56, .46, .97) + vec3(.4, -.16, -.1) * cos(6.2832 * (band * .8 + time * .05));
+    vec3 trim = .3 + .62 * rainbow(band * 1.1 + time * .05);
     #else
     vec3 trim = tier > 3.5 ? mix(vec3(.62, .05, .05), vec3(1., .5, .4), wave) : tier > 2.5 ? mix(vec3(.72, .45, .12), vec3(1., .9, .58), wave) : mix(vec3(.62, .7, .8), rainbow(band * 1.7), tier > 1.5 ? .6 : .3);
     #endif
@@ -417,7 +437,6 @@ function print(parent, shape, art, rear = false) {
   // 错开后边上会露出立绘以外的地方，用镜像接上。
   for (const texture of layers ? [figure, relief] : []) texture.wrapS = texture.wrapT = THREE.MirroredRepeatWrapping;
   const base = textureOf(rear ? art.rear : layers?.back || art.front);
-  if (art.prism && layers) base.premultiplyAlpha = true;
   const material = new THREE.ShaderMaterial({
     uniforms: {
       art: { value: base },
@@ -438,7 +457,7 @@ function print(parent, shape, art, rear = false) {
       seed: { value: (seed % 997) + (rear ? 41 : 0) },
       time: { value: 0 },
     },
-    defines: art.prism ? { PRISM: 1 } : {},
+    defines: art.prism ? { PRISM: 1, PAPER: '.985' } : {},
     vertexShader: PRINT_VERTEX,
     fragmentShader: PRINT_FRAGMENT,
   });
@@ -477,7 +496,7 @@ function makeStrap(parent, wear) {
 /** 备好通行证两面的贴图。card: { rarity, prism, finish, name, title, sub, image, fallback, cutout, pair, serial, wear, seed }，title 是印在卡背上的英文名，finish 不给就是素面，wear 不给就是全新的。 */
 export async function passArt(card) {
   const front = await passFront(card);
-  const rear = passRear(card, card.prism ? '#f3f3fb' : TIER_COLOR[toneOf(card)]);
+  const rear = passRear(card, TIER_COLOR[toneOf(card)]);
   const tier = rankOf(card.rarity);
   const finish = card.finish || 0;
   const lens = isLens(tier, finish);

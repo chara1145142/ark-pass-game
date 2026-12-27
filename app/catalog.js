@@ -21,7 +21,7 @@ export const FINISH_ODDS = 0.1;
 export const FINISH_KINDS = 4;
 
 /** 卡面、立绘、缩略图和深度图换过之后加 1，否则浏览器会接着用旧缓存。 */
-const ART_VERSION = 6;
+const ART_VERSION = 7;
 const versioned = (url) => (url ? `${url}?v=${ART_VERSION}` : url);
 
 /** "char_002_amiya:1" -> card metadata, issue number -> card keys */

@@ -723,26 +723,29 @@ export async function passLayers(face, cutout, raised, open = false) {
   cover.drawImage(face, 0, 0);
   cover.restore();
 
-  // 挖掉人物后，从越来越小的缩略图里取周围的颜色垫在洞下面。
-  const back = surface(700, 1400);
-  back.drawImage(face, 0, 0);
-  back.globalCompositeOperation = 'destination-out';
-  back.drawImage(figure.canvas, 0, 0);
-  const steps = open ? [] : [back.canvas];
-  for (let size = 350; !open && size >= 5; size = Math.floor(size / 2)) {
-    const small = surface(size, size * 2);
-    small.drawImage(steps[steps.length - 1], 0, 0, size, size * 2);
-    steps.push(small.canvas);
+  // 挖掉人物后，从越来越小的缩略图里取周围的颜色垫在洞下面。棱彩版的底就是白纸，不用补。
+  let back = null;
+  if (!open) {
+    back = surface(700, 1400);
+    back.drawImage(face, 0, 0);
+    back.globalCompositeOperation = 'destination-out';
+    back.drawImage(figure.canvas, 0, 0);
+    const steps = [back.canvas];
+    for (let size = 350; size >= 5; size = Math.floor(size / 2)) {
+      const small = surface(size, size * 2);
+      small.drawImage(steps[steps.length - 1], 0, 0, size, size * 2);
+      steps.push(small.canvas);
+    }
+    back.globalCompositeOperation = 'destination-over';
+    for (const small of steps.slice(1)) for (let n = 0; n < 2; n += 1) back.drawImage(small, 0, 0, 700, 1400);
   }
-  back.globalCompositeOperation = 'destination-over';
-  for (const small of steps.slice(1)) for (let n = 0; n < 2; n += 1) back.drawImage(small, 0, 0, 700, 1400);
 
   const depth = surface(196, 392);
   depth.fillStyle = '#ccc';
   depth.fillRect(0, 0, 196, 392);
   if (relief) depth.drawImage(relief, 0, 0, 196, 392);
   relief?.close();
-  return { figure: figure.canvas, back: back.canvas, cover: cover.canvas, strips: typeStrips(face), relief: depth.canvas };
+  return { figure: figure.canvas, back: back?.canvas, cover: cover.canvas, strips: typeStrips(face), relief: depth.canvas };
 }
 
 /** 把卡面图铺满到贴图画布，给了 serial 就印上钢印号；图片读不到时返回 null。 */
