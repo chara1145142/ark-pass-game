@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-27T15:15:28.974Z",
- "commit": "ff1ee170021cfa2b6c75478da3ee32e236bea26a",
+ "generatedAt": "2026-12-27T17:12:27.083Z",
+ "commit": "18879ce53b5232cfd127de1f8f9f6dd4d5c9cf7c",
  "pass": true,
  "mutationsDetected": true,
  "results": [
@@ -10,8 +10,8 @@
    "method": "git ls-files --cached --others --exclude-standard 去掉已从磁盘删除的，得到的路径集合与 index.files 逐一比对（没有 git add 的新文件也算）",
    "pass": true,
    "numbers": {
-    "git可见": 3636,
-    "索引": 3636,
+    "git可见": 4653,
+    "索引": 4653,
     "仅git": 0,
     "仅索引": 0
    },
@@ -24,8 +24,8 @@
    "method": "用 fs.readdirSync 递归遍历仓库目录（排除 .git、node_modules、code-index/ 与 .gitignore 忽略的文件），与 index.files 比对",
    "pass": true,
    "numbers": {
-    "磁盘": 3636,
-    "索引": 3636,
+    "磁盘": 4653,
+    "索引": 4653,
     "仅磁盘": 0,
     "仅索引": 0
    },
@@ -39,10 +39,10 @@
    "pass": true,
    "numbers": {
     "HEAD文件": 3636,
-    "索引": 3636,
-    "与HEAD一致": 3564,
-    "未提交改动": 72,
-    "commit": "ff1ee17"
+    "索引": 4653,
+    "与HEAD一致": 3606,
+    "未提交改动": 1047,
+    "commit": "18879ce"
    },
    "problems": [],
    "problemCount": 0
@@ -53,9 +53,9 @@
    "method": "逐个读取磁盘文件，按 git blob 的定义（sha1(\"blob <长度>\\0\" + 内容)）自行计算哈希：先按原始字节算，不一致时再把 CRLF 归一成 LF 算；任一与 index.files[].oid 相同即视为内容一致",
    "pass": true,
    "numbers": {
-    "已哈希": 3636,
-    "原始字节一致": 3514,
-    "仅换行符不同": 122,
+    "已哈希": 4653,
+    "原始字节一致": 4533,
+    "仅换行符不同": 120,
     "不一致": 0
    },
    "problems": [],
@@ -67,9 +67,9 @@
    "method": "独立读取每个文本文件，标记所有顶层单元的 [docStart|start, end] 行区间，统计未被覆盖的非空行",
    "pass": true,
    "numbers": {
-    "文本文件": 157,
-    "总行数": 107083,
-    "非空行": 105434,
+    "文本文件": 158,
+    "总行数": 110468,
+    "非空行": 108788,
     "未覆盖": 0
    },
    "problems": [],
@@ -82,9 +82,9 @@
    "pass": true,
    "numbers": {
     "JS文件(含内联脚本所在HTML)": 68,
-    "函数": 1754,
+    "函数": 1779,
     "类": 5,
-    "顶层语句": 1375
+    "顶层语句": 1392
    },
    "problems": [],
    "problemCount": 0
@@ -95,10 +95,10 @@
    "method": "不经过任何解析器，直接用正则逐行匹配 function 声明、函数赋值、class、顶格变量声明、addEventListener、process.env，再到索引里按「文件+行号+名字」查找",
    "pass": true,
    "numbers": {
-    "function声明": 608,
-    "函数赋值": 234,
+    "function声明": 611,
+    "函数赋值": 237,
     "class": 5,
-    "顶格变量": 447,
+    "顶格变量": 454,
     "addEventListener": 139,
     "process.env": 33
    },
@@ -125,7 +125,7 @@
    "pass": true,
    "numbers": {
     "模块": 22,
-    "导出名": 147
+    "导出名": 156
    },
    "problems": [],
    "problemCount": 0
@@ -186,8 +186,8 @@
    "method": "把 sql/sqlite-schema.sql 在内存 SQLite（node:sqlite）里真实执行，再查 sqlite_master 与 PRAGMA table_info，得到实际的表、列、索引，与索引中该文件的单元比对",
    "pass": true,
    "numbers": {
-    "表": 21,
-    "列": 134,
+    "表": 22,
+    "列": 136,
     "索引": 9
    },
    "problems": [],
@@ -199,9 +199,9 @@
    "method": "去掉注释后数 CREATE TABLE、CREATE INDEX 与分号结尾的语句数，与每个 .sql 文件的索引单元数比对",
    "pass": true,
    "numbers": {
-    "CREATE TABLE": 30,
+    "CREATE TABLE": 31,
     "CREATE INDEX": 9,
-    "语句": 52
+    "语句": 55
    },
    "problems": [],
    "problemCount": 0
@@ -212,10 +212,10 @@
    "method": "磁盘上按扩展名数出的图片文件，与索引中 type=image 的条目、各目录分组的 count 之和三方比对；并检查每张图都读到了宽高",
    "pass": true,
    "numbers": {
-    "磁盘图片": 3477,
-    "索引图片": 3477,
+    "磁盘图片": 4493,
+    "索引图片": 4493,
     "分组": 11,
-    "分组合计": 3477
+    "分组合计": 4493
    },
    "problems": [],
    "problemCount": 0
@@ -226,11 +226,11 @@
    "method": "独立读取 data/card-assets.json，逐条检查 face/art 指向的文件是否存在；再反向检查 card-faces、card-art 目录里的每个文件是否都被该映射引用",
    "pass": true,
    "numbers": {
-    "映射条目": 808,
-    "引用的卡面": 808,
-    "卡面文件": 808,
-    "引用的立绘": 808,
-    "立绘文件": 808
+    "映射条目": 1062,
+    "引用的卡面": 1062,
+    "卡面文件": 1062,
+    "引用的立绘": 1062,
+    "立绘文件": 1062
    },
    "problems": [],
    "problemCount": 0
@@ -241,10 +241,10 @@
    "method": "读取合并后的 data/semantic.json，逐个核对 describe=true 的单元、全部非图片文件、全部素材分组",
    "pass": true,
    "numbers": {
-    "应描述单元": 2602,
-    "建索引时经第二方复核": 856,
-    "随改动更新": 1746,
-    "文件小结": 159,
+    "应描述单元": 2635,
+    "建索引时经第二方复核": 851,
+    "随改动更新": 1784,
+    "文件小结": 160,
     "素材目录": 11
    },
    "problems": [],
@@ -256,7 +256,7 @@
    "method": "每条说明都存着写下或核对它时那段源码的指纹；这里从磁盘重新读源码算指纹逐条比对，源码变了而说明没有重新核对的都会报出来。同时检查说明里没有写死行号",
    "pass": true,
    "numbers": {
-    "对得上": 2772,
+    "对得上": 2806,
     "待核对": 0
    },
    "problems": [],
@@ -280,10 +280,10 @@
    "pass": true,
    "numbers": {
     "文档": 15,
-    "应有锚点": 10415,
-    "实有锚点": 10415,
-    "文件": 3636,
-    "单元": 6768
+    "应有锚点": 11493,
+    "实有锚点": 11493,
+    "文件": 4653,
+    "单元": 6829
    },
    "problems": [],
    "problemCount": 0

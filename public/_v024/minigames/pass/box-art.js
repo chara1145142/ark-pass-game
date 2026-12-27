@@ -748,14 +748,14 @@ export async function passLayers(face, cutout, raised, open = false) {
   return { figure: figure.canvas, back: back?.canvas, cover: cover.canvas, strips: typeStrips(face), relief: depth.canvas };
 }
 
-/** 把卡面图铺满到贴图画布，给了 serial 就印上钢印号；图片读不到时返回 null。 */
+/** 把卡面图铺满到贴图画布，给了 serial 就印上钢印号（0 也是有效的号）；图片读不到时返回 null。 */
 export async function passFront(card) {
   await artFonts();
   for (const url of [card.image, card.fallback]) {
     const image = await readImage(url);
     if (!image) continue;
     const ctx = spread(image);
-    if (card.serial && url === card.image) stampSerial(ctx, card.serial, card.prism);
+    if (card.serial != null && url === card.image) stampSerial(ctx, card.serial, card.prism);
     return ctx.canvas;
   }
   return null;

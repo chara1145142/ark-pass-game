@@ -10,7 +10,7 @@ try {
   /* The card-face pack is optional so the base catalog still boots on older data dirs. */
 }
 
-/** 五档从低到高，界面上只显示 2–6 颗星。ultimate（6 星）只有 catalog.json 里标了 ultimate 的几位干员有。 */
+/** 五档从低到高，界面上只显示 2–6 颗星。ultimate（6 星）是有传说卡的干员另外多出来的。 */
 export const TIERS = ['common', 'rare', 'epic', 'legendary', 'ultimate'];
 
 /** 6 星的概率，从 2 星里扣，其余各档不变；卡池里没有 6 星时不扣。前四档的概率在存档的 base_odds。 */
@@ -19,6 +19,24 @@ export const ULTIMATE_ODDS = { mixed: 0.002, series: 0.0005 };
 /** 每抽出特殊款式的概率，和品质无关；其余是素面。每档品质各有 FINISH_KINDS 种特殊款式，机会均等，名字在前端 pass-traits.js 的 FINISHES。 */
 export const FINISH_ODDS = 0.1;
 export const FINISH_KINDS = 4;
+
+/**
+ * 钢印号：同一款卡从 0 到 SERIAL_RANGE - 1 里随机，不重复，发完了范围扩大十倍。
+ * 抽到小于 n 的概率是 (n / 范围) 的 SERIAL_CURVE 次方，所以号码越小越难出；小于 SERIAL_LOW 的只给特殊款式。
+ * 0000 抽不到，只能用 admin.js 的 give-pass 手动发。
+ */
+export const SERIAL_RANGE = 10_000;
+export const SERIAL_LOW = 100;
+export const SERIAL_CURVE = 1.25;
+/** 有特殊含义的号：叠号、顺子、520 和 1314 之类。抽中后只有 SERIAL_LUCKY_ODDS 的机会留下，否则重抽。 */
+export const SERIAL_LUCKY = new Set([
+  520, 521, 1314, 3344, 5200, 5201, 9420, 1024, 1688, 2333, 9527,
+  111, 222, 333, 444, 555, 666, 777, 888, 999,
+  1111, 2222, 3333, 4444, 5555, 6666, 7777, 8888, 9999,
+  123, 234, 345, 456, 567, 678, 789, 1234, 2345, 3456, 4567, 5678, 6789,
+]);
+export const SERIAL_LUCKY_ODDS = 0.1;
+export const lowSerialOdds = (range = SERIAL_RANGE) => (SERIAL_LOW / range) ** SERIAL_CURVE;
 
 /** 卡面、立绘、缩略图和深度图换过之后加 1，否则浏览器会接着用旧缓存。 */
 const ART_VERSION = 7;
@@ -34,8 +52,8 @@ for (const issue of catalog) {
   const keys = [];
   for (const operator of issue.operators || []) {
     const editions = Math.min(2, Math.max(1, Number(operator.editions) || 1));
-    // stage 3 和 4 都是 6 星卡，画面和精英二相同：3 的背景是红的，4 是白底的棱彩版。
-    for (const stage of [1, 2, 3, 4].filter((one) => one <= editions || (one > 2 && operator.ultimate))) {
+    // 有传说卡的干员都有 6 星卡：stage 3 和 4，画面和精英二相同，3 的背景是红的，4 是白底的棱彩版。
+    for (let stage = 1; stage <= (operator.core && editions === 2 ? 4 : editions); stage++) {
       const key = `${operator.id}:${stage}`;
       // This is the same rule the original client uses: core operators occupy
       // the top two tiers, everything else the bottom two, and stage shifts
@@ -101,6 +119,7 @@ export function getCatalogPayload() {
   return {
     tiers: TIERS,
     finish_odds: FINISH_ODDS,
+    serial: { range: SERIAL_RANGE, low: SERIAL_LOW, low_odds: lowSerialOdds() },
     ultimate_odds: ULTIMATE_ODDS,
     issues: issues.map((issue) => ({ ...issue })),
     cards: [...cards.values()],

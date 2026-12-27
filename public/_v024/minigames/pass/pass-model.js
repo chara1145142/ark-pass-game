@@ -1,8 +1,8 @@
 // 通行证模型：外形、正反两面的印刷、挂带、磨损和品质特效，以及画布舞台 Stage。
 // 开盒（unbox.js）和检视（card-viewer.js）共用，保证抽到的和仓库里看到的是同一张卡。
 import * as THREE from './vendor/three.module.min.js';
-import { labelArt, passFront, passLayers, passPair, passRear, strapArt } from './box-art.js?v=20261228-59';
-import { TIER_COLOR, marksOf, rankOf, toneOf } from './pass-traits.js?v=20261228-59';
+import { labelArt, passFront, passLayers, passPair, passRear, strapArt } from './box-art.js?v=20261228-63';
+import { TIER_COLOR, marksOf, rankOf, toneOf } from './pass-traits.js?v=20261228-63';
 
 export const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
 export const ease = (value) => {
@@ -169,12 +169,11 @@ vec3 legend(vec2 p, float band, float tilt, float wave) {
     return vec3(1., .78, .36) * ray * (.05 + .28 * wave) + epic(p, band, tilt, wave, true);
   }
   if (finish < 2.5) {
-    // 熔金：金脉在卡面上慢慢流
-    vec2 q = p * 1.3 + seed;
-    float melt = fbm(q + 2.1 * fbm(q + vec2(time * .05, -time * .07)) + tilt * .35);
-    float vein = 1. - smoothstep(0., .045, abs(melt - .5)), thin = 1. - smoothstep(0., .016, abs(melt - .6));
-    float run = pow(.5 + .5 * sin(melt * 40. + p.y * 3. - time * 1.4 + tilt * 6.), 4.);
-    return mix(vec3(.86, .46, .08), vec3(1., .93, .6), run) * (vein * (.2 + .6 * run) + thin * .5);
+    // 熔金：一片片柔和的金光，转动时明暗交替，没有细线
+    vec2 q = p * .8 + seed;
+    float melt = fbm(q + 1.4 * fbm(q + vec2(time * .04, tilt * .3)) + tilt * .5);
+    float pool = smoothstep(.34, .74, melt) * (.55 + .45 * sin(melt * 7. + tilt * 7. + time * .25));
+    return mix(vec3(.8, .36, .04), vec3(1., .86, .46), pool) * (.07 + .62 * pool);
   }
   if (finish < 3.5) {
     // 流火：火从下沿和两角烧上来，带着火星

@@ -1,0 +1,121 @@
+"""make-stars.py 用 anime-seg 自动认人物，少数画面会认错：深色的人物没认全，或者整张背景都当成人物。这里按指定的位置重新抠。
+
+用 SAM 2.1（Apache-2.0）离线运行，运行时不需要：
+  pip install numpy pillow opencv-python-headless onnxruntime
+  模型：https://huggingface.co/onnx-community/sam2.1-hiera-large-ONNX 的 onnx/vision_encoder.onnx、onnx/prompt_encoder_mask_decoder.onnx 和同名的 .onnx_data
+  在仓库根目录运行：python design/card3d-all/make-people.py 模型目录 临时目录 [干员 id …]，再用同一个临时目录跑 make-stars.py
+
+人物存成临时目录里的灰度图，make-stars.py 见到已经有的就直接用；另存一张 people.png 总览，绿点是要的，红点是不要的。
+画面的编码也留在临时目录里，改了 SPOTS 再跑会很快。
+"""
+import importlib
+import json
+import sys
+from pathlib import Path
+
+import cv2
+import numpy as np
+import onnxruntime as ort
+from PIL import Image, ImageDraw
+
+cut = importlib.import_module('make-cutout')
+WIDE, HIGH, SIZE = cut.WIDE, cut.PANEL[1], 1024
+# 干员 -> (人物身上的点, 背景上的点)，单位是一百像素。
+SPOTS = {
+    'char_400_weedy': ([(3.5, 4.9), (3.8, 6.5), (4.9, 8), (4.2, 5.6), (3.3, 4.2)], [(1.5, 2.5), (6, 6), (1, 9), (2.5, 8)]),  # 温蒂
+    'char_250_phatom': ([(3.7, 3.6), (3.7, 4.6), (2.8, 6.5), (4.3, 6.5), (3.5, 9), (2.5, 8.5), (5.5, 7), (1.5, 9.5)], [(3, 1.5), (0.6, 2.5), (5.5, 1), (1, 6), (6.5, 9.5)]),  # 傀影
+    'char_188_helage': ([(3.8, 4.6), (4.3, 6.5), (3.8, 9.5), (6, 7.5), (5.2, 4.2)], [(1, 2), (2, 3), (0.6, 9), (5.5, 1.3)]),  # 赫拉格
+    'char_373_lionhd': ([(3, 4.2), (3.5, 4.4), (2.6, 4.6), (3.6, 3.9), (2.8, 2.2), (4.5, 3.2), (5.9, 5.6), (5, 1.2), (6.1, 1.9)], [(1, 3.8), (3, 6.5), (5, 7.5), (5, 9)]),  # 莱恩哈特
+    'char_423_blemsh': ([(3.9, 4.5), (3.5, 6.5), (2.5, 9), (5.2, 8.5), (3.6, 5.5), (3.9, 10)], [(3.5, 1.8), (1, 3), (6.2, 3), (0.7, 5)]),  # 瑕光
+    'char_474_glady': ([(5.2, 1.9), (5.3, 3), (4.8, 6), (4.8, 4.7), (4.3, 8.5)], [(1, 3), (0.5, 5), (0.8, 9), (2.5, 1)]),  # 歌蕾蒂娅
+    'char_202_demkni': ([(3.8, 4.7), (3.6, 7), (5.3, 6.7), (4.2, 9), (3.6, 10), (5.8, 5), (5, 4.5), (5.2, 8.5)], [(1.5, 8.5), (2, 2), (6.6, 8)]),  # 塞雷娅
+    'char_134_ifrit': ([(3.6, 4.5), (3.7, 6), (4.1, 8.3), (2.1, 6.4), (5.4, 6.3), (3.3, 9.9), (5.3, 9.9)], [(3.5, 2), (1, 3), (6, 3), (0.8, 5.8)]),  # 伊芙利特
+    'char_136_hsguma': ([(4, 4.9), (3.9, 6.2), (3.2, 8.5), (4, 10), (5.5, 9), (5, 7), (5.2, 5)], [(1.5, 2.5), (4, 2), (6.3, 4), (1.2, 8.2)]),  # 星熊
+    'char_249_mlyss': ([(3.7, 4.6), (4.2, 6), (4.2, 7.5), (4, 9.5), (4.8, 5)], [(2, 3), (5.8, 5.5), (5, 3.2), (1.5, 9), (4, 1)]),  # 缪尔赛思
+    'char_1031_slent2': ([(3.7, 4.6), (3.5, 6.2), (3.6, 8.2), (3.5, 9.6), (5.1, 3.3), (5, 4.8), (4.6, 9.5)], [(1.5, 3), (4, 2), (6.5, 4), (1.2, 6), (3.5, 3)]),  # 淬羽赫默
+    'char_2012_typhon': ([(3.7, 4.6), (4, 6.5), (4.9, 8.6), (5.2, 5.2), (2, 7)], [(3, 1.5), (1.2, 3)]),  # 提丰
+    'char_4088_hodrer': ([(3.5, 4.9), (3, 6.5), (2.6, 8), (5.2, 8.5), (2, 10), (4.3, 7), (4, 4.5), (1, 4.6), (3.2, 5.6)], [(2, 3), (5.5, 3), (0.6, 7), (6.3, 5), (3.5, 10)]),  # 赫德雷
+    'char_4121_zuole': ([(3.8, 4.5), (3.8, 6), (3.5, 8.5), (1.2, 7.5), (5.5, 9), (2.2, 5.5), (6, 5.5), (1, 9.6)], [(3, 1.5), (3.4, 2.3), (3.8, 3), (4.8, 1), (0.7, 3), (5.8, 3.4)]),  # 左乐
+    'char_485_pallas': ([(3.8, 4.5), (3.6, 6), (4, 7), (1.5, 8.5), (4.3, 8.5), (2, 5.7), (5, 2.7), (1, 8)], [(1, 3), (3, 10), (6.7, 8)]),  # 帕拉斯
+    'char_332_archet': ([(3.9, 4.4), (4, 5.8), (5, 7.5), (2, 7), (3, 9), (5, 8.3)], [(2, 2.5), (0.8, 4), (5.8, 1.5), (1.5, 10)]),  # 空弦
+    'char_4145_ulpia': ([(3.8, 3.5), (3.5, 5), (3, 7.5), (3.3, 8.3), (4, 2.2)], [(5.5, 4), (5, 8), (1, 10), (6.4, 5), (1, 1)]),  # 乌尔比安
+    'char_4009_irene': ([(3.5, 4.8), (4.3, 5.6), (4.6, 7.3), (5, 9), (1.7, 6.5), (5.7, 4), (3.7, 6), (4.5, 10)], [(2, 3), (5.5, 1.5), (1, 10), (6.6, 6)]),  # 艾丽妮
+    'char_4146_nymph': ([(6.2, 7.8), (5.6, 6.2), (4.7, 4.3), (4.9, 4), (4.4, 4.1), (4.9, 6), (4.4, 8.5), (3.5, 6.3), (4.5, 10), (5, 7.2)], [(2.5, 3), (6, 2.5), (1, 6), (3, 9), (6.3, 9)]),  # 妮芙
+    'char_4194_rmixer': ([(3.7, 3.2), (3.5, 5), (3.3, 7), (3.5, 8.5), (1.5, 8.8), (6, 9), (5.7, 5.8), (1, 5.2), (5.5, 3.9)], [(3, 1.5), (0.8, 3), (6.5, 2)]),  # 信仰搅拌机
+    'char_4204_mantra': ([(3.7, 4.5), (3.5, 6), (4.6, 7.5), (1.5, 5.5), (5, 10), (2.5, 8.3), (3.3, 3.9)], [(1, 3), (4.5, 1.5), (6.2, 3), (3.8, 9.5), (0.6, 9)]),  # 真言
+    'char_1047_halo2': ([(3.7, 4.7), (3.6, 6.5), (3.6, 8.5), (2, 6), (5.8, 5.5), (4, 3.8), (3.5, 9.8), (5, 6)], [(4, 2), (1, 3), (6, 1.5), (6.5, 8)]),  # 溯光星源
+    'char_4244_tocka': ([(3.6, 4.8), (3.5, 6.3), (3.3, 8.3), (1.2, 4.9), (5, 6), (3.5, 10)], [(3, 3), (6, 2), (1, 9), (6, 8)]),  # 冻河
+}
+
+
+def smooth(guide, mask, reach=6, slack=2e-3):
+    """导向滤波：让蒙版的边贴着画面里的轮廓。"""
+    mean = lambda image: cv2.blur(image, (2 * reach + 1, 2 * reach + 1))
+    light, body = mean(guide), mean(mask)
+    slope = (mean(guide * mask) - light * body) / (mean(guide * guide) - light * light + slack)
+    return mean(slope) * guide + mean(body - slope * light)
+
+
+def tidy(mask, least=1200):
+    """去掉零碎的小块，补上小洞。"""
+    for fill in (0, 1):
+        count, label, stats, _ = cv2.connectedComponentsWithStats(((mask > 0.5) != bool(fill)).astype(np.uint8))
+        for part in range(1, count):
+            if stats[part, cv2.CC_STAT_AREA] < least:
+                mask[label == part] = fill
+    return mask
+
+
+def encode(folder, model, image, target):
+    if not target.exists():
+        if not model:
+            options = ort.SessionOptions()
+            options.intra_op_num_threads = 8
+            model.append(ort.InferenceSession(str(folder / 'vision_encoder.onnx'), options))
+        page = cv2.resize(image, (SIZE, SIZE), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+        page = ((page - [0.485, 0.456, 0.406]) / [0.229, 0.224, 0.225]).astype(np.float32).transpose(2, 0, 1)[None]
+        np.savez(target, *model[0].run(None, {'pixel_values': page}))
+    saved = np.load(target)
+    return [saved[name] for name in saved.files]
+
+
+def pick(decoder, layers, inside, outside):
+    """返回模型最有把握的那张蒙版，0–1。"""
+    points = np.array(inside + outside, np.float32) * 100 * [SIZE / WIDE, SIZE / HIGH]
+    feed = {
+        'input_points': points.astype(np.float32)[None, None],
+        'input_labels': np.array([1] * len(inside) + [0] * len(outside), np.int64)[None, None],
+        'input_boxes': np.zeros((1, 0, 4), np.float32),
+    } | {f'image_embeddings.{n}': layer for n, layer in enumerate(layers)}
+    score, masks = decoder.run(None, feed)[:2]
+    best = masks.reshape(-1, *masks.shape[-2:])[score.reshape(-1).argmax()]
+    return 1 / (1 + np.exp(-np.clip(cv2.resize(best, (WIDE, HIGH), interpolation=cv2.INTER_CUBIC), -20, 20)))
+
+
+def main():
+    folder, output = Path(sys.argv[1]), Path(sys.argv[2])
+    output.mkdir(parents=True, exist_ok=True)
+    chosen = sys.argv[3:] or list(SPOTS)
+    assets = json.loads(Path('data/card-assets.json').read_text('utf8'))
+    decoder, model = ort.InferenceSession(str(folder / 'prompt_encoder_mask_decoder.onnx')), []
+    sheet = Image.new('RGB', (min(len(chosen), 12) * 180, -(-len(chosen) // 12) * 284))
+    for index, name in enumerate(chosen):
+        inside, outside = SPOTS[name]
+        path = cut.MEDIA / 'card-faces' / Path(assets[f'{name}:2']['face']).name
+        image = cut.read(path)[:HIGH]
+        mask = tidy(pick(decoder, encode(folder, model, image, output / f'{path.stem}.npz'), inside, outside))
+        guide = cv2.cvtColor(image, cv2.COLOR_RGB2GRAY).astype(np.float32) / 255
+        mask = np.clip(smooth(guide, mask.astype(np.float32)) * 1.15 - 0.07, 0, 1)
+        Image.fromarray((mask * 255).astype(np.uint8)).save(output / f'{path.stem}.png')
+        # 总览里背景压成暗紫色。
+        view = image * mask[..., None] + (image.mean(2, keepdims=True) * 0.4 + [90, 0, 60]) * (1 - mask[..., None])
+        view = Image.fromarray(view.clip(0, 255).astype(np.uint8))
+        for x, y, color in [(*spot, 'lime') for spot in inside] + [(*spot, 'red') for spot in outside]:
+            ImageDraw.Draw(view).ellipse((x * 100 - 9, y * 100 - 9, x * 100 + 9, y * 100 + 9), fill=color)
+        sheet.paste(view.resize((180, 284)), (index % 12 * 180, index // 12 * 284))
+    sheet.save(output / 'people.png')
+    print(f'{len(chosen)} 张')
+
+
+if __name__ == '__main__':
+    main()

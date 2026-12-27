@@ -10,14 +10,14 @@ export const toneOf = (card) => (card?.prism ? 'prism' : card?.rarity || 'common
 export const tierClass = (card, rarity = card?.rarity || 'common') => `r-${rarity}${card?.prism ? ' prism' : ''}`;
 export const rankOf = (rarity) => Math.max(0, TIERS.indexOf(rarity));
 
-/** 卡面款式。第一种是素面，后面四种是小概率抽到的特殊款式；普通卡的只是简单光效。顺序对应着色器里的 finish。 */
+/** 卡面款式。第一种是默认的素面（6 星红卡叫猩红，棱彩卡叫殿堂），后面四种是小概率抽到的特殊款式；普通卡的只是简单光效。顺序对应着色器里的 finish。 */
 export const FINISHES = {
   common: ['素面', '流光', '珠光', '星点', '柔晕'],
   rare: ['素面', '镭射', '立体', '光栅', '水纹'],
   epic: ['素面', '碎冰', '极光', '星河', '棱镜'],
   legendary: ['素面', '日冕', '熔金', '流火', '虹彩'],
-  ultimate: ['素面', '赤冕', '熔岩', '业火', '红莲'],
-  prism: ['素面', '虹光', '星尘', '流彩', '幻晶'],
+  ultimate: ['猩红', '赤冕', '熔岩', '业火', '红莲'],
+  prism: ['殿堂', '虹光', '星尘', '流彩', '幻晶'],
 };
 
 /**

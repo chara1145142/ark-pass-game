@@ -1,11 +1,12 @@
 /**
- * 账号测试：游客、绑定、换新存档时缘元不凭空变多，以及昵称头像、款式和磨损分布。npm test 运行。
+ * 账号测试：游客、绑定、换新存档时缘元不凭空变多，以及昵称头像、款式、磨损和钢印号的分布。npm test 运行。
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { after, test } from 'node:test';
+import Database from 'better-sqlite3';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ark-account-'));
 process.env.ARK_DB_PATH = path.join(dir, 'test.sqlite');
@@ -13,8 +14,8 @@ process.env.ARK_FX_ENABLED = 'false';
 
 const { createGuest, deleteGuestAccount, registerAccount, requestDeviceHash } = await import('../app/auth.js');
 const { closeDb, one, query } = await import('../app/db.js');
-const { TIERS, getCard, getPoolKeys } = await import('../app/catalog.js');
-const { buildPool, draw, rollFinish, rollWear, setAutoSell } = await import('../app/draw.js');
+const { SERIAL_LOW, TIERS, getCard, getPoolKeys, lowSerialOdds } = await import('../app/catalog.js');
+const { buildPool, draw, givePass, keepSerial, rollFinish, rollSerial, rollWear, setAutoSell } = await import('../app/draw.js');
 const { stopMarket } = await import('../app/market.js');
 const { clearProfile, ownerLabel, saveProfile, sendAvatar } = await import('../app/profile.js');
 const { claimCheckin, claimRelief, welfareStatus } = await import('../app/welfare.js');
@@ -118,16 +119,18 @@ test('磨损：素面单抽偏旧，连抽成色更好，两种都覆盖全部�
   for (const list of [single, many]) assert.ok(list.some((wear) => wear < 0.07) && list.some((wear) => wear > 0.95) && list.every((wear) => wear >= 0 && wear <= 1));
 });
 
-test('六星：12 位干员各有红色和白色棱彩两张，概率从二星里扣，没有六星卡的卡池和原来一样', () => {
-  const six = getPoolKeys(0).filter((key) => getCard(key).rarity === 'ultimate');
-  assert.equal(six.length, 24);
-  assert.equal(six.filter((key) => getCard(key).prism).length, 12);
-  assert.equal(new Set(six.map((key) => getCard(key).face)).size, 24);
-  assert.ok(six.every((key) => getCard(key).face && getCard(key).art && getCard(key.replace(/:[34]$/, ':2')).rarity === 'legendary'));
+test('六星：每张五星卡都有红色和白色棱彩两张六星卡，素材齐全，概率从二星里扣', () => {
+  const all = getPoolKeys(0);
+  const six = all.filter((key) => getCard(key).rarity === 'ultimate');
+  const five = all.filter((key) => getCard(key).rarity === 'legendary');
+  assert.equal(five.length, 139);
+  assert.deepEqual(six.toSorted(), five.flatMap((key) => [key.replace(/:2$/, ':3'), key.replace(/:2$/, ':4')]).toSorted());
+  assert.ok(six.every((key) => getCard(key).prism === key.endsWith(':4') && getCard(key).face && getCard(key).art));
+  assert.equal(new Set(all.map((key) => getCard(key).face)).size, all.length);
+  assert.equal(getCard('char_002_amiya:3').face.includes('/0785_'), true); // 早先的六星卡编号不变
   const near = (series, expected) => buildPool({}, series).weights.forEach((weight, tier) => assert.ok(Math.abs(weight - expected[tier]) < 1e-9, `${series} ${tier} ${weight}`));
   near(0, [0.731, 0.21, 0.045, 0.012, 0.002]);
-  near(getCard(six[0]).number, [0.6995, 0.27, 0.0275, 0.0025, 0.0005]);
-  near(2, [0.7, 0.27, 0.0275, 0.0025, 0]);
+  for (const series of new Set(all.map((key) => getCard(key).number))) near(series, [0.6995, 0.27, 0.0275, 0.0025, 0.0005]);
 });
 
 test('特殊款式：约一成概率，四种均等，磨损偏低且不超过 50%', () => {
@@ -159,4 +162,88 @@ test('抽卡：每张都记下款式，特殊款式磨损不超过 50%，也不�
     if (drawn.finish) assert.ok(drawn.wear_float <= 0.5 && drawn.protected);
   }
   assert.equal(state.instances.filter((item) => item.finish > 0).length, special.length);
+});
+
+test('钢印号：越小越难出，小号只给特殊款式，两端都抽得到', () => {
+  assert.equal(rollSerial(1, 10000, 0), 0);
+  for (const finish of [0, 1]) assert.equal(rollSerial(finish, 10000, 0.99999999), 9999);
+  assert.equal(rollSerial(0, 10000, 0), SERIAL_LOW);
+  const share = lowSerialOdds() / 0.1;
+  assert.ok(rollSerial(1, 10000, share - 1e-9) === SERIAL_LOW - 1 && rollSerial(1, 10000, share) === SERIAL_LOW);
+
+  // 按实际比例混合一成特殊款式，均匀取样，和 (n / 10000)^1.25 对照
+  const steps = 200000;
+  const chance = new Float64Array(10000);
+  for (let index = 0; index < steps; index++) {
+    const unit = (index + 0.5) / steps;
+    const [plain, special] = [rollSerial(0, 10000, unit), rollSerial(2, 10000, unit)];
+    assert.ok(plain >= SERIAL_LOW && plain < 10000 && special >= 0 && special < 10000);
+    chance[plain] += 0.9 / steps;
+    chance[special] += 0.1 / steps;
+  }
+  const below = (n) => chance.slice(0, n).reduce((sum, value) => sum + value, 0);
+  for (const n of [10, 50, 100, 101, 500, 1000, 5000, 9000, 10000]) assert.ok(Math.abs(below(n) / (n / 10000) ** 1.25 - 1) < 0.02, `${n} ${below(n)}`);
+  const blocks = Array.from({ length: 100 }, (_, index) => below((index + 1) * 100) - below(index * 100));
+  assert.ok(blocks.every((value, index) => !index || value > blocks[index - 1]));
+});
+
+test('钢印号：同一款不重复，发过的号和旧号都不再发，快发完时扩大范围', async () => {
+  const { session } = await enter('f');
+  await setBalance(session.player_id, 1000000);
+  await query("UPDATE players SET state_json = json_set(state_json, '$.mixed_max_draws', 0) WHERE player_id = ?", [session.player_id]);
+  const series = Number((await one('SELECT state_json FROM players WHERE player_id = ?', [session.player_id])).state_json.match(/"featured":\[(\d+)/)[1]);
+  const keys = getPoolKeys(series);
+  // 每款只剩 0–99 和 9000–9999 没发过
+  await query(`WITH RECURSIVE n(v) AS (SELECT 100 UNION ALL SELECT v + 1 FROM n WHERE v < 8999)
+    INSERT OR IGNORE INTO pass_stamps SELECT json_each.value, v FROM n, json_each(?)`, [JSON.stringify(keys)]);
+  const old = (await one('SELECT COUNT(*) AS n FROM pass_stamps')).n;
+  const drawn = [];
+  for (let round = 0; round < 8; round++) {
+    const { results } = await draw(session, { request_id: `s${round}`, series, mode: 'many', count: 1000 });
+    drawn.push(...results.map((result) => result.drawn));
+  }
+  assert.equal(new Set(drawn.map((item) => `${item.key}#${item.serial_number}`)).size, drawn.length);
+  assert.equal((await one('SELECT COUNT(*) AS n FROM pass_stamps')).n, old + drawn.length);
+  assert.ok(drawn.every(({ serial_number: serial }) => (serial > 0 && serial < 100) || serial >= 9000));
+  const low = drawn.filter((item) => item.serial_number < SERIAL_LOW);
+  assert.ok(low.length > 5 && low.every((item) => item.finish > 0 && item.protected), low.length);
+  assert.ok(drawn.some((item) => item.serial_number > 9999), '发完四位数后应出现五位数');
+});
+
+test('钢印号：0 不会抽到，有特殊含义的号十次只留一次', () => {
+  assert.ok(![0, 0.05, 0.99].some((unit) => keepSerial(0, unit)));
+  for (const serial of [520, 1314, 6666, 1234]) assert.ok(keepSerial(serial, 0.0999) && !keepSerial(serial, 0.1));
+  for (const serial of [1, 77, 1315, 10520]) assert.ok(keepSerial(serial, 0.999));
+});
+
+test('手动发卡：可以发 0000，同一款的同一个号只能发一次', async () => {
+  const { session } = await enter('9');
+  const before = JSON.parse((await one('SELECT state_json FROM players WHERE player_id = ?', [session.player_id])).state_json);
+  const item = await givePass(session.player_id, 'char_002_amiya:3', 0, 2);
+  assert.ok(item.serial_number === 0 && item.finish === 2 && item.wear_float === 0 && item.protected && item.resale > 0);
+  await assert.rejects(givePass(session.player_id, 'char_002_amiya:3', 0, 1), /已经发过/);
+  await assert.rejects(givePass(session.player_id, 'char_002_amiya:3', 5, 0), /款式/);
+  await assert.rejects(givePass(session.player_id, 'nobody:1', 0, 1), /没有这款卡/);
+  await assert.rejects(givePass('RI-NOBODY', 'char_002_amiya:4', 0, 1), /玩家不存在/);
+  assert.equal((await givePass(session.player_id, 'char_002_amiya:4', 0, 1)).serial_number, 0); // 失败的不占号
+  const state = JSON.parse((await one('SELECT state_json FROM players WHERE player_id = ?', [session.player_id])).state_json);
+  assert.equal(state.balance, before.balance);
+  assert.equal(state.draws, before.draws);
+  assert.equal(state.instances.length, before.instances.length + 2);
+  assert.ok(state.unlocked.includes('char_002_amiya:3') && state.counts['char_002_amiya:3'] === 1);
+});
+
+test('钢印号：改成随机之前按顺序发的号只搬一次', () => {
+  const file = path.join(dir, 'old.sqlite');
+  const schema = fs.readFileSync(new URL('../sql/sqlite-schema.sql', import.meta.url), 'utf8');
+  const db = new Database(file);
+  db.exec('CREATE TABLE pass_serials (card_key TEXT NOT NULL PRIMARY KEY, last_serial INTEGER NOT NULL)');
+  db.exec("INSERT INTO pass_serials VALUES ('a:1', 3), ('b:1', 1), ('c:1', 0)");
+  db.exec(schema);
+  const stamps = () => db.prepare("SELECT card_key || '#' || serial AS s FROM pass_stamps ORDER BY 1").all().map((row) => row.s);
+  assert.deepEqual(stamps(), ['a:1#1', 'a:1#2', 'a:1#3', 'b:1#1']);
+  db.exec("UPDATE pass_serials SET last_serial = 9 WHERE card_key = 'b:1'");
+  db.exec(schema);
+  assert.equal(stamps().length, 4);
+  db.close();
 });

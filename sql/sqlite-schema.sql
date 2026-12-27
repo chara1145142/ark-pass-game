@@ -86,6 +86,13 @@ CREATE TABLE IF NOT EXISTS pass_serials (
   last_serial INTEGER NOT NULL
 );
 
+-- 每款卡已经发出的钢印号，随机发号靠主键保证同一款不重复。pass_serials 是改成随机之前按顺序发到的号，只在搬过来时用一次。
+CREATE TABLE IF NOT EXISTS pass_stamps (
+  card_key TEXT NOT NULL,
+  serial INTEGER NOT NULL,
+  PRIMARY KEY (card_key, serial)
+) WITHOUT ROWID;
+
 CREATE TABLE IF NOT EXISTS pass_counters (
   name TEXT NOT NULL PRIMARY KEY,
   value INTEGER NOT NULL
@@ -233,3 +240,12 @@ CREATE TABLE IF NOT EXISTS market_meta (
 );
 
 INSERT OR IGNORE INTO schema_migrations (version) VALUES ('005_market');
+
+WITH RECURSIVE old(card_key, serial) AS (
+  SELECT card_key, last_serial FROM pass_serials
+  WHERE last_serial > 0 AND NOT EXISTS (SELECT 1 FROM schema_migrations WHERE version = '006_random_serial')
+  UNION ALL
+  SELECT card_key, serial - 1 FROM old WHERE serial > 1
+)
+INSERT OR IGNORE INTO pass_stamps (card_key, serial) SELECT card_key, serial FROM old;
+INSERT OR IGNORE INTO schema_migrations (version) VALUES ('006_random_serial');

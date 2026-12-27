@@ -1,16 +1,16 @@
-﻿import { closeCardViewer, isCardViewerOpen, openCardViewer, passSeed } from './card-viewer.js?v=20261228-59';
-import { createMarketView } from './market.js?v=20261228-59';
-import { createFarmView } from './farm.js?v=20261228-59';
-import { createHomeView } from './home.js?v=20261228-59';
-import { coatOf } from './box-art.js?v=20261228-59';
-import { createDrawStage } from './draw-stage.js?v=20261228-59';
-import { playReveal, preloadReveal } from './reveal.js?v=20261228-59';
-import { createUpdater } from './update.js?v=20261228-59';
-import { avatarElement } from './avatar.js?v=20261228-59';
-import { openProfileEditor } from './profile-edit.js?v=20261228-59';
-import { copyText } from './copy.js?v=20261228-59';
-import { createTabGlide, glide, setSystemBars } from './motion.js?v=20261228-59';
-import { FINISHES, TIERS, TIER_NAME, finishOf, rankOf, tierClass, toneOf, wearGrade } from './pass-traits.js?v=20261228-59';
+﻿import { closeCardViewer, isCardViewerOpen, openCardViewer, passSeed } from './card-viewer.js?v=20261228-63';
+import { createMarketView } from './market.js?v=20261228-63';
+import { createFarmView } from './farm.js?v=20261228-63';
+import { createHomeView } from './home.js?v=20261228-63';
+import { coatOf } from './box-art.js?v=20261228-63';
+import { createDrawStage } from './draw-stage.js?v=20261228-63';
+import { playReveal, preloadReveal } from './reveal.js?v=20261228-63';
+import { createUpdater } from './update.js?v=20261228-63';
+import { avatarElement } from './avatar.js?v=20261228-63';
+import { openProfileEditor } from './profile-edit.js?v=20261228-63';
+import { copyText } from './copy.js?v=20261228-63';
+import { createTabGlide, glide, setSystemBars } from './motion.js?v=20261228-63';
+import { FINISHES, TIERS, TIER_NAME, finishOf, rankOf, tierClass, toneOf, wearGrade } from './pass-traits.js?v=20261228-63';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 
@@ -74,6 +74,18 @@ const GUIDE_SLIDES = [
 ];
 
 const GUIDE_NOTICES = [
+  {
+    kind: '更新',
+    title: '五星干员全部有了六星卡',
+    date: '12.28',
+    detail: '六星卡从 24 张增加到 278 张：139 位有五星卡的干员，每位都有红色和白色棱彩两种。\n每一期卡池现在都能抽到六星卡，六星的总概率不变，概率见抽卡页的概率说明。',
+  },
+  {
+    kind: '更新',
+    title: '钢印号改为随机，同一款不会重复',
+    date: '12.28',
+    detail: '新抽到的通行证，钢印号从 0001 到 9999 随机，同一款不会重复，号码越小越难出，0520、1314 这类有特殊含义的号也更难出。\n小于 0100 的钢印只出现在特殊款式上。\n已经拿到的通行证，钢印号不变。\n六星红卡和棱彩卡的默认款式改名为「猩红」和「殿堂」。',
+  },
   {
     kind: '更新',
     title: '卡面换新，改为 2–6 星，新增六星卡',
@@ -700,7 +712,7 @@ function setBalance(balance) {
 function codexProgress() {
   return {
     unlocked: Array.isArray(S.state?.unlocked) ? S.state.unlocked.length : 0,
-    total: Array.isArray(S.catalog?.cards) ? S.catalog.cards.length : 808,
+    total: Array.isArray(S.catalog?.cards) ? S.catalog.cards.length : 1062,
   };
 }
 
@@ -885,7 +897,7 @@ function renderInventoryView() {
   if (!S.state) return;
   const instances = Array.isArray(S.state.instances) ? S.state.instances : [];
   const unlocked = Array.isArray(S.state.unlocked) ? S.state.unlocked.length : 0;
-  const total = S.catalog && Array.isArray(S.catalog.cards) ? S.catalog.cards.length : 808;
+  const total = S.catalog && Array.isArray(S.catalog.cards) ? S.catalog.cards.length : 1062;
   refs.inventorySummary.textContent = `已点亮 ${unlocked} / ${total} · 持有 ${instances.length} 张`;
   if (!instances.length) {
     refs.inventoryList.innerHTML = '<div class="empty">还没有通行证。去“抽通行证”抽一发吧。</div>';
@@ -1045,7 +1057,7 @@ function renderCollectionView() {
   buildCollectionSelect();
   renderCodexShowcase();
   const unlocked = new Set(Array.isArray(S.state.unlocked) ? S.state.unlocked : []);
-  const total = Array.isArray(S.catalog.cards) ? S.catalog.cards.length : 808;
+  const total = Array.isArray(S.catalog.cards) ? S.catalog.cards.length : 1062;
   const issueNumber = Number(S.collectionIssue || 0);
   const issueList = issueNumber === 0
     ? [...(S.catalog.issues || [])].sort((a, b) => Number(a.number) - Number(b.number))
@@ -1620,7 +1632,7 @@ async function performDraw(mode, extra = {}) {
         cutout: card?.art,
         pair: card?.pair,
         fresh: Boolean(result.new),
-        serial: Number(item.serial_number || 0),
+        serial: item.serial_number,
         wear: Number(item.wear_float || 0),
         seed,
       };
@@ -1670,7 +1682,7 @@ function openAutoSellModal() {
     </div>
     <div class="rule-group">
       <div class="rule-group-title">保护规则</div>
-      <div class="rule-row"><label class="rule-label" for="asSerial"><span>前 N 个钢印不回收</span></label><input id="asSerial" type="number" min="0" max="99999" value="${Number(cfg.protect_serial_lte) || 0}"></div>
+      <div class="rule-row"><label class="rule-label" for="asSerial"><span>钢印号 N 以内不回收</span></label><input id="asSerial" type="number" min="0" max="99999" value="${Number(cfg.protect_serial_lte) || 0}"></div>
       <label class="rule-row"><span>保护重磨损（磨损 &gt; 4.25）</span><input id="asHeavy" type="checkbox" ${cfg.protect_heavy ? 'checked' : ''}></label>
       <label class="rule-row"><span>每款至少保留一张</span><input id="asKeepLast" type="checkbox" ${cfg.keep_last ? 'checked' : ''}></label>
     </div>
@@ -1729,6 +1741,7 @@ function openOddsModal() {
   const series = S.selectedSeries;
   const cards = getPoolCards(series);
   const odds = poolOdds(series, cards);
+  const { serial } = S.catalog; // 钢印号的范围和小号概率
   const counts = TIERS.map((tier) => cards.filter((card) => card.rarity === tier).length);
   const rows = TIERS.map((tier, index) => {
     const count = counts[index];
@@ -1747,8 +1760,9 @@ function openOddsModal() {
       <tbody>${rows}</tbody>
     </table>
     <p class="odds-note">每次抽取相互独立，先按绝对概率决定星级，再在该星级的通行证中等概率抽取；不设盒位或托盘机制。图鉴与持有记录会按实际结果更新。</p>
-    <p class="odds-note">款式与星级无关：每抽有 ${formatPercent(S.catalog?.finish_odds || 0)} 的概率出特殊款式，每个星级四种，机会均等；其余是素面。特殊款式不会被自动售卖。</p>
-    <p class="odds-note">磨损与星级无关。素面单抽容易出磨损高的旧卡，平均约 65%；十连以上成色更好，平均约 44%，都有机会抽到崭新或战痕累累的。特殊款式成色更好，平均约 20%，最高 50%。</p>
+    <p class="odds-note">款式与星级无关：每抽有 ${formatPercent(S.catalog?.finish_odds || 0)} 的概率出特殊款式，每个星级四种，机会均等；其余是默认款式：六星红卡叫猩红，六星棱彩卡叫殿堂，其他星级叫素面。特殊款式不会被自动售卖。</p>
+    <p class="odds-note">磨损与星级无关。默认款式单抽容易出磨损高的旧卡，平均约 65%；十连以上成色更好，平均约 44%，都有机会抽到崭新或战痕累累的。特殊款式成色更好，平均约 20%，最高 50%。</p>
+    <p class="odds-note">钢印号从 0001 到 ${pad(serial.range - 1, 4)} 随机，同一款不会重复，号码越小越难出，0520、1314 这类有特殊含义的号也更难出。小于 ${pad(serial.low, 4)} 的只出现在特殊款式上，每抽约 ${(serial.low_odds * 100).toFixed(2)}%。0000 不会抽到。</p>
     <div class="modal-actions"><button id="oddsClose" class="btn" type="button">关闭</button></div>
   `);
   refs.modalBody.querySelector('#oddsClose').addEventListener('click', closeModal);

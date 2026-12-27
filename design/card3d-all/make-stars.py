@@ -1,13 +1,13 @@
 """把成品卡面上的品质标换成星星，并从 5 星卡做出两种 6 星卡。
 
   pip install numpy pillow opencv-python-headless onnxruntime
-  模型和 make-cutout.py 用的一样：https://huggingface.co/skytnt/anime-seg 的 isnetis.onnx
+  先跑 make-people.py，自动认不准的人物由它来抠；其余的用和 make-cutout.py 一样的模型：https://huggingface.co/skytnt/anime-seg 的 isnetis.onnx
   在仓库根目录运行：python design/card3d-all/make-stars.py isnetis.onnx 临时目录 [--only-ultimate]，加上最后一项就只做 6 星卡
 
 1. 品质标：框和底色不动，抹掉里面的字，按品质画 2–5 颗星，直接改写 media/card-faces/ 和 media/thumbs/。重复运行结果一样。
-2. 6 星卡：data/catalog.json 里带 "ultimate": true 的干员，用精二的画面，人物不变，各做两张：
+2. 6 星卡：有传说卡（core 的精二）的干员都有，用精二的画面，人物不变，各做两张：
    _3 背景换成红色调；_4 是棱彩版，原画的场景都留着，深色的底换成白底加几道棱镜分出来的彩光，文字栏也是白的。
-   每张输出 card-faces、card-art、card-depth、thumbs 四张图，并写进两份 card-assets.json。已经有的不重做，要重做先删掉卡面。
+   每张输出 card-faces、card-art、card-depth、thumbs 四张图，并写进两份 card-assets.json。已经有的不重做，编号也不变，要重做先删掉卡面。
 外来的整套新卡面要先跑 make-cutout.py 和 make-depth.py，再跑这个。跑完把 app/catalog.js 的 ART_VERSION 加 1。
 """
 import importlib
@@ -142,6 +142,20 @@ def figure(name, source, face, people):
     return person
 
 
+def drawing(name, source):
+    """精二的立绘，缩到和卡面一样大。不是 1:2 的和卡面对不上，改用成品卡面里的画面，去掉印在上面的字和边框。"""
+    art = Image.open(MEDIA / f'card-art/{name}_2.webp').convert('RGBA')
+    if abs(art.width / art.height - 0.5) < 0.01:
+        return np.asarray(art.resize((WIDE, TALL), Image.LANCZOS)).astype(np.float32)
+    face = cut.read(source)
+    lift = np.abs(face.astype(np.float32).mean(2) - cv2.medianBlur(face, 15).astype(np.float32).mean(2)) > 5
+    face = cv2.inpaint(face, cv2.dilate((lift & (cut.spots() > 0)).astype(np.uint8), np.ones((5, 5), np.uint8)), 4, cv2.INPAINT_TELEA)
+    edge = cut.EDGE
+    face = cv2.copyMakeBorder(face[edge:, edge:WIDE - edge], edge, 0, edge, edge, cv2.BORDER_REFLECT)
+    fade = np.clip((PANEL[1] - np.arange(TALL)) / (PANEL[1] - PANEL[0]), 0, 1)
+    return np.dstack([face, np.repeat(fade[:, None], WIDE, 1) * 255]).astype(np.float32)
+
+
 def ultimate(name, source, serial, digits, people, mask):
     page = Image.open(source).convert('RGB')
     left, top, right, bottom = LABEL
@@ -158,14 +172,14 @@ def ultimate(name, source, serial, digits, people, mask):
     ImageDraw.Draw(page).rounded_rectangle((575, 72, 665, 115), 7, outline=(214, 66, 60), width=2)
     stars = label(4)
     page.paste(stars, LABEL[:2], stars)
-    page.save(MEDIA / 'card-faces' / Path(record(name, 3, serial, source)['face']).name, quality=93, subsampling=0)
     thumb(page, MEDIA / f'thumbs/{name}_3.jpg')
 
-    art = Image.open(MEDIA / f'card-art/{name}_2.webp').convert('RGBA').resize((WIDE, TALL), Image.LANCZOS)
-    art = np.asarray(art).astype(np.float32)
+    art = drawing(name, source)
     colored = bleed(art[..., :3], person)
     Image.fromarray(np.dstack([colored, art[..., 3]]).clip(0, 255).astype(np.uint8), 'RGBA').save(MEDIA / f'card-art/{name}_3.webp', quality=90, method=4)
     shutil.copyfile(MEDIA / f'card-depth/{name}_2.webp', MEDIA / f'card-depth/{name}_3.webp')
+    # 卡面最后存：有卡面就说明这张做完了，中途停下再跑会接着做。
+    page.save(MEDIA / 'card-faces' / Path(record(name, 3, serial, source)['face']).name, quality=93, subsampling=0)
 
 
 def spread(turn, width):
@@ -194,6 +208,7 @@ def gleam(turn):
     return Image.fromarray((ring[low] * (1 - part) + ring[low + 1] * part).astype(np.uint8))
 
 
+@cache
 def lettering(faces):
     """顶上和左侧小字的浓淡。同一期的精一卡面字都一样、底是同一张深蓝，取中位数就只剩字。"""
     layers = []
@@ -210,8 +225,7 @@ def lettering(faces):
 
 def prism(name, source, serial, digits, people, siblings):
     face = cut.read(source).astype(np.float32)
-    art = Image.open(MEDIA / f'card-art/{name}_2.webp').convert('RGBA').resize((WIDE, TALL), Image.LANCZOS)
-    art = np.asarray(art).astype(np.float32) / 255
+    art = drawing(name, source) / 255
     person = figure(name, source, face, people)[..., None]
     # 场景提亮，像印在白卡上；人物保持原样。往下慢慢淡进白色的文字栏。
     drawn = art[..., :3] * person + (1 - (1 - art[..., :3] ** 0.75) * 0.74) * (1 - person)
@@ -249,20 +263,22 @@ def prism(name, source, serial, digits, people, siblings):
     page.paste(gleam(x / WIDE * 0.7 + y / TALL * 1.3), (0, 0), lines)
     stars = label(4, PRISM)
     page.paste(stars, LABEL[:2], stars)
-    page.save(MEDIA / 'card-faces' / Path(record(name, 4, serial, source)['face']).name, quality=93, subsampling=0)
     thumb(page, MEDIA / f'thumbs/{name}_4.jpg')
     Image.fromarray((np.dstack([drawn, alpha]) * 255).clip(0, 255).astype(np.uint8), 'RGBA').save(MEDIA / f'card-art/{name}_4.webp', quality=90, method=4)
     # 深度图的绿色通道存人物蒙版，着色器靠它让彩光避开人物。
     relief = np.asarray(Image.open(MEDIA / f'card-depth/{name}_2.webp').convert('RGB')).copy()
     relief[..., 1] = cv2.resize(person[..., 0], relief.shape[1::-1], interpolation=cv2.INTER_AREA) * 255
     Image.fromarray(relief).save(MEDIA / f'card-depth/{name}_4.webp', lossless=True, quality=100, method=6)
+    # 卡面最后存：有卡面就说明这张做完了，中途停下再跑会接着做。
+    page.save(MEDIA / 'card-faces' / Path(record(name, 4, serial, source)['face']).name, quality=93, subsampling=0)
 
 
 def main():
     model, folder = sys.argv[1], Path(sys.argv[2])
     catalog = json.loads(Path('data/catalog.json').read_text('utf8'))
     operators = [one for issue in catalog for one in issue['operators']]
-    assets = {key: one for key, one in json.loads(Path('data/card-assets.json').read_text('utf8')).items() if key[-1] in '12'}
+    every = json.loads(Path('data/card-assets.json').read_text('utf8'))
+    assets = {key: one for key, one in every.items() if key[-1] in '12'}
     core = {one['id'] for one in operators if one['core']}
     tiers = [[], [], [], []]
     for key, asset in assets.items():
@@ -270,23 +286,24 @@ def main():
         tiers[(2 if name in core else 0) + int(stage) - 1].append((name, stage, MEDIA / 'card-faces' / Path(asset['face']).name))
     masks = [strokes([path for *_, path in tier]) for tier in tiers]
 
-    chosen = [one['id'] for one in operators if one.get('ultimate')]
+    chosen = [one['id'] for one in operators if one['core'] and one['editions'] > 1]
     sources = [MEDIA / 'card-faces' / Path(assets[f'{name}:2']['face']).name for name in chosen]
     cut.find_people(model, sources, folder)
     digits = numerals(assets)
     issues = {one['id']: issue['operators'] for issue in catalog for one in issue['operators']}
-    made = {}
+    made = {key: one for key, one in every.items() if key not in assets}
     jobs = []
     for stage in (3, 4):
         for name, source in zip(chosen, sources):
-            serial = len(assets) + 1 + len(made)
-            made[f'{name}:{stage}'] = entry = record(name, stage, serial, source)
+            key = f'{name}:{stage}'
+            serial = int(made[key]['previewSerial']) if key in made else len(assets) + 1 + len(made)
+            made[key] = entry = record(name, stage, serial, source)
             if (MEDIA / 'card-faces' / Path(entry['face']).name).exists():
                 continue
             if stage == 3:
                 jobs.append((ultimate, name, source, serial, digits, folder, masks[3]))
             else:
-                siblings = [MEDIA / 'card-faces' / Path(assets[f"{one['id']}:1"]['face']).name for one in issues[name]]
+                siblings = tuple(MEDIA / 'card-faces' / Path(assets[f"{one['id']}:1"]['face']).name for one in issues[name])
                 jobs.append((prism, name, source, serial, digits, folder, siblings))
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(lambda job: job[0](*job[1:]), jobs))

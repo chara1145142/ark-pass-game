@@ -1,7 +1,10 @@
 import crypto from 'node:crypto';
 import { withTransaction } from './db.js';
 import { HttpError } from './errors.js';
-import { FINISH_KINDS, FINISH_ODDS, TIERS, ULTIMATE_ODDS, getCard, getPoolKeys } from './catalog.js';
+import {
+  FINISH_KINDS, FINISH_ODDS, SERIAL_CURVE, SERIAL_LOW, SERIAL_LUCKY, SERIAL_LUCKY_ODDS, SERIAL_RANGE, TIERS, ULTIMATE_ODDS,
+  getCard, getPoolKeys, lowSerialOdds,
+} from './catalog.js';
 import { applyDynamicState, publicState } from './state.js';
 import { nowSec, sha256Hex } from './util.js';
 
@@ -37,6 +40,21 @@ export function rollWear(count, finish = 0, unit = randomUnit()) {
   const wear = finish ? 0.5 * unit ** 1.5 : unit ** (count < 10 ? 0.55 : 1.3);
   return Math.round(wear * 1_000_000) / 1_000_000;
 }
+
+/**
+ * 钢印号，0 到 range - 1，规则见 catalog.js 的 SERIAL_RANGE。小号全部归特殊款式，
+ * 所以特殊款式里小号占 lowSerialOdds / FINISH_ODDS，两类合起来正好是那条曲线，特殊款式的总概率也不变。
+ */
+export function rollSerial(finish, range = SERIAL_RANGE, unit = randomUnit()) {
+  const odds = lowSerialOdds(range);
+  const share = finish ? odds / FINISH_ODDS : 0;
+  const below = unit < share ? (unit / share) * odds : odds + ((unit - share) / (1 - share)) * (1 - odds);
+  const serial = Math.floor(range * below ** (1 / SERIAL_CURVE) + 1e-9);
+  return unit < share ? Math.min(serial, SERIAL_LOW - 1) : Math.min(Math.max(serial, SERIAL_LOW), range - 1);
+}
+
+/** 抽到的号要不要：0 只能手动发，有特殊含义的号十次只留一次。 */
+export const keepSerial = (serial, unit = randomUnit()) => serial > 0 && (!SERIAL_LUCKY.has(serial) || unit < SERIAL_LUCKY_ODDS);
 
 function absoluteOdds(state, series) {
   const base = state.base_odds && (series === 0 ? state.base_odds.mixed : state.base_odds.series);
@@ -165,18 +183,20 @@ async function allocateInstanceIds(conn, count) {
   return start;
 }
 
-async function nextSerial(conn, cardKey) {
-  const [rows] = await conn.execute(
-    'SELECT last_serial FROM pass_serials WHERE card_key = ? FOR UPDATE',
-    [cardKey]
-  );
-  if (!rows.length) {
-    await conn.execute('INSERT INTO pass_serials (card_key, last_serial) VALUES (?, 1)', [cardKey]);
-    return 1;
+/** 登记一个钢印号，这款卡已经发过就返回 false。 */
+async function claimSerial(conn, cardKey, serial) {
+  const [taken] = await conn.execute('INSERT IGNORE INTO pass_stamps (card_key, serial) VALUES (?, ?)', [cardKey, serial]);
+  return taken.affectedRows > 0;
+}
+
+/** 给这款卡发一个没用过的钢印号。发过的号记在 pass_stamps，卡被回收也不再发；连着 20 次没发成说明快发完了，范围扩大十倍。 */
+async function takeSerial(conn, cardKey, finish) {
+  for (let range = SERIAL_RANGE; ; range *= 10) {
+    for (let tries = 0; tries < 20; tries++) {
+      const serial = rollSerial(finish, range);
+      if (keepSerial(serial) && await claimSerial(conn, cardKey, serial)) return serial;
+    }
   }
-  const next = Number(rows[0].last_serial) + 1;
-  await conn.execute('UPDATE pass_serials SET last_serial = ? WHERE card_key = ?', [next, cardKey]);
-  return next;
 }
 
 async function runIdempotent(session, body, action, mutate) {
@@ -277,8 +297,8 @@ async function drawCore(conn, state, body) {
 
   for (let index = 0; index < count; index++) {
     const card = pickFromPool(pool);
-    const serial = await nextSerial(conn, card.key);
     const finish = rollFinish();
+    const serial = await takeSerial(conn, card.key, finish);
     const wear = rollWear(count, finish);
     const value = valuation(card, { serial_number: serial, wear_float: wear, finish });
     const ownedBefore = Number(state.counts[card.key] || 0);
@@ -334,6 +354,38 @@ async function drawCore(conn, state, body) {
 
 export async function draw(session, body) {
   return runIdempotent(session, body, 'draw', (conn, state) => drawCore(conn, state, body));
+}
+
+/** 手动发一张卡（管理命令用），钢印号自己定，可以是 0；特殊款式、全新，不扣缘元也不算抽数。 */
+export async function givePass(playerId, cardKey, serial, finish) {
+  const card = getCard(cardKey);
+  if (!card) throw new HttpError(400, '没有这款卡。');
+  if (!Number.isInteger(serial) || serial < 0 || serial > 999_999) throw new HttpError(400, '钢印号错误。');
+  if (!Number.isInteger(finish) || finish < 1 || finish > FINISH_KINDS) throw new HttpError(400, `款式只能是 1 到 ${FINISH_KINDS}。`);
+  return withTransaction(async (conn) => {
+    const [rows] = await conn.execute('SELECT state_json FROM players WHERE player_id = ? FOR UPDATE', [playerId]);
+    if (!rows.length) throw new HttpError(404, '玩家不存在。');
+    if (!await claimSerial(conn, card.key, serial)) throw new HttpError(409, '这款卡的这个钢印号已经发过了。');
+    const state = JSON.parse(rows[0].state_json);
+    const wear = rollWear(1, finish, 0);
+    const item = {
+      instance_id: await allocateInstanceIds(conn, 1),
+      key: card.key,
+      rarity: card.rarity,
+      serial_number: serial,
+      wear_float: wear,
+      finish,
+      ...valuation(card, { serial_number: serial, wear_float: wear, finish }),
+      locked: false,
+      pinned: false,
+      auto_sold: 0,
+    };
+    state.instances = [...(state.instances || []), item];
+    state.counts = { ...state.counts, [card.key]: Number(state.counts?.[card.key] || 0) + 1 };
+    state.unlocked = [...new Set([...(state.unlocked || []), card.key])];
+    await conn.execute('UPDATE players SET state_json = ?, version = version + 1 WHERE player_id = ?', [JSON.stringify(state), playerId]);
+    return item;
+  });
 }
 
 export async function setAutoSell(session, body) {
