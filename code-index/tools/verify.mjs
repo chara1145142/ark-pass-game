@@ -276,7 +276,7 @@ check('C1', 'JS 函数/类/顶层语句：第二解析器(meriyah)清点 ⇄ 索
     const dc = multisetDiff(p.classes, idxClasses);
     for (const x of dc.onlyA) problems.push(`${file}：源码中位于 ${x} 的类没有对应的索引单元`);
     for (const x of dc.onlyB) problems.push(`${file}：索引中位于 ${x} 的类单元在源码中找不到`);
-    const idxTop = js.filter((u) => (p.inline ? unitsOf(ctx, file).some((s) => s.id === u.parent && s.kind === 'script') : !u.parent) && u.kind !== 'comment' && u.kind !== 'path').length;
+    const idxTop = js.filter((u) => (p.inline ? unitsOf(ctx, file).some((s) => s.id === u.parent && s.kind === 'script') : !u.parent) && u.kind !== 'comment' && u.kind !== 'path' && !u.exportAlias).length;
     if (idxTop !== p.top) problems.push(`${file}：顶层语句 ${p.top} 条，索引顶层单元 ${idxTop} 条`);
     const idxImports = js.filter((u) => u.kind === 'import').length;
     if (idxImports !== p.imports) problems.push(`${file}：import ${p.imports} 条，索引 ${idxImports} 条`);
@@ -298,15 +298,24 @@ check('C2', 'JS 声明：正则逐行扫描 ⇄ 索引', '不经过任何解析�
     let listeners = 0;
     const envSeen = [];
     let inBlockComment = false;
+    let inTemplate = false;
     lines.forEach((raw, i) => {
       const line = i + 1;
       let s = raw;
       if (inBlockComment) { if (s.includes('*/')) { inBlockComment = false; s = s.slice(s.indexOf('*/') + 2); } else return; }
+      // 跨行模板字符串里的文本（如内嵌 mock JS/SQL）不是本文件的声明，跳过字符串正文，只核对反引号前的声明前缀。
+      if (inTemplate) {
+        const t = (s.match(/(?<!\\)`/g) || []).length;
+        if (t % 2 === 1) inTemplate = false;
+        return;
+      }
+      const ticks = (s.match(/(?<!\\)`/g) || []).length;
+      if (ticks % 2 === 1) { inTemplate = true; s = s.slice(0, s.indexOf('`')); }
       if (/^\s*\/\//.test(s)) return;
       if (/^\s*\/\*/.test(s) && !s.includes('*/')) { inBlockComment = true; return; }
       let m;
       if ((m = /^\s*(?:export\s+)?(?:default\s+)?(?:async\s+)?function\s*\*?\s*([A-Za-z_$][\w$]*)\s*\(/.exec(s))) { n.function声明++; if (!has(line, m[1], ['fn'])) problems.push(`${f.path}:${line} function ${m[1]} 不在索引中`); }
-      if ((m = /^\s*(?:export\s+)?(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s+)?(?:function\b|\([^)]*\)\s*=>|[A-Za-z_$][\w$]*\s*=>)/.exec(s))) { n.函数赋值++; if (!has(line, m[1], ['fn'])) problems.push(`${f.path}:${line} 函数 ${m[1]} 不在索引中`); }
+      if ((m = /^\s*(?:export\s+)?(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s+)?(?:function\b|\([^()]*\)\s*=>|[A-Za-z_$][\w$]*\s*=>)/.exec(s))) { n.函数赋值++; if (!has(line, m[1], ['fn'])) problems.push(`${f.path}:${line} 函数 ${m[1]} 不在索引中`); }
       if ((m = /^\s*(?:export\s+)?(?:default\s+)?class\s+([A-Za-z_$][\w$]*)/.exec(s))) { n.class++; if (!has(line, m[1], ['class'])) problems.push(`${f.path}:${line} class ${m[1]} 不在索引中`); }
       if ((m = /^(?:export\s+)?(?:const|let|var)\s+([A-Za-z_$][\w$]*)\b/.exec(s))) { n.顶格变量++; if (!has(line, m[1], ['const', 'let', 'var', 'fn', 'class'])) problems.push(`${f.path}:${line} 顶格声明 ${m[1]} 不在索引中`); }
       listeners += (s.match(/\.addEventListener\s*\(/g) || []).length;

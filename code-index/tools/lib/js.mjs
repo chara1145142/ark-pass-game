@@ -533,5 +533,12 @@ export function extractJs(file, text, { lineOffset = 0 } = {}) {
     sink.add({ kind: 'comment', name: clip(c.text, 50), start: c.startLine, end: c.endLine, describe: false });
   }
 
+  // 列表导出 export { a, b as c }：同名导出回标已有顶层单元；别名/重导出补 exportAlias 顶层导出记录（不计 AST 顶层语句）。
+  for (const exp of refs.exports) {
+    const target = !exp.from ? sink.units.find((u) => !u.parent && u.kind !== 'export' && u.name === exp.local) : null;
+    if (target && target.name === exp.name) target.exported = true;
+    else sink.add({ kind: 'export', name: exp.name, start: exp.line, end: exp.line, describe: false, exported: true, exportAlias: true });
+  }
+
   return { units: sink.units, refs, strings, literalCalls, comments: own.length, mode, dataLiteral };
 }
