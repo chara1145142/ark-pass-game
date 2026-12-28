@@ -2,10 +2,10 @@ import crypto from 'node:crypto';
 import { withTransaction } from './db.js';
 import { HttpError } from './errors.js';
 import {
-  FINISH_KINDS, FINISH_ODDS, SERIAL_CURVE, SERIAL_LOW, SERIAL_LUCKY, SERIAL_LUCKY_ODDS, SERIAL_RANGE, TIERS, ULTIMATE_ODDS,
+  FINISH_KINDS, FINISH_ODDS, HIDDEN_SHARE, SERIAL_CURVE, SERIAL_LOW, SERIAL_LUCKY, SERIAL_LUCKY_ODDS, SERIAL_RANGE, TIERS, ULTIMATE_ODDS,
   getCard, getPoolKeys, lowSerialOdds,
 } from './catalog.js';
-import { applyDynamicState, publicState } from './state.js';
+import { applyDynamicState } from './state.js';
 import { nowSec, sha256Hex } from './util.js';
 
 const RARITY_BASE = { common: 1, rare: 10, epic: 30, legendary: 100, ultimate: 500 };
@@ -27,9 +27,30 @@ function randomUnit() {
   return crypto.randomInt(0, 1_000_000) / 1_000_000;
 }
 
-/** 款式：0 是素面，1–4 是特殊款式。 */
+/** 款式：0 是素面，1–4 是普通特殊款式（按官方星级模板查名）。保留导出给旧测试与外部使用。 */
 export function rollFinish(unit = randomUnit()) {
   return unit < FINISH_ODDS ? 1 + Math.floor((unit / FINISH_ODDS) * FINISH_KINDS) : 0;
+}
+
+/** 大隐藏适格卡：官方 6 星精二 与 阿米娅精二。 */
+export function isHiddenEligible(card) {
+  return Boolean(card) && card.stage === 2 && (Number(card.stars) === 6 || card.id === 'char_002_amiya');
+}
+
+/**
+ * 三层出货漏斗（新版规则）：
+ * 第一层 10% 中特殊模板（其余 90% 素面）；
+ * 第三层对适格卡在内部分 5% 大隐藏（C 档 H=5%）——猩红/殿堂各半（对应池内归属 1:1 权重），其余 95% 分给普通特殊 4 款。
+ * 命中隐藏时 finish 固定 0，hidden 为 1（猩红）或 2（殿堂）。
+ */
+export function rollStyle(card, unit1 = randomUnit(), unit2 = randomUnit()) {
+  if (!(unit1 < FINISH_ODDS)) return { finish: 0, hidden: 0 };
+  if (isHiddenEligible(card)) {
+    if (unit2 < HIDDEN_SHARE) return { finish: 0, hidden: unit2 < HIDDEN_SHARE / 2 ? 1 : 2 };
+    const rest = (unit2 - HIDDEN_SHARE) / (1 - HIDDEN_SHARE);
+    return { finish: Math.min(FINISH_KINDS, 1 + Math.floor(rest * FINISH_KINDS)), hidden: 0 };
+  }
+  return { finish: Math.min(FINISH_KINDS, 1 + Math.floor(unit2 * FINISH_KINDS)), hidden: 0 };
 }
 
 /**
@@ -126,6 +147,7 @@ function valuation(card, item) {
   if (wear < 0.15) reasons.push(wear < 0.07 ? 'flawless' : 'near_flawless');
   if (heavy) reasons.push('heavy');
   if (item.finish) reasons.push('finish');
+  if (item.hidden) reasons.push('hidden');
   if (item.serial_number <= 10) reasons.push('low_serial');
   return { resale, protected: reasons.length > 0 };
 }
@@ -164,7 +186,7 @@ function normalizeAutoSellConfig(input, previous) {
 
 function shouldAutoSell(cfg, card, item, ownedBefore) {
   if (!cfg || !cfg.enabled) return false;
-  if (item.finish) return false; // 特殊款式少见，不自动卖
+  if (item.finish || item.hidden) return false; // 特殊款式与大隐藏都少见，不自动卖
   if (cfg.protect_serial_lte > 0 && item.serial_number <= cfg.protect_serial_lte) return false;
   if (cfg.protect_heavy && item.wear_float > 0.85) return false;
   if (cfg.keep_last && ownedBefore === 0) return false;
@@ -230,7 +252,12 @@ async function runIdempotent(session, body, action, mutate) {
       email: session.email || null,
       now: nowSec(),
     });
-    const response = { ...(extras || {}), state: publicState(state) };
+    // Keep our single wallet authority: farm yuan mirrors state.balance.
+    if (state.farm && typeof state.farm === 'object') {
+      state.farm.yuan = Number(state.balance) || 0;
+    }
+    const { farm: _farm, ...publicState } = state;
+    const response = { ...(extras || {}), state: publicState };
     await conn.execute(
       'UPDATE players SET state_json = ?, version = version + 1 WHERE player_id = ?',
       [JSON.stringify(state), session.player_id]
@@ -274,6 +301,9 @@ async function drawCore(conn, state, body) {
   if (series === 0) {
     const max = Number(state.mixed_max_draws || 0);
     const done = Number(state.mixed_draws || 0);
+    if (max > 0 && done >= max) {
+      throw new HttpError(400, '混盒池已抽满，该卡池已结束。');
+    }
     if (max > 0 && done + count > max) {
       throw new HttpError(400, `混盒池本次最多还能抽 ${Math.max(0, max - done)} 抽。`);
     }
@@ -297,10 +327,11 @@ async function drawCore(conn, state, body) {
 
   for (let index = 0; index < count; index++) {
     const card = pickFromPool(pool);
-    const finish = rollFinish();
-    const serial = await takeSerial(conn, card.key, finish);
-    const wear = rollWear(count, finish);
-    const value = valuation(card, { serial_number: serial, wear_float: wear, finish });
+    const { finish, hidden } = rollStyle(card);
+    const styled = finish || hidden;
+    const serial = await takeSerial(conn, card.key, styled);
+    const wear = rollWear(count, styled);
+    const value = valuation(card, { serial_number: serial, wear_float: wear, finish, hidden });
     const ownedBefore = Number(state.counts[card.key] || 0);
     const isNew = !unlockedSet.has(card.key);
 
@@ -311,6 +342,7 @@ async function drawCore(conn, state, body) {
       serial_number: serial,
       wear_float: wear,
       finish,
+      hidden,
       resale: value.resale,
       protected: value.protected,
       locked: false,
@@ -330,6 +362,13 @@ async function drawCore(conn, state, body) {
       unlockedSet.add(card.key);
       state.unlocked.push(card.key);
       newUnlocked.push(card.key);
+    }
+
+    if (hidden > 0) {
+      state.hidden_unlocked = state.hidden_unlocked && typeof state.hidden_unlocked === 'object' ? state.hidden_unlocked : {};
+      const mark = state.hidden_unlocked[card.id] && typeof state.hidden_unlocked[card.id] === 'object' ? state.hidden_unlocked[card.id] : {};
+      mark[hidden === 1 ? 'crimson' : 'prism'] = true;
+      state.hidden_unlocked[card.id] = mark;
     }
 
     results.push({
@@ -357,16 +396,20 @@ export async function draw(session, body) {
 }
 
 /** 手动发一张卡（管理命令用），钢印号自己定，可以是 0；特殊款式、全新，不扣缘元也不算抽数。 */
-export async function givePass(playerId, cardKey, serial, finish) {
+export async function givePass(playerId, cardKey, serial, finish, hidden = 0) {
   const card = getCard(cardKey);
   if (!card) throw new HttpError(400, '没有这款卡。');
   if (!Number.isInteger(serial) || serial < 0 || serial > 999_999) throw new HttpError(400, '钢印号错误。');
   if (!Number.isInteger(finish) || finish < 1 || finish > FINISH_KINDS) throw new HttpError(400, `款式只能是 1 到 ${FINISH_KINDS}。`);
+  if (!Number.isInteger(hidden) || hidden < 0 || hidden > 2) throw new HttpError(400, '大隐藏只能是 0、1 或 2。');
   return withTransaction(async (conn) => {
     const [rows] = await conn.execute('SELECT state_json FROM players WHERE player_id = ? FOR UPDATE', [playerId]);
     if (!rows.length) throw new HttpError(404, '玩家不存在。');
     if (!await claimSerial(conn, card.key, serial)) throw new HttpError(409, '这款卡的这个钢印号已经发过了。');
     const state = JSON.parse(rows[0].state_json);
+    if (state.farm && typeof state.farm === 'object') {
+      state.farm.yuan = Number(state.balance) || 0;
+    }
     const wear = rollWear(1, finish, 0);
     const item = {
       instance_id: await allocateInstanceIds(conn, 1),
@@ -375,7 +418,8 @@ export async function givePass(playerId, cardKey, serial, finish) {
       serial_number: serial,
       wear_float: wear,
       finish,
-      ...valuation(card, { serial_number: serial, wear_float: wear, finish }),
+      hidden,
+      ...valuation(card, { serial_number: serial, wear_float: wear, finish, hidden }),
       locked: false,
       pinned: false,
       auto_sold: 0,
@@ -383,6 +427,12 @@ export async function givePass(playerId, cardKey, serial, finish) {
     state.instances = [...(state.instances || []), item];
     state.counts = { ...state.counts, [card.key]: Number(state.counts?.[card.key] || 0) + 1 };
     state.unlocked = [...new Set([...(state.unlocked || []), card.key])];
+    if (hidden > 0) {
+      state.hidden_unlocked = state.hidden_unlocked && typeof state.hidden_unlocked === 'object' ? state.hidden_unlocked : {};
+      const mark = state.hidden_unlocked[card.id] && typeof state.hidden_unlocked[card.id] === 'object' ? state.hidden_unlocked[card.id] : {};
+      mark[hidden === 1 ? 'crimson' : 'prism'] = true;
+      state.hidden_unlocked[card.id] = mark;
+    }
     await conn.execute('UPDATE players SET state_json = ?, version = version + 1 WHERE player_id = ?', [JSON.stringify(state), playerId]);
     return item;
   });
@@ -396,5 +446,35 @@ export async function setAutoSell(session, body) {
     }
     state.auto_sell_cfg = config;
     return {};
+  });
+}
+
+export async function setNickname(session, body) {
+  const name = String((body && body.name) || '').trim();
+  if (!name || name.length < 1 || name.length > 16) {
+    throw new HttpError(400, '昵称长度需在 1-16 个字符之间。');
+  }
+  return withTransaction(async (conn) => {
+    const [rows] = await conn.execute(
+      'SELECT state_json FROM players WHERE player_id = ? FOR UPDATE',
+      [session.player_id]
+    );
+    if (!rows.length) throw new HttpError(404, '玩家不存在。');
+    const state = JSON.parse(rows[0].state_json);
+    state.nickname = name;
+    applyDynamicState(state, {
+      player: session.player_id,
+      email: session.email || null,
+      now: nowSec(),
+    });
+    if (state.farm && typeof state.farm === 'object') {
+      state.farm.yuan = Number(state.balance) || 0;
+    }
+    const { farm: _farm, ...publicState } = state;
+    await conn.execute(
+      'UPDATE players SET state_json = ?, version = version + 1 WHERE player_id = ?',
+      [JSON.stringify(state), session.player_id]
+    );
+    return { nickname: name, state: publicState };
   });
 }

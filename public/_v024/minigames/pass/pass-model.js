@@ -1,8 +1,8 @@
 // 通行证模型：外形、正反两面的印刷、挂带、磨损和品质特效，以及画布舞台 Stage。
 // 开盒（unbox.js）和检视（card-viewer.js）共用，保证抽到的和仓库里看到的是同一张卡。
 import * as THREE from './vendor/three.module.min.js';
-import { labelArt, passFront, passLayers, passPair, passRear, strapArt } from './box-art.js?v=20261228-63';
-import { TIER_COLOR, marksOf, rankOf, toneOf } from './pass-traits.js?v=20261228-63';
+import { labelArt, passFront, passLayers, passPair, passRear, strapArt } from './box-art.js?v=20261229-55';
+import { TIER_COLOR, marksOf, rankOf, toneOf } from './pass-traits.js?v=20261229-55';
 
 export const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
 export const ease = (value) => {
@@ -122,8 +122,13 @@ vec3 simple(vec2 p, float band, float tilt, float wave) {
   return vec3(1., .66, .26) * exp(-far * far * 1.1) * (.72 + .12 * sin(time * .9) + .16 * wave);
 }
 vec3 rare(vec2 p, float band, float tilt, float wave, float shine) {
-  if (finish < 1.5) return rainbow(band * 1.3 + .2) * (shine * .34 + pow(.5 + .5 * cos((band - .2) * 12.6), 14.) * .12);
+  if (finish < 1.5) return rainbow(band * 1.3 + .2) * (shine * .34 + pow(.5 + .5 * cos((band - .2) * 12.6), 14.) * .12); // 镭射
   if (finish < 2.5) {
+    // 水纹：一圈圈往外荡开的彩色水波
+    float r = length(p - vec2(-.3, .8));
+    return rainbow(r * .5 + band * .6) * pow(.5 + .5 * sin(r * 30. - tilt * 9. - time * .7), 7.) * (.08 + .32 * wave);
+  }
+  if (finish < 3.5) {
     // 立体：底上几层越来越深的取景框，跟着角度错开
     vec3 glow = vec3(0.);
     for (int i = 1; i < 5; i++) {
@@ -134,55 +139,28 @@ vec3 rare(vec2 p, float band, float tilt, float wave, float shine) {
     }
     return glow;
   }
-  if (finish < 3.5) return vec3(0.);
-  float r = length(p - vec2(-.3, .8));
-  return rainbow(r * .5 + band * .6) * pow(.5 + .5 * sin(r * 30. - tilt * 9. - time * .7), 7.) * (.08 + .32 * wave);
+  return vec3(0.); // 光栅：用 lens 翻到叠印的另一面
 }
-vec3 epic(vec2 p, float band, float tilt, float wave, bool gold) {
-  if (gold || finish < 1.5) {
-    vec2 ice = shard(p * (gold ? 5.2 : 3.8) + vec2(p.y * .5, 0.));
-    float flash = pow(max(0., cos(6.2832 * (ice.x + tilt * 1.35 + coord.y * .3))), 9.);
-    vec3 tint = gold ? mix(vec3(1., .82, .42), rainbow(ice.x + band), .45) : rainbow(ice.x * .7 + band * .8);
-    return tint * (flash * .27 + (1. - smoothstep(0., .035, ice.y)) * (.05 + .3 * flash));
-  }
-  if (finish < 2.5) {
+vec3 epic(vec2 p, float band, float tilt, float wave) {
+  if (finish < 1.5) {
+    // 极光：竖着飘的光幕
     float drift = fbm(vec2(p.x * 1.4, p.y * .6 - time * .1) + seed) * 6.;
     float veil = pow(.5 + .5 * sin(p.x * 5. + drift + time * .35 + tilt * 5.), 3.);
     vec3 tint = mix(vec3(.16, 1., .72), vec3(.66, .34, 1.), smoothstep(-1.1, 1.3, p.y + sin(p.x * 3. + time * .3) * .3));
     return tint * veil * (.16 + .34 * smoothstep(-1.7, .9, p.y));
   }
-  if (finish < 3.5) {
+  if (finish < 2.5) {
+    // 星河：慢慢转的星云与碎星
     float cloud = fbm(p * 1.5 + vec2(time * .025, tilt * .5) + seed);
     vec3 tint = mix(vec3(.2, .36, 1.), vec3(.86, .34, 1.), smoothstep(.35, .7, fbm(p * 1.1 - time * .02 + 4.)));
     return tint * pow(cloud, 2.2) * .85 + vec3(.9, .94, 1.) * (stars(p + tilt * .1, 15., .34, tilt) * 1.3 + stars(p + tilt * .22, 30., .22, tilt));
   }
-  vec2 q = mat2(.7071, -.7071, .7071, .7071) * p * 2.7, f = fract(q) - .5;
-  float side = floor(atan(f.y, f.x) / 1.5708 + 2.), id = hash(floor(q) * 4. + side);
-  float flash = pow(max(0., cos(6.2832 * (id * .6 + tilt * 1.5 + coord.y * .5 + time * .02))), 5.);
-  float seam = 1. - smoothstep(.0, .03, min(abs(abs(f.x) - abs(f.y)), .5 - max(abs(f.x), abs(f.y))));
-  return rainbow(id * .4 + band) * (flash * .36 + seam * (.05 + .25 * wave));
-}
-vec3 legend(vec2 p, float band, float tilt, float wave) {
-  if (finish < 1.5) {
-    vec2 from = p - vec2(0., .5);
-    float ray = pow(.5 + .5 * sin(atan(from.y, from.x) * 26. + tilt * 9.), 6.) * smoothstep(.25, 1.1, length(from));
-    return vec3(1., .78, .36) * ray * (.05 + .28 * wave) + epic(p, band, tilt, wave, true);
-  }
-  if (finish < 2.5) {
-    // 熔金：一片片柔和的金光，转动时明暗交替，没有细线
-    vec2 q = p * .8 + seed;
-    float melt = fbm(q + 1.4 * fbm(q + vec2(time * .04, tilt * .3)) + tilt * .5);
-    float pool = smoothstep(.34, .74, melt) * (.55 + .45 * sin(melt * 7. + tilt * 7. + time * .25));
-    return mix(vec3(.8, .36, .04), vec3(1., .86, .46), pool) * (.07 + .62 * pool);
-  }
   if (finish < 3.5) {
-    // 流火：火从下沿和两角烧上来，带着火星
-    float height = (p.y + 1.8) / 3.6;
-    float tongue = fbm(vec2(p.x * 2.6, p.y * 1.5 - time * .75) + seed) * 1.5 + abs(p.x) * .22;
-    float fire = smoothstep(.5, 1.25, tongue + .42 - height * 1.35);
-    vec2 q = vec2(p.x * 9., p.y * 7. - time * 2.1);
-    float ember = step(.86, hash(floor(q))) * (1. - smoothstep(.04, .22, length(fract(q) - .5 - .25 * sin(time * 2. + floor(q.y)))));
-    return mix(vec3(1., .14, .02), vec3(1., .6, .14), fire * fire) * fire * .8 + vec3(1., .6, .2) * ember * (1.1 - height) * .9;
+    // 碎冰：细小的彩色冰晶
+    vec2 ice = shard(p * 3.8 + vec2(p.y * .5, 0.));
+    float flash = pow(max(0., cos(6.2832 * (ice.x + tilt * 1.35 + coord.y * .3))), 9.);
+    vec3 tint = rainbow(ice.x * .7 + band * .8);
+    return tint * (flash * .27 + (1. - smoothstep(0., .035, ice.y)) * (.05 + .3 * flash));
   }
   // 虹彩：彩光绕着人物打转
   vec2 from = p - vec2(0., .35);
@@ -190,6 +168,48 @@ vec3 legend(vec2 p, float band, float tilt, float wave) {
   float swirl = pow(.5 + .5 * sin(around * 3. + r * 8. - time * .8 + tilt * 6.), 3.);
   float halo = 1. - smoothstep(0., .05, abs(fract(r * 1.6 - time * .12) - .5) * .5);
   return rainbow(around / 6.2832 + r * .45 - time * .05 + tilt) * smoothstep(.1, .8, r) * (swirl * .42 + halo * .2);
+}
+vec3 legend(vec2 p, float band, float tilt, float wave) {
+  if (finish < 1.5) {
+    // 星轨：多层倾斜金色椭圆轨道与沿环运行的光珠
+    float ring = 0.;
+    vec3 tint = vec3(1., .82, .46);
+    for (int i = 0; i < 3; i++) {
+      float fi = float(i);
+      float rot = fi * 1.1 + tilt * .25;
+      vec2 q = mat2(cos(rot), -sin(rot), sin(rot), cos(rot)) * (p - vec2(0., .15));
+      float axis = .52 + fi * .16;
+      float squash = .58 + fi * .12;
+      float ellipse = length(q * vec2(1., squash)) - axis;
+      ring += (1. - smoothstep(0., .018, abs(ellipse))) * (1. - .2 * fi);
+      float a = atan(q.y, q.x) + time * (.45 + .17 * fi) + fi * 2.4;
+      vec2 bead = vec2(cos(a), sin(a)) * axis / vec2(1., squash);
+      ring += (1. - smoothstep(0., .05, length(q - bead))) * .75;
+    }
+    return tint * ring * (.55 + .45 * wave) + vec3(1., .95, .75) * ring * .18;
+  }
+  if (finish < 2.5) {
+    // 镜湖：下半部暗金镜面湖，倒映人物轮廓并随倾侧泛起波光
+    float lake = smoothstep(.25, 1.55, p.y);
+    float ripple = .5 + .5 * sin(p.y * 15. + p.x * 3. + time * .9 + tilt * 4.);
+    float sparkle = stars(vec2(p.x * 1.1, p.y * .55 + time * .02), 25., .3, tilt);
+    vec3 tint = mix(vec3(.35, .48, .72), vec3(1., .84, .48), smoothstep(.2, 1.4, p.y));
+    return tint * (lake * (.24 + .32 * ripple) + sparkle * .5) * (.8 + .2 * wave);
+  }
+  if (finish < 3.5) {
+    // 引力：环形空间折射弯曲与柔焦光晕
+    vec2 from = p - vec2(0., .12);
+    float r = length(from);
+    float lens = 1. - smoothstep(0., .05, abs(r - .55 - .08 * sin(time * .7 + tilt * 3.)));
+    float halo = exp(-r * r * 2.6) * .34;
+    vec3 tint = mix(vec3(.42, .66, 1.), vec3(1., .88, .58), smoothstep(.2, .95, r));
+    return tint * (lens * .62 + halo) + rainbow(atan(from.y, from.x) / 6.2832 + time * .04) * (1. - smoothstep(0., .06, abs(r - .88))) * .2;
+  }
+  // 熔金：一片片柔和的金光，转动时明暗交替，没有细线
+  vec2 q = p * .8 + seed;
+  float melt = fbm(q + 1.4 * fbm(q + vec2(time * .04, tilt * .3)) + tilt * .5);
+  float pool = smoothstep(.34, .74, melt) * (.55 + .45 * sin(melt * 7. + tilt * 7. + time * .25));
+  return mix(vec3(.8, .36, .04), vec3(1., .86, .46), pool) * (.07 + .62 * pool);
 }
 #ifdef PRISM
 /** 一道白光穿过棱镜分成的彩带，返回每种颜色被吸掉多少。 */
@@ -374,7 +394,7 @@ void main() {
   #else
   if (special) {
     vec3 light = tier < .5 ? simple(p, band, tilt, wave) : tier < 1.5 ? rare(p, band, tilt, wave, shine)
-      : rainbow(band * 1.3 + .2) * shine * .2 + (tier < 2.5 ? epic(p, band, tilt, wave, false) : legend(p, band, tilt, wave)) + stars(p, 46., tier > 2.5 ? .2 : .1, tilt) * 1.1;
+      : rainbow(band * 1.3 + .2) * shine * .2 + (tier < 2.5 ? epic(p, band, tilt, wave) : legend(p, band, tilt, wave)) + stars(p, 46., tier > 2.5 ? .2 : .1, tilt) * 1.1;
     if (tier > 3.5) light = crimson(light);
     light *= (.45 + .55 * ink) * fresh;
     // 正看时人物身上几乎不加光，歪过去才泛出一层。
@@ -388,10 +408,13 @@ void main() {
     #ifdef PRISM
     vec3 trim = .3 + .62 * rainbow(band * 1.1 + time * .05);
     #else
-    vec3 trim = tier > 3.5 ? mix(vec3(.62, .05, .05), vec3(1., .5, .4), wave) : tier > 2.5 ? mix(vec3(.72, .45, .12), vec3(1., .9, .58), wave) : mix(vec3(.62, .7, .8), rainbow(band * 1.7), tier > 1.5 ? .6 : .3);
+    vec3 trim = tier > 3.5 ? mix(vec3(.62, .05, .05), vec3(1., .5, .4), wave)
+      : tier > 2.5 ? mix(vec3(.62, .54, .16), vec3(1., .96, .58), wave)
+      : tier > 1.5 ? mix(vec3(.6, .45, .12), vec3(1., .9, .5), wave)
+      : mix(vec3(.62, .7, .8), rainbow(band * 1.7), tier > .5 ? .55 : .3);
     #endif
     float around = atan(p.y * .5, p.x);
-    float run = special && tier > 2.5 ? pow(.5 + .5 * cos(around - time * 1.1), 26.) + pow(.5 + .5 * cos(around - time * 1.1 + 3.1416), 26.) : 0.;
+    float run = special && tier > 1.5 ? pow(.5 + .5 * cos(around - time * 1.1), 26.) + pow(.5 + .5 * cos(around - time * 1.1 + 3.1416), 26.) : 0.;
     rgb = mix(rgb, trim * (.62 + .6 * lit) + run, frame * fresh * (tier > 1.5 ? .92 : .6));
   }
 
@@ -411,9 +434,9 @@ void main() {
 }`;
 
 /** 稀有的光栅卡是两张图叠印在一起，不再分前后层。 */
-const isLens = (tier, finish) => tier === 1 && finish === 3;
+const isLens = (tier, finish) => tier === 1 && finish === 4;
 /** 画面最前和最后之间的高低差：立体卡最高，史诗和传说次之，其余稀有卡只有一点；普通卡和素面是平的。 */
-const depthOf = (tier, finish) => (!finish ? 0 : tier === 1 ? [0.6, 1, 0, 0.6][finish - 1] : [0, 0, 0.85, 0.95, 0.95][tier]);
+const depthOf = (tier, finish) => (!finish ? 0 : tier === 1 ? [0.6, 0.6, 1, 0][finish - 1] : [0, 0, 0.85, 0.95, 0.95][tier]);
 
 /** 把一面印刷贴到通行证外形上；rear 为真时朝背面。返回材质，检视时要改它的 time。 */
 function print(parent, shape, art, rear = false) {
@@ -492,15 +515,26 @@ function makeStrap(parent, wear) {
   }
 }
 
-/** 备好通行证两面的贴图。card: { rarity, prism, finish, name, title, sub, image, fallback, cutout, pair, serial, wear, seed }，title 是印在卡背上的英文名，finish 不给就是素面，wear 不给就是全新的。 */
+/** 官方星级 → 新模板着色器档位：1–3 星共用 0，4 星 1，5 星 2，6 星 3；旧 :3/:4 与大隐藏猩红走 4（猩红基础款）。 */
+function tierOf(card) {
+  if (Number(card?.hidden) > 0 || Number(card?.stage) > 2) return 4;
+  const stars = Number(card?.stars) || 0;
+  if (stars) return stars >= 6 ? 3 : stars >= 5 ? 2 : stars >= 4 ? 1 : 0;
+  return rankOf(card?.rarity);
+}
+
+/** 备好通行证两面的贴图。card: { rarity, stars, hidden, prism, finish, name, title, sub, image, fallback, cutout, pair, serial, wear, seed }，title 是印在卡背上的英文名，finish 不给就是素面，wear 不给就是全新的。 */
 export async function passArt(card) {
+  const hidden = Math.max(0, Math.min(2, Number(card.hidden) || 0));
+  const prism = hidden === 2 ? true : Boolean(card.prism);
+  const tier = tierOf(card);
+  const finish = hidden ? 0 : (card.finish || 0);
   const front = await passFront(card);
-  const rear = passRear(card, TIER_COLOR[toneOf(card)]);
-  const tier = rankOf(card.rarity);
-  const finish = card.finish || 0;
+  const rearColor = hidden === 1 ? TIER_COLOR.ultimate : hidden === 2 ? TIER_COLOR.prism : TIER_COLOR[toneOf({ ...card, prism })];
+  const rear = await passRear({ ...card, prism }, rearColor);
   const lens = isLens(tier, finish);
-  const [layers, pair] = await Promise.all([front && (finish || card.prism) && !lens ? passLayers(front, card.cutout, tier > 0, card.prism) : null, lens ? passPair(card) : null]);
-  return { front: front || rear, rear, layers, pair, tier, prism: Boolean(card.prism), finish, wear: clamp(Number(card.wear) || 0), seed: card.seed || 0 };
+  const [layers, pair] = await Promise.all([front && (finish || prism) && !lens ? passLayers(front, card.cutout, tier > 0, prism) : null, lens ? passPair(card) : null]);
+  return { front: front || rear, rear, layers, pair, tier, prism, hidden, finish, wear: clamp(Number(card.wear) || 0), seed: card.seed || 0 };
 }
 
 /** 按 passArt() 的结果搭出通行证。userData 里 faces 是两面的材质，fitting 是挂带。 */

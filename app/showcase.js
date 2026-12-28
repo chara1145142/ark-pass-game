@@ -1,8 +1,10 @@
 import { withTransaction, query } from './db.js';
-import { TIERS, getCard } from './catalog.js';
+import { getCard } from './catalog.js';
 import { HttpError } from './errors.js';
-import { ownerLabel, profileOf } from './profile.js';
 import { parseState } from './state.js';
+import { ownerLabel, profileOf } from './profile.js';
+
+const TIER_RANK = { common: 0, rare: 1, epic: 2, legendary: 3, ultimate: 4 };
 
 function ownedInstances(state) {
   return Array.isArray(state.instances)
@@ -19,8 +21,8 @@ function bestInstance(state) {
     if (wearA !== wearB) return wearA - wearB;
     const cardA = getCard(a.key);
     const cardB = getCard(b.key);
-    const rankA = TIERS.indexOf(cardA?.rarity);
-    const rankB = TIERS.indexOf(cardB?.rarity);
+    const rankA = TIER_RANK[cardA?.rarity] ?? -1;
+    const rankB = TIER_RANK[cardB?.rarity] ?? -1;
     if (rankA !== rankB) return rankB - rankA;
     return Number(b.instance_id) - Number(a.instance_id);
   })[0];
@@ -45,6 +47,9 @@ export function showcasePayload(state) {
   }
   const item = selected.item;
   const card = getCard(item.key);
+  const hidden = Math.max(0, Math.min(2, Number(item.hidden) || 0));
+  const material = hidden > 0 ? getCard(`${String(item.key).split(':')[0]}:${hidden === 1 ? 3 : 4}`) : null;
+  const faceCard = material || card;
   return {
     owner,
     custom: selected.custom,
@@ -56,6 +61,7 @@ export function showcasePayload(state) {
       serial_number: Number(item.serial_number || 0),
       wear_float: Number(item.wear_float || 0),
       finish: item.finish,
+      hidden,
     },
     card: card ? {
       key: card.key,
@@ -64,13 +70,16 @@ export function showcasePayload(state) {
       title: card.title,
       number: card.number,
       stage: card.stage,
+      stars: card.stars,
       prism: card.prism,
       rarity: card.rarity,
       issue: card.number,
-      face: card.face,
-      art: card.art,
-      artKind: card.artKind,
-      pair: card.pair,
+      face: faceCard ? faceCard.face : card.face,
+      art: faceCard ? faceCard.art : card.art,
+      artKind: faceCard ? faceCard.artKind : card.artKind,
+      pair: faceCard ? faceCard.pair : card.pair,
+      hidden,
+      prism: material ? material.prism : card.prism,
     } : null,
   };
 }

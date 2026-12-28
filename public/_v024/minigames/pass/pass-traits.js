@@ -10,25 +10,43 @@ export const toneOf = (card) => (card?.prism ? 'prism' : card?.rarity || 'common
 export const tierClass = (card, rarity = card?.rarity || 'common') => `r-${rarity}${card?.prism ? ' prism' : ''}`;
 export const rankOf = (rarity) => Math.max(0, TIERS.indexOf(rarity));
 
-/** 卡面款式。第一种是默认的素面（6 星红卡叫猩红，棱彩卡叫殿堂），后面四种是小概率抽到的特殊款式；普通卡的只是简单光效。顺序对应着色器里的 finish。 */
+/** 卡面款式：按官方星级模板查表（1–3 星共用 low，4/5/6 星各自一套；大隐藏只有固定的猩红/殿堂基础款）。顺序对应该星级模板的普通特殊效果，素面为 0。 */
 export const FINISHES = {
-  common: ['素面', '流光', '珠光', '星点', '柔晕'],
-  rare: ['素面', '镭射', '立体', '光栅', '水纹'],
-  epic: ['素面', '碎冰', '极光', '星河', '棱镜'],
-  legendary: ['素面', '日冕', '熔金', '流火', '虹彩'],
-  ultimate: ['猩红', '赤冕', '熔岩', '业火', '红莲'],
-  prism: ['殿堂', '虹光', '星尘', '流彩', '幻晶'],
+  low: ['素面', '流光', '珠光', '星点', '柔晕'],
+  star4: ['素面', '镭射', '水纹', '立体', '光栅'],
+  star5: ['素面', '极光', '星河', '碎冰', '虹彩'],
+  star6: ['素面', '星轨', '镜湖', '引力', '熔金'],
+  crimson: ['猩红'],
+  prism: ['殿堂'],
+};
+
+/** 大隐藏标签：1 猩红基础款，2 殿堂基础款。 */
+export const hiddenLabel = (hidden) => (Number(hidden) === 1 ? '猩红' : Number(hidden) === 2 ? '殿堂' : '');
+
+/** 按官方星级决定走哪套普通特殊模板。 */
+export const finishGroupOf = (card) => {
+  const stars = Number(card?.stars) || 0;
+  return stars >= 6 ? 'star6' : stars === 5 ? 'star5' : stars === 4 ? 'star4' : 'low';
 };
 
 /**
- * 这张卡是哪种款式，抽到时由服务器定下、记在 item.finish 里；没有 item（图鉴预览）就是素面。
- * 早先抽到的卡没记款式：普通是素面，稀有以上按种子算，和当时看到的一样。
+ * 这张卡是哪种款式，抽到时由服务器定下、记在 item.finish 里；没有 item（图鉴预览）就是默认款。
+ * 本站（本地合并）历史实例从未记录过种子工艺，早先没记 finish 的旧卡统一按默认款（0）显示，
+ * 与服务端 shouldAutoSell 只对 item.finish 非空的卡豁免自动售卖保持一致。
  */
 export function finishOf(rarity, item, seed) {
   if (!item) return 0;
   const own = Number(item.finish ?? -1);
-  if (own >= 0) return own < FINISHES.common.length ? own : 0;
-  return rarity in FINISHES && rarity !== 'common' ? 1 + (Math.abs(Math.trunc(Number(seed) || 0)) % 4) : 0;
+  if (own >= 0) return own < 5 ? own : 0;
+  return 0;
+}
+
+/** 展示用款式名：大隐藏优先（猩红/殿堂），否则按官方星级模板查 item.finish。 */
+export function finishNameOf(card, item) {
+  const hidden = Number(item?.hidden) || 0;
+  if (hidden > 0) return hiddenLabel(hidden);
+  const finish = finishOf(card?.rarity, item, 0);
+  return FINISHES[finishGroupOf(card)]?.[finish] || '';
 }
 
 // ---------- 磨损 ----------
@@ -142,3 +160,20 @@ export function flatMarks(seed, wear) {
   });
   return ctx.canvas;
 }
+
+/** 官方星级配色（与卡面右上角星标胶囊一致）：1 银灰、2 银白、3 稀有蓝、4 稀有紫、5 标准暖金、6 亮金。大隐藏统一亮金。 */
+export const OFFICIAL_STAR_HEX = { 1: '#c4ccd4', 2: '#e2eaf0', 3: '#6ec3ff', 4: '#c69cff', 5: '#f2c138', 6: '#ffe14d' };
+export const HIDDEN_STAR_HEX = '#ffe14d';
+export const officialStars = (card, fallback = 3) => {
+  const s = Number(card?.stars);
+  return Number.isFinite(s) && s >= 1 && s <= 6 ? Math.round(s) : fallback;
+};
+export const starsText = (card, fallback = 3) => '★'.repeat(officialStars(card, fallback));
+export const starClass = (card, fallback = 3) => (Number(card?.hidden) > 0 ? 'ostars-hidden' : `ostars-${officialStars(card, fallback)}`);
+
+/** 阶段状态：精一 / 精二（特殊六星卡面使用精二立绘，标为精二·猩红 / 精二·棱彩）。 */
+export const stageStatusText = (card) => ({ 1: '精一', 2: '精二', 3: '精二·猩红', 4: '精二·棱彩' }[Number(card?.stage)] || '');
+export const stageShortText = (card) => ({ 1: '精一', 2: '精二', 3: '猩红', 4: '棱彩' }[Number(card?.stage)] || '');
+
+/** 卡池内部抽取权重桶名称（概率计算与自动售卖按权重桶走，与卡片右上角官方星级标注区分）。 */
+export const TIER_BUCKET_LABEL = { common: '普通档', rare: '稀有档', epic: '史诗档', legendary: '传说档', ultimate: '六星特别档' };

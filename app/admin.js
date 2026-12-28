@@ -13,7 +13,7 @@ function usage() {
   node app/admin.js revoke-recovery-codes <email> Invalidate unused reset codes
   node app/admin.js list-accounts                 Show recent accounts and bound players
   node app/admin.js clear-profile <player>        Remove a player's nickname and avatar
-  node app/admin.js give-pass <player> <card> <serial> [finish 1-4]  Hand out a pass, e.g. char_002_amiya:3 0 2
+  node app/admin.js give-pass <player> <card> <serial> [finish 1-4] [hidden 0-2]  Hand out a pass, e.g. char_002_amiya:3 0 2
   node app/admin.js market-status                 Show the market pool ledger
 `);
 }
@@ -37,10 +37,10 @@ try {
       break;
     }
     case 'give-pass': {
-      const [card, serial, finish = '1'] = rest;
+      const [card, serial, finish = '1', hidden = '0'] = rest;
       if (!card || !/^\d+$/.test(serial || '')) { usage(); process.exitCode = 1; break; }
-      const item = await givePass(argument, card, Number(serial), Number(finish));
-      console.log(`gave ${item.key} #${String(item.serial_number).padStart(4, '0')} finish ${item.finish} to ${argument}`);
+      const item = await givePass(argument, card, Number(serial), Number(finish), Number(hidden));
+      console.log(`gave ${item.key} #${String(item.serial_number).padStart(4, '0')} finish ${item.finish} hidden ${item.hidden} to ${argument}`);
       break;
     }
     case 'issue-recovery-code': {

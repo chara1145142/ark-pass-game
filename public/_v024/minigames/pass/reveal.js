@@ -1,9 +1,9 @@
 // 开卡演出。玩家只需要撕一次封条，之后自动播放：单抽拆一盒亮出通行证；
 // 十连和百连拆整盒，一张张翻开，点一下看下一张，全部看完或点「跳过」才摊开整面卡墙。3D 盒子在 unbox.js；只做展示，结果由服务端决定。
-import { artFonts, raysUrl, wallPackUrls } from './box-art.js?v=20261228-63';
-import { coverSystemBars } from './motion.js?v=20261228-63';
-import { foley } from './foley.js?v=20261228-63';
-import { TIERS, TIER_COLOR, TIER_NAME, rankOf, tierClass, toneOf } from './pass-traits.js?v=20261228-63';
+import { artFonts, raysUrl, wallPackUrls } from './box-art.js?v=20261229-55';
+import { coverSystemBars } from './motion.js?v=20261229-55';
+import { foley } from './foley.js?v=20261229-55';
+import { TIERS, TIER_COLOR, TIER_NAME, rankOf, starClass, tierClass, toneOf } from './pass-traits.js?v=20261229-55';
 
 const BOX_TIMEOUT = 8000;
 /** 连抽逐张翻开的节奏，五个数对应 2 星到 6 星：hold 是亮相后停多久，charge 是翻开前抖多久（毫秒）。 */
@@ -12,7 +12,7 @@ const PACE = {
   many: { speed: [0.36, 0.42, 0.75, 1, 1], charge: [0, 0, 220, 700, 1200], hold: [90, 220, 800, 2000, 3200] },
 };
 
-const loadBox = () => import('./unbox.js?v=20261228-63');
+const loadBox = () => import('./unbox.js?v=20261229-55');
 
 /** 提前把 3D 开盒的代码取回来，弹出确认框时就可以开始。失败了没关系，正式播放时会再试。 */
 export function preloadReveal() {
@@ -51,7 +51,8 @@ function createShell(pool, count, esc) {
     next: find('.rv-next'),
     /** 顶上按星级统计，只数已经翻开的。 */
     tally(cards) {
-      find('.rv-tally').innerHTML = [...TIERS].reverse().map((tier) => `<span class="r-${tier}"><i>${TIER_NAME[tier]}</i><b>${cards.filter((card) => card.rarity === tier).length}</b></span>`).join('');
+      const starRgb = { 1: '196 204 212', 2: '226 234 240', 3: '110 195 255', 4: '198 156 255', 5: '242 193 56', 6: '255 225 77' };
+    find('.rv-tally').innerHTML = [6, 5, 4, 3, 2, 1].map((s) => `<span style="--g: ${starRgb[s]}"><i>${'★'.repeat(s)}</i><b>${cards.filter((card) => (Number(card.stars) || 0) === s).length}</b></span>`).join('');
     },
     count(text) {
       find('.rv-bar small').textContent = text;
@@ -80,7 +81,7 @@ function createShell(pool, count, esc) {
   return ui;
 }
 
-const captionOf = (card, esc) => `<b class="${tierClass(card)}">${TIER_NAME[card.rarity]}</b><strong>${esc(card.name)}</strong>${card.fresh ? '<em>新点亮</em>' : ''}<small>${esc(card.sub || '')}</small>`;
+const captionOf = (card, esc) => `<b class="${card.starsText ? starClass(card) : tierClass(card)}">${esc(card.starsText || TIER_NAME[card.rarity])}</b><strong>${esc(card.name)}</strong>${card.stageText ? `<i class="rv-stage">${esc(card.stageText)}</i>` : ''}${card.fresh ? '<em>新点亮</em>' : ''}<small>${esc(card.sub || '')}</small>`;
 
 // ---------- 撕盒子 ----------
 
@@ -299,7 +300,7 @@ async function playWall(ui, cards, waiting) {
   stage.innerHTML = `<div class="rv-wall${cards.length === 1 ? ' one' : few ? ' few' : ''}">${cards.map((card, index) => `
     <button class="hb" type="button" data-index="${index}" style="--art:var(--pack${index % 8})" aria-label="第 ${index + 1} 盒，还没拆">
       <i class="hb-halo"></i>
-      <span class="hb-face"><img src="${esc(few ? card.image : card.thumb)}" data-fallback="${esc(card.fallback)}" alt="" decoding="async" draggable="false">${card.fresh ? '<b class="hb-new">新</b>' : ''}${card.finish ? '<b class="hb-style">✦</b>' : ''}</span>
+      <span class="hb-face"><img src="${esc(few ? card.image : card.thumb)}" data-fallback="${esc(card.fallback)}" alt="" decoding="async" draggable="false">${card.fresh ? '<b class="hb-new">新</b>' : ''}${(card.finish || card.hidden) ? '<b class="hb-style">✦</b>' : ''}</span>
       <span class="hb-pack"><i></i><i></i></span>
       ${few ? `<span class="hb-name">${esc(card.name)}</span>` : ''}
     </button>`).join('')}</div><div class="rv-spot"></div>`;
@@ -342,7 +343,7 @@ async function playWall(ui, cards, waiting) {
     const box = boxes[index];
     if (box.classList.contains('opened')) return false;
     box.classList.add('opened', ...tierClass(cards[index]).split(' '));
-    box.setAttribute('aria-label', `${cards[index].name}，${TIER_NAME[cards[index].rarity].length} 星，点击放大`);
+    box.setAttribute('aria-label', `${cards[index].name}，官方 ${cards[index].stars || 0} 星${cards[index].stageText ? '，' + cards[index].stageText : ''}，点击放大`);
     return true;
   }
 

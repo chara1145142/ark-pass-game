@@ -1,36 +1,61 @@
-/* 公开展示页（showcase.html），明暗跟随系统。Pass Print 等字体给立体卡背的印刷字用。 */
-@font-face { font-family: "YYZ Serif"; src: url("./fonts/yyz-serif.woff2?v=20261228-63") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Pass Print"; src: url("./fonts/print-latin.woff2?v=20261228-63") format("woff2"); font-weight: 500 900; font-display: swap; }
-@font-face { font-family: "Pass Print SC"; src: url("./fonts/print-sc.woff2?v=20261228-63") format("woff2"); font-weight: 400 800; font-display: swap; }
-@font-face { font-family: "Pass Narrow"; src: url("./fonts/print-narrow.woff2?v=20261228-63") format("woff2"); font-weight: 400; font-display: swap; }
-:root { color-scheme: light dark; --page: #eef0f3; --text: #16181c; --muted: #5a616b; --line: #d5d9df; --button: #16181c; --on: #fff; }
-@media (prefers-color-scheme: dark) {
-  :root { --page: #0e1013; --text: #f2f3f1; --muted: #a4abb5; --line: #343a43; --button: #f2f3ef; --on: #121417; }
+:root {
+  color-scheme: dark;
+  --ink: #05070c;
+  --panel: #0a0f16;
+  --text: #f2ead9;
+  --muted: #9aa4b4;
+  --faint: #657082;
+  --gold: #f2c84b;
+  --line: rgba(255, 255, 255, .12);
 }
 * { box-sizing: border-box; }
-body { min-height: 100vh; min-height: 100dvh; margin: 0; background: var(--page); color: var(--text); font: 14px/1.6 "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; -webkit-font-smoothing: antialiased; }
-.showcase-shell { display: flex; flex-direction: column; min-height: inherit; }
-.showcase-brand { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; }
-.showcase-brand a { color: var(--text); text-decoration: none; white-space: nowrap; }
-.showcase-mark { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; }
-.showcase-label { padding: 8px 14px; border: 1px solid var(--line); border-radius: 20px; font-size: 13px; }
-.showcase-content { display: grid; flex: 1; place-items: center; padding: 12px 18px 32px; }
-.showcase-loading,
-.showcase-error { margin: 0; color: var(--muted); text-align: center; }
-.showcase-error strong { display: block; margin-bottom: 6px; color: var(--text); font-size: 18px; }
-.showcase-card { display: grid; justify-items: center; width: 100%; max-width: 520px; text-align: center; }
-.showcase-card p,
-.showcase-card h1 { margin: 0; }
-.showcase-art { height: min(52vh, 480px); aspect-ratio: 1 / 2; margin: 24px 0 30px; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: #0a0c10; box-shadow: 0 0 0 2px var(--tier), 0 0 120px 20px color-mix(in srgb, var(--tier) 45%, transparent), 0 26px 44px -18px rgb(0 0 0 / .6); cursor: pointer; transition: transform .25s ease; }
-.showcase-art:hover { transform: translateY(-4px); }
-.showcase-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.showcase-kicker { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--muted); }
-.avatar { position: relative; display: grid; flex: none; place-items: center; overflow: hidden; width: 28px; height: 28px; border-radius: 50%; background: #b3402f; color: #fff3e2; font-size: 13px; }
-.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.showcase-card h1 { font: 800 clamp(30px, 8vw, 44px)/1.2 "Pass Print", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; overflow-wrap: anywhere; }
-.showcase-details { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; color: var(--muted); }
-.showcase-details b { color: var(--text); }
-.showcase-details > * { white-space: nowrap; }
-.showcase-actions { display: flex; gap: 10px; margin-top: 22px; }
-.showcase-button { min-width: 132px; min-height: 48px; padding: 0 18px; border: 1px solid var(--button); border-radius: 14px; background: var(--button); color: var(--on); font: inherit; font-weight: 700; white-space: nowrap; cursor: pointer; }
-.showcase-button.secondary { border-color: var(--line); background: none; color: var(--text); font-weight: 500; }
+html, body { min-height: 100%; margin: 0; }
+body {
+  background: radial-gradient(ellipse at 50% 18%, rgba(60, 100, 165, .16), transparent 42%), #05070c;
+  color: var(--text);
+  font-family: "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.showcase-shell { width: min(980px, 100%); margin: 0 auto; padding: 22px 20px 34px; }
+.showcase-brand { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.showcase-mark { display: inline-flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+.showcase-mark span { display: grid; place-items: center; width: 25px; height: 25px; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold); font-size: 12px; }
+.showcase-label { color: var(--gold); font-size: 9px; font-weight: 800; letter-spacing: .18em; }
+.showcase-content { padding: 26px 0; }
+.showcase-loading, .showcase-error { color: var(--muted); font-size: 13px; }
+.showcase-error strong { display: block; margin-bottom: 7px; color: var(--text); font-size: 18px; }
+.showcase-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 310px);
+  gap: 26px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+  background: linear-gradient(135deg, rgba(242, 200, 75, .055), rgba(10, 15, 22, .96) 58%);
+}
+.showcase-copy { min-width: 0; }
+.showcase-kicker { color: var(--gold); font-size: 9px; font-weight: 800; letter-spacing: .18em; }
+.showcase-copy h1 { margin: 8px 0 8px; font-size: clamp(28px, 5vw, 54px); line-height: 1; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.showcase-copy p { margin: 0; max-width: 520px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.showcase-details { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 18px; color: var(--text); font-size: 11px; }
+.showcase-details span { border-left: 2px solid rgba(242, 200, 75, .5); padding-left: 8px; }
+.showcase-owner { margin-top: 20px; color: var(--faint); font-size: 10px; }
+.showcase-owner b { color: var(--gold); letter-spacing: .08em; }
+.showcase-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.showcase-button { border: 1px solid rgba(242, 200, 75, .6); border-radius: 8px; background: var(--gold); color: #1b1502; padding: 9px 14px; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+.showcase-button.secondary { border-color: var(--line); background: var(--panel); color: var(--text); font-weight: 500; }
+.showcase-art { display: flex; justify-content: center; }
+.showcase-art-frame { width: min(100%, 235px); aspect-ratio: 1 / 2; border: 1px solid rgba(242, 200, 75, .28); border-radius: 11px; overflow: hidden; background: #05070c; box-shadow: 0 24px 50px rgba(0, 0, 0, .42); }
+.showcase-art-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.showcase-footer { padding-top: 18px; border-top: 1px solid var(--line); color: var(--faint); font-size: 9px; letter-spacing: .14em; text-align: center; }
+@media (max-width: 680px) {
+  .showcase-shell { padding: 16px 14px 26px; }
+  .showcase-brand { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .showcase-card { grid-template-columns: 1fr; padding: 16px; gap: 18px; }
+  .showcase-art { order: -1; }
+  .showcase-art-frame { width: min(170px, 52vw); }
+}
+.ostars-1 { color: #c4ccd4 !important; } .ostars-2 { color: #e2eaf0 !important; } .ostars-3 { color: #6ec3ff !important; }
+.ostars-4 { color: #c69cff !important; } .ostars-5 { color: #ffd666 !important; } .ostars-6 { color: #ff9238 !important; }
+.showcase-details b { font-weight: 800; font-size: 12px; letter-spacing: .05em; }

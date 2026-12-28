@@ -4,12 +4,12 @@
  * 用的是开盒时那张立体通行证（pass-model.js）。拖动旋转，点一下翻面，双指或滚轮放大；
  * 放大后拖动是平移，用来看磨损。没有 WebGL2 时换成平面版，仍能翻面和看到划痕。
  */
-import { FINISHES, PRISM_TINTS, TIER_COLOR, TIER_NAME, WEAR_GRADES, finishOf, flatMarks, seedOf, toneOf, wearGrade } from './pass-traits.js?v=20261228-63';
-import { coverSystemBars } from './motion.js?v=20261228-63';
-import { openShare } from './share-card.js?v=20261228-63';
+import { PRISM_TINTS, TIER_COLOR, WEAR_GRADES, finishNameOf, finishOf, flatMarks, officialStars, seedOf, stageStatusText, starClass, starsText, toneOf, wearGrade, OFFICIAL_STAR_HEX, HIDDEN_STAR_HEX } from './pass-traits.js?v=20261229-55';
+import { coverSystemBars } from './motion.js?v=20261229-55';
+import { openShare } from './share-card.js?v=20261229-55';
 
-const STAGE_NAME = { 1: '精英一', 2: '精英二', 3: '精英二', 4: '精英二' };
-const loadStage = () => Promise.all([import('./pass-inspect.js?v=20261228-63'), import('./pass-model.js?v=20261228-63')]);
+const STAGE_NAME = { 1: '精一', 2: '精二', 3: '精二·猩红', 4: '精二·棱彩' };
+const loadStage = () => Promise.all([import('./pass-inspect.js?v=20261229-55'), import('./pass-model.js?v=20261229-55')]);
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const svg = (path) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
 const ICON = {
@@ -81,13 +81,16 @@ export function openCardViewer({ card, item = null, context = {}, onClose = null
   const held = item && (item.instance_id != null || item.serial_number != null) ? item : null;
   const owned = context.owned ?? Boolean(held);
   const title = card.name || '';
-  const rarity = card.rarity in TIER_NAME ? card.rarity : 'common';
+  const rarity = card.rarity || 'common';
+  const hidden = Math.max(0, Math.min(2, Number(card.hidden ?? held?.hidden) || 0));
+  const starStr = starsText(card);
+  const stageTxt = stageStatusText(card) || STAGE_NAME[card.stage] || '精一';
   const wear = held ? Number(held.wear_float) || 0 : 0;
   const image = card.face || card.art;
   const seed = passSeed(card.key, held?.serial_number);
-  const style = finishOf(rarity, held, seed);
-  const tone = toneOf({ ...card, rarity });
-  const finish = FINISHES[tone][style];
+  const style = hidden ? 0 : finishOf(rarity, held, seed);
+  const tone = hidden === 1 ? 'ultimate' : hidden === 2 ? 'prism' : toneOf({ ...card, rarity });
+  const finish = finishNameOf(card, held || (hidden ? { hidden } : null));
 
   const root = document.createElement('div');
   root.className = 'cv';
@@ -95,8 +98,10 @@ export function openCardViewer({ card, item = null, context = {}, onClose = null
   root.setAttribute('role', 'dialog');
   root.setAttribute('aria-modal', 'true');
   root.setAttribute('aria-label', `${title} 通行证检视`);
-  root.style.setProperty('--tier', TIER_COLOR[tone]);
-  if (card.prism) root.style.setProperty('--badge', `linear-gradient(100deg, ${PRISM_TINTS.join(', ')})`);
+  root.style.setProperty('--tier', hidden ? HIDDEN_STAR_HEX : card.prism ? TIER_COLOR.prism : (OFFICIAL_STAR_HEX[officialStars(card)] || TIER_COLOR[tone]));
+  if (hidden === 2) root.style.setProperty('--badge', `linear-gradient(100deg, ${PRISM_TINTS.join(', ')})`);
+  else if (hidden === 1) root.style.setProperty('--badge', HIDDEN_STAR_HEX);
+  else if (card.prism) root.style.setProperty('--badge', `linear-gradient(100deg, ${PRISM_TINTS.join(', ')})`);
   root.innerHTML = `
     <header class="cv-head">
       <button type="button" data-close aria-label="返回">${ICON.back}</button>
@@ -112,7 +117,7 @@ export function openCardViewer({ card, item = null, context = {}, onClose = null
     <section class="cv-info">
       <div class="cv-title">
         <div>
-          <p class="cv-tier"><b>${TIER_NAME[rarity]}</b><span>${finish}</span>${owned ? '' : `<span>${held ? '已自动售卖' : '未拥有'}</span>`}</p>
+          <p class="cv-tier"><b class="cv-star-pill">${starStr}</b><span class="cv-stage-pill s${Number(card.stage) || 1}">${esc(stageTxt)}</span><span>${finish}</span>${owned ? '' : `<span>${held ? '已自动售卖' : '未拥有'}</span>`}</p>
           <h1 style="--w:${Math.max(...title.split(/\s+/).map(spanOf))}">${esc(title)}</h1>
         </div>
         ${held ? `<p class="cv-serial"><small>钢印</small><b>${pad(held.serial_number, 4)}</b></p>` : ''}
@@ -162,8 +167,8 @@ export function openCardViewer({ card, item = null, context = {}, onClose = null
     if (closeShare || !viewer) return;
     const state = held ? `No.${pad(held.serial_number, 4)} · ${wearGrade(wear)} ${(wear * 100).toFixed(2)}%` : '图鉴预览';
     closeShare = openShare(root, {
-      title, tier: `${TIER_NAME[rarity]} · ${finish}`, color: TIER_COLOR[tone], tints: card.prism ? PRISM_TINTS : null, lines: [state, '缘缘庄通行证'],
-    }, `${title} · ${TIER_NAME[rarity]}（${finish}） · ${state} | 缘缘庄通行证`, (width, height) => viewer.snapshot(width, height), {
+      title, tier: `${starStr} · ${stageTxt} · ${finish}`, color: hidden === 1 ? '#ff3b30' : hidden === 2 ? TIER_COLOR.prism : card.prism ? TIER_COLOR.prism : (OFFICIAL_STAR_HEX[officialStars(card)] || TIER_COLOR[tone]), tints: hidden === 2 || card.prism ? PRISM_TINTS : null, lines: [state, '缘缘庄通行证'],
+    }, `${title} · ${stageTxt} ${starStr}（${finish}） · ${state} | 缘缘庄通行证`, (width, height) => viewer.snapshot(width, height), {
       toast,
       onClose() {
         closeShare = null;
@@ -211,7 +216,10 @@ export function openCardViewer({ card, item = null, context = {}, onClose = null
     const [{ createInspect }, { passArt }] = await loadStage();
     const art = await passArt({
       rarity,
-      prism: card.prism,
+      stars: officialStars(card),
+      stage: Number(card.stage) || 0,
+      hidden,
+      prism: hidden === 2 ? true : card.prism,
       finish: style,
       name: title,
       title: card.title,
@@ -230,7 +238,7 @@ export function openCardViewer({ card, item = null, context = {}, onClose = null
       for (const tool of ['light', 'close']) find(`[data-tool="${tool}"]`).disabled = true;
     };
     try {
-      viewer = createInspect(stage, art, { color: TIER_COLOR[tone], onZoom: (on) => press('close', on), lost: flat });
+      viewer = createInspect(stage, art, { color: hidden === 1 ? '#ff3b30' : hidden === 2 ? TIER_COLOR.prism : (OFFICIAL_STAR_HEX[officialStars(card)] || TIER_COLOR[tone]), onZoom: (on) => press('close', on), lost: flat });
       poster.remove();
     } catch (error) {
       console.warn('3D 检视不可用，改用平面版：', error.message);
