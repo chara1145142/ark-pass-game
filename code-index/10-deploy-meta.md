@@ -9,10 +9,10 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | 文件 | 行数 | 单元 | 小结 |
 |---|---|---|---|
 | [`.env.example`](#f-d4dae00d11) | 14 | 10 | 环境变量样例文件，对应服务器上的 `/etc/ark-game.env`（root 属主、权限 600，由 systemd 的 `EnvironmentFile` 加载）；共 1… |
-| [`.gitignore`](#f-a5cc2925ca) | 18 | 18 | Git 忽略规则，核心目的是不让线上数据和密钥进仓库：忽略 `node_modules/`、`*.log`、系统垃圾文件（`.DS_Store`、`Thumbs.db`）、`.e… |
+| [`.gitignore`](#f-a5cc2925ca) | 19 | 19 | Git 忽略规则，核心目的是不让线上数据和密钥进仓库：忽略 `node_modules/`、`*.log`、系统垃圾文件（`.DS_Store`、`Thumbs.db`）、`.e… |
 | [`CLAUDE.md`](#f-2d5d10cfc5) | 34 | 3 | 给 Claude Code 的项目规则，每次会话自动加载。规定两件事：找代码、加功能之前先读 `code-index/` 索引再按位置核实源码，不凭印象；改了 `code-ind… |
 | [`NOTICE.md`](#f-392074a183) | 6 | 1 | 权利声明文件，共四条：本项目是非商业同人作品，与 Hypergryph / 鹰角网络及《明日方舟》官方无隶属关系；角色名称、形象与素材权利归原权利方，权利方要求时应下架或删除；代… |
-| [`README.md`](#f-8ec9a00bfd) | 243 | 17 | 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 1062 张通行证、2–6 星和两个卡池的固定概率、278 张 6 星卡（139 名有五星… |
+| [`README.md`](#f-8ec9a00bfd) | 283 | 19 | 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 1062 张通行证、2–6 星和两个卡池的固定概率、278 张 6 星卡（139 名有五星… |
 | [`android/AndroidManifest.xml`](#f-b6e80bbb65) | 30 | 1 | 安卓 APP 的清单：包名、权限、主题、网络安全规则、唯一的界面 `MainActivity` 和分享图片用的 `ShareProvider`。 |
 | [`android/assets/offline.html`](#f-80750b0a06) | 21 | 22 | APP 内置的断网页，明暗跟随系统：主页面加载失败或服务器返回 5xx 时显示，「重新连接」按钮调用 `ArkApp.retry()` 重新打开首页。 |
 | [`android/build.mjs`](#f-d790f97635) | 81 | 47 | 安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本… |
@@ -31,8 +31,9 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | [`deploy/ark-game.service`](#f-d0262d13f3) | 20 | 3 | API 进程的 systemd 单元文件，由 `deploy/bootstrap.sh` 安装为 `/etc/systemd/system/ark-game.service` 并… |
 | [`deploy/bootstrap.sh`](#f-f6fa93b13c) | 58 | 11 | 一键部署脚本（可重复执行），在目标 Linux 服务器上以 root 运行 `sudo bash deploy/bootstrap.sh`，前提是完整仓库已放在 `/opt/ar… |
 | [`package-lock.json`](#f-fa288d1472) | 1,080 | 120 | npm 自动生成的依赖锁文件（`lockfileVersion` 3，1080 行），把 `package.json` 的两个直接依赖连同全部传递依赖锁定到确定版本和完整性哈希，… |
-| [`package.json`](#f-7030d0b2f7) | 18 | 15 | 服务端的 npm 清单：包名 `ark-game-server`、版本 `0.1.0`、`private`、ES Module（`type` 为 `module`）、要求 Nod… |
+| [`package.json`](#f-7030d0b2f7) | 19 | 16 | 服务端的 npm 清单：包名 `ark-game-server`、版本 `0.1.0`、`private`、ES Module（`type` 为 `module`）、要求 Nod… |
 | [`test/account.test.mjs`](#f-1c8d3be68c) | 249 | 92 | 账号测试：用临时数据库核对绑定和重开存档不会多出缘元、签到低保不能靠换存档重复领，以及昵称头像的校验、6 星的张数与概率、款式概率、磨损分布、特殊款式不自动售卖，以及钢印号的分布… |
+| [`test/dev.test.mjs`](#f-74e3acff70) | 79 | 28 | 本地预览 `app/dev.js` 的测试：用临时数据库和空闲端口真正启动一次，核对页面、图片、接口转发、登录状态和越界路径；`npm test` 运行。 |
 | [`test/farm.test.mjs`](#f-2992658507) | 291 | 81 | 农庄测试：用固定时钟和随机源直接测引擎规则，用临时数据库测 `app/farm.js` 的存取与串门，`npm test` 运行。 |
 | [`test/market-engine.test.mjs`](#f-ee7c61ab26) | 156 | 35 | 行情引擎的性质测试，不用数据库：单跳上限、涨跌对称、不穿仓、强平价一致、盯盘等级单调、汇率系数有界、散户一边倒时仍无正期望、囤股估值和财报夜日程。 |
 | [`test/market.test.mjs`](#f-0e40c5d9ad) | 320 | 59 | 股市流程测试：在系统临时目录建库，跑初始化与当日走势、下单、撤单、容量限制、随机交易守恒、囤股买卖、自动卖出、匿名、注销、拆股、每周结算、签到与低保，结束后删除临时目录。 |
@@ -62,9 +63,9 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `.gitignore` <a id="f-a5cc2925ca"></a>
 
-> Git 忽略规则，核心目的是不让线上数据和密钥进仓库：忽略 `node_modules/`、`*.log`、系统垃圾文件（`.DS_Store`、`Thumbs.db`）、`.env`、`*.pw`、所有 SQLite 数据库及其 WAL 伴生文件（`*.sqlite`、`*.sqlite-*`、`data/*.sqlite*`、`data/*.sqlite-*`）、`backups/`、`reference/`、`.tools/`。还忽略安卓打包产物和签名文件（`android/build/`、发布目录 `data/app/`、`*.keystore`、`*.apk`）。另外忽略合并后的预览包 `design/card3d-all/ark-pass-card-v6.1-previews.zip`，仓库里只提交它的两个分卷 `.part-00` 和 `.part-01`。
+> Git 忽略规则，核心目的是不让线上数据和密钥进仓库：忽略 `node_modules/`、`*.log`、系统垃圾文件（`.DS_Store`、`Thumbs.db`）、`.env`、`*.pw`、所有 SQLite 数据库及其 WAL 伴生文件（`*.sqlite`、`*.sqlite-*`、`data/*.sqlite*`、`data/*.sqlite-*`）、`backups/`、`reference/`、`.tools/`（做卡用的模型和临时文件）、`__pycache__/`。还忽略安卓打包产物和签名文件（`android/build/`、发布目录 `data/app/`、`*.keystore`、`*.apk`）。另外忽略合并后的预览包 `design/card3d-all/ark-pass-card-v6.1-previews.zip`，仓库里只提交它的两个分卷 `.part-00` 和 `.part-01`。
 
-- 类型 gitignore · 18 行 · 221 字节 · blob `418240d1e1` · 解析：逐行 · 索引单元 18
+- 类型 gitignore · 19 行 · 234 字节 · blob `b6ebb6b8d9` · 解析：逐行 · 索引单元 19
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
@@ -86,6 +87,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-aeca209995"></a>L16 | 忽略规则 | `data/app/` |  |
 | <a id="u-62912289b2"></a>L17 | 忽略规则 | `*.keystore` |  |
 | <a id="u-0b01a64336"></a>L18 | 忽略规则 | `*.apk` |  |
+| <a id="u-714b248e8e"></a>L19 | 忽略规则 | `__pycache__/` |  |
 
 ### `CLAUDE.md` <a id="f-2d5d10cfc5"></a>
 
@@ -107,28 +109,30 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `README.md` <a id="f-8ec9a00bfd"></a>
 
-> 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 1062 张通行证、2–6 星和两个卡池的固定概率、278 张 6 星卡（139 名有五星卡的干员，红色和白色棱彩各一张）、仓库、图鉴、3D 卡面检视、默认款式（素面，6 星红卡叫猩红、棱彩卡叫殿堂）与小概率特殊款式（每个星级四种，含按深度图分前后的立体卡与光栅卡，磨损最高 50%）、随机且同款不重复的钢印号、默认款式单抽与连抽的磨损差别、分享图片、逐张翻开的连抽、公开展示、模拟股市（囤股与杠杆）、每日签到与每周低保、农庄、手机五个入口与安卓 APP、设备绑定游客（新手缘元每台设备只发一次）、自定义昵称和头像、正式账号等）、技术栈和仓库目录结构。给出在 Linux 上克隆到 `/opt/ark-game` 后执行 `deploy/bootstrap.sh` 的搭建步骤与首次运行行为、本地开发启动命令、`node app/admin.js` 的七个管理子命令（含清空违规昵称头像的 `clear-profile` 和手动发卡的 `give-pass`）。「模拟股市」一节说明两种玩法、财报夜和相关环境变量，并提醒改数值前先看 `app/market-engine.js` 开头的说明，「农庄」一节说明收入没有每日上限、施肥和客栈点菜规则、串门和数值所在的 `data/farm-catalog.json`，「签到与低保」一节说明发放数额与来源、领取记录同时记在设备上，「安卓 APP」一节说明打包命令、发布方法、两个下载接口、在线更新的规则、签名文件备份、换网址要重新打包和版本号修改。还说明 `design/` 下卡面脚本的用途（含抠精一立绘的 `make-cutout.py`、重抠少数人物的 `make-people.py`、画星星和做 6 星卡的 `make-stars.py` 及换卡面的顺序）、预览包两个分卷的大小与合并校验方法（含 SHA-256）、设计脚本用的 `ARK_PASS_API_BASE` 与 `ARK_PASS_PUBLIC_BASE` 环境变量，以及数据隐私和权利声明。
+> 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 1062 张通行证、2–6 星和两个卡池的固定概率、278 张 6 星卡（139 名有五星卡的干员，红色和白色棱彩各一张）、仓库、图鉴、3D 卡面检视、默认款式（素面，6 星红卡叫猩红、棱彩卡叫殿堂）与小概率特殊款式（每个星级四种，含按深度图分前后的立体卡与光栅卡，磨损最高 50%）、随机且同款不重复的钢印号、默认款式单抽与连抽的磨损差别、分享图片、逐张翻开的连抽、公开展示、模拟股市（囤股与杠杆）、每日签到与每周低保、农庄、手机五个入口与安卓 APP、设备绑定游客（新手缘元每台设备只发一次）、自定义昵称和头像、正式账号等）、技术栈和仓库目录结构。给出在 Linux 上克隆到 `/opt/ark-game` 后执行 `deploy/bootstrap.sh` 的搭建步骤与首次运行行为、用 `npm run dev` 在本地运行的方法、需要的 Node 版本、`node app/admin.js` 的七个管理子命令（含清空违规昵称头像的 `clear-profile` 和手动发卡的 `give-pass`）。「模拟股市」一节说明两种玩法、财报夜和相关环境变量，并提醒改数值前先看 `app/market-engine.js` 开头的说明，「农庄」一节说明收入没有每日上限、施肥和客栈点菜规则、串门和数值所在的 `data/farm-catalog.json`，「签到与低保」一节说明发放数额与来源、领取记录同时记在设备上，「安卓 APP」一节说明打包命令、发布方法、两个下载接口、在线更新的规则、签名文件备份、换网址要重新打包和版本号修改。还说明 `design/` 下脚本的用途、用 `make-cards.py` 一条命令做卡（补缺、重做某一张、整套换卡面）和加新干员的步骤、预览包两个分卷的大小与合并校验方法（含 SHA-256）、设计脚本用的 `ARK_PASS_API_BASE` 与 `ARK_PASS_PUBLIC_BASE` 环境变量，以及数据隐私和权利声明。
 
-- 类型 markdown · 243 行 · 15,117 字节 · blob `171de66891` · 解析：Markdown 标题 · 索引单元 17
-- 引用：[`android/build.mjs`](#f-d790f97635)、[`app/admin.js`](02-backend.md#f-fefad14ecf)、[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/market-engine.js`](02-backend.md#f-f47d7fe5fa)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`app/release.js`](02-backend.md#f-39429b437c)、[`app/server.js`](02-backend.md#f-75230ab44c)、[`app/state.js`](02-backend.md#f-607e749407)、[`app/welfare.js`](02-backend.md#f-3d3e3342a2)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`data/farm-catalog.json`](08-data.md#f-06002241b1)、[`data/seed-state.json`](08-data.md#f-8b7f2f70cc)、[`deploy/ark-game.nginx.conf`](#f-7899303cbe)、[`deploy/ark-game.service`](#f-d0262d13f3)、[`deploy/bootstrap.sh`](#f-f6fa93b13c)、[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00`](07-design-data.md#f-39f2b7eb54)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-01`](07-design-data.md#f-c2cf671d37)、[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563)
+- 类型 markdown · 283 行 · 17,895 字节 · blob `231b4fc994` · 解析：Markdown 标题 · 索引单元 19
+- 引用：[`android/build.mjs`](#f-d790f97635)、[`app/admin.js`](02-backend.md#f-fefad14ecf)、[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/market-engine.js`](02-backend.md#f-f47d7fe5fa)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`app/release.js`](02-backend.md#f-39429b437c)、[`app/state.js`](02-backend.md#f-607e749407)、[`app/welfare.js`](02-backend.md#f-3d3e3342a2)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`data/farm-catalog.json`](08-data.md#f-06002241b1)、[`data/seed-state.json`](08-data.md#f-8b7f2f70cc)、[`deploy/ark-game.nginx.conf`](#f-7899303cbe)、[`deploy/ark-game.service`](#f-d0262d13f3)、[`deploy/bootstrap.sh`](#f-f6fa93b13c)、[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00`](07-design-data.md#f-39f2b7eb54)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-01`](07-design-data.md#f-c2cf671d37)、[`design/card3d-all/build-cards.mjs`](06-design-code.md#f-9302ab176e)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`design/card3d-all/requirements.txt`](07-design-data.md#f-47abd9913c)、[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563)、[`test/account.test.mjs`](#f-1c8d3be68c)
 
-- <a id="u-175d58d8fa"></a>L1–243 `# 缘缘庄通行证 · Ark Pass Game`
+- <a id="u-175d58d8fa"></a>L1–283 `# 缘缘庄通行证 · Ark Pass Game`
   - <a id="u-046c57aca3"></a>L7–35 `## 功能`
   - <a id="u-aed1f759bf"></a>L36–43 `## 技术栈`
   - <a id="u-596bdb39e1"></a>L44–68 `## 仓库结构`
   - <a id="u-ace642e2b9"></a>L69–109 `## 快速搭建`
     - <a id="u-80f7e0f2ac"></a>L96–109 `### 首次运行行为`
-  - <a id="u-69e155f8be"></a>L110–118 `## 手动运行（开发）`
-  - <a id="u-031be82c37"></a>L119–138 `## 模拟股市`
-  - <a id="u-19949128ad"></a>L139–147 `## 农庄`
-  - <a id="u-2aef334dce"></a>L148–154 `## 签到与低保`
-  - <a id="u-8031fea0e6"></a>L155–188 `## 安卓 APP`
-    - <a id="u-cf1c35e91f"></a>L167–181 `### 发布与在线更新`
-    - <a id="u-9336675bfa"></a>L182–188 `### 注意`
-  - <a id="u-8d4b2aa2d8"></a>L189–203 `## 管理命令`
-  - <a id="u-fbd040b575"></a>L204–233 `## 设计/卡面脚本`
-  - <a id="u-e305162f66"></a>L234–240 `## 数据与隐私`
-  - <a id="u-5c391bdd28"></a>L241–243 `## 权利声明`
+  - <a id="u-c4cc41671c"></a>L110–125 `## 本地运行（开发）`
+  - <a id="u-3688596a3a"></a>L126–145 `## 模拟股市`
+  - <a id="u-5cd87b37d0"></a>L146–154 `## 农庄`
+  - <a id="u-a99feb4baa"></a>L155–161 `## 签到与低保`
+  - <a id="u-558bbcfc43"></a>L162–195 `## 安卓 APP`
+    - <a id="u-155ede0e92"></a>L174–188 `### 发布与在线更新`
+    - <a id="u-12e9fe1414"></a>L189–195 `### 注意`
+  - <a id="u-35036d8c5f"></a>L196–210 `## 管理命令`
+  - <a id="u-c323332c63"></a>L211–273 `## 设计/卡面脚本`
+    - <a id="u-f46499e503"></a>L238–258 `### 做卡`
+    - <a id="u-c53df9b4b0"></a>L259–273 `### 加新干员`
+  - <a id="u-794d3fabad"></a>L274–280 `## 数据与隐私`
+  - <a id="u-88ed604c87"></a>L281–283 `## 权利声明`
 
 ### `android/AndroidManifest.xml` <a id="f-b6e80bbb65"></a>
 
@@ -358,7 +362,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 > 生产环境的 nginx 站点配置，由 `deploy/bootstrap.sh` 安装为 `/etc/nginx/conf.d/ark-game.conf`。只有一个 `server` 块：监听 80 端口，以 `/opt/ark-game/public` 为根提供前端静态文件，把 `/_v024/minigames/pass/api/` 反向代理到 `127.0.0.1:3010/api/`、把 `/healthz` 反向代理到后端健康检查，并按文件类别设置缓存策略（外壳目录下一层的 HTML、JS、CSS、manifest、SVG 文件 `no-store`，`media/` 素材缓存 7 天）。不含 HTTPS 配置，`server_name _` 是占位符（README 让用 `sed` 换成自己的域名），后端端口 `3010` 写死，改 `ARK_PORT` 时要同步改这里。
 
 - 类型 nginx · 78 行 · 2,249 字节 · blob `0017985568` · 解析：nginx 花括号/分号 · 索引单元 11
-- 被引用：[`README.md`](#f-8ec9a00bfd)
+- 被引用：[`README.md`](#f-8ec9a00bfd)、[`app/dev.js`](02-backend.md#f-533c6ec596)
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
@@ -413,11 +417,11 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 > npm 自动生成的依赖锁文件（`lockfileVersion` 3，1080 行），把 `package.json` 的两个直接依赖连同全部传递依赖锁定到确定版本和完整性哈希，共 85 个包条目，全部来自 `registry.npmjs.org`。`deploy/bootstrap.sh` 的 `npm ci --omit=dev` 和 README 开发流程里的 `npm ci` 都严格按它安装；不应手工编辑，改依赖后由 npm 重新生成。
 
-- 类型 json · 1,080 行 · 38,887 字节 · blob `eecd8613b0` · 解析：JSON.parse + 结构推断 · 索引单元 120
+- 类型 json · 1,080 行 · 38,891 字节 · blob `7319d3e7c1` · 解析：JSON.parse + 结构推断 · 索引单元 120
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
-| <a id="u-65282e60de"></a>L1–1080 | 文件 | `(整个文件)` | npm 锁文件，`lockfileVersion` 为 3，根条目是 `ark-game-server@0.1.0`（Node `>=20`），锁定两个直接依赖及其传递依赖共 85 个包，全部来自 `registry.npmjs.org`，没有 dev 或 optional 条目。当前解析出的版本是 `fastify` 5.12.10、`better-sqlite3` 11.10.0、`pino` 10.4.0 等；`better-sqlite3` 是唯一带安装脚本的包（原生模块，依赖 `bindings` 和 `prebuild-install`）。`deploy/bootstrap.sh` 的 `npm ci --omit=dev` 按它精确安装。 |
+| <a id="u-65282e60de"></a>L1–1080 | 文件 | `(整个文件)` | npm 锁文件，`lockfileVersion` 为 3，根条目是 `ark-game-server@0.1.0`（Node `>=20 <24`），锁定两个直接依赖及其传递依赖共 85 个包，全部来自 `registry.npmjs.org`，没有 dev 或 optional 条目。当前解析出的版本是 `fastify` 5.12.10、`better-sqlite3` 11.10.0、`pino` 10.4.0 等；`better-sqlite3` 是唯一带安装脚本的包（原生模块，依赖 `bindings` 和 `prebuild-install`）。`deploy/bootstrap.sh` 的 `npm ci --omit=dev` 按它精确安装。 |
 
 | 路径 | 类型 | 出现次数 | 取值 | 说明 |
 |---|---|---|---|---|
@@ -434,7 +438,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-b87a67cea2"></a>`$.packages.*.dependencies."better-sqlite3"` | string | 1 | `^11.10.0`×1 |  |
 | <a id="u-06c429d8d7"></a>`$.packages.*.dependencies.fastify` | string | 1 | `^5.0.0`×1 |  |
 | <a id="u-4efcf8fa88"></a>`$.packages.*.engines` | object | 26 | 1–2 个键 |  |
-| <a id="u-a81450d174"></a>`$.packages.*.engines.node` | string | 26 | 例：`>=20` `>=8.0.0` `>=22`（不同值 13） |  |
+| <a id="u-a81450d174"></a>`$.packages.*.engines.node` | string | 26 | 例：`>=20 <24` `>=8.0.0` `>=22`（不同值 14） |  |
 | <a id="u-de89422be4"></a>`$.packages.*.resolved` | string | 85 | 例：`https://registry.npmjs.org/@fastify/ajv-compiler/-/ajv-comp…` `https://registry.npmjs.org/@fastify/deepmerge/-/deepmerge-3…` `https://registry.npmjs.org/@fastify/error/-/error-4.3.0.tgz`（不同值 >40） |  |
 | <a id="u-0d95f2b792"></a>`$.packages.*.integrity` | string | 85 | 例：`sha512-r7l+tGli5qCwRda9RUxpm97PweKFAQQtSNjqSPaArN6Jhz0iEm1K…` `sha512-kc8GQq5gX9RRhw0rov3DMrN8wS8yRlxJRdDzsYwwdBV/wazuVgc/…` `sha512-mtIdc4R7HnUMOuUDQgnJkEF+Omr2p3JrSSJ44+RME/eAQ5TqdDy5…`（不同值 >40） |  |
 | <a id="u-1907cc2981"></a>`$.packages.*.funding` | array×23 object×5 | 28 | 长度 2–3（共 52 项）；1–2 个键 |  |
@@ -543,14 +547,14 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `package.json` <a id="f-7030d0b2f7"></a>
 
-> 服务端的 npm 清单：包名 `ark-game-server`、版本 `0.1.0`、`private`、ES Module（`type` 为 `module`）、要求 Node `>=20`。有三个脚本 `start`（`node app/server.js`）、`admin`（`node app/admin.js`）和 `test`（Node 自带测试运行器执行 `test/`），运行时依赖只有 `fastify` 与 `better-sqlite3`。没有 devDependencies，也没有构建脚本；前端是原生 JS 无打包步骤，`design/card3d-all/` 的渲染脚本用到的 Playwright 不在这里声明。
+> 服务端的 npm 清单：包名 `ark-game-server`、版本 `0.1.0`、`private`、ES Module（`type` 为 `module`）、要求 Node `>=20 <24`。有四个脚本 `start`（`node app/server.js`）、`dev`（`node app/dev.js`，本地预览）、`admin`（`node app/admin.js`）和 `test`（Node 自带测试运行器执行 `test/`），运行时依赖只有 `fastify` 与 `better-sqlite3`。没有 devDependencies，也没有构建脚本；前端是原生 JS 无打包步骤，`design/card3d-all/` 的渲染脚本用到的 Playwright 不在这里声明。
 
-- 类型 json · 18 行 · 346 字节 · blob `00360befd0` · 解析：JSON.parse + 结构推断 · 索引单元 15
-- 引用：[`app/admin.js`](02-backend.md#f-fefad14ecf)、[`app/server.js`](02-backend.md#f-75230ab44c)
+- 类型 json · 19 行 · 380 字节 · blob `d60c56ff1c` · 解析：JSON.parse + 结构推断 · 索引单元 16
+- 引用：[`app/admin.js`](02-backend.md#f-fefad14ecf)、[`app/dev.js`](02-backend.md#f-533c6ec596)、[`app/server.js`](02-backend.md#f-75230ab44c)
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
-| <a id="u-75d690b3a1"></a>L1–18 | 文件 | `(整个文件)` |  |
+| <a id="u-75d690b3a1"></a>L1–19 | 文件 | `(整个文件)` |  |
 
 | 路径 | 类型 | 出现次数 | 取值 | 说明 |
 |---|---|---|---|---|
@@ -560,9 +564,10 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-af4a21f1d3"></a>`$.private` | boolean | 1 | `true`×1 | 标记为私有包（`true`），npm 会拒绝 `npm publish`，防止把这个服务端项目误发布到 registry。 |
 | <a id="u-110280978f"></a>`$.type` | string | 1 | `module`×1 | 取值 `module`，让该 `package.json` 管辖范围内的 `.js` 文件都按 ES Module 解析。`app/*.js` 因此可以直接写 `import`/`export`，`app/server.js` 还用了顶层 `await`；想写 CommonJS 就得改用 `.cjs` 扩展名。 |
 | <a id="u-299286403b"></a>`$.engines` | object | 1 | 1 个键 | 运行环境约束对象，只有 `node` 一项。 |
-| <a id="u-722f264f67"></a>`$.engines.node` | string | 1 | `>=20`×1 | 要求 Node.js 版本 `>=20`，与 README 写的「Node.js 20（ESM）」一致。npm 默认只在不满足时给出警告而不阻止安装，`deploy/bootstrap.sh` 也不检查 Node 版本，`deploy/ark-game.service` 直接调用 `/usr/bin/node`。 |
-| <a id="u-4cd5d9c849"></a>`$.scripts` | object | 1 | 3 个键 | npm 脚本表，只有 `start` 和 `admin` 两项，没有 build、test、lint 之类的脚本。 |
+| <a id="u-722f264f67"></a>`$.engines.node` | string | 1 | `>=20 <24`×1 | 要求 Node.js 20 到 23：锁定的 `better-sqlite3` 只给 20、22、23 提供编译好的文件，更新的版本要自己编译或装不上。npm 默认只在不满足时给出警告而不阻止安装，`deploy/bootstrap.sh` 也不检查 Node 版本，`deploy/ark-game.service` 直接调用 `/usr/bin/node`。 |
+| <a id="u-4cd5d9c849"></a>`$.scripts` | object | 1 | 4 个键 | npm 脚本表，只有 `start` 和 `admin` 两项，没有 build、test、lint 之类的脚本。 |
 | <a id="u-d332172001"></a>`$.scripts.start` | string | 1 | `node app/server.js`×1 | `npm start` 执行 `node app/server.js`，启动 Fastify API 进程（默认监听 `127.0.0.1:3010`）。生产环境不经过 npm，由 `deploy/ark-game.service` 的 `ExecStart` 直接运行 `/usr/bin/node /opt/ark-game/app/server.js`。 |
+| <a id="u-68ae96c933"></a>`$.scripts.dev` | string | 1 | `node app/dev.js`×1 | `npm run dev` 执行 `node app/dev.js`，在本机同时启动服务端和网页，只用于开发。 |
 | <a id="u-5a8238f47e"></a>`$.scripts.admin` | string | 1 | `node app/admin.js`×1 | `npm run admin -- <子命令> [邮箱]` 执行 `node app/admin.js`，即运维命令行，子命令有 `issue-recovery-code`、`revoke-sessions`、`revoke-recovery-codes`、`list-accounts`。它直接读写 `ARK_DB_PATH` 指向的 SQLite 库，README 的「管理命令」一节要求先 `set -a; . /etc/ark-game.env; set +a` 再运行，以保证操作的是线上数据库。 |
 | <a id="u-1bbb9c6250"></a>`$.scripts.test` | string | 1 | `node --test test/*.test.mjs`×1 | `npm test`：用 Node 自带的测试运行器执行 `test/` 下的 `*.test.mjs`。 |
 | <a id="u-54f497ed0a"></a>`$.dependencies` | object | 1 | 2 个键 | 运行时依赖表，只有 `better-sqlite3` 和 `fastify` 两个包。`deploy/bootstrap.sh` 正是用 `node_modules/` 下这两个目录是否存在来判断要不要执行 `npm ci`。 |
@@ -574,6 +579,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 > 账号测试：用临时数据库核对绑定和重开存档不会多出缘元、签到低保不能靠换存档重复领，以及昵称头像的校验、6 星的张数与概率、款式概率、磨损分布、特殊款式不自动售卖，以及钢印号的分布、不重复、特殊号、旧号迁移和手动发卡；`npm test` 运行。
 
 - 类型 js · 249 行 · 15,116 字节 · blob `17e5e5defe` · 解析：acorn (module) · 索引单元 92
+- 被引用：[`README.md`](#f-8ec9a00bfd)
 - 引用：[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/market.js`](02-backend.md#f-e2b32bc91f)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`app/welfare.js`](02-backend.md#f-3d3e3342a2)、[`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563)、[`test/seeded.mjs`](#f-c3eaed9d23)
 
 **导入**
@@ -675,6 +681,49 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-ccf19d907d"></a>L236–249 | 回调 | ↳ `test('钢印号：改成随机之前按顺序发的号只搬一次') callback()` | （与所在语句同范围，说明见其上级） |  |
 | <a id="u-338f4ec1a6"></a>L243 | 函数 | 　↳ `stamps()` | 列出临时库里 `pass_stamps` 的全部记录，写成「卡面键#号」。 | ← [`test('钢印号：改成随机之前按顺序发的号只搬一次')`](#u-fd3209b30f) |
 | <a id="u-a63933bb31"></a>L243 | 回调 | 　　↳ `db.prepare("SELECT card_key \|\| '#' \|\| serial AS s FROM pass…(row)` | （与所在语句同范围，说明见其上级） |  |
+
+### `test/dev.test.mjs` <a id="f-74e3acff70"></a>
+
+> 本地预览 `app/dev.js` 的测试：用临时数据库和空闲端口真正启动一次，核对页面、图片、接口转发、登录状态和越界路径；`npm test` 运行。
+
+- 类型 js · 79 行 · 3,510 字节 · blob `9c37bdde86` · 解析：acorn (module) · 索引单元 28
+- 引用：[`app/dev.js`](02-backend.md#f-533c6ec596)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-3af76ddb75"></a>L4 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-f406c82533"></a>L5 | `node:child_process` | `spawn` | 外部模块 |
+| <a id="u-70226c6985"></a>L6 | `node:events` | `once` | 外部模块 |
+| <a id="u-39d091e9cc"></a>L7 | `node:fs` | `fs` | 外部模块 |
+| <a id="u-a788da4e42"></a>L8 | `node:http` | `http` | 外部模块 |
+| <a id="u-ae48e76b49"></a>L9 | `node:net` | `net` | 外部模块 |
+| <a id="u-0157db93d2"></a>L10 | `node:os` | `os` | 外部模块 |
+| <a id="u-fb83408470"></a>L11 | `node:path` | `path` | 外部模块 |
+| <a id="u-74f272bfdf"></a>L12 | `node:test` | `after, test` | 外部模块 |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-c6cea426d4"></a>L14 | const | `root` | 测试用的临时目录，放数据库，结束时删除。 |  |
+| <a id="u-b0d543a924"></a>L15–22 | 函数 | `async freePort()` | 向系统要一个空闲端口：临时监听一下，记下端口号再关掉。 | ← [`[api, web]`](#u-c5ea39153b) |
+| <a id="u-c5ea39153b"></a>L23 | const | `[api, web]` | 服务端和网页各用一个空闲端口，不会和正在运行的预览冲突。 | → [`freePort`](#u-b0d543a924) |
+| <a id="u-d60849d3ec"></a>L24–27 | const | `child` | 启动 `app/dev.js` 子进程，端口和数据库都用临时的，不查汇率。 |  |
+| <a id="u-3bb2d34e1f"></a>L28–32 | 语句 | `after(fn)` | 结束时停掉子进程，等它退出后删除临时目录。 |  |
+| <a id="u-04effc934d"></a>L28–32 | 回调 | ↳ `async after(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-7367518c1a"></a>L33–36 | 语句 | `Promise.race([ new Promise((resolve) => child.stdout…)` | 等子进程打印出网址再开始测试；提前退出就报错。 |  |
+| <a id="u-0aa824b36b"></a>L34 | 回调 | ↳ `Promise(fn) callback(resolve)` | （内联小回调） |  |
+| <a id="u-e612e54225"></a>L34 | 回调 | 　↳ `child.stdout.on('data') callback(text)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-bfeaad09b5"></a>L35 | 回调 | ↳ `once(child, 'exit').then(fn) callback()` | （内联小回调） |  |
+| <a id="u-bbc9878bde"></a>L39–45 | 函数 | `async get(url, options = {})` | 发一个请求并收完响应，返回状态码、响应头和内容。不用 `fetch`，因为它会先化简路径里的 `..`。 | ← [`test('打开根路径跳到游戏，页面和图片都能取到')`](#u-5d7dda488f) [`test('接口转发到服务端，登录状态能带上')`](#u-d036a2dc0e) [`post`](#u-9c514362f9) [`test('走不出 public 目录，奇怪的路径也不会让它停掉')`](#u-84a54f23ff) |
+| <a id="u-723b80d374"></a>L46 | const | `HOME` | 游戏页面的路径。 |  |
+| <a id="u-5d7dda488f"></a>L48–59 | 语句 | `test('打开根路径跳到游戏，页面和图片都能取到')` | 核对根路径跳转到游戏页面，页面和图片都是 200，`Content-Type` 正确。 | → [`get`](#u-bbc9878bde) |
+| <a id="u-f395e7a854"></a>L48–59 | 回调 | ↳ `async test('打开根路径跳到游戏，页面和图片都能取到') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d036a2dc0e"></a>L61–71 | 语句 | `test('接口转发到服务端，登录状态能带上')` | 核对目录接口能取到，游客登录后带着 Cookie 能读存档。 | → [`get`](#u-bbc9878bde) [`post`](#u-9c514362f9) |
+| <a id="u-3c0214c57e"></a>L61–71 | 回调 | ↳ `async test('接口转发到服务端，登录状态能带上') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-9c514362f9"></a>L65 | 函数 | 　↳ `post(name, headers = {})` | 带设备号向接口发一个空的 POST 请求。 | → [`get`](#u-bbc9878bde)<br>← [`test('接口转发到服务端，登录状态能带上')`](#u-d036a2dc0e) |
+| <a id="u-84a54f23ff"></a>L73–79 | 语句 | `test('走不出 public 目录，奇怪的路径也不会让它停掉')` | 核对各种越界路径、点开头的文件和目录都是 404，解码失败是 400，之后服务仍然正常。 | → [`get`](#u-bbc9878bde) |
+| <a id="u-b20f08ce3e"></a>L73–79 | 回调 | ↳ `async test('走不出 public 目录，奇怪的路径也不会让它停掉') callback()` | （与所在语句同范围，说明见其上级） |  |
 
 ### `test/farm.test.mjs` <a id="f-2992658507"></a>
 

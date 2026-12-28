@@ -16,3 +16,4 @@ android/build/
 data/app/
 *.keystore
 *.apk
+__pycache__/

@@ -1,7 +1,7 @@
 """给有特效的卡面（稀有及以上）生成深度图，3D 检视按它决定画面各处浮起多高。
 
 深度由 Depth Anything V2 Small（Apache-2.0）离线估算，运行时不需要模型：
-  pip install onnxruntime numpy pillow
+  pip install -r design/card3d-all/requirements.txt
   模型：https://huggingface.co/onnx-community/depth-anything-v2-small 的 onnx/model.onnx
   在仓库根目录运行：python design/card3d-all/make-depth.py model.onnx [第几份/共几份]
 

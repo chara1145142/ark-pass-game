@@ -1,12 +1,12 @@
 # 图片素材（按目录）
 
-共 4,493 张图片，分布在 11 个目录。每张图片的逐条清单见 [素材清单](12-assets-list.md)。
+共 4,494 张图片，分布在 11 个目录。每张图片的逐条清单见 [素材清单](12-assets-list.md)。
 
 [← 返回索引首页](README.md)
 
 | 目录 | 数量 | 总字节 | 格式 | 已被引用 | 未被引用 |
 |---|---|---|---|---|---|
-| [`design/card3d-all`](#g-eddf8d8231) | 3 | 799,030 | jpg×3 | 0 | 3 |
+| [`design/card3d-all`](#g-eddf8d8231) | 4 | 1,319,449 | jpg×3 png×1 | 0 | 4 |
 | [`design/card3d/assets`](#g-77aa487ae1) | 10 | 4,631,811 | jpg×2 webp×6 png×2 | 3 | 7 |
 | [`design/card3d`](#g-59ef245e54) | 30 | 63,693,098 | png×30 | 0 | 30 |
 | [`public/_v024/minigames/pass/farm`](#g-f7fb94183c) | 25 | 312,780 | webp×25 | 0 | 25 |
@@ -20,14 +20,14 @@
 
 ## `design/card3d-all` <a id="g-eddf8d8231"></a>
 
-> v6.1 全卡面导出流程留下的 3 张人工核对图，没有任何代码或数据引用，也不在 `public/` 下、不会被线上提供。两张 `_verify-{serial}_issue-{期}_{slug}_e{stage}.jpg`（700×1400）是单张卡面的抽检渲染（W 精一 `0003`、Eyjafjalla 精二 `0036`），命名沿用 `media/card-faces` 的规则但加了 `_verify-` 前缀，内容与正式卡面同款但字节不同；`print-final-check.jpg`（840×1332）是 4×3 共 12 张卡面的拼版对照图，用来确认「人物居中/全身」修复以及精一回退使用精二立绘（如 W E1 与 W E2 同图）的效果。
+> 4 张图，都不在 `public/` 下、不会被线上提供。`e1-ground.png`（700×1400，带透明通道）是精一卡面共用的底图，由 `make-cutout.py` 推算并在 `--only-new` 时读取，透明的地方表示推算不可信。另外 3 张是 v6.1 全卡面导出流程留下的人工核对图，没有任何代码或数据引用。两张 `_verify-{serial}_issue-{期}_{slug}_e{stage}.jpg`（700×1400）是单张卡面的抽检渲染（W 精一 `0003`、Eyjafjalla 精二 `0036`），命名沿用 `media/card-faces` 的规则但加了 `_verify-` 前缀，内容与正式卡面同款但字节不同；`print-final-check.jpg`（840×1332）是 4×3 共 12 张卡面的拼版对照图，用来确认「人物居中/全身」修复以及精一回退使用精二立绘（如 W E1 与 W E2 同图）的效果。
 
-- 数量 3 · 总字节 799,030 · 格式 jpg×3
-- 尺寸分布：700x1400×2、840x1332×1
-- 命名形态（数字记作 #）：`_verify-#_issue-#_w_e#.jpg`×1、`_verify-#_issue-#_eyjafjalla_e#.jpg`×1、`print-final-check.jpg`×1
-- 首尾文件名：`_verify-0003_issue-01_w_e1.jpg` `_verify-0036_issue-03_eyjafjalla_e2.jpg` `print-final-check.jpg` … `_verify-0036_issue-03_eyjafjalla_e2.jpg` `print-final-check.jpg`
+- 数量 4 · 总字节 1,319,449 · 格式 jpg×3 png×1
+- 尺寸分布：700x1400×3、840x1332×1
+- 命名形态（数字记作 #）：`_verify-#_issue-#_w_e#.jpg`×1、`_verify-#_issue-#_eyjafjalla_e#.jpg`×1、`e#-ground.png`×1、`print-final-check.jpg`×1
+- 首尾文件名：`_verify-0003_issue-01_w_e1.jpg` `_verify-0036_issue-03_eyjafjalla_e2.jpg` `e1-ground.png` … `e1-ground.png` `print-final-check.jpg`
 - 引用来源：仓库内没有找到对它们的引用
-- 未被引用的文件（3）：`_verify-0003_issue-01_w_e1.jpg` `_verify-0036_issue-03_eyjafjalla_e2.jpg` `print-final-check.jpg`
+- 未被引用的文件（4）：`_verify-0003_issue-01_w_e1.jpg` `_verify-0036_issue-03_eyjafjalla_e2.jpg` `e1-ground.png` `print-final-check.jpg`
 
 ## `design/card3d/assets` <a id="g-77aa487ae1"></a>
 

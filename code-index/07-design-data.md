@@ -22,6 +22,7 @@
 | [`design/card3d-all/cards.json`](#f-51a3e31ac8) | 12,546 | 17 | 卡面导出管线的第一步产物：`build-cards.mjs` 请求服务端 `GET /api/catalog`（基址取 `ARK_PASS_API_BASE`，默认 `http:… |
 | [`design/card3d-all/manifest.csv`](#f-8804eb764f) | 785 | 13 | `manifest.json` 的 CSV 版本，由 `render-cards.mjs` 同时写出：带 UTF-8 BOM，1 行表头加 784 行数据，12 列（`seria… |
 | [`design/card3d-all/manifest.json`](#f-561339371f) | 10,978 | 15 | 784 张导出卡面的映射清单（2 空格缩进的 JSON 数组，每条 12 个字段：编号、期数、卡片 key、英文名、阶段、品质、图片文件名、素材 URL 与类型）。写出它的是 `… |
+| [`design/card3d-all/requirements.txt`](#f-47abd9913c) | 4 | 1 | 做卡脚本的 Python 依赖清单，用 `pip install -r` 安装；网站运行时用不到。 |
 | [`design/card3d/README.md`](#f-dad68a20dc) | 54 | 6 | 3D 检视视觉提案的说明文档，开头声明状态为「仅设计稿 / mockup，未修改线上前端、未部署」。内容包括 v6 修订要点（主名改官方英文 `AMIYA`、卡面删除 `.fro… |
 
 ## 逐文件索引
@@ -93,7 +94,7 @@
 > （与 `data/card-assets.json` 内容完全相同的副本。）卡片 key（`<干员id>:<stage>`）到卡面资源的映射，共 1062 条、多行格式化 JSON，为每张卡补上成品卡面 `face`、立绘 `art`、立绘类型 `artKind` 和预览序号 `previewSerial`。`app/catalog.js` 启动时从 `config.dataDir` 可选加载（读不到就当空对象），把每条记录摊平进卡片元数据，再经 `GET /api/catalog` 的 `cards[]` 和展示接口下发给前端 `app.js`、`card-viewer.js`、`showcase.js`。所有路径都相对前端目录 `public/_v024/minigames/pass/`；`design/card3d-all/card-assets.json` 是内容完全相同的副本。
 
 - 类型 json · 6,374 行 · 212,645 字节 · blob `699d6ef504` · 解析：JSON.parse + 结构推断 · 索引单元 7
-- 被引用：[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)
+- 被引用：[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)
 - 内容完全相同的副本：[`data/card-assets.json`](08-data.md#f-38644af639)
 
 | 位置 | 类型 | 名称 | 说明 |
@@ -363,6 +364,17 @@
 | <a id="u-420ccef449"></a>`$[].filename` | string | 784 | 例：`0001_issue-01_amiya_e1.jpg` `0002_issue-01_amiya_e2.jpg` `0003_issue-01_w_e1.jpg`（不同值 >40） | 卡面图片文件名 `{4 位 serial}_issue-{2 位期数}_{slug}_e{stage}.jpg`，784 条唯一；纯西里尔名干员的 slug 为空（如 `0029_issue-03__e1.jpg`），靠 `serial` 前缀保证不重名。`crop-print-sheets.py` 把裁出的卡面按这个名字存进 `cards-print/`（尺寸不是 700×1400 时会打印告警）；这些名字也与预览 ZIP 的 `cards/` 条目和线上 `media/card-faces/` 的 784 个文件一致。 |
 | <a id="u-7ff9a730ce"></a>`$[].art` | string | 784 | 例：`https://ark.rainfall.asia/_v024/minigames/pass/print/char_0…` `https://ark.rainfall.asia/_v024/minigames/pass/print/char_0…` `https://ark.rainfall.asia/_v024/minigames/pass/print/char_1…`（不同值 >40） | 该卡面主图的源站 URL，536 个不同值：除第 `0732` 号 Bellone E2 用 `…/pass/full/char_4037_demetr_2.webp` 外，其余都是 `https://ark.rainfall.asia/_v024/minigames/pass/print/{id}_{n}.webp`。逐条与 `cards-resolved-print.js` 的 `art` 相同，而不是 `render-cards.mjs` 默认读取的 `cards-resolved.json` 里的 full/portrait 地址。 |
 | <a id="u-80f30e4a62"></a>`$[].art_kind` | string | 784 | `print`×534 `print-e2-fallback`×249 `full`×1 | 主图来源类型，取自卡片数据的 `artKind`：`print` 534、`print-e2-fallback` 249（全部是 `stage` 为 1 的卡）、`full` 1。线上 `data/card-assets.json` 的 `artKind` 与它逐条相同；其中 Bellone 精一卡标为 `print-e2-fallback` 并指向 `print/char_4037_demetr_2.webp`，与精二卡「缺 print 用 full 兜底」的说法并存，属于数据里的一处不一致。 |
+
+### `design/card3d-all/requirements.txt` <a id="f-47abd9913c"></a>
+
+> 做卡脚本的 Python 依赖清单，用 `pip install -r` 安装；网站运行时用不到。
+
+- 类型 text · 4 行 · 48 字节 · blob `115a161ea8` · 解析：整文件 · 索引单元 1
+- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-e9c1c8a91e"></a>L1–4 | 文件 | `(整个文件)` | 做卡脚本的 Python 依赖：`numpy`、`pillow`、`opencv-python-headless`、`onnxruntime`，不锁版本。 |
 
 ### `design/card3d/README.md` <a id="f-dad68a20dc"></a>
 

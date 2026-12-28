@@ -1,6 +1,6 @@
 # 代码索引 · 缘缘庄通行证（ark-pass-game）
 
-这是整个仓库的索引：每个文件、每个函数 / 样式规则 / 页面区块 / 数据字段 / 数据库对象都有一条带源码位置的条目，重要条目附中文说明。对应提交 `18879ce53b`（main），加上 1047 个文件的未提交改动。
+这是整个仓库的索引：每个文件、每个函数 / 样式规则 / 页面区块 / 数据字段 / 数据库对象都有一条带源码位置的条目，重要条目附中文说明。对应提交 `33784ec22c`（main），加上 14 个文件的未提交改动。
 
 「有没有漏」不靠人看，靠程序比对：见 **[完整性证据](EVIDENCE.md)**（当前：校验 21/21 通过，变异自测 17/17 被检出）。
 
@@ -31,7 +31,7 @@ app/server.js（Fastify，41 条路由）
 
 | 主题 | 要点 | 详见 |
 |---|---|---|
-| 入口 | 服务端 `app/server.js`（`npm start`、systemd）；运维命令行 `app/admin.js`；主页面 `index.html` → `app.js` 末尾的 `boot()`；公开展示页 `showcase.html` → `showcase.js`（样式 `showcase.css`） | [后端](02-backend.md)、[前端脚本](03-frontend-js.md) |
+| 入口 | 服务端 `app/server.js`（`npm start`、systemd）；运维命令行 `app/admin.js`；本地预览 `app/dev.js`（`npm run dev`，一条命令起服务端和网页，不用 nginx）；主页面 `index.html` → `app.js` 末尾的 `boot()`；公开展示页 `showcase.html` → `showcase.js`（样式 `showcase.css`） | [后端](02-backend.md)、[前端脚本](03-frontend-js.md) |
 | 存档模型 | 每个玩家一行 `players`，整份存档是一段 JSON，存在 `state_json` 列；改存档的接口在事务里「读 → 改 → 写回」，并用 `idempotency` 表按 `request_id` 去重 | [数据库结构](09-sql.md)、[运行时数据](08-data.md) |
 | 身份 | 游客按设备绑定（请求头 `X-RI-Device` → `guest_devices` 表）；正式账号在 `accounts` 表（scrypt 哈希）；会话在 `sessions` 表 + HttpOnly Cookie。新手缘元、当天签到和当周低保在 `device_perks` 表按设备记账，绑定或注销后再开新存档不会重复领。昵称和头像编号在存档的 `profile` 字段，图片在 `avatars` 表，由 `profile.js` 读写，前端用 `avatar.js` 显示、`profile-edit.js` 裁剪上传 | [后端 · auth.js](02-backend.md) |
 | 卡池数据 | 56 期 / 407 名干员 / 1062 张通行证，卡的 key 是 `<干员id>:<stage>`；稀有度由 `core` 与阶段推算，有传说卡的干员另外多两张 6 星卡（阶段 3 是红色版，阶段 4 是白色棱彩版，后者带 `prism` 标记）。代码里五档叫 `common`、`rare`、`epic`、`legendary`、`ultimate`，界面和卡面上只显示 2–6 颗星 | [运行时数据](08-data.md) |
@@ -40,9 +40,9 @@ app/server.js（Fastify，41 条路由）
 | 通行证检视 | 仓库、图鉴、抽卡结果和公开展示页共用 `card-viewer.js`（样式 `card-viewer.css`），按需加载 `pass-inspect.js` 的检视舞台；立体模型与着色器在 `pass-model.js`，与开盒动画共用。品质分级、磨损等级和伤痕生成是 `pass-traits.js` 里的纯函数：磨损值决定磨边、掉漆和划痕的程度，卡号加钢印号决定位置，所以同一张在哪里看都一样。款式由服务器在抽到时决定，记在藏品的 `finish` 里（`draw.js` 的 `rollFinish`，概率在 `catalog.js`）：多数是素面，只有反光和品质色边框；小概率是特殊款式，每档品质各四种（`FINISHES`），普通卡的只是简单光效，磨损最高 50%，也不会被自动售卖。早先没记款式的卡由 `finishOf` 按种子算，和原来一样。钢印号由 `draw.js` 的 `takeSerial` 随机发：同一款卡不重复（`pass_stamps` 的主键保证，回收掉的号也不再发），号码越小越难出，小于 100 的只给特殊款式，520、1314 这类有特殊含义的号更难出，0 只能用 `admin.js` 的 `give-pass` 手动发，规则常量在 `catalog.js` 的 `SERIAL_*`；0 是有效的号，前端判断有没有钢印要用 `!= null`。特殊款式由 `box-art.js` 的 `passLayers` 拆成底、没印字的立绘和不动的前景（边框、品质标、文字栏），稀有以上的着色器按 `media/card-depth/` 的深度图让整幅立绘各处错开（深度图里人物保持高度，旁边的背景从轮廓往外按有上限的坡降下去，侧看不会扯开；明暗和影子也按它算；循环和分叉里取图一律写明层级，否则部分手机显卡会画出虚线），特效避开靠前的部分；光栅卡倾斜时翻到同一位干员另一阶段的卡面（目录里的 `pair`）。背景光和亮相闪光在 `pass-glow.js`。分享由 `share-card.js` 把当前这张画成图片，再走系统分享、保存或复制文字。没有 WebGL 时改用可翻面的平面版 | [前端脚本](03-frontend-js.md) |
 | 农庄 | 存档是 `players.state_json` 里的 `farm`（只认 `version: 1`），与抽卡、股市共用 `balance`；`farm-engine.js` 是纯规则，每次读取或动作先用 `advance` 把进度推到当前时间，不需要后台任务。收入没有每日上限，靠生长、产出和用餐的时间限制，时间不走就赚不到钱（有测试守着）。好友关系在 `follows` 表，互相关注才能串门。客栈的客人由 `takeOrder` 只点现有条件做得出来的菜。农庄数据只由 `/api/farm/*` 下发，其他接口用 `publicState` 去掉。前端 `farm.js` 按格更新画面，图形在 `farm-art.js` 和 `farm/` 目录，样式在 `farm.css` | [后端](02-backend.md)、[前端脚本](03-frontend-js.md) |
 | 安卓 APP | `android/` 是 WebView 外壳，界面仍从服务器加载，所以网页更新后不用重装。网页通过 `window.ArkApp` 调 APP（状态栏颜色、断网重试、读系统明暗、分享图片、存进相册；分享的文件由 `ShareProvider.java` 提供），APP 的返回键调网页的 `window.arkBack()`。用 `android/build.mjs` 打包，网址和签名文件由参数传入，不进仓库。在线更新：`update.js` 查 `GET /api/app_release`，有新版就提示，确认后由 `Updater.java` 下载 `/api/app_download` 并调起系统安装；`update.js` 同时检查页面自身是否过期 | [部署与元文件](10-deploy-meta.md) |
-| 测试 | `npm test` 运行 `test/` 下的股市测试（引擎性质 + 临时库流程）、农庄规则与接口测试和安装包发布测试 | [部署与元文件](10-deploy-meta.md) |
-| 素材 | `media/` 下 6 个目录共 4,423 张（卡面 1062、立绘 1062、缩略图 1062、小卡图 407、展示图 36，以及稀有以上卡面的深度图 `card-depth/`）；另有设计用图 70 张 | [图片素材](11-assets.md) |
-| 设计流水线（离线） | `build-cards.mjs` → `resolve-art.mjs` → `resolve-print.mjs` → `render-cards*.mjs`（Playwright 截图）→ `manifest.csv/json`；产出的文件名与 `media/card-faces/` 一一同名，但现在的卡面是另外成套换入的。换卡面后依次运行 `make-cutout.py`（从精一卡面抠出 `media/card-art/` 的立绘，并给全部卡面做 `media/thumbs/`）和 `make-depth.py`（用立绘生成 `media/card-depth/`），接着 `make-people.py`（重抠自动认不准的人物）和 `make-stars.py`（把品质标画成星星，给每名有传说卡的干员做红色和白色棱彩两种 6 星卡），再把 `app/catalog.js` 的 `ART_VERSION` 加 1 | [设计脚本](06-design-code.md)、[设计数据](07-design-data.md) |
+| 测试 | `npm test` 运行 `test/` 下的股市测试（引擎性质 + 临时库流程）、农庄规则与接口测试、本地预览测试和安装包发布测试 | [部署与元文件](10-deploy-meta.md) |
+| 素材 | `media/` 下 6 个目录共 4,423 张（卡面 1062、立绘 1062、缩略图 1062、小卡图 407、展示图 36，以及稀有以上卡面的深度图 `card-depth/`）；另有设计用图 71 张 | [图片素材](11-assets.md) |
+| 设计流水线（离线） | `build-cards.mjs` → `resolve-art.mjs` → `resolve-print.mjs` → `render-cards*.mjs`（Playwright 截图）→ `manifest.csv/json`；产出的文件名与 `media/card-faces/` 一一同名，但现在的卡面是另外成套换入的。其余素材由 `make-cards.py` 一条命令做：默认缺什么补什么，`--add` 登记新干员，`--all` 在整套换卡面后全部重做，模型自动下载到 `.tools/card-models/`。它依次调用 `make-cutout.py`（从精一卡面抠出 `media/card-art/` 的立绘，并做精一、精二的 `media/thumbs/`；推算出的共用底图存在 `e1-ground.png`）、`make-depth.py`（用立绘生成 `media/card-depth/`）、`make-people.py`（重抠自动认不准的人物）和 `make-stars.py`（把品质标画成星星，给每名有传说卡的干员做红色和白色棱彩两种 6 星卡）。重做过已有的图要把 `app/catalog.js` 的 `ART_VERSION` 加 1 | [设计脚本](06-design-code.md)、[设计数据](07-design-data.md) |
 | 部署 | `deploy/bootstrap.sh` 安装 systemd 单元与 nginx 配置，环境变量放 `/etc/ark-game.env` | [部署与元文件](10-deploy-meta.md) |
 
 一次典型的访问：`boot()` → `POST /api/session` 探测会话 →（未登录则走登录或游客入口）→ `POST /api/state` 取存档、`GET /api/catalog` 取卡池 → `POST /api/draw` 抽卡 → 点开卡片进入 3D 检视器。完整的「前端调用 ↔ 后端路由」对照见 [交叉引用 · HTTP 路由](13-xref.md#http-路由)。
@@ -67,9 +67,9 @@ app/server.js（Fastify，41 条路由）
 
 | 项 | 数量 |
 |---|---|
-| 文件 | 4,653（图片 4,493 + 非图片 160） |
-| 文本行 | 110,468 |
-| 索引单元 | 6,829，其中附文字说明 2,646 |
+| 文件 | 4,658（图片 4,494 + 非图片 164） |
+| 文本行 | 110,929 |
+| 索引单元 | 6,926，其中附文字说明 2,700 |
 | HTTP 路由 | 41 |
 | 数据库表（SQLite） | 22 |
 | 事件绑定 / DOM 选择器调用 | 158 / 297 |
@@ -79,19 +79,19 @@ app/server.js（Fastify，41 条路由）
 
 | 文档 | 内容 | 行数 |
 |---|---|---|
-| [01-files.md](01-files.md) | 文件清单：全部文件一览 | 205 |
-| [02-backend.md](02-backend.md) | 后端 app/：逐文件、逐函数 | 1,155 |
+| [01-files.md](01-files.md) | 文件清单：全部文件一览 | 209 |
+| [02-backend.md](02-backend.md) | 后端 app/：逐文件、逐函数 | 1,207 |
 | [03-frontend-js.md](03-frontend-js.md) | 前端脚本：app.js、card-viewer.js、showcase.js | 1,623 |
 | [04-frontend-html.md](04-frontend-html.md) | 前端页面：index.html、showcase.html、图标、PWA 清单 | 556 |
 | [05-frontend-css.md](05-frontend-css.md) | 前端样式：分段说明 + 全部规则 | 2,141 |
-| [06-design-code.md](06-design-code.md) | 设计脚本与原型页 | 1,637 |
-| [07-design-data.md](07-design-data.md) | 设计数据与文档 | 381 |
+| [06-design-code.md](06-design-code.md) | 设计脚本与原型页 | 1,685 |
+| [07-design-data.md](07-design-data.md) | 设计数据与文档 | 393 |
 | [08-data.md](08-data.md) | 运行时数据：卡池、资源映射、种子存档 | 997 |
 | [09-sql.md](09-sql.md) | 数据库结构 | 338 |
-| [10-deploy-meta.md](10-deploy-meta.md) | 部署与仓库元文件 | 958 |
+| [10-deploy-meta.md](10-deploy-meta.md) | 部署与仓库元文件 | 1,007 |
 | [11-assets.md](11-assets.md) | 图片素材：按目录 | 148 |
-| [12-assets-list.md](12-assets-list.md) | 图片素材：逐条清单 | 4,570 |
-| [13-xref.md](13-xref.md) | 交叉引用：路由、环境变量、SQL、事件、DOM、依赖… | 2,350 |
+| [12-assets-list.md](12-assets-list.md) | 图片素材：逐条清单 | 4,571 |
+| [13-xref.md](13-xref.md) | 交叉引用：路由、环境变量、SQL、事件、DOM、依赖… | 2,444 |
 | [14-css-classes.md](14-css-classes.md) | CSS 类索引、变量、动画、断点 | 926 |
 | [EVIDENCE.md](EVIDENCE.md) | 完整性证据：校验结果、变异自测、复现方法 | — |
 
@@ -102,27 +102,27 @@ app/server.js（Fastify，41 条路由）
 | 类型 | 数量 | 含义 |
 |---|---|---|
 | 规则 | 1960 | CSS 规则 |
-| 字段 | 1205 | JSON 字段路径；浅层的 ✎ 有说明 |
-| 函数 | 983 | ✎ 具名函数（声明、赋值给变量 / 属性的函数） |
-| 回调 | 782 | 匿名回调；3 行及以上的 ✎ 有说明 |
-| const | 331 | ✎ 模块级 const |
-| 语句 | 232 | ✎ 模块级语句（路由注册、启动调用等） |
-| import | 230 | import 语句 |
+| 字段 | 1206 | JSON 字段路径；浅层的 ✎ 有说明 |
+| 函数 | 1000 | ✎ 具名函数（声明、赋值给变量 / 属性的函数） |
+| 回调 | 798 | 匿名回调；3 行及以上的 ✎ 有说明 |
+| const | 341 | ✎ 模块级 const |
+| import | 258 | import 语句 |
+| 语句 | 246 | ✎ 模块级语句（路由注册、启动调用等） |
 | 区块 | 213 | HTML 区块（带 id 或语义标签）；跨多行的 ✎ 有说明 |
 | 列 | 191 | ✎ 数据库列 / CSV 列 |
 | 段 | 121 | ✎ CSS 段（按注释划分） |
 | @规则 | 88 | CSS @规则（@media、@keyframes…） |
 | 结构 | 63 | html/head/body 标签行 |
+| 文件 | 54 | 整文件条目 |
 | head | 54 | <head> 内的元素 |
 | 方法 | 54 | ✎ 类方法 |
-| 文件 | 53 | 整文件条目 |
 | 注释 | 39 | 独立注释块 |
 | let | 38 | ✎ 模块级 let |
-| 章节 | 35 | Markdown 章节 |
+| 章节 | 37 | Markdown 章节 |
+| 赋值 | 33 | ✎ Python 模块级赋值 |
 | 表 | 31 | ✎ 数据库表 |
 | 约束 | 31 | 表级约束 |
-| 赋值 | 26 | ✎ Python 模块级赋值 |
-| 忽略规则 | 18 | .gitignore 规则 |
+| 忽略规则 | 19 | .gitignore 规则 |
 | script | 14 | <script> |
 | 步骤 | 11 | ✎ shell 脚本步骤 |
 | 环境变量 | 10 | ✎ 环境变量 |

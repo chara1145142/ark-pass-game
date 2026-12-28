@@ -1,6 +1,7 @@
 """把成品卡面上的品质标换成星星，并从 5 星卡做出两种 6 星卡。
 
-  pip install numpy pillow opencv-python-headless onnxruntime
+一般不用单独跑，make-cards.py 会按顺序调用。
+  pip install -r design/card3d-all/requirements.txt
   先跑 make-people.py，自动认不准的人物由它来抠；其余的用和 make-cutout.py 一样的模型：https://huggingface.co/skytnt/anime-seg 的 isnetis.onnx
   在仓库根目录运行：python design/card3d-all/make-stars.py isnetis.onnx 临时目录 [--only-ultimate]，加上最后一项就只做 6 星卡
 
@@ -288,7 +289,6 @@ def main():
 
     chosen = [one['id'] for one in operators if one['core'] and one['editions'] > 1]
     sources = [MEDIA / 'card-faces' / Path(assets[f'{name}:2']['face']).name for name in chosen]
-    cut.find_people(model, sources, folder)
     digits = numerals(assets)
     issues = {one['id']: issue['operators'] for issue in catalog for one in issue['operators']}
     made = {key: one for key, one in every.items() if key not in assets}
@@ -305,6 +305,7 @@ def main():
             else:
                 siblings = tuple(MEDIA / 'card-faces' / Path(assets[f"{one['id']}:1"]['face']).name for one in issues[name])
                 jobs.append((prism, name, source, serial, digits, folder, siblings))
+    cut.find_people(model, list(dict.fromkeys(job[2] for job in jobs)), folder)
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(lambda job: job[0](*job[1:]), jobs))
 

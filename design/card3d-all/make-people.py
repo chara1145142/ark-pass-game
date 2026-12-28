@@ -1,7 +1,7 @@
 """make-stars.py 用 anime-seg 自动认人物，少数画面会认错：深色的人物没认全，或者整张背景都当成人物。这里按指定的位置重新抠。
 
 用 SAM 2.1（Apache-2.0）离线运行，运行时不需要：
-  pip install numpy pillow opencv-python-headless onnxruntime
+  pip install -r design/card3d-all/requirements.txt
   模型：https://huggingface.co/onnx-community/sam2.1-hiera-large-ONNX 的 onnx/vision_encoder.onnx、onnx/prompt_encoder_mask_decoder.onnx 和同名的 .onnx_data
   在仓库根目录运行：python design/card3d-all/make-people.py 模型目录 临时目录 [干员 id …]，再用同一个临时目录跑 make-stars.py
 

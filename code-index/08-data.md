@@ -20,7 +20,7 @@
 > 卡片 key（`<干员id>:<stage>`）到卡面资源的映射，共 1062 条、多行格式化 JSON，为每张卡补上成品卡面 `face`、立绘 `art`、立绘类型 `artKind` 和预览序号 `previewSerial`。`app/catalog.js` 启动时从 `config.dataDir` 可选加载（读不到就当空对象），把每条记录摊平进卡片元数据，再经 `GET /api/catalog` 的 `cards[]` 和展示接口下发给前端 `app.js`、`card-viewer.js`、`showcase.js`。所有路径都相对前端目录 `public/_v024/minigames/pass/`；`design/card3d-all/card-assets.json` 是内容完全相同的副本。
 
 - 类型 json · 6,374 行 · 212,645 字节 · blob `699d6ef504` · 解析：JSON.parse + 结构推断 · 索引单元 7
-- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)
+- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)
 - 内容完全相同的副本：[`design/card3d-all/card-assets.json`](07-design-data.md#f-0189182de6)
 
 | 位置 | 类型 | 名称 | 说明 |
@@ -41,7 +41,7 @@
 > 卡池目录的静态数据源：一个单行 JSON 数组，共 56 期、每期 7~9 名干员（合计 407 名，`id` 全局唯一），每名干员按 `editions` 展开成 1~2 张通行证，有传说卡的 139 名（`core` 且 `editions` 为 2）再加两张 6 星卡，总计 1062 张。`app/catalog.js` 在服务启动时经 `config.catalogPath` 同步读取，按 `core` 与阶段推算稀有度，供 `app/draw.js` 抽卡、`app/showcase.js` 展示以及 `GET /api/catalog`、`POST /api/quotes` 使用；文件缺失或 JSON 损坏会直接导致启动失败。增删干员会改变卡片 key 集合，需要同步 `data/card-assets.json` 和前端 `public/_v024/minigames/pass/media/` 下的图片；其中 `serial`、`tone` 两个字段目前没有任何代码读取。
 
 - 类型 json · 1 行 · 71,307 字节 · blob `59908243aa` · 解析：JSON.parse + 结构推断 · 仓库内换行：crlf · 索引单元 17
-- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`app/config.js`](02-backend.md#f-ac5176d362)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)
+- 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`app/config.js`](02-backend.md#f-ac5176d362)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
@@ -306,7 +306,7 @@
 | <a id="u-0deab061a1"></a>`$.offers` | array | 1 | 长度 0 | 原版交易报价（offer）列表，种子里是空数组；当前代码不读写。 | 未出现 |
 | <a id="u-7e5e2a741c"></a>`$.auctions` | array | 1 | 长度 0 | 原版拍卖列表，种子里是空数组；当前代码不读写。 | 未出现 |
 | <a id="u-d2deb22a36"></a>`$.buy_orders` | array | 1 | 长度 0 | 原版求购单列表，种子里是空数组；当前代码不读写。 | 未出现 |
-| <a id="u-22f8db2a62"></a>`$.broadcasts` | array | 1 | 长度 0 | 全服广播列表，种子里是空数组。存档中的这个字段没有代码读取；`codeRefs` 命中的是同名接口 `POST /api/broadcasts` 及其桩实现 `broadcastsResponse()`（返回 `{ broadcasts: [], profiles: {} }`），与存档内容无关。 | server.js: 272；stubs.js: 61 |
+| <a id="u-22f8db2a62"></a>`$.broadcasts` | array | 1 | 长度 0 | 全服广播列表，种子里是空数组。存档中的这个字段没有代码读取；`codeRefs` 命中的是同名接口 `POST /api/broadcasts` 及其桩实现 `broadcastsResponse()`（返回 `{ broadcasts: [], profiles: {} }`），与存档内容无关。 | server.js: 272；stubs.js: 63 |
 | <a id="u-58fad969ee"></a>`$.apple_market` | object | 1 | 6 个键 | 原版 apple 藏品市场的数据 `{listings, offers, orders, auctions, swaps, sales}`，六个子数组全为空；当前代码不读写。 | 未出现 |
 | <a id="u-bc2d0fe655"></a>`$.apple_market.listings` | array | 1 | 长度 0 |  |  |
 | <a id="u-321761ab0d"></a>`$.apple_market.offers` | array | 1 | 长度 0 |  |  |
@@ -314,7 +314,7 @@
 | <a id="u-c6c0f1dab2"></a>`$.apple_market.auctions` | array | 1 | 长度 0 |  |  |
 | <a id="u-0312d947b6"></a>`$.apple_market.swaps` | array | 1 | 长度 0 |  |  |
 | <a id="u-dc1a454450"></a>`$.apple_market.sales` | array | 1 | 长度 0 |  |  |
-| <a id="u-e77126d511"></a>`$.profiles` | object | 1 | 0 个键 | 玩家编号 → 公开资料的映射，种子里是空对象。存档字段无人读取；`codeRefs` 命中的是 `app/stubs.js` 里 `serialLookupResponse`、`broadcastsResponse` 桩响应中的同名键。 | stubs.js: 43,61 |
+| <a id="u-e77126d511"></a>`$.profiles` | object | 1 | 0 个键 | 玩家编号 → 公开资料的映射，种子里是空对象。存档字段无人读取；`codeRefs` 命中的是 `app/stubs.js` 里 `serialLookupResponse`、`broadcastsResponse` 桩响应中的同名键。 | stubs.js: 45,63 |
 | <a id="u-0661271505"></a>`$.avatar_keys` | array | 1 | 长度 0 | 原版可选作头像的卡片 key 列表，种子里是空数组；当前代码不读写（前端头像只显示 `account.email_hint` 的首字母或「缘」字）。 | 未出现 |
 | <a id="u-f291c0798d"></a>`$.unlocked` | array | 1 | 长度 0 | 已点亮图鉴的卡片 key 数组，初始为空。`drawCore` 第一次抽到某张卡时追加（即使这一张被自动回收也算点亮），并在响应里返回本次的 `new_unlocked`；前端 `renderDrawShowcase`、`renderInventoryView`、`renderCollectionView` 用它显示「已点亮 N / 784」以及图鉴格子的锁定状态。 | draw.js: 288,289,331,385；app.js: 714,721,726,729,816,817,899,901,1059,1085,…共11；home.js: 65,66,67 |
 | <a id="u-2977fba754"></a>`$.claimed_series` | array | 1 | 长度 0 | 从名称看是原版已领取整期收集奖励的期号列表，种子里是空数组；当前后端和前端都不读写。 | 未出现 |

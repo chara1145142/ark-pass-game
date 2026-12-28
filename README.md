@@ -35,7 +35,7 @@
 
 ## 技术栈
 
-- Node.js 20（ESM）+ Fastify 5
+- Node.js 20、22 或 23（ESM）+ Fastify 5
 - SQLite（better-sqlite3，WAL 模式），启动时自动建表
 - 原生 JavaScript / CSS / HTML，无前端打包步骤
 - systemd + nginx
@@ -68,7 +68,7 @@ design/                      3D 卡面视觉原型、卡面生成/渲染脚本�
 
 ## 快速搭建
 
-要求：Linux（Debian/Ubuntu 为例）、Node.js 20+、nginx、npm、git、systemd。
+要求：Linux（Debian/Ubuntu 为例）、Node.js 20、22 或 23、nginx、npm、git、systemd。更新的 Node 版本装不上数据库组件 better-sqlite3，或者要自己编译。
 
 ```bash
 # 1. 取仓库到 /opt/ark-game（bootstrap 默认使用此路径）
@@ -107,14 +107,21 @@ http://your-domain.example/_v024/minigames/pass/
 - 每日卡池轮换倒计时默认按北京时间每天 04:00 刷新；如需改时间，在 `/etc/ark-game.env` 设置 `ARK_DAILY_RESET_HOUR`（0–23）。
 - 线上 SQLite 数据库、真实账号、会话、设备映射、备份、服务器密钥、GitHub 凭据均**不在仓库中**。
 
-## 手动运行（开发）
+## 本地运行（开发）
+
+Windows、macOS、Linux 都可以，不用装 nginx。需要 Node.js 20、22 或 23，更新的版本装不上数据库组件。
 
 ```bash
 npm ci
-ARK_HOST=127.0.0.1 ARK_PORT=3010 ARK_DB_PATH=./data/dev.sqlite node app/server.js
+npm run dev
 ```
 
-API 前缀为 `/api`；生产环境 nginx 将 `/_v024/minigames/pass/api/` 反向代理到 `127.0.0.1:3010`。前端是由 nginx 静态提供的 `public/_v024/minigames/pass/`。
+等终端显示网址后打开 `http://127.0.0.1:8080/`，点游客进入就能玩。第一次启动要先生成一周的行情，约十几秒。存档在 `data/dev.sqlite`，停掉后删除它就从头开始。改了网页刷新就行，改了 `app/` 要重新启动。
+
+- 换网页端口：环境变量 `ARK_DEV_PORT`；服务端另占 3010，用 `ARK_PORT` 换。
+- 用手机在同一个局域网里看：环境变量 `ARK_DEV_HOST` 设为 `0.0.0.0`，手机打开电脑的局域网地址。
+
+`npm run dev` 只用于开发。正式部署时由 nginx 提供 `public/_v024/minigames/pass/`，并把 `/_v024/minigames/pass/api/` 转发到 `127.0.0.1:3010/api/`；只启动服务端用 `npm start`。
 
 ## 模拟股市
 
@@ -204,12 +211,9 @@ node app/admin.js market-status
 ## 设计/卡面脚本
 
 - `design/card3d/`：3D 检视原型（HTML/CSS、样例素材、截图）。
-- `design/card3d-all/`：卡面数据解析、下载、渲染脚本，运行需要 Node.js + Playwright + Python/Pillow。
-- `design/card3d-all/make-cutout.py`：精一卡面共用一张底图，用它把人物从成品卡面里抠成透明立绘，并给所有卡面做缩略图；换了卡面先跑它，再跑下面的深度图，最后把 `app/catalog.js` 的 `ART_VERSION` 加 1。
-- `design/card3d-all/make-stars.py`：把卡面上的品质标画成星星，并从 5 星卡做出红色和白色棱彩两种 6 星卡；整套换卡面时在 `make-cutout.py` 和 `make-depth.py` 之后跑，新增有 5 星卡的干员后也要跑。
-- `design/card3d-all/make-people.py`：`make-stars.py` 自动认人物，个别画面会认错，用它按指定的位置重新抠出人物；要在 `make-stars.py` 之前跑。
-- `design/card3d-all/make-depth.py`：给 3 星及以上的卡面生成深度图（`media/card-depth/`），换了立绘要重新生成；模型和用法写在脚本开头。
-- 原始 784 张卡面素材已经随 `public/.../media/` 提供，通常不需要重新生成。
+- `design/card3d-all/make-cards.py`：一条命令做卡，用法见下面的「做卡」。
+- `design/card3d-all/` 里的 `build-cards.mjs`、`resolve-*.mjs`、`render-*` 是早先版式的卡面脚本，需要另装 Playwright；现在的 2–5 星卡面是外部成套换入的，仓库里没有从头画它们的脚本。
+- 全部卡面素材已经随 `public/.../media/` 提供，只玩或改游戏不需要重新生成。
 - 预览合集 `ark-pass-card-v6.1-previews.zip` 超过 GitHub 单文件限制，已拆成两个均小于 100 MB 的分卷，放在 `design/card3d-all/`：
   - `ark-pass-card-v6.1-previews.zip.part-00`（94,371,840 bytes）
   - `ark-pass-card-v6.1-previews.zip.part-01`（81,275,265 bytes）
@@ -230,6 +234,42 @@ node app/admin.js market-status
     ```
   - 解压前必须先合并；`design/card3d-all/README.md` 也保留了生成脚本。
 - 设计脚本通过环境变量指定地址：`ARK_PASS_API_BASE`（默认 `http://127.0.0.1:3010`）和 `ARK_PASS_PUBLIC_BASE`（默认 `http://127.0.0.1/_v024/minigames/pass`），不要在脚本中写死服务器地址或 IP。
+
+### 做卡
+
+从 2–5 星的成品卡面做出其余素材：精一立绘、缩略图、深度图和两种六星卡。需要 Python 3.9 以上，不用显卡。
+
+```bash
+pip install -r design/card3d-all/requirements.txt
+python design/card3d-all/make-cards.py
+```
+
+它会看缺什么就补什么，已有的不动。模型自动下载到 `.tools/card-models/`，只下用得到的，全部约 1.2 GB，断了再运行会接着下。连不上 huggingface.co 时，把环境变量 `HF_ENDPOINT` 设成镜像的网址。
+
+| 想做的事 | 做法 |
+|---|---|
+| 重做某一张 | 删掉它的图再运行。六星卡删 `media/card-faces/` 里的卡面，深度图删 `media/card-depth/` 里的，精一立绘删 `media/card-art/` 里的 |
+| 六星卡的人物认错了 | 在 `make-people.py` 的 `SPOTS` 里给这位干员标几个点（人物上的、背景上的），删掉 `.tools/card-work/` 和这位干员的两张六星卡面再运行 |
+| 2–5 星卡面整套换过 | `python design/card3d-all/make-cards.py --all`，全部重做，会覆盖现有的图。`SPOTS` 是照现在的画面标的，换了画面要重新标 |
+
+重做过已有的图，要把 `app/catalog.js` 的 `ART_VERSION` 加 1，不然玩家会看到浏览器里的旧图。
+
+它依次调用 `make-cutout.py`（抠精一立绘、做缩略图）、`make-depth.py`（深度图）、`make-people.py`（重抠自动认不准的人物）和 `make-stars.py`（画星星、做六星卡），单独的用法写在各自开头。
+
+### 加新干员
+
+1. 在 `data/catalog.json` 对应期数的 `operators` 里加一项，字段照旁边的写。`id` 不能和别人重复；`title` 是印在文件名里的英文名；`editions` 是 2–5 星卡的张数（1 或 2）；`core` 为 `true` 时两张是 4 星和 5 星，否则是 2 星和 3 星。
+2. 把素材放进同一个文件夹：
+   - `<id>_1.jpg`、`<id>_2.jpg`：精一、精二的成品卡面，700×1400，版式要和现有卡面完全一样，精一的背景也要是那张共用的深蓝底图。`editions` 为 1 时只要精一。
+   - `<id>_2.webp`：精二立绘，没有边框和文字，宽高 1:2，取景和精二卡面一致。
+3. 运行下面的命令。编号和星星会自动印上去（品质标外框的颜色照你给的卡面），两份 `card-assets.json` 也会自动更新；`core` 且 `editions` 为 2 的会一并做出两张六星卡。
+
+   ```bash
+   python design/card3d-all/make-cards.py --add 素材文件夹
+   ```
+4. 用 `npm run dev` 看效果。`test/account.test.mjs` 里 5 星卡的张数要跟着改，再运行 `npm test`；本文开头和页面公告里的张数也按需要更新。
+
+每一期原来都是 14 张。多放几张也能运行，只是这一期里每张的概率会变低。
 
 ## 数据与隐私
 

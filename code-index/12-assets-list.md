@@ -1,6 +1,6 @@
 # 图片素材逐条清单
 
-全部 4,493 张图片，每行一个文件。分组说明见 [图片素材（按目录）](11-assets.md)。
+全部 4,494 张图片，每行一个文件。分组说明见 [图片素材（按目录）](11-assets.md)。
 
 [← 返回索引首页](README.md)
 
@@ -19,12 +19,13 @@
 - **R11**：`app/catalog.js :: 模板 ./media/thumbs/${operator.id}_${stage}.jpg (L81)`
 - **R12**：`public/_v024/minigames/pass/index.html :: html:img[src]`
 
-## `design/card3d-all`（3）
+## `design/card3d-all`（4）
 
 | 文件 | 尺寸 | 字节 | blob | 引用 | 内容相同的文件 |
 |---|---|---|---|---|---|
 | <a id="f-8d04527fa1"></a>`_verify-0003_issue-01_w_e1.jpg` | 700×1400 | 189,048 | `1a08ebf2` | — |  |
 | <a id="f-b4490b702b"></a>`_verify-0036_issue-03_eyjafjalla_e2.jpg` | 700×1400 | 136,355 | `1621d45a` | — |  |
+| <a id="f-b2b74a8365"></a>`e1-ground.png` | 700×1400 | 520,419 | `dac29b7d` | — |  |
 | <a id="f-3fa827b61d"></a>`print-final-check.jpg` | 840×1332 | 473,627 | `bcb53b69` | — |  |
 
 ## `design/card3d/assets`（10）
