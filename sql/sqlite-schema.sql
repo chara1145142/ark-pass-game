@@ -249,3 +249,28 @@ WITH RECURSIVE old(card_key, serial) AS (
 )
 INSERT OR IGNORE INTO pass_stamps (card_key, serial) SELECT card_key, serial FROM old;
 INSERT OR IGNORE INTO schema_migrations (version) VALUES ('006_random_serial');
+
+
+-- Farm v54 friend requests and mutual friends (merged additive tables/indexes)
+CREATE TABLE IF NOT EXISTS friends (
+  player_a TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE,
+  player_b TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (player_a, player_b),
+  CHECK (player_a < player_b)
+);
+
+CREATE INDEX IF NOT EXISTS idx_friends_b ON friends(player_b);
+
+CREATE TABLE IF NOT EXISTS friend_requests (
+  from_id TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE,
+  to_id TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE,
+  status TEXT NOT NULL DEFAULT 'pending',
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (from_id, to_id),
+  CHECK (from_id <> to_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_friend_requests_to ON friend_requests(to_id, status);
+
+CREATE INDEX IF NOT EXISTS idx_idempotency_created ON idempotency(created_at);

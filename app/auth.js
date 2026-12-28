@@ -20,6 +20,7 @@ import {
 } from './password.js';
 import { forfeitPositions } from './market.js';
 import { newGuestState, serializeState } from './state.js';
+import { createInitialFarmState } from './farm.js';
 
 function isSecureRequest(req) {
   return req.protocol === 'https' ||
@@ -216,6 +217,7 @@ export async function createGuest(req) {
         const state = newGuestState(playerId, now);
         if (perks) Object.assign(state, { balance: 0, ...perks });
         else await conn.execute('INSERT INTO device_perks (device_hash) VALUES (?)', [deviceHash]);
+        state.farm = createInitialFarmState(Date.now(), Number(state.balance) || 0);
         const stateJson = serializeState(state);
         await conn.execute(
           'INSERT INTO players (player_id, state_json, version) VALUES (?, ?, 1)',

@@ -1,16 +1,16 @@
-﻿import { closeCardViewer, isCardViewerOpen, openCardViewer, passSeed } from './card-viewer.js?v=20261228-63';
-import { createMarketView } from './market.js?v=20261228-63';
-import { createFarmView } from './farm.js?v=20261228-63';
-import { createHomeView } from './home.js?v=20261228-63';
-import { coatOf } from './box-art.js?v=20261228-63';
-import { createDrawStage } from './draw-stage.js?v=20261228-63';
-import { playReveal, preloadReveal } from './reveal.js?v=20261228-63';
-import { createUpdater } from './update.js?v=20261228-63';
-import { avatarElement } from './avatar.js?v=20261228-63';
-import { openProfileEditor } from './profile-edit.js?v=20261228-63';
-import { copyText } from './copy.js?v=20261228-63';
-import { createTabGlide, glide, setSystemBars } from './motion.js?v=20261228-63';
-import { FINISHES, TIERS, TIER_NAME, finishOf, rankOf, tierClass, toneOf, wearGrade } from './pass-traits.js?v=20261228-63';
+import { closeCardViewer, isCardViewerOpen, openCardViewer, passSeed } from './card-viewer.js?v=20261229-55';
+import { createMarketView } from './market.js?v=20261229-55';
+import { createFarmView } from './farm.js?v=20261229-55';
+import { createHomeView } from './home.js?v=20261229-55';
+import { coatOf } from './box-art.js?v=20261229-55';
+import { createDrawStage } from './draw-stage.js?v=20261229-55';
+import { playReveal, preloadReveal } from './reveal.js?v=20261229-55';
+import { createUpdater } from './update.js?v=20261229-55';
+import { avatarElement } from './avatar.js?v=20261229-55';
+import { openProfileEditor } from './profile-edit.js?v=20261229-55';
+import { copyText } from './copy.js?v=20261229-55';
+import { createTabGlide, glide, setSystemBars } from './motion.js?v=20261229-55';
+import { TIERS, finishNameOf, finishOf, officialStars, rankOf, stageShortText, stageStatusText, starClass, starsText, tierClass, wearGrade, TIER_BUCKET_LABEL } from './pass-traits.js?v=20261229-55';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 
@@ -486,6 +486,37 @@ function poolInfo(series = S.selectedSeries) {
   };
 }
 
+/** 物品的大隐藏类型：0 无，1 猩红，2 殿堂。 */
+const hiddenOf = (item) => Math.max(0, Math.min(2, Number(item && item.hidden) || 0));
+const TIER_RANK = { common: 0, rare: 1, epic: 2, legendary: 3, ultimate: 4 };
+
+/** 大隐藏物品展示时，卡面/立绘改用该干员 :3（猩红）/ :4（殿堂）材质底图；其余元数据保持官方形态卡。 */
+function materialCardFor(card, item) {
+  if (!card) return card;
+  const hidden = hiddenOf(item);
+  if (!hidden) return card;
+  const mat = S.cardMap.get(`${card.id}:${hidden === 1 ? 3 : 4}`);
+  if (!mat) return { ...card, hidden };
+  return { ...card, hidden, face: mat.face, thumb: mat.thumb, art: mat.art, artKind: mat.artKind, pair: mat.pair, materialKey: mat.key };
+}
+
+function activeKeySet() {
+  return new Set((S.catalog?.issues || []).flatMap((issue) => issue.cards || []));
+}
+
+function activeCardCount() {
+  return activeKeySet().size;
+}
+
+function unlockedActiveCount() {
+  const keys = activeKeySet();
+  return (Array.isArray(S.state?.unlocked) ? S.state.unlocked : []).filter((key) => keys.has(key)).length;
+}
+
+function stageFormLabel(card) {
+  return stageStatusText(card) || '通行证';
+}
+
 function cardFaceSrc(card) {
   return (card && (card.face || card.thumb)) || '';
 }
@@ -541,7 +572,7 @@ function latestShowcaseSlot() {
 
 function openItemViewer(card, item, context = {}) {
   if (!card) return;
-  openCardViewer({ card, item, context, onClose: typeof context.onClose === 'function' ? context.onClose : null });
+  openCardViewer({ card: materialCardFor(card, item), item, context, onClose: typeof context.onClose === 'function' ? context.onClose : null });
 }
 
 function openInventoryViewer(instanceId) {
@@ -552,13 +583,15 @@ function openInventoryViewer(instanceId) {
 }
 
 function stageLabel(card) {
-  if (!card) return '';
-  return card.stage === 2 ? '阶段二' : '阶段一';
+  return stageFormLabel(card);
 }
 
-function rarityBadge(rarity) {
-  const key = TIERS.includes(rarity) ? rarity : 'common';
-  return `<span class="badge rarity ${key}">${TIER_NAME[key]}</span>`;
+function rarityBadge(cardOrRarity) {
+  if (cardOrRarity && typeof cardOrRarity === 'object') {
+    return `<span class="badge rarity ${starClass(cardOrRarity)}">${starsText(cardOrRarity)}</span>`;
+  }
+  const stars = cardOrRarity === 'ultimate' ? 6 : cardOrRarity === 'legendary' ? 5 : cardOrRarity === 'epic' ? 4 : 3;
+  return `<span class="badge rarity ostars-${stars}">${'★'.repeat(stars)}</span>`;
 }
 
 function absoluteOdds(series) {
@@ -577,12 +610,14 @@ function absoluteOdds(series) {
 function poolOdds(series, cards) {
   const odds = absoluteOdds(series);
   const ultimate = cards.some((card) => card.rarity === 'ultimate') ? S.catalog?.ultimate_odds?.[series === 0 ? 'mixed' : 'series'] || 0 : 0;
-  return [odds[0] - ultimate, ...odds.slice(1), ultimate];
+  const weights = [odds[0] - ultimate, ...odds.slice(1), ultimate].map((w, index) => (cards.some((card) => card.rarity === TIERS[index]) ? w : 0));
+  const total = weights.reduce((a, b) => a + b, 0);
+  return total > 0 ? weights.map((w) => w / total) : weights;
 }
 
 function getPoolCards(series) {
   if (!S.catalog) return [];
-  if (series === 0) return S.catalog.cards || [];
+  if (series === 0) return (S.catalog.cards || []).filter((card) => !card.retired);
   const issue = S.issueMap.get(Number(series));
   if (!issue) return [];
   return (issue.cards || []).map((key) => S.cardMap.get(key)).filter(Boolean);
@@ -711,8 +746,8 @@ function setBalance(balance) {
 
 function codexProgress() {
   return {
-    unlocked: Array.isArray(S.state?.unlocked) ? S.state.unlocked.length : 0,
-    total: Array.isArray(S.catalog?.cards) ? S.catalog.cards.length : 1062,
+    unlocked: unlockedActiveCount(),
+    total: activeCardCount() || 1062,
   };
 }
 
@@ -737,7 +772,7 @@ function recentCards(limit) {
     .slice(0, limit)
     .map((item) => {
       const card = S.cardMap.get(item.key);
-      return { id: item.instance_id, name: displayName(card, item.key), tier: tierClass(card, item.rarity || card?.rarity), html: cardFaceHtml(card, false) };
+      return { id: item.instance_id, name: displayName(card, item.key), tier: tierClass(card, item.rarity || card?.rarity), html: cardFaceHtml(materialCardFor(card, item), false) };
     });
 }
 
@@ -850,11 +885,18 @@ function renderActions() {
 function passTile(card, item, { key, attrs, fresh = false, sold = 0, lazy = true }) {
   const rarity = item.rarity || (card && card.rarity) || 'common';
   const name = displayName(card, key);
-  const finish = finishOf(rarity, item, passSeed(key, item.serial_number));
-  return `<article class="pass-tile ${esc(tierClass(card, rarity))}" tabindex="0" role="button" ${attrs} aria-label="查看 ${esc(name)} 的 3D 通行证">
-    <div class="art">${cardFaceHtml(card, lazy)}${fresh ? '<span class="tag-new">新</span>' : ''}${finish ? `<span class="tile-finish">${FINISHES[toneOf(card || { rarity })][finish]}</span>` : ''}${sold ? `<span class="tile-sold">已回收 +${sold}</span>` : ''}</div>
+  const hidden = hiddenOf(item);
+  const faceCard = materialCardFor(card, item);
+  const finish = hidden ? 0 : finishOf(rarity, item, passSeed(key, item.serial_number));
+  const finishName = finishNameOf(card, item);
+  const stShort = stageShortText(card) || '精一';
+  const stFull = stageFormLabel(card);
+  const scStage = Number(card?.stage) || 1;
+  const hiddenClass = hidden ? ` hidden-style hidden-${hidden === 1 ? 'crimson' : 'prism'}` : '';
+  return `<article class="pass-tile ${esc(tierClass(card, rarity))}${hiddenClass}" tabindex="0" role="button" ${attrs} aria-label="查看 ${esc(name)} ${esc(stFull)} ${starsText(card)} 的 3D 通行证">
+    <div class="art">${cardFaceHtml(faceCard, lazy)}<span class="tile-tags"><i class="stage-chip sc-stage-${scStage}">${esc(stShort)}</i>${fresh ? '<b class="tag-new">新</b>' : ''}</span>${(finish > 0 || hidden) && finishName ? `<span class="tile-finish">${esc(finishName)}</span>` : ''}${sold ? `<span class="tile-sold">已回收 +${sold}</span>` : ''}</div>
     <h3 title="${esc(name)}">${esc(name)}</h3>
-    <p><b>${TIER_NAME[rarity]}</b></p>
+    <p class="tile-stars"><b class="${starClass(faceCard)}">${starsText(card)}</b><span class="tile-stage-txt">${esc(stFull)}</span></p>
     <p class="tile-serial"><span>${wearGrade(Number(item.wear_float) || 0)}</span><span>#${pad(Number(item.serial_number || 0), 4)}</span></p>
   </article>`;
 }
@@ -896,8 +938,8 @@ function renderDrawView() {
 function renderInventoryView() {
   if (!S.state) return;
   const instances = Array.isArray(S.state.instances) ? S.state.instances : [];
-  const unlocked = Array.isArray(S.state.unlocked) ? S.state.unlocked.length : 0;
-  const total = S.catalog && Array.isArray(S.catalog.cards) ? S.catalog.cards.length : 1062;
+  const unlocked = unlockedActiveCount();
+  const total = activeCardCount() || 1062;
   refs.inventorySummary.textContent = `已点亮 ${unlocked} / ${total} · 持有 ${instances.length} 张`;
   if (!instances.length) {
     refs.inventoryList.innerHTML = '<div class="empty">还没有通行证。去“抽通行证”抽一发吧。</div>';
@@ -952,13 +994,14 @@ function renderCodexShowcase() {
     return;
   }
   const title = displayName(card, item.key);
-  const finish = FINISHES[toneOf(card)]?.[finishOf(card.rarity, item, passSeed(item.key, item.serial_number))];
+  const faceCard = materialCardFor(card, item);
+  const finishName = finishNameOf(card, item);
   refs.collectionShowcase.innerHTML = `<section class="showcase-panel ${esc(tierClass(card))}">
-    <button class="showcase-card" type="button" data-showcase-action="view" aria-label="查看 ${esc(title)} 的 3D 通行证">${cardFaceHtml(card, true)}</button>
+    <button class="showcase-card" type="button" data-showcase-action="view" aria-label="查看 ${esc(title)} 的 3D 通行证">${cardFaceHtml(faceCard, true)}</button>
     <div class="showcase-copy">
       <p class="showcase-kicker">我的展示 · ${selected.custom ? '自选' : '成色最好'}</p>
       <h3>${esc(title)}</h3>
-      <p class="showcase-meta"><b>${esc(TIER_NAME[card.rarity] || '')}${finish ? ` · ${finish}` : ''}</b><span>${wearGrade(Number(item.wear_float || 0))} ${esc(wearParts(item.wear_float).percent)}</span><span>No.${pad(item.serial_number, 4)}</span></p>
+      <p class="showcase-meta"><b class="${starClass(faceCard)}">${starsText(card)}</b>${finishName ? ` · ${esc(finishName)}` : ''} · ${esc(stageFormLabel(card))}<span>${wearGrade(Number(item.wear_float || 0))} ${esc(wearParts(item.wear_float).percent)}</span><span>No.${pad(item.serial_number, 4)}</span></p>
       <div class="showcase-actions">
         <button class="showcase-action primary" type="button" data-showcase-action="pick">换一张</button>
         <button class="showcase-action" type="button" data-showcase-action="share">复制链接</button>
@@ -973,12 +1016,13 @@ function showcaseOptionMarkup(item, currentId) {
   const card = S.cardMap.get(item.key);
   if (!card) return '';
   const wear = wearParts(item.wear_float);
+  const faceCard = materialCardFor(card, item);
   const active = Number(currentId) === Number(item.instance_id);
   return `<button class="showcase-option${active ? ' active' : ''}" type="button" data-showcase-instance="${esc(item.instance_id)}">
-    <span class="showcase-option-art">${cardFaceHtml(card, true)}</span>
+    <span class="showcase-option-art">${cardFaceHtml(faceCard, true)}</span>
     <span class="showcase-option-info">
       <strong>${esc(displayName(card, item.key))}</strong>
-      <small>${TIER_NAME[card.rarity]} · #${pad(item.serial_number, 4)} · 磨损 ${esc(wear.raw)} / ${esc(wear.percent)}</small>
+      <small>${starsText(card)} · ${esc(stageFormLabel(card))} · #${pad(item.serial_number, 4)} · 磨损 ${esc(wear.raw)} / ${esc(wear.percent)}</small>
     </span>
     <span class="showcase-option-mark">${active ? '当前展示' : '选择'}</span>
   </button>`;
@@ -1057,7 +1101,28 @@ function renderCollectionView() {
   buildCollectionSelect();
   renderCodexShowcase();
   const unlocked = new Set(Array.isArray(S.state.unlocked) ? S.state.unlocked : []);
-  const total = Array.isArray(S.catalog.cards) ? S.catalog.cards.length : 1062;
+  const keys = activeKeySet();
+  const unlockedActive = [...unlocked].filter((key) => keys.has(key)).length;
+  const total = activeCardCount() || 1062;
+  const hiddenMarks = new Map();
+  const addHiddenMark = (id, kind) => {
+    if (!id || !kind) return;
+    const mark = hiddenMarks.get(id) || {};
+    mark[kind] = true;
+    hiddenMarks.set(id, mark);
+  };
+  const hiddenHistory = S.state.hidden_unlocked && typeof S.state.hidden_unlocked === 'object' ? S.state.hidden_unlocked : {};
+  for (const [id, mark] of Object.entries(hiddenHistory)) {
+    if (!mark || typeof mark !== 'object') continue;
+    if (mark.crimson) addHiddenMark(id, 'crimson');
+    if (mark.prism) addHiddenMark(id, 'prism');
+  }
+  for (const item of ownedInstances()) {
+    const hidden = hiddenOf(item);
+    if (!hidden) continue;
+    const itemCard = S.cardMap.get(item.key);
+    if (itemCard) addHiddenMark(itemCard.id, hidden === 1 ? 'crimson' : 'prism');
+  }
   const issueNumber = Number(S.collectionIssue || 0);
   const issueList = issueNumber === 0
     ? [...(S.catalog.issues || [])].sort((a, b) => Number(a.number) - Number(b.number))
@@ -1083,15 +1148,24 @@ function renderCollectionView() {
     const pairs = groups.map((group) => {
       const forms = group.cards.map((card) => {
         const owned = unlocked.has(card.key);
-        return `<button class="dex-form${owned ? '' : ' locked'}" type="button" data-card-key="${esc(card.key)}" aria-label="查看 ${esc(displayName(card, group.title))} ${TIER_NAME[card.rarity].length} 星通行证">
-          <span class="dex-face">${cardFaceHtml(card, true)}</span>
-          <span class="dex-form-meta">${TIER_NAME[card.rarity]}</span>
+        const formName = stageFormLabel(card);
+        const stShort = stageShortText(card) || '精一';
+        const scStage = Number(card.stage) || 1;
+        const marks = Number(card.stage) === 2 ? hiddenMarks.get(group.id) : null;
+        const hiddenBadges = marks
+          ? `<span class="dex-hidden-badges">${marks.crimson ? '<b class="dex-hidden-badge crimson">猩红</b>' : ''}${marks.prism ? '<b class="dex-hidden-badge prism">殿堂</b>' : ''}</span>`
+          : '';
+        return `<button class="dex-form${owned ? '' : ' locked'}" type="button" data-card-key="${esc(card.key)}" aria-label="查看 ${esc(displayName(card, group.title))} ${esc(formName)} ${starsText(card)}">
+          <span class="dex-face"><i class="dex-stage-chip sc-stage-${scStage}">${esc(stShort)}</i>${cardFaceHtml(card, true)}</span>
+          <span class="dex-form-meta">${esc(formName)} · <b class="${starClass(card)}">${starsText(card)}</b>${hiddenBadges}</span>
           <span class="dex-state">${owned ? '已点亮' : '未点亮'}</span>
         </button>`;
       }).join('');
+      const shapeLabel = `${['单', '双', '三', '四'][group.cards.length - 1] || group.cards.length}形态`;
+      const coreTag = group.id === 'char_002_amiya' ? '<em class="dex-core-tag">核心五星</em>' : '';
       return `<article class="dex-pair">
-        <div class="dex-pair-head"><strong>${esc(group.title)}</strong><span>${['单', '双', '三', '四'][group.cards.length - 1]}形态</span></div>
-        <div class="dex-forms">${forms}</div>
+        <div class="dex-pair-head"><strong>${esc(group.title)}${coreTag}</strong><span>${shapeLabel}</span></div>
+        <div class="dex-forms" data-count="${group.cards.length}">${forms}</div>
       </article>`;
     }).join('');
     return `<details class="dex-source" open data-source="${issue.number}">
@@ -1102,7 +1176,7 @@ function renderCollectionView() {
       <div class="dex-pairs">${pairs}</div>
     </details>`;
   }).join('');
-  refs.collectionSummary.textContent = `已点亮 ${unlocked.size} / ${total} · 共 ${groupCount} 组 / ${cardCount} 张${issueNumber ? ` · 源文件 ${pad(issueNumber, 2)}` : ''}`;
+  refs.collectionSummary.textContent = `已点亮 ${unlockedActive} / ${total} · 共 ${groupCount} 组 / ${cardCount} 张${issueNumber ? ` · 源文件 ${pad(issueNumber, 2)}` : ''}`;
   refs.collectionGrid.innerHTML = sections || '<div class="empty">没有找到这个源文件。</div>';
 }
 
@@ -1251,7 +1325,7 @@ function renderGuideView() {
 function renderActiveView() {
   if (!S.state) return;
   if (S.view === 'market') marketView.show();
-  else if (S.view === 'farm') farmView.show();
+  else if (S.view === 'farm') { window.location.href = './farm/'; return; }
   else if (S.view === 'guide') {
     renderGuideView();
     homeView.show();
@@ -1263,6 +1337,10 @@ function renderActiveView() {
 
 /** 切换页面。after 在新页面画好之后执行；quiet 为真时直接换，不播过渡。 */
 function setView(view, { after, quiet = false } = {}) {
+  if (view === 'farm') {
+    window.location.href = './farm/';
+    return;
+  }
   const from = S.view;
   const tabOf = (name) => (SUB_VIEWS.has(name) ? 'me' : name);
   const orderOf = (name) => refs.navLinks.findIndex((link) => link.dataset.view === tabOf(name));
@@ -1615,22 +1693,30 @@ async function performDraw(mode, extra = {}) {
     drawStage.hide();
     await playReveal(S.lastResults.map((result) => {
       const card = S.cardMap.get(result.key);
-      const rarity = (result.drawn && result.drawn.rarity) || (card && card.rarity) || 'common';
       const item = result.drawn || {};
+      const rarity = item.rarity || (card && card.rarity) || 'common';
       const seed = passSeed(result.key, item.serial_number);
-      const finish = finishOf(rarity, item, seed);
+      const hidden = hiddenOf(item);
+      const faceCard = materialCardFor(card, item);
+      const finish = hidden ? 0 : finishOf(rarity, item, seed);
+      const styleName = finishNameOf(card, item);
       return {
         rarity,
-        prism: card?.prism,
+        stage: Number(card?.stage) || 0,
+        hidden,
+        prism: hidden === 2 ? true : card?.prism,
+        stars: officialStars(card),
+        starsText: starsText(card),
+        stageText: stageStatusText(card),
         finish,
         name: displayName(card, result.key),
         title: card?.title,
-        sub: `${finish ? `${FINISHES[toneOf(card || { rarity })][finish]} · ` : ''}#${pad(Number(item.serial_number || 0), 4)} · 磨损 ${wearParts(item.wear_float).percent}`,
-        image: cardFaceSrc(card),
-        thumb: card?.thumb || '',
-        fallback: cardImageFallback(card),
-        cutout: card?.art,
-        pair: card?.pair,
+        sub: `${(finish > 0 || hidden > 0) && styleName ? `${styleName} · ` : ''}#${pad(Number(item.serial_number || 0), 4)} · 磨损 ${wearParts(item.wear_float).percent}`,
+        image: cardFaceSrc(faceCard),
+        thumb: faceCard?.thumb || '',
+        fallback: cardImageFallback(faceCard),
+        cutout: faceCard?.art,
+        pair: faceCard?.pair,
         fresh: Boolean(result.new),
         serial: item.serial_number,
         wear: Number(item.wear_float || 0),
@@ -1668,12 +1754,12 @@ function openAutoSellModal() {
   const rows = TIERS.map((tier) => {
     const t = tiers[tier];
     return `<div class="rule-row">
-      <label class="rule-label"><input type="checkbox" data-as-enabled="${tier}" ${t.enabled ? 'checked' : ''}><span>${TIER_NAME[tier]}</span></label>
+      <label class="rule-label"><input type="checkbox" data-as-enabled="${tier}" ${t.enabled ? 'checked' : ''}><span><i class="tier-dot td-${tier}"></i>${TIER_BUCKET_LABEL[tier]}</span></label>
       <label class="rule-label">保留磨损 &lt;<input type="number" min="0" max="5" step="0.000001" data-as-keep="${tier}" value="${t.keep ? (t.keep * 5).toFixed(6) : ''}" placeholder="0"></label>
     </div>`;
   }).join('');
   openModal('自动售卖规则', `
-    <p class="modal-note">规则只对之后开出的通行证生效。先点亮图鉴，再按星级与磨损决定是否回收；已回收的通行证不会进入“通行证仓库”。</p>
+    <p class="modal-note">规则只对之后开出的通行证生效。自动回收按卡池内部的“抽取权重档”和磨损执行，与卡片右上角按官方星级标注的星星不是同一分组；特殊款式与大隐藏（猩红/殿堂）不会被自动售卖。已回收的通行证不会进入“通行证仓库”。</p>
     <label class="rule-row"><span>启用自动售卖</span><input id="asEnabled" type="checkbox" ${cfg.enabled ? 'checked' : ''}></label>
     <div class="rule-group">
       <div class="rule-group-title">按星级设置保留阈值</div>
@@ -1714,7 +1800,7 @@ function openAutoSellModal() {
       };
     }
     if (config.enabled && !TIERS.some((tier) => config.tiers[tier].enabled)) {
-      errorNode.textContent = '启用自动售卖时，至少勾选一个星级。';
+      errorNode.textContent = '启用自动售卖时，至少勾选一个回收档位。';
       return;
     }
     const saveButton = body.querySelector('#asSave');
@@ -1739,30 +1825,43 @@ function openAutoSellModal() {
 
 function openOddsModal() {
   const series = S.selectedSeries;
-  const cards = getPoolCards(series);
-  const odds = poolOdds(series, cards);
-  const { serial } = S.catalog; // 钢印号的范围和小号概率
-  const counts = TIERS.map((tier) => cards.filter((card) => card.rarity === tier).length);
-  const rows = TIERS.map((tier, index) => {
-    const count = counts[index];
-    const probability = odds[index];
-    return `<tr>
-      <td>${rarityBadge(tier)}</td>
-      <td>${count}</td>
-      <td>${count ? formatPercent(probability) : '—'}</td>
-      <td>${count ? formatPercent(probability / count) : '—'}</td>
-    </tr>`;
-  }).join('');
+  const poolCards = getPoolCards(series);
+  const weights = poolOdds(series, poolCards);
+  const serial = S.catalog?.serial || { range: 10000, low: 100, low_odds: (100 / 10000) ** 1.25 };
+  const bucketCounts = TIERS.map((tier) => poolCards.filter((card) => card.rarity === tier).length);
+  const cardProb = (card) => {
+    const ti = TIERS.indexOf(card.rarity);
+    const bc = bucketCounts[ti] || 0;
+    return bc > 0 ? weights[ti] / bc : 0;
+  };
+  const rows = [];
+  for (let s = 1; s <= 6; s++) {
+    const group = poolCards.filter((card) => officialStars(card) === s);
+    if (!group.length) continue;
+    const totalProb = group.reduce((sum, card) => sum + cardProb(card), 0);
+    const ps = group.map(cardProb);
+    const minP = Math.min(...ps);
+    const maxP = Math.max(...ps);
+    const singleTxt = Math.abs(maxP - minP) < 1e-12 ? formatPercent(minP) : `${formatPercent(minP)}~${formatPercent(maxP)}`;
+    const sampleCard = group[0];
+    rows.push(`<tr>
+      <td><span class="badge rarity ${starClass(sampleCard)}">${'★'.repeat(s)}</span></td>
+      <td>${group.length}</td>
+      <td>${formatPercent(totalProb)}</td>
+      <td>${singleTxt}</td>
+    </tr>`);
+  }
   openModal(`概率表 · ${poolName(series)}`, `
-    <p class="modal-note">当前卡池：${esc(poolName(series))}，每抽 ${costFor(series)} 缘元。每次抽取独立，按固定绝对概率计算，不受之前抽取结果影响；单款概率 = 星级概率 ÷ 该星级款数。</p>
+    <p class="modal-note">当前卡池：${esc(poolName(series))}，每抽 ${costFor(series)} 缘元。卡片右上角与列表星标均为干员<strong>官方星级（1–6 星）</strong>，本表按官方星级汇总概率。</p>
     <table class="odds-table">
-      <thead><tr><th>星级</th><th>款数</th><th>星级概率（每抽）</th><th>单款概率（每抽）</th></tr></thead>
-      <tbody>${rows}</tbody>
+      <thead><tr><th>官方星级</th><th>池内款数</th><th>此星级合计概率</th><th>单款概率范围</th></tr></thead>
+      <tbody>${rows.join('')}</tbody>
     </table>
-    <p class="odds-note">每次抽取相互独立，先按绝对概率决定星级，再在该星级的通行证中等概率抽取；不设盒位或托盘机制。图鉴与持有记录会按实际结果更新。</p>
-    <p class="odds-note">款式与星级无关：每抽有 ${formatPercent(S.catalog?.finish_odds || 0)} 的概率出特殊款式，每个星级四种，机会均等；其余是默认款式：六星红卡叫猩红，六星棱彩卡叫殿堂，其他星级叫素面。特殊款式不会被自动售卖。</p>
-    <p class="odds-note">磨损与星级无关。默认款式单抽容易出磨损高的旧卡，平均约 65%；十连以上成色更好，平均约 44%，都有机会抽到崭新或战痕累累的。特殊款式成色更好，平均约 20%，最高 50%。</p>
-    <p class="odds-note">钢印号从 0001 到 ${pad(serial.range - 1, 4)} 随机，同一款不会重复，号码越小越难出，0520、1314 这类有特殊含义的号也更难出。小于 ${pad(serial.low, 4)} 的只出现在特殊款式上，每抽约 ${(serial.low_odds * 100).toFixed(2)}%。0000 不会抽到。</p>
+    <p class="odds-note">计算口径：服务端按卡池内部抽取权重桶独立抽桶、再在桶内等概率抽款（每次独立固定概率）。同一官方星级内的不同卡若分属不同权重桶，单款概率不同，因此“单款概率范围”列出该星级内最低～最高单款概率；各官方星级“合计概率”相加为 100%。</p>
+    <p class="odds-note">普通特殊模板按干员官方星级查表：1–3 星共用「流光 / 珠光 / 星点 / 柔晕」，4 星「镭射 / 水纹 / 立体 / 光栅」，5 星「极光 / 星河 / 碎冰 / 虹彩」，6 星精一精二统一「星轨 / 镜湖 / 引力 / 熔金」。每抽 ${formatPercent(1 - (S.catalog?.finish_odds || 0))} 为「素面」，${formatPercent(S.catalog?.finish_odds || 0)} 出普通特殊模板（适格大隐藏卡中有 5% 内部份额进入大隐藏）；特殊款式不自动售卖。</p>
+    <p class="odds-note">大隐藏漏斗：仅官方 6 星精二与阿米娅精二参与。命中 ${formatPercent(S.catalog?.finish_odds || 0.1)} 特殊模板后再以 H=${formatPercent(S.catalog?.hidden_share || 0.05)} 进入大隐藏（猩红/殿堂 1:1，finish 为 0，hidden 为 1/2）；不自动售卖，享受低磨损与小于 ${pad(serial.low, 4)} 小号钢印资格，星标为官方颗数亮金。</p>
+    <p class="odds-note">磨损规则：素面单抽偏旧（平均约 65%），十连及以上偏新（平均约 44%）；特殊款式与大隐藏偏新（平均约 20%，最高 50%）。</p>
+    <p class="odds-note">钢印号初始在 0001 到 ${pad(serial.range - 1, 4)} 内随机（发满后扩位），同一款不会重复；小于 ${pad(serial.low, 4)} 的号只出现在特殊款式与大隐藏上，0000 仅后台手动发放。</p>
     <div class="modal-actions"><button id="oddsClose" class="btn" type="button">关闭</button></div>
   `);
   refs.modalBody.querySelector('#oddsClose').addEventListener('click', closeModal);

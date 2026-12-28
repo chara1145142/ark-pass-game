@@ -4,8 +4,18 @@ import { closeDb, query } from './db.js';
 import { HttpError } from './errors.js';
 import { checkRate } from './limits.js';
 import { getCatalogPayload, quoteKeysForSeries } from './catalog.js';
-import { draw, setAutoSell } from './draw.js';
-import { farmAction, farmSocial, farmState, readInbox, setFollow, stealCrop, visitFarm } from './farm.js';
+import { draw, setAutoSell, setNickname } from './draw.js';
+import {
+  farmAction,
+  getFarmSocial,
+  getFarmState,
+  readInbox,
+  sendFriendRequest,
+  respondFriendRequest,
+  removeFriend,
+  stealFarm,
+  visitFarm,
+} from './farm.js';
 import {
   closePosition,
   marketRank,
@@ -41,6 +51,7 @@ import {
 } from './stubs.js';
 import { nowSec } from './util.js';
 import { claimCheckin, claimRelief, welfareStatus } from './welfare.js';
+import { runMaintenance } from './maintenance.js';
 
 const app = Fastify({
   logger: { level: config.logLevel },
@@ -182,19 +193,58 @@ app.post('/api/market_rank', async (req) => {
   return marketRank(session);
 });
 
-// 农庄：读存档会顺带推进时间，动作由 body.action 区分。
-async function farmCall(req, handler) {
+// Farm v54：模块化农庄接口，仅由独立农场页 /farm/ 懒加载调用；主站状态不携带 farm 数组。
+app.post('/api/farm/state', async (req) => {
   const session = await requireSession(req);
-  checkRate(req, 'farm', 240, 60);
-  return handler(session, req.body || {});
-}
-app.post('/api/farm/state', (req) => farmCall(req, farmState));
-app.post('/api/farm/action', (req) => farmCall(req, farmAction));
-app.post('/api/farm/social', (req) => farmCall(req, (session) => farmSocial(session)));
-app.post('/api/farm/follow', (req) => farmCall(req, setFollow));
-app.post('/api/farm/visit', (req) => farmCall(req, visitFarm));
-app.post('/api/farm/steal', (req) => farmCall(req, stealCrop));
-app.post('/api/farm/inbox_read', (req) => farmCall(req, (session) => readInbox(session)));
+  const payload = await getFarmState(session);
+  payload.serverNow = Date.now();
+  return payload;
+});
+
+app.post('/api/farm/action', async (req) => {
+  const session = await requireSession(req);
+  return farmAction(session, req.body || {});
+});
+
+app.post('/api/farm/social', async (req) => {
+  const session = await requireSession(req);
+  return getFarmSocial(session);
+});
+
+app.post('/api/farm/friend/request', async (req) => {
+  const session = await requireSession(req);
+  return sendFriendRequest(session, req.body || {});
+});
+
+app.post('/api/farm/friend/respond', async (req) => {
+  const session = await requireSession(req);
+  return respondFriendRequest(session, req.body || {});
+});
+
+app.post('/api/farm/friend/remove', async (req) => {
+  const session = await requireSession(req);
+  return removeFriend(session, req.body || {});
+});
+
+app.post('/api/farm/visit', async (req) => {
+  const session = await requireSession(req);
+  return visitFarm(session, req.body || {});
+});
+
+app.post('/api/farm/steal', async (req) => {
+  const session = await requireSession(req);
+  return stealFarm(session, req.body || {});
+});
+
+app.post('/api/farm/inbox/read', async (req) => {
+  const session = await requireSession(req);
+  return readInbox(session);
+});
+
+app.post('/api/rename', async (req) => {
+  const session = await requireSession(req);
+  return setNickname(session, req.body || {});
+});
 
 // 每日签到与每周低保。
 app.post('/api/welfare', async (req) => {
@@ -334,6 +384,7 @@ async function shutdown(signal) {
   closing = true;
   app.log.info({ signal }, 'shutting down');
   try {
+    clearInterval(maintenanceTimer);
     await app.close();
     await stopMarket();
   } finally {
@@ -350,6 +401,11 @@ process.on('SIGTERM', () => { shutdown('SIGTERM').catch(() => process.exit(1)); 
 
 try {
   await query('SELECT 1');
+  await runMaintenance().catch((error) => app.log.warn(error, 'startup maintenance failed'));
+  const maintenanceTimer = setInterval(() => {
+    runMaintenance().catch((error) => app.log.warn(error, 'maintenance failed'));
+  }, 30 * 60 * 1000);
+  maintenanceTimer.unref?.();
   await startMarket(app.log);
   await app.listen({ host: config.host, port: config.port });
   app.log.info({ host: config.host, port: config.port }, 'ark-game API listening');

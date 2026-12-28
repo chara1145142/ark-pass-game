@@ -1004,3 +1004,78 @@ body.card-viewer-open { overflow: hidden; }
 .delete-guest-target span { color: var(--faint); font-size: 10px; }
 .delete-guest-target strong { color: var(--text); font-size: 15px; letter-spacing: .04em; }
 .delete-guest-target small { color: var(--danger); font-size: 9px; }
+
+/* === v54 official stars / hidden card UI badges (scoped additive rules) === */
+.guide-slide-glyph { position: absolute;
+  right: 48px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  color: rgba(255, 255, 255, .56);
+  font-size: 190px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.08em;
+  pointer-events: none;
+  user-select: none; }
+body.game-open.theme-dark .guide-slide-glyph { color: rgba(242, 200, 75, .16); }
+.dex-forms[data-count="3"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dex-forms[data-count="3"] > .dex-form:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: calc(50% - 3.5px); justify-self: center; width: 100%; }
+.ostars-1 { color: #c4ccd4 !important; }
+.ostars-2 { color: #e2eaf0 !important; }
+.ostars-3 { color: #6ec3ff !important; }
+.ostars-4 { color: #c69cff !important; }
+.ostars-5 { color: #f2c138 !important; }
+.ostars-6 { color: #ffe14d !important; }
+.ostars-hidden { color: #ffe14d !important; }
+body.theme-light .ostars-1 { color: #5d6b7a !important; }
+body.theme-light .ostars-2 { color: #3f7a8c !important; }
+body.theme-light .ostars-3 { color: #1670c8 !important; }
+body.theme-light .ostars-4 { color: #7d3fd4 !important; }
+body.theme-light .ostars-5 { color: #946707 !important; }
+body.theme-light .ostars-6 { color: #a67c00 !important; }
+body.theme-light .ostars-hidden { color: #a67c00 !important; }
+.stage-chip, .dex-stage-chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 2px 6px; border-radius: 5px; font-style: normal; font-weight: 800;
+  font-size: 10px; line-height: 1.4; letter-spacing: .03em; white-space: nowrap; pointer-events: none;
+}
+.sc-stage-1 { background: rgba(12, 16, 24, .84); color: #e6eef8; border: 1px solid rgba(212, 222, 236, .5); }
+.sc-stage-2 { background: linear-gradient(135deg, #f8d878, #e5ab2f); color: #1e1602; border: 1px solid rgba(255, 242, 190, .95); box-shadow: 0 2px 8px rgba(242, 200, 75, .28); }
+.sc-stage-3 { background: rgba(164, 24, 30, .92); color: #ffe9cc; border: 1px solid rgba(255, 128, 105, .75); }
+.sc-stage-4 { background: rgba(248, 250, 255, .95); color: #3e2a78; border: 1px solid rgba(150, 130, 255, .85); }
+.tile-tags { position: absolute; top: 6px; left: 6px; z-index: 2; display: flex; align-items: center; gap: 4px; pointer-events: none; }
+.tile-tags .tag-new { position: static; display: inline-flex; align-items: center; font-style: normal; }
+.pass-tile .tile-stars { display: flex; align-items: baseline; gap: 6px; flex-wrap: nowrap; }
+.pass-tile .tile-stars b { font-size: 12px; letter-spacing: .04em; font-weight: 700; }
+.tile-stage-txt { color: var(--text); font-size: 11px; font-weight: 600; }
+.tile-style-txt { color: var(--faint); font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dex-stage-chip { position: absolute; top: 5px; left: 5px; z-index: 2; font-size: 9px; padding: 1px 5px; }
+.tier-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+.td-common { background: #b8c0c8; }
+.td-rare { background: #6ec3ff; }
+.td-epic { background: #c69cff; }
+.td-legendary { background: #ffd666; }
+.td-ultimate { background: #ff9238; }
+.dex-hidden-badges { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: 4px; }
+.dex-hidden-badge { display: inline-block; padding: 0 5px; border-radius: 5px; font-size: 10px; font-weight: 700; line-height: 1.6; font-style: normal; }
+.dex-hidden-badge.crimson { background: linear-gradient(135deg, #c4312c, #7c1717); color: #ffe14d; }
+.dex-hidden-badge.prism { background: linear-gradient(100deg, #ff9dbd, #ffe88c, #8fcaff, #c9b1ff); color: #1c1c2e; }
+.dex-core-tag { display: inline-block; margin-left: 6px; padding: 0 5px; border-radius: 5px; font-size: 10px; font-style: normal; font-weight: 700; background: linear-gradient(135deg, #f8d878, #e5ab2f); color: #1e1602; vertical-align: middle; }
+.pass-tile.hidden-style.hidden-crimson { box-shadow: inset 0 0 0 1px rgba(214, 66, 60, .7), 0 0 14px rgba(190, 40, 36, .25); }
+.pass-tile.hidden-style.hidden-prism { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 0 14px rgba(190, 160, 255, .35); }
+
+.pass-tile .art { position: relative; }
+.pass-tile .tile-tags { position: absolute; top: 6px; left: 6px; right: 6px; z-index: 3; display: flex; justify-content: space-between; align-items: flex-start; gap: 4px; pointer-events: none; }
+.pass-tile .tile-tags .tag-new { position: static; margin-left: auto; }
+.pass-tile .tile-stars { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pass-tile .tile-stage-txt { font-size: 11px; color: var(--muted, #8a919c); font-weight: 500; }
+.badge.rarity.ostars-1, .badge.rarity.ostars-2, .badge.rarity.ostars-3, .badge.rarity.ostars-4, .badge.rarity.ostars-5, .badge.rarity.ostars-6 { background: rgba(255,255,255,.08); }
+.dex-face { position: relative; display: block; }
+.dex-face .dex-stage-chip { position: absolute; top: 6px; left: 6px; z-index: 2; }
+.dex-hidden-badges { display: inline-flex; gap: 3px; margin-left: 4px; }
+.dex-hidden-badge { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-weight: 700; }
+.dex-hidden-badge.crimson { background: rgba(180,30,36,.85); color: #ffe9cc; }
+.dex-hidden-badge.prism { background: linear-gradient(90deg, #f6d8ff, #d8ecff); color: #2f2352; }
+.dex-core-tag { margin-left: 6px; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-style: normal; color: #1e1602; background: #f2c84b; vertical-align: middle; }
+
