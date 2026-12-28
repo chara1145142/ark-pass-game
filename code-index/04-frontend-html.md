@@ -8,181 +8,87 @@
 
 | 文件 | 行数 | 单元 | 小结 |
 |---|---|---|---|
-| [`public/_v024/minigames/pass/farm/bee.svg`](#f-c52e45fae2) | 1 | 1 | 蜂箱的 SVG 图标，经 `farm-art.js` 的 `art('bee')` 用在牧场卡片和挑选弹窗。 |
-| [`public/_v024/minigames/pass/farm/carp.svg`](#f-703c0c0de7) | 1 | 1 | 青鲤的 SVG 图标，经 `art('carp')` 用作鱼塘里的游鱼和投苗弹窗图标。 |
-| [`public/_v024/minigames/pass/farm/corn.svg`](#f-a12c4377e3) | 1 | 1 | 玉米的 SVG 图标，用于种子栏、成熟田块、仓房、客栈食材清单和牧场的玉米库存。 |
-| [`public/_v024/minigames/pass/farm/cow.svg`](#f-011a1d0a11) | 1 | 1 | 奶牛的 SVG 图标，用于牧场卡片和挑选弹窗。 |
-| [`public/_v024/minigames/pass/farm/hen.svg`](#f-5e47a61ebc) | 1 | 1 | 芦花鸡的 SVG 图标，用于牧场卡片和挑选弹窗。 |
-| [`public/_v024/minigames/pass/farm/koi.svg`](#f-90988dfe44) | 1 | 1 | 锦鲤的 SVG 图标，用作鱼塘游鱼和投苗弹窗图标。 |
-| [`public/_v024/minigames/pass/farm/nuomi.svg`](#f-06b6f870e8) | 1 | 1 | 糯米的 SVG 图标，用于种子栏、成熟田块、仓房和客栈食材清单。 |
-| [`public/_v024/minigames/pass/farm/nuomituanzi.svg`](#f-ace97e9139) | 1 | 1 | 菜品「糯米团子」的手绘图标，200×200 的 SVG，由 `farm-art.js` 按菜品 id 引用。 |
-| [`public/_v024/minigames/pass/farm/pearl.svg`](#f-29d15a5fb5) | 1 | 1 | 珍珠的 SVG 图标，用于仓房和客栈食材清单。 |
-| [`public/_v024/minigames/pass/farm/perch.svg`](#f-e42396219e) | 1 | 1 | 河鲈的 SVG 图标，用作鱼塘游鱼和投苗弹窗图标。 |
-| [`public/_v024/minigames/pass/farm/sheep.svg`](#f-021c63edad) | 1 | 1 | 湖羊的 SVG 图标，用于牧场卡片和挑选弹窗。 |
-| [`public/_v024/minigames/pass/farm/tangzifanqie.svg`](#f-528adfb6f1) | 1 | 1 | 菜品「糖渍番茄」的手绘图标，200×200 的 SVG，由 `farm-art.js` 按菜品 id 引用。 |
-| [`public/_v024/minigames/pass/farm/wool.svg`](#f-b098b6ae7c) | 1 | 1 | 羊毛的 SVG 图标，用于牧场的可收取气泡和仓房。 |
-| [`public/_v024/minigames/pass/farm/zhenzhulianggao.svg`](#f-cf577b93f2) | 1 | 1 | 菜品「珍珠糯米糕」的 SVG 图标，用在客栈客人点单卡片上。 |
+| [`public/_v024/minigames/pass/farm/index.html`](#f-9b1cdd7149) | 126 | 48 | 独立农庄页 HTML 骨架（farm/index.html）：独立农庄小记页面的入口文档，包含顶栏（品牌、日期天气、缘元与全屏按钮）、左侧六页导航栏、空的主工作区容器 #work… |
 | [`public/_v024/minigames/pass/favicon.svg`](#f-6aa6de3e21) | 17 | 1 | 站点图标：挂着织带的「缘」字通行证，朱红渐变底。被 `index.html`、`showcase.html` 的 `<link rel="icon">`、页面里的品牌图标和 `m… |
 | [`public/_v024/minigames/pass/fonts/OFL.txt`](#f-15f4e6ff82) | 100 | 1 | 本目录四个字体（Outfit、Bebas Neue、Noto Sans SC、Noto Serif SC）的版权声明与 SIL Open Font License 1.1 授权文… |
 | [`public/_v024/minigames/pass/fonts/print-latin.woff2`](#f-2b6f18994a) | 51 | 1 | 盒面与界面数字用的拉丁印刷体：Outfit 的可变字重子集，在 `ui.css` 里叫 `Pass Print`。 |
 | [`public/_v024/minigames/pass/fonts/print-narrow.woff2`](#f-4dd4c61e8b) | 22 | 1 | 盒面与挂绳用的窄体英文：Bebas Neue 的子集，在 `ui.css` 里叫 `Pass Narrow`。 |
 | [`public/_v024/minigames/pass/fonts/print-sc.woff2`](#f-81ecbd5067) | 125 | 1 | 盒面汉字用的黑体：Noto Sans SC 的可变字重子集，在 `ui.css` 里叫 `Pass Print SC`。 |
 | [`public/_v024/minigames/pass/fonts/yyz-serif.woff2`](#f-7398ebf86a) | 5 | 1 | 品牌名、登录标题和印章用的宋体：思源宋体粗体的子集，在 `ui.css` 里叫 `YYZ Serif`。 |
-| [`public/_v024/minigames/pass/index.html`](#f-25dac52eed) | 506 | 206 | 主应用的单页骨架，线上由 nginx 在 `/_v024/minigames/pass/` 以 `Cache-Control: no-store` 提供。它静态声明了全部顶层区域… |
+| [`public/_v024/minigames/pass/index.html`](#f-25dac52eed) | 506 | 206 | 主游戏单页骨架 HTML（游戏目录下的 index.html）：单页应用顶层结构，静态声明启动屏、登录/注册入口、游戏主界面外壳（顶栏、标签导航与各主视图容器）、通用弹窗与轻提示… |
 | [`public/_v024/minigames/pass/manifest.webmanifest`](#f-496277817a) | 13 | 14 | Web App Manifest（PWA 清单），由 `index.html` 的 `<link rel="manifest" href="./manifest.webmanif… |
-| [`public/_v024/minigames/pass/showcase.html`](#f-10efc68906) | 25 | 19 | 公开展示页骨架：打开 `showcase.html?u=<玩家号>` 查看某玩家的展示通行证，链接由 `app.js` 的 `copyShowcaseLink` 生成。引入 `s… |
+| [`public/_v024/minigames/pass/showcase.html`](#f-10efc68906) | 38 | 19 | 公开展示页 HTML 入口（showcase.html）：轻量静态页面骨架（标题「缘缘庄通行证 · 展示」），引入 card-viewer.css 与 showcase.css，… |
 | [`public/_v024/minigames/pass/vendor/three.LICENSE.txt`](#f-fceed44257) | 21 | 1 | three.js 的 MIT 许可证，分发库文件时需要保留。 |
 | [`public/_v024/minigames/pass/vendor/three.core.min.js`](#f-35a5a5bf60) | 6 | 1 | three.js 0.180.0 的核心压缩文件，供 `three.module.min.js` 导入，由 `unbox.js` 间接使用。 |
 | [`public/_v024/minigames/pass/vendor/three.module.min.js`](#f-dca4886b94) | 6 | 1 | three.js 0.180.0 的主模块压缩文件，由 `unbox.js` 按需导入，用于单抽的 3D 开盒。 |
 
 ## 逐文件索引
 
-### `public/_v024/minigames/pass/farm/bee.svg` <a id="f-c52e45fae2"></a>
+### `public/_v024/minigames/pass/farm/index.html` <a id="f-9b1cdd7149"></a>
 
-> 蜂箱的 SVG 图标，经 `farm-art.js` 的 `art('bee')` 用在牧场卡片和挑选弹窗。
+> 独立农庄页 HTML 骨架（farm/index.html）：独立农庄小记页面的入口文档，包含顶栏（品牌、日期天气、缘元与全屏按钮）、左侧六页导航栏、空的主工作区容器 #workspace、弹窗根 #modalRoot、轻提示根 #toastRoot 并引入 styles.css 与各模块脚本。
 
-- 类型 svg · 1 行 · 1,992 字节 · blob `f5a00764e4` · 解析：整文件 · 索引单元 1
+- 类型 html · 126 行 · 5,286 字节 · blob `bd317d1621` · 解析：parse5 · 索引单元 48
+- 被引用：[`tools/sync-farm.mjs`](10-deploy-meta.md#f-d3c24d9802)
+- 引用：[`public/_v024/minigames/pass/farm/js/app.js`](03-frontend-js.md#f-265954f7fd)、[`public/_v024/minigames/pass/farm/js/art-assets.js`](03-frontend-js.md#f-940375dd4f)、[`public/_v024/minigames/pass/farm/js/art-creatures.js`](03-frontend-js.md#f-d89bc04ea5)、[`public/_v024/minigames/pass/farm/js/art-hero.js`](03-frontend-js.md#f-e5b5065e44)、[`public/_v024/minigames/pass/farm/js/art-icons.js`](03-frontend-js.md#f-1b5b007c90)、[`public/_v024/minigames/pass/farm/js/art-inn.js`](03-frontend-js.md#f-a4d88b093b)、[`public/_v024/minigames/pass/farm/js/data.js`](03-frontend-js.md#f-3e5e698b92)、[`public/_v024/minigames/pass/farm/js/engine-farm.js`](03-frontend-js.md#f-1f5f7807f9)、[`public/_v024/minigames/pass/farm/js/engine-inn.js`](03-frontend-js.md#f-81ee7900c4)、[`public/_v024/minigames/pass/farm/js/engine-pond.js`](03-frontend-js.md#f-8c94478873)、[`public/_v024/minigames/pass/farm/js/engine-ranch.js`](03-frontend-js.md#f-ebb9d9d8fd)、[`public/_v024/minigames/pass/farm/js/engine-state.js`](03-frontend-js.md#f-ecb0ed234b)、[`public/_v024/minigames/pass/farm/js/ui-farm.js`](03-frontend-js.md#f-bdf962131f)、[`public/_v024/minigames/pass/farm/js/ui-friends.js`](03-frontend-js.md#f-3c971efc14)、[`public/_v024/minigames/pass/farm/js/ui-inn.js`](03-frontend-js.md#f-a36b20c172)、[`public/_v024/minigames/pass/farm/js/ui-modals.js`](03-frontend-js.md#f-e86196e316)、[`public/_v024/minigames/pass/farm/js/ui-overview.js`](03-frontend-js.md#f-f1fca7abfe)、[`public/_v024/minigames/pass/farm/js/ui-pond.js`](03-frontend-js.md#f-6d5e1e36c6)、[`public/_v024/minigames/pass/farm/js/ui-process.js`](03-frontend-js.md#f-e39a12c103)、[`public/_v024/minigames/pass/farm/js/ui-ranch.js`](03-frontend-js.md#f-c6698cbf1d)、[`public/_v024/minigames/pass/farm/js/ui-shared.js`](03-frontend-js.md#f-3de28b8e31)、[`public/_v024/minigames/pass/farm/styles.css`](05-frontend-css.md#f-43be2680e5)、[`public/_v024/minigames/pass/favicon.svg`](#f-6aa6de3e21)
 
-| 位置 | 类型 | 名称 | 说明 |
+| 位置 | 类型 | 元素 | 说明 |
 |---|---|---|---|
-| <a id="u-e56f97a668"></a>L1 | 文件 | `(整个文件)` | 手绘图标「蜂箱」：分层的草编蜂巢加两只蜜蜂。 |
-
-### `public/_v024/minigames/pass/farm/carp.svg` <a id="f-703c0c0de7"></a>
-
-> 青鲤的 SVG 图标，经 `art('carp')` 用作鱼塘里的游鱼和投苗弹窗图标。
-
-- 类型 svg · 1 行 · 1,424 字节 · blob `7007649429` · 解析：整文件 · 索引单元 1
-
-| 位置 | 类型 | 名称 | 说明 |
-|---|---|---|---|
-| <a id="u-6d099b3293"></a>L1 | 文件 | `(整个文件)` | 手绘图标「青鲤」：青绿色带鳞纹的鱼，头朝左。 |
-
-### `public/_v024/minigames/pass/farm/corn.svg` <a id="f-a12c4377e3"></a>
-
-> 玉米的 SVG 图标，用于种子栏、成熟田块、仓房、客栈食材清单和牧场的玉米库存。
-
-- 类型 svg · 1 行 · 3,861 字节 · blob `5283ab931e` · 解析：整文件 · 索引单元 1
-
-| 位置 | 类型 | 名称 | 说明 |
-|---|---|---|---|
-| <a id="u-29fe4590d5"></a>L1 | 文件 | `(整个文件)` | 手绘图标「玉米」：剥开绿叶露出玉米粒的玉米棒。 |
-
-### `public/_v024/minigames/pass/farm/cow.svg` <a id="f-011a1d0a11"></a>
-
-> 奶牛的 SVG 图标，用于牧场卡片和挑选弹窗。
-
-- 类型 svg · 1 行 · 2,015 字节 · blob `dcefc1aa3a` · 解析：整文件 · 索引单元 1
-
-| 位置 | 类型 | 名称 | 说明 |
-|---|---|---|---|
-| <a id="u-d822e1ad2d"></a>L1 | 文件 | `(整个文件)` | 手绘图标「奶牛」：黑白花、粉鼻、颈挂铃铛的奶牛。 |
-
-### `public/_v024/minigames/pass/farm/hen.svg` <a id="f-5e47a61ebc"></a>
-
-> 芦花鸡的 SVG 图标，用于牧场卡片和挑选弹窗。
-
-- 类型 svg · 1 行 · 1,583 字节 · blob `a8010a922f` · 解析：整文件 · 索引单元 1
-
-| 位置 | 类型 | 名称 | 说明 |
-|---|---|---|---|
-| <a id="u-047fdbb296"></a>L1 | 文件 | `(整个文件)` | 手绘图标「芦花鸡」：红冠、橙喙的米白色母鸡。 |
-
-### `public/_v024/minigames/pass/farm/koi.svg` <a id="f-90988dfe44"></a>
-
-> 锦鲤的 SVG 图标，用作鱼塘游鱼和投苗弹窗图标。
-
-- 类型 svg · 1 行 · 1,641 字节 · blob `42a6ad066a` · 解析：整文件 · 索引单元 1
-
-| 位置 | 类型 | 名称 | 说明 |
-|---|---|---|---|
-| <a id="u-fe310002ea"></a>L1 | 文件 | `(整个文件)` | 手绘图标「锦鲤」：白底带橘红花斑和一块黑斑的鱼。 |
-
-### `public/_v024/minigames/pass/farm/nuomi.svg` <a id="f-06b6f870e8"></a>
-
-> 糯米的 SVG 图标，用于种子栏、成熟田块、仓房和客栈食材清单。
-
-- 类型 svg · 1 行 · 2,302 字节 · blob `3bd2f09f06` · 解析：整文件 · 索引单元 1
-
-| 位置 | 类型 | 名称 | 说明 |
-|---|---|---|---|
-| <a id="u-34a8bb303e"></a>L1 | 文件 | `(整个文件)` | 手绘图标「糯米」：盛满米粒的麻布袋，脚边散落几粒。 |
-
-### `public/_v024/minigames/pass/farm/nuomituanzi.svg` <a id="f-ace97e9139"></a>
-
-> 菜品「糯米团子」的手绘图标，200×200 的 SVG，由 `farm-art.js` 按菜品 id 引用。
-
-- 类型 svg · 1 行 · 2,010 字节 · blob `13e6aecfad` · 解析：整文件 · 索引单元 1
-
-| 位置 | 类型 | 名称 | 说明 |
-|---|---|---|---|
-| <a id="u-aae0a11549"></a>L1 | 文件 | `(整个文件)` | 菜品「糯米团子」的图标：木盘和绿叶上三个撒了芝麻的白团子。 |
-
-### `public/_v024/minigames/pass/farm/pearl.svg` <a id="f-29d15a5fb5"></a>
-
-> 珍珠的 SVG 图标，用于仓房和客栈食材清单。
-
-- 类型 svg · 1 行 · 1,464 字节 · blob `ef8a3f6d4d` · 解析：整文件 · 索引单元 1
-
-| 位置 | 类型 | 名称 | 说明 |
-|---|---|---|---|
-| <a id="u-b778d82453"></a>L1 | 文件 | `(整个文件)` | 手绘图标「珍珠」：张开的贝壳里托着一颗珍珠。 |
-
-### `public/_v024/minigames/pass/farm/perch.svg` <a id="f-e42396219e"></a>
-
-> 河鲈的 SVG 图标，用作鱼塘游鱼和投苗弹窗图标。
-
-- 类型 svg · 1 行 · 1,589 字节 · blob `e1168e77cc` · 解析：整文件 · 索引单元 1
-
-| 位置 | 类型 | 名称 | 说明 |
-|---|---|---|---|
-| <a id="u-bcdc46373b"></a>L1 | 文件 | `(整个文件)` | 手绘图标「河鲈」：橄榄绿、带深色竖纹的鱼。 |
-
-### `public/_v024/minigames/pass/farm/sheep.svg` <a id="f-021c63edad"></a>
-
-> 湖羊的 SVG 图标，用于牧场卡片和挑选弹窗。
-
-- 类型 svg · 1 行 · 1,976 字节 · blob `d233fa6b30` · 解析：整文件 · 索引单元 1
-
-| 位置 | 类型 | 名称 | 说明 |
-|---|---|---|---|
-| <a id="u-49ca7e1682"></a>L1 | 文件 | `(整个文件)` | 手绘图标「湖羊」：一身蓬松白毛、深色脸的绵羊。 |
-
-### `public/_v024/minigames/pass/farm/tangzifanqie.svg` <a id="f-528adfb6f1"></a>
-
-> 菜品「糖渍番茄」的手绘图标，200×200 的 SVG，由 `farm-art.js` 按菜品 id 引用。
-
-- 类型 svg · 1 行 · 1,873 字节 · blob `a4e1a8e49d` · 解析：整文件 · 索引单元 1
-
-| 位置 | 类型 | 名称 | 说明 |
-|---|---|---|---|
-| <a id="u-37a0df4c03"></a>L1 | 文件 | `(整个文件)` | 菜品「糖渍番茄」的图标：瓷碗里几片撒了糖的番茄和一片薄荷叶。 |
-
-### `public/_v024/minigames/pass/farm/wool.svg` <a id="f-b098b6ae7c"></a>
-
-> 羊毛的 SVG 图标，用于牧场的可收取气泡和仓房。
-
-- 类型 svg · 1 行 · 1,010 字节 · blob `2f3d2c023b` · 解析：整文件 · 索引单元 1
-
-| 位置 | 类型 | 名称 | 说明 |
-|---|---|---|---|
-| <a id="u-a731c776b5"></a>L1 | 文件 | `(整个文件)` | 手绘图标「羊毛」：缠成团的米白色毛线球。 |
-
-### `public/_v024/minigames/pass/farm/zhenzhulianggao.svg` <a id="f-cf577b93f2"></a>
-
-> 菜品「珍珠糯米糕」的 SVG 图标，用在客栈客人点单卡片上。
-
-- 类型 svg · 1 行 · 2,033 字节 · blob `4b11db43bc` · 解析：整文件 · 索引单元 1
-
-| 位置 | 类型 | 名称 | 说明 |
-|---|---|---|---|
-| <a id="u-73ef9b11d8"></a>L1 | 文件 | `(整个文件)` | 手绘图标「珍珠糯米糕」：青色盘子上四块各顶一颗珍珠的小糕，旁边一片叶子。 |
+| <a id="u-4e8e5d3a63"></a>L1 | 结构 | `<!DOCTYPE>` |  |
+| <a id="u-fc7ef682b4"></a>L2 | 结构 | `<html>` |  |
+| <a id="u-553c444f6b"></a>L3 | 结构 | `<head>` |  |
+| <a id="u-797d00fff0"></a>L4 | head | `meta charset=utf-8` |  |
+| <a id="u-a9916f19df"></a>L5 | head | `meta viewport=width=device-width, initial-scale=1, viewport-fit=cover` |  |
+| <a id="u-789d052de7"></a>L6 | head | `meta theme-color=#08130f` |  |
+| <a id="u-f3c43e03ce"></a>L7 | head | `meta description=缘缘庄 · 农庄小记：农场、牧场、鱼塘与客栈。` |  |
+| <a id="u-6018082a62"></a>L8 | head | `link[rel=icon] ../favicon.svg` |  |
+| <a id="u-66a88b11f3"></a>L9 | head | `title: 缘缘庄 · 农庄小记` |  |
+| <a id="u-8a405e0258"></a>L10 | head | `link[rel=stylesheet] styles.css?v=20261229-55` |  |
+| <a id="u-0598c37108"></a>L11 | 结构 | `</head>` |  |
+| <a id="u-00382348b4"></a>L12 | 结构 | `<body>` |  |
+| <a id="u-a9e302958e"></a>L13–61 | 区块 | `header.topbar` | 农庄页顶部顶栏 HTML 结构：包含返回通行证主页的品牌链接（缘字印章与站名）、中央庄园状态/世界日期/天气展示以及右侧余额、背包与全屏等操作区。 |
+| <a id="u-f335dc6fef"></a>L25 | 区块 | ↳ `span#topWorldDate` | 文本「第一年 · 冬月十八」 |
+| <a id="u-715f087b46"></a>L33 | 区块 | ↳ `b#topCoin` | 文本「860」 |
+| <a id="u-f5b46afced"></a>L38 | 区块 | ↳ `i#topBag.top-badge` | 文本「12」 |
+| <a id="u-c769e27f36"></a>L47 | 区块 | ↳ `i#topInbox.top-badge` |  |
+| <a id="u-cea1965747"></a>L49–51 | 区块 | ↳ `button#fullscreenButton.fullscreen-btn` | 全屏切换按钮 HTML：id 为 fullscreenButton 的顶栏全屏按钮（带 aria-pressed 状态与进入全屏提示文字），内部通过 data-icon=fullscreen 注入矢量图标。 |
+| <a id="u-f1859141f7"></a>L56–59 | 区块 | ↳ `div#topProfile.top-profile` | 顶栏掌柜身份块 HTML：id 为 topProfile 的掌柜信息展示区域，含「掌」字印章图标与「掌柜 · 缘缘庄」文案。 |
+| <a id="u-7797ea4d09"></a>L63–95 | 区块 | `aside.rail` | 左侧主导航容器 aside：独立农庄页左侧固定导航栏（含 data-nav 切换按钮列表）的外层语义化 aside 结构。 |
+| <a id="u-8ff72db070"></a>L64–89 | 区块 | ↳ `nav.rail-nav` | 主导航按钮列表 nav：农庄页左侧导航的内部 nav 列表，依次包含总览、农场、养殖、加工台、客栈、好友等带 data-nav 标识的切换按钮。 |
+| <a id="u-9c1401bef4"></a>L97 | 区块 | `main#workspace.workspace` | 主工作区挂载容器 HTML：id 为 workspace 的 main 元素，是各农庄子视图 HTML 字符串渲染与内滚的位置，初始为空由前端 JS 填充。 |
+| <a id="u-1e51d09319"></a>L99 | 区块 | `div#modalRoot` | 模态弹窗挂载根节点 HTML：id 为 modalRoot 的独立容器 div，仓库侧栏、收件箱与手册等弹窗的 HTML 由脚本写入该节点。 |
+| <a id="u-1613b71345"></a>L100 | 区块 | `div#toastRoot.toast-root` | HTML 通知提示容器节点：id 为 toastRoot 的全局轻提示挂载容器，带 aria-live=polite 与 aria-atomic=true 供屏幕阅读器播报经营提示。 |
+| <a id="u-471977d720"></a>L102 | 区块 | `noscript` | HTML noscript 降级提示：在独立农庄页中为禁用 JavaScript 的浏览器输出「请启用 JavaScript 以进入农庄。」提示文本。 |
+| <a id="u-f7c703b94e"></a>L104 | script | `script js/data.js?v=20261229-55` |  |
+| <a id="u-45be49103e"></a>L105 | script | `script js/engine-state.js?v=20261229-55` |  |
+| <a id="u-adeac6d896"></a>L106 | script | `script js/engine-farm.js?v=20261229-55` |  |
+| <a id="u-9b9d7206ed"></a>L107 | script | `script js/engine-ranch.js?v=20261229-55` |  |
+| <a id="u-8f6bf17d01"></a>L108 | script | `script js/engine-pond.js?v=20261229-55` |  |
+| <a id="u-d9f7ea4ecf"></a>L109 | script | `script js/engine-inn.js?v=20261229-55` |  |
+| <a id="u-3ee5cecec3"></a>L110 | script | `script js/art-icons.js?v=20261229-55` |  |
+| <a id="u-e72cd5bbb2"></a>L111 | script | `script js/art-creatures.js?v=20261229-55` |  |
+| <a id="u-ab914ca61c"></a>L112 | script | `script js/art-assets.js?v=20261229-55` |  |
+| <a id="u-71ae375859"></a>L113 | script | `script js/art-hero.js?v=20261229-55` |  |
+| <a id="u-76ca518de7"></a>L114 | script | `script js/art-inn.js?v=20261229-55` |  |
+| <a id="u-9c03bd160c"></a>L115 | script | `script js/ui-shared.js?v=20261229-55` |  |
+| <a id="u-118bb6ec16"></a>L116 | script | `script js/ui-overview.js?v=20261229-55` |  |
+| <a id="u-ec4b506ffe"></a>L117 | script | `script js/ui-farm.js?v=20261229-55` |  |
+| <a id="u-10be764862"></a>L118 | script | `script js/ui-ranch.js?v=20261229-55` |  |
+| <a id="u-428519fadd"></a>L119 | script | `script js/ui-process.js?v=20261229-55` |  |
+| <a id="u-742dd6a895"></a>L120 | script | `script js/ui-pond.js?v=20261229-55` |  |
+| <a id="u-c07d4acbc4"></a>L121 | script | `script js/ui-inn.js?v=20261229-55` |  |
+| <a id="u-98b427ca96"></a>L122 | script | `script js/ui-modals.js?v=20261229-55` |  |
+| <a id="u-6891a51718"></a>L123 | script | `script js/ui-friends.js?v=20261229-55` |  |
+| <a id="u-dd0596690f"></a>L124 | script | `script js/app.js?v=20261229-55` |  |
+| <a id="u-f801b99d88"></a>L125 | 结构 | `</body>` |  |
+| <a id="u-ee6f38184b"></a>L126 | 结构 | `</html>` |  |
 
 ### `public/_v024/minigames/pass/favicon.svg` <a id="f-6aa6de3e21"></a>
 
 > 站点图标：挂着织带的「缘」字通行证，朱红渐变底。被 `index.html`、`showcase.html` 的 `<link rel="icon">`、页面里的品牌图标和 `manifest.webmanifest` 的 `icons[].src` 引用，既是浏览器标签页图标，也是 PWA 安装后的应用图标；nginx 以 `Cache-Control: no-store` 提供。
 
 - 类型 svg · 17 行 · 5,854 字节 · blob `089fa61dfe` · 解析：整文件 · 索引单元 1
-- 被引用：[`public/_v024/minigames/pass/index.html`](#f-25dac52eed)、[`public/_v024/minigames/pass/showcase.html`](#f-10efc68906)
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](#f-9b1cdd7149)、[`public/_v024/minigames/pass/index.html`](#f-25dac52eed)、[`public/_v024/minigames/pass/showcase.html`](#f-10efc68906)
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
@@ -204,7 +110,7 @@
 > 盒面与界面数字用的拉丁印刷体：Outfit 的可变字重子集，在 `ui.css` 里叫 `Pass Print`。
 
 - 类型 other · 51 行 · 14,456 字节 · blob `9e35ad5376` · 解析：整文件 · 索引单元 1
-- 被引用：[`public/_v024/minigames/pass/fonts/OFL.txt`](#f-15f4e6ff82)、[`public/_v024/minigames/pass/showcase.css`](05-frontend-css.md#f-3ebf5c792a)、[`public/_v024/minigames/pass/ui.css`](05-frontend-css.md#f-bcb1fd8276)
+- 被引用：[`public/_v024/minigames/pass/fonts/OFL.txt`](#f-15f4e6ff82)、[`public/_v024/minigames/pass/ui.css`](05-frontend-css.md#f-bcb1fd8276)
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
@@ -215,7 +121,7 @@
 > 盒面与挂绳用的窄体英文：Bebas Neue 的子集，在 `ui.css` 里叫 `Pass Narrow`。
 
 - 类型 other · 22 行 · 4,100 字节 · blob `ab9532b81f` · 解析：整文件 · 索引单元 1
-- 被引用：[`public/_v024/minigames/pass/fonts/OFL.txt`](#f-15f4e6ff82)、[`public/_v024/minigames/pass/showcase.css`](05-frontend-css.md#f-3ebf5c792a)、[`public/_v024/minigames/pass/ui.css`](05-frontend-css.md#f-bcb1fd8276)
+- 被引用：[`public/_v024/minigames/pass/fonts/OFL.txt`](#f-15f4e6ff82)、[`public/_v024/minigames/pass/ui.css`](05-frontend-css.md#f-bcb1fd8276)
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
@@ -226,7 +132,7 @@
 > 盒面汉字用的黑体：Noto Sans SC 的可变字重子集，在 `ui.css` 里叫 `Pass Print SC`。
 
 - 类型 other · 125 行 · 28,044 字节 · blob `d11fc5eb3a` · 解析：整文件 · 索引单元 1
-- 被引用：[`public/_v024/minigames/pass/fonts/OFL.txt`](#f-15f4e6ff82)、[`public/_v024/minigames/pass/showcase.css`](05-frontend-css.md#f-3ebf5c792a)、[`public/_v024/minigames/pass/ui.css`](05-frontend-css.md#f-bcb1fd8276)
+- 被引用：[`public/_v024/minigames/pass/fonts/OFL.txt`](#f-15f4e6ff82)、[`public/_v024/minigames/pass/ui.css`](05-frontend-css.md#f-bcb1fd8276)
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
@@ -237,7 +143,7 @@
 > 品牌名、登录标题和印章用的宋体：思源宋体粗体的子集，在 `ui.css` 里叫 `YYZ Serif`。
 
 - 类型 other · 5 行 · 2,552 字节 · blob `9303d82713` · 解析：整文件 · 索引单元 1
-- 被引用：[`public/_v024/minigames/pass/fonts/OFL.txt`](#f-15f4e6ff82)、[`public/_v024/minigames/pass/showcase.css`](05-frontend-css.md#f-3ebf5c792a)、[`public/_v024/minigames/pass/ui.css`](05-frontend-css.md#f-bcb1fd8276)
+- 被引用：[`public/_v024/minigames/pass/fonts/OFL.txt`](#f-15f4e6ff82)、[`public/_v024/minigames/pass/ui.css`](05-frontend-css.md#f-bcb1fd8276)
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
@@ -245,10 +151,10 @@
 
 ### `public/_v024/minigames/pass/index.html` <a id="f-25dac52eed"></a>
 
-> 主应用的单页骨架，线上由 nginx 在 `/_v024/minigames/pass/` 以 `Cache-Control: no-store` 提供。它静态声明了全部顶层区域：启动屏 `#boot`、登录入口 `#entry`、游戏主壳 `#game`（顶栏、导航栏、七个视图）、通用弹窗 `#modal`、抽卡确认框 `#drawConfirm`、`#toast` 和 `#themeWash`，不含内联样式；`body` 开头有一段内联脚本（先定明暗，并在主脚本下载失败时自动重载），随后内联了一份 SVG 图标库。所有动态内容由文件末尾的模块脚本 `./app.js` 通过 `refs` 表按 id 抓取节点后填充，股市视图由 `./market.js` 填充，首页卡片由 `./home.js` 填充，下载与更新入口由 `./update.js` 控制，样式依次来自 `./style.css`、`./market.css`、`./ui.css`、`./farm.css`、`./draw.css`、`./reveal.css` 和 `./card-viewer.css`；manifest、样式、脚本的 URL 都带版本戳 `?v=<版本>`，改前端时要更新，`./update.js` 靠 `app.js` 的版本戳判断页面是否有新版。
+> 主游戏单页骨架 HTML（游戏目录下的 index.html）：单页应用顶层结构，静态声明启动屏、登录/注册入口、游戏主界面外壳（顶栏、标签导航与各主视图容器）、通用弹窗与轻提示节点，并内联明暗主题预初始化脚本与 SVG 图标库，末尾加载主模块脚本 app.js。
 
-- 类型 html · 506 行 · 29,884 字节 · blob `14c692f4ab` · 解析：parse5 · 带 BOM · 索引单元 206
-- 被引用：[`app/dev.js`](02-backend.md#f-533c6ec596)、[`deploy/bootstrap.sh`](10-deploy-meta.md#f-f6fa93b13c)
+- 类型 html · 506 行 · 30,390 字节 · blob `697c6a0f48` · 解析：parse5 · 带 BOM · 仓库内换行：crlf · 索引单元 206
+- 被引用：[`app/dev.js`](02-backend.md#f-533c6ec596)、[`deploy/bootstrap.sh`](10-deploy-meta.md#f-f6fa93b13c)、[`tools/sync-farm.mjs`](10-deploy-meta.md#f-d3c24d9802)
 - 引用：[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`public/_v024/minigames/pass/card-viewer.css`](05-frontend-css.md#f-1199764fdd)、[`public/_v024/minigames/pass/draw.css`](05-frontend-css.md#f-900fc6774e)、[`public/_v024/minigames/pass/farm.css`](05-frontend-css.md#f-64792203d4)、[`public/_v024/minigames/pass/favicon.svg`](#f-6aa6de3e21)、[`public/_v024/minigames/pass/manifest.webmanifest`](#f-496277817a)、[`public/_v024/minigames/pass/market.css`](05-frontend-css.md#f-dfdbc2d1e1)、[`public/_v024/minigames/pass/reveal.css`](05-frontend-css.md#f-b22b48b1ea)、[`public/_v024/minigames/pass/style.css`](05-frontend-css.md#f-a56c69a095)、[`public/_v024/minigames/pass/ui.css`](05-frontend-css.md#f-bcb1fd8276)
 
 | 位置 | 类型 | 元素 | 说明 |
@@ -261,16 +167,16 @@
 | <a id="u-1a3ad7942b"></a>L6 | head | `meta color-scheme=light dark` |  |
 | <a id="u-c68c381dea"></a>L7 | head | `meta theme-color=#16191e` |  |
 | <a id="u-599aa668ec"></a>L8 | head | `title: 缘缘庄通行证` |  |
-| <a id="u-dbe54b0f3e"></a>L9 | head | `link[rel=icon] ./favicon.svg?v=20261228-63` |  |
-| <a id="u-5518a31510"></a>L10 | head | `link[rel=apple-touch-icon] ./icon-180.png?v=20261228-63` |  |
-| <a id="u-88676efbcf"></a>L11 | head | `link[rel=manifest] ./manifest.webmanifest?v=20261228-63` |  |
-| <a id="u-a98459b2d8"></a>L12 | head | `link[rel=stylesheet] ./style.css?v=20261228-63` |  |
-| <a id="u-6c45d1a15c"></a>L13 | head | `link[rel=stylesheet] ./market.css?v=20261228-63` |  |
-| <a id="u-43e90826db"></a>L14 | head | `link[rel=stylesheet] ./ui.css?v=20261228-63` |  |
-| <a id="u-38b39f27e3"></a>L15 | head | `link[rel=stylesheet] ./farm.css?v=20261228-63` |  |
-| <a id="u-514ad77415"></a>L16 | head | `link[rel=stylesheet] ./draw.css?v=20261228-63` |  |
-| <a id="u-035afa2319"></a>L17 | head | `link[rel=stylesheet] ./reveal.css?v=20261228-63` |  |
-| <a id="u-74cc69ebdb"></a>L18 | head | `link[rel=stylesheet] ./card-viewer.css?v=20261228-63` |  |
+| <a id="u-3f8ac39f75"></a>L9 | head | `link[rel=icon] ./favicon.svg?v=20261229-55` |  |
+| <a id="u-a87085e2ee"></a>L10 | head | `link[rel=apple-touch-icon] ./icon-180.png?v=20261229-55` |  |
+| <a id="u-b718005ab5"></a>L11 | head | `link[rel=manifest] ./manifest.webmanifest?v=20261229-55` |  |
+| <a id="u-802e8fb571"></a>L12 | head | `link[rel=stylesheet] ./style.css?v=20261229-55` |  |
+| <a id="u-0d5c684b9a"></a>L13 | head | `link[rel=stylesheet] ./market.css?v=20261229-55` |  |
+| <a id="u-09e0d862b4"></a>L14 | head | `link[rel=stylesheet] ./ui.css?v=20261229-55` |  |
+| <a id="u-7dd19ffeac"></a>L15 | head | `link[rel=stylesheet] ./farm.css?v=20261229-55` |  |
+| <a id="u-0e26fedbc9"></a>L16 | head | `link[rel=stylesheet] ./draw.css?v=20261229-55` |  |
+| <a id="u-1994233abc"></a>L17 | head | `link[rel=stylesheet] ./reveal.css?v=20261229-55` |  |
+| <a id="u-50a703af6c"></a>L18 | head | `link[rel=stylesheet] ./card-viewer.css?v=20261229-55` |  |
 | <a id="u-46752f96b6"></a>L19 | 结构 | `</head>` |  |
 | <a id="u-9c6ce106c2"></a>L20 | 结构 | `<body>` |  |
 | <a id="u-838c86f70f"></a>L21–52 | script | `script (inline)` | 放在 `body` 最前面的内联脚本：样式出来之前按 `ark-theme` 或系统明暗给 `body` 加上主题类，免得闪一下；并提供 `window.arkLoaded` 与 `window.arkLoadFailed`，处理主脚本没下载完整的情况。 |
@@ -293,9 +199,9 @@
 | <a id="u-3ae62d4f87"></a>L69 | 区块 | ↳ `symbol#i-exit` |  |
 | <a id="u-cd5c19bd7a"></a>L70 | 区块 | ↳ `symbol#i-download` |  |
 | <a id="u-79523dcf84"></a>L71 | 区块 | ↳ `symbol#i-chevron` |  |
-| <a id="u-c735a5b443"></a>L73–78 | 区块 | `div#boot.boot` | 启动加载屏，是页面打开时唯一可见的顶层区域（`#entry` 和 `#game` 初始都带 `hidden`），居中显示图标、「缘缘庄通行证」和「正在载入」，`aria-live="polite"`。`boot()` 探测完登录态后由 `showGame()` 或 `showEntry()` 隐藏。主脚本反复下载失败时显示「重新加载」按钮 `#bootRetry`。 |
+| <a id="u-c735a5b443"></a>L73–78 | 区块 | `div#boot.boot` | 首屏启动加载屏 div#boot：页面刚打开时默认展示的品牌启动遮罩（含图标、站名、「正在载入」提示和初始隐藏的主脚本下载失败重载按钮），会话探测完成后由脚本隐藏。 |
 | <a id="u-a14baeb856"></a>L77 | 区块 | ↳ `button#bootRetry.btn.primary` | 文本「重新加载」 |
-| <a id="u-11d9d72d3b"></a>L80–109 | 区块 | `section#entry.entry.hidden` | 登录/注册入口界面（`role="dialog"`），跟随明暗主题：上方 `.entry-hero` 是一把扇形摊开的通行证，下方 `.entry-card` 里有图标与站名、登录/注册切换标签 `#authLoginTab`、`#authRegisterTab`（调 `setAuthMode`）、表单 `#authForm`、游客进入按钮 `#guestButton`（`enterGuest`，请求 `./api/guest`）、找回密码按钮 `#recoverLink`（`openRecoverModal`）和安卓 APP 下载链接 `#entryApp`（由 `update.js` 控制显示）；右上角 `#entryTheme` 切换明暗。由 `showEntry(error)` 显示：会话探测未登录、接口返回 401、退出账号或注销游客后都会回到这里，同时重置为登录模式、清空密码框并退出全屏；`showGame()` 把它隐藏。 |
+| <a id="u-11d9d72d3b"></a>L80–109 | 区块 | `section#entry.entry.hidden` | 登录/注册入口界面 section#entry：默认隐藏的对称对话框（role=dialog），包含明暗切换按钮、扇形展开的通行证装饰、登录/注册切换标签、邮箱表单、游客进入按钮、找回密码入口以及安卓 APP 下载链接区域。 |
 | <a id="u-882ed536d8"></a>L81 | 区块 | ↳ `button#entryTheme.entry-theme` |  |
 | <a id="u-96a3565dc3"></a>L86 | 区块 | ↳ `h1#entryTitle` | 文本「缘缘庄通行证」 |
 | <a id="u-34ac3e259c"></a>L90 | 区块 | ↳ `button#authLoginTab.auth-tab.active` | 文本「登录」 |
@@ -310,8 +216,8 @@
 | <a id="u-9a96cf5b77"></a>L102 | 区块 | ↳ `button#guestButton.btn.wide` | 文本「先逛逛，游客进入」 |
 | <a id="u-e57203af79"></a>L104 | 区块 | ↳ `button#recoverLink.link-btn` | 文本「找回密码」 |
 | <a id="u-ba86c3b311"></a>L105 | 区块 | ↳ `a#entryApp.link-btn.hidden` | 文本「下载安卓 APP」 |
-| <a id="u-4acd2e9316"></a>L111–458 | 区块 | `section#game.game.hidden` | 登录后的游戏主壳，初始 `hidden`，内含顶栏 `header.topbar`、导航栏 `nav.tab-bar` 和视图容器 `main.content`。`showGame()` 去掉它的 `hidden`，并给 `body` 加 `game-open`、给 `<html>` 加 `game-locked`（CSS 借此把页面变成固定 `100dvh`、禁止整页滚动的应用外壳）；`showEntry()` 再把它隐藏并移除这些类。 |
-| <a id="u-db65218cfe"></a>L112–141 | 区块 | ↳ `header.topbar` | 游戏顶栏：左侧是品牌区（图标、「缘缘庄通行证」和 `YUANYUANZHUANG PASS`），右侧依次是余额胶囊 `#balanceWrap` 和全屏按钮 `#fullscreenButton`（安卓 APP 里隐藏）。余额由 `renderHeader()` 根据 `S.state` 更新；`body.game-open` 下顶栏的上内边距会加上 `env(safe-area-inset-top)`。 |
+| <a id="u-4acd2e9316"></a>L111–458 | 区块 | `section#game.game.hidden` | 登录后游戏主界面外壳 section#game：默认带 hidden 类隐藏，内部包含顶栏（品牌、余额胶囊与全屏按钮）、底部/顶部标签导航以及承载各主视图的 main.content 容器；进入游戏后由脚本移除隐藏并锁定为整屏应用布局。 |
+| <a id="u-db65218cfe"></a>L112–141 | 区块 | ↳ `header.topbar` | 游戏主界面顶栏 header.topbar：左侧为品牌图标与「缘缘庄通行证」中英文标题，右侧为可点击查看缘元明细的余额胶囊和全屏切换按钮，余额数字由前端 renderHeader 动态更新。 |
 | <a id="u-28210e074b"></a>L124–133 | 区块 | 　↳ `div#balanceWrap.balance-wrap` | 余额按钮和余额浮层的定位容器（`position: relative`，浮层相对它绝对定位在右下方）。`initEvents()` 里的 `document` 级 `click` 监听用它判断点击是否落在外面：点到 `#balanceWrap` 之外就调 `closeBalancePopover()`。 |
 | <a id="u-d5a49b0ec4"></a>L125–128 | 区块 | 　　↳ `button#balanceButton.balance-pill` | 顶栏的缘元余额胶囊按钮，左侧是用 CSS 画的铜钱 `.coin-mark`：`#balance` 显示 `S.state.balance` 的紧凑写法（`formatCompactAmount`，满 1 万显示为「万」、满 1 亿显示为「亿」，最多两位小数）。点击调 `toggleBalancePopover()` 开关下方浮层，同时切换自身的 `open` 类和 `aria-expanded`。 |
 | <a id="u-3164514f87"></a>L127 | 区块 | 　　　↳ `strong#balance` | 文本「0」 |
@@ -451,7 +357,7 @@
 | <a id="u-1777e9c3fb"></a>L483 | 区块 | ↳ `button#drawConfirmOk.btn.primary` | 文本「确认抽卡」 |
 | <a id="u-142147d454"></a>L488 | 区块 | `div#toast.toast.hidden` | 全局轻提示条，初始 `hidden`，固定在屏幕底部居中（`z-index: 80`，`role="status"`）。`showToast(message, tone)` 写入文案并把 `className` 重设为 `toast` 加可选的 `error` 或 `success`，3800ms 后由 `toastTimer` 重新加上 `hidden`；连续调用会重置计时。 |
 | <a id="u-8db4e8920e"></a>L490 | 区块 | `div#themeWash.theme-wash` | 切换明暗主题时的全屏过渡蒙层（`position: fixed`，`z-index: 70`，`pointer-events: none`，平时 `opacity: 0`）。`animateThemeWash(targetTheme)` 按目标主题给它设置一条渐变背景并加上 `active` 类，触发 `theme-wash` 和 `theme-pan` 两个 0.92s 的关键帧动画，980ms 后由 `themeWashTimer` 移除 `active`。 |
-| <a id="u-cc9b283142"></a>L492 | script | `script ./app.js?v=20261228-63 [type=module]` |  |
+| <a id="u-873a7113af"></a>L492 | script | `script ./app.js?v=20261229-55 [type=module]` |  |
 | <a id="u-d097176820"></a>L493 | 结构 | `</body>` |  |
 | <a id="u-8d25282120"></a>L494 | 结构 | `</html>` |  |
 
@@ -481,7 +387,7 @@
 | <a id="u-11f76f430a"></a>`$` | object | 1 | 7 个键 | 清单根对象，共 7 个顶层字段：`name`、`short_name`、`start_url`、`display`、`background_color`、`theme_color`、`icons`。由浏览器在解析 `index.html` 的 `<link rel="manifest">` 时读取，仓库内的前后端代码都不读写它。 |
 | <a id="u-9d6c179715"></a>`$.name` | string | 1 | `缘缘庄通行证`×1 | 应用全称，取值 `缘缘庄通行证`，与 `index.html` 的 `<title>` 一致。浏览器在安装提示、启动画面和任务切换器里显示它。 |
 | <a id="u-3bff7bbe23"></a>`$.short_name` | string | 1 | `缘缘庄`×1 | 应用短名称，取值 `缘缘庄`，用于主屏幕图标下方等空间有限的位置。 |
-| <a id="u-47cf2741b1"></a>`$.start_url` | string | 1 | `./`×1 | 从主屏幕启动时打开的地址，取值 `./`，相对清单自身的 URL 解析，即 `/_v024/minigames/pass/`。nginx 对这个路径直接返回 `index.html` 并带 `Cache-Control: no-store`。 |
+| <a id="u-47cf2741b1"></a>`$.start_url` | string | 1 | `./`×1 | Web 应用清单字段 start_url：PWA 清单 manifest.webmanifest 中规定从主屏幕图标启动时打开的地址，取值为相对当前清单路径的 ./（即游戏主页面目录）。 |
 | <a id="u-893abcd777"></a>`$.display` | string | 1 | `standalone`×1 | 显示模式，取值 `standalone`：安装后像独立应用一样打开，不显示浏览器地址栏和标签栏。页面内另有 `#fullscreenButton` 负责真正的全屏/沉浸模式，与此无关。 |
 | <a id="u-208f77bf67"></a>`$.background_color` | string | 1 | `#0e1013`×1 | 启动画面的背景色，取值 `#0e1013`，与 `style.css` 中 `:root` 的 `--bg`（启动页、登录页的底色）一致，避免启动时闪色。 |
 | <a id="u-a076a77a51"></a>`$.theme_color` | string | 1 | `#0e1013`×1 | 系统界面（状态栏、标题栏）的主题色，取值 `#0e1013`，即页面深色底。它只是清单里的初始值；页面内的状态栏颜色由 `index.html` 的 `<meta name="theme-color">` 决定，运行时 `setSystemBars()` 会按主题改成 `#16191e` 或 `#ffffff`。 |
@@ -494,10 +400,10 @@
 
 ### `public/_v024/minigames/pass/showcase.html` <a id="f-10efc68906"></a>
 
-> 公开展示页骨架：打开 `showcase.html?u=<玩家号>` 查看某玩家的展示通行证，链接由 `app.js` 的 `copyShowcaseLink` 生成。引入 `showcase.css`、`card-viewer.css` 和模块脚本 `showcase.js`。
+> 公开展示页 HTML 入口（showcase.html）：轻量静态页面骨架（标题「缘缘庄通行证 · 展示」），引入 card-viewer.css 与 showcase.css，主体为品牌栏和展示内容挂载容器 #showcaseContent，末尾加载模块脚本 showcase.js。
 
-- 类型 html · 25 行 · 1,115 字节 · blob `9c02320c52` · 解析：parse5 · 带 BOM · 索引单元 19
-- 被引用：[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`public/_v024/minigames/pass/showcase.css`](05-frontend-css.md#f-3ebf5c792a)
+- 类型 html · 38 行 · 1,042 字节 · blob `29f85695e2` · 解析：parse5 · 索引单元 19
+- 被引用：[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`tools/sync-farm.mjs`](10-deploy-meta.md#f-d3c24d9802)
 - 引用：[`public/_v024/minigames/pass/card-viewer.css`](05-frontend-css.md#f-1199764fdd)、[`public/_v024/minigames/pass/favicon.svg`](#f-6aa6de3e21)、[`public/_v024/minigames/pass/showcase.css`](05-frontend-css.md#f-3ebf5c792a)、[`public/_v024/minigames/pass/showcase.js`](03-frontend-js.md#f-eebb43dc84)
 
 | 位置 | 类型 | 元素 | 说明 |
@@ -507,18 +413,18 @@
 | <a id="u-db85d157bb"></a>L3 | 结构 | `<head>` |  |
 | <a id="u-5a96c8e41c"></a>L4 | head | `meta charset=utf-8` |  |
 | <a id="u-640114cab5"></a>L5 | head | `meta viewport=width=device-width, initial-scale=1, viewport-fit=cover` |  |
-| <a id="u-c34f33599c"></a>L6 | head | `meta theme-color=#eef0f3` |  |
-| <a id="u-5b30ebf997"></a>L7 | head | `meta theme-color=#0e1013` |  |
-| <a id="u-5af846fab7"></a>L8 | head | `title: 缘缘庄通行证 · 展示` |  |
-| <a id="u-4385e7483a"></a>L9 | head | `link[rel=icon] ./favicon.svg?v=20261228-63` |  |
-| <a id="u-3a5511d93f"></a>L10 | head | `link[rel=stylesheet] ./showcase.css?v=20261228-63` |  |
-| <a id="u-e7fbba1fda"></a>L11 | head | `link[rel=stylesheet] ./card-viewer.css?v=20261228-63` |  |
-| <a id="u-f351fa134f"></a>L12 | 结构 | `</head>` |  |
-| <a id="u-aaaa4afbf4"></a>L13 | 结构 | `<body>` |  |
-| <a id="u-6c7e40d560"></a>L14–22 | 区块 | `main.showcase-shell` | 公开展示页的整页容器，撑满一屏，含品牌页眉和内容区 `#showcaseContent`。 |
-| <a id="u-fa153b6da2"></a>L15–18 | 区块 | ↳ `header.showcase-brand` | 展示页页眉：左侧图标加站名、右侧「我也要抽」，都链接回 `./`。 |
-| <a id="u-daa5a87c29"></a>L19–21 | 区块 | ↳ `section#showcaseContent.showcase-content` | 展示页的内容容器（`aria-live="polite"`），初始只有一行「正在读取展示…」。`showcase.js` 的 `load()` 读取查询参数 `u`，请求 `./api/public_showcase/{玩家号}` 后把它的 `innerHTML` 整体替换为 `.showcase-card`（卡名、期数、钢印号、磨损、展示号，以及 `#showcaseOpen3d` 和 `#showcaseCopyLink` 两个按钮），并在 120ms 后自动打开 3D 检视器。缺少 `u`、网络失败、接口报错或展示为空时，由 `renderError()` 换成 `.showcase-error` 提示。 |
-| <a id="u-0d7b302367"></a>L23 | script | `script ./showcase.js?v=20261228-63 [type=module]` |  |
+| <a id="u-3ac389a0f3"></a>L6 | head | `meta theme-color=#05070c` |  |
+| <a id="u-cbecdb3dd2"></a>L7 | head | `title: 缘缘庄通行证 · 展示` |  |
+| <a id="u-8388f3f468"></a>L8 | head | `link[rel=icon] ./favicon.svg?v=20261229-55` |  |
+| <a id="u-4466cfd778"></a>L9 | head | `link[rel=stylesheet] ./card-viewer.css?v=20261229-55` |  |
+| <a id="u-f29615b1db"></a>L10 | head | `link[rel=stylesheet] ./showcase.css?v=20261229-55` |  |
+| <a id="u-8f03985fcf"></a>L11 | 结构 | `</head>` |  |
+| <a id="u-8a2e18075c"></a>L12 | 结构 | `<body>` |  |
+| <a id="u-751d5c3fd6"></a>L13–22 | 区块 | `main.showcase-shell` | 公开分享页主容器 HTML：main 外壳包含顶部品牌栏（链接回首页）、id 为 showcaseContent 的内容挂载区（初始显示读取中提示）与底部英文档案页脚。 |
+| <a id="u-f65b947e88"></a>L14–17 | 区块 | ↳ `header.showcase-brand` | 公开展示页页眉 header：左侧为带「缘」字标的站名链接（点击回游戏入口），右侧显示 PASS DISPLAY / 公开展示标签。 |
+| <a id="u-6d12c9ffbe"></a>L18–20 | 区块 | ↳ `section#showcaseContent.showcase-content` | 展示页的内容容器（`aria-live="polite"`），初始只有一行「正在读取展示…」。`showcase.js` 的 `load()` 读取查询参数 `u`，请求 `./api/public_showcase/{玩家号}` 后把它的 `innerHTML` 整体替换为 `.showcase-card`（卡名、期数、钢印号、磨损、展示号，以及 `#showcaseOpen3d` 和 `#showcaseCopyLink` 两个按钮），并在 120ms 后自动打开 3D 检视器。缺少 `u`、网络失败、接口报错或展示为空时，由 `renderError()` 换成 `.showcase-error` 提示。 |
+| <a id="u-d071ab6089"></a>L21 | 区块 | ↳ `footer.showcase-footer` | 展示页页脚，只有一行静态文字 `RHODES ISLAND · FAN PASS ARCHIVE`（上边框分隔、小号字距加宽），没有脚本操作它。 |
+| <a id="u-d43a8e0481"></a>L23 | script | `script ./showcase.js?v=20261229-55 [type=module]` |  |
 | <a id="u-024faaccd6"></a>L24 | 结构 | `</body>` |  |
 | <a id="u-21ed2828ab"></a>L25 | 结构 | `</html>` |  |
 

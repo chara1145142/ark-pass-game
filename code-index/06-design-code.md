@@ -33,7 +33,7 @@
 | [`design/card3d-all/resolve-art.mjs`](#f-4a03fda990) | 56 | 19 | 流水线第二步（README 称为“历史数据”）：读 `cards.json`，对每张卡用 HEAD 请求探测源站 `https://ark.rainfall.asia` 上的 f… |
 | [`design/card3d-all/resolve-print.mjs`](#f-2fdc0e1480) | 44 | 18 | 流水线第三步、v6.1“居中/全身修复”的核心：读 `cards-resolved.json`，把每张卡的主图换成源站 1:2 卡面印刷图 `print/<id>_<stage>… |
 | [`design/card3d-all/viewer.css`](#f-5f1175c25a) | 1,021 | 268 | 3D 检视原型的全部样式（与 `design/card3d/viewer.css` 内容完全相同，是从那里复制来的 v6 卡面 CSS 源）：定义配色变量、虚化背景、顶栏、3D … |
-| [`design/card3d/index.html`](#f-2820f42f84) | 169 | 29 | 「通行证 3D 检视」v6 视觉提案的静态原型页，只引用同目录 `./viewer.css` 和 `./assets/` 下的样例图（`backdrop-desktop.png`… |
+| [`design/card3d/index.html`](#f-2820f42f84) | 169 | 29 | 3D 通行证视觉提案静态原型页（design/card3d/index.html）：独立的视觉设计稿页面，引用同目录 viewer.css 与示例图片展示写死的卡面、磨损和编号文… |
 | [`design/card3d/viewer.css`](#f-2e05c654fb) | 1,021 | 268 | （与 `design/card3d-all/viewer.css` 内容完全相同的副本。）3D 检视原型的全部样式（与 `design/card3d/viewer.css` 内容… |
 
 ## 逐文件索引
@@ -257,7 +257,7 @@
 | <a id="u-c04308c2cd"></a>L22 | import | `from pathlib import Path` | （仅为副作用导入） |  |
 | <a id="u-3e1d06c1b3"></a>L24 | 赋值 | `HERE` | 脚本所在的目录，用来找同目录的其他脚本和仓库根目录。 |  |
 | <a id="u-72d1a2fc8f"></a>L25 | 赋值 | `MODELS, WORK` | 模型目录和临时目录，都在不进仓库的 `.tools/` 下；临时目录存人物蒙版和 SAM 编码，删掉会重新认。 |  |
-| <a id="u-1db570ec2b"></a>L26 | 赋值 | `MEDIA` | 素材根目录 `public/_v024/minigames/pass/media`，要在仓库根目录运行。 |  |
+| <a id="u-1db570ec2b"></a>L26 | 赋值 | `MEDIA` | 赋值语句 MEDIA：把素材根目录相对路径指定为游戏目录下的 media 文件夹（字符串值指向 public 下的运行时素材目录，需在仓库根目录运行脚本）。 |  |
 | <a id="u-0e79183b75"></a>L27 | 赋值 | `LISTS` | 两份内容相同的卡面资源表，读第一份，改动时一起写。 |  |
 | <a id="u-37a84a4b42"></a>L28 | 赋值 | `SAM` | SAM 2.1 模型所在的仓库名，`SOURCES` 里四个文件共用。 |  |
 | <a id="u-8d449b363e"></a>L30–39 | 赋值 | `SOURCES` | 三组模型的下载清单：`people` 认人物、`depth` 估深度、`sam` 按点抠人物。每个文件记着来源、存放名、大小和 SHA-256。 |  |
@@ -296,7 +296,7 @@
 | <a id="u-b6a6336e66"></a>L21 | import | `import numpy as np` | （仅为副作用导入） |  |
 | <a id="u-f417b44f02"></a>L22 | import | `import onnxruntime as ort` | （仅为副作用导入） |  |
 | <a id="u-6a0e33d68e"></a>L23 | import | `from PIL import Image` | （仅为副作用导入） |  |
-| <a id="u-a914ed685e"></a>L25 | 赋值 | `MEDIA` | 素材根目录 `public/_v024/minigames/pass/media`，要在仓库根目录运行。 |  |
+| <a id="u-a914ed685e"></a>L25 | 赋值 | `MEDIA` | 赋值语句 MEDIA：把素材根目录相对路径指定为游戏目录下的 media 文件夹（字符串值指向 public 下的运行时素材目录，需在仓库根目录运行脚本）。 |  |
 | <a id="u-e54c9c74cd"></a>L26 | 赋值 | `WIDE, TALL` | 卡面的宽和高：700×1400。 |  |
 | <a id="u-e2a30679fd"></a>L28 | 赋值 | `TYPE` | 卡面上印着字的四块区域（左上小字、右上期号、左侧竖字、品质标），抠图时把字去掉；卡面版式变了要改。 |  |
 | <a id="u-8cb5aa8352"></a>L29 | 赋值 | `EDGE` | 卡面四周边框和旁边压缩噪点占的宽度（像素），这一圈的画面改用里侧的往外延。 |  |
@@ -844,8 +844,8 @@
 |---|---|---|---|---|
 | <a id="u-35d011f91a"></a>L5 | const | `root` | 脚本所在目录（`design/card3d-all`）的绝对路径，用于定位输入 `cards.json` 和输出 `cards-resolved.json` / `cards-resolved.js`。 |  |
 | <a id="u-b2b3330b76"></a>L6 | const | `cards` | 同步读入并解析 `cards.json`（`build-cards.mjs` 的输出）：784 张卡的基础数据数组，本脚本用到每张卡的 `id` 与 `stage`。 |  |
-| <a id="u-e8a8dd1597"></a>L7 | const | `source` | 立绘素材源站的根地址 `https://ark.rainfall.asia`（写死的常量），用于拼 `/_v024/minigames/pass/full/` 和 `/assets/char/portrait/` 下的图片 URL。 |  |
-| <a id="u-e8cbff79e7"></a>L8 | const | `publicBase` | 本项目通行证静态资源的基地址：取环境变量 `ARK_PASS_PUBLIC_BASE`，缺省 `http://127.0.0.1/_v024/minigames/pass`，去掉末尾斜杠。只在源站 full 与 portrait 都探测不到时用来拼兜底图 `${publicBase}/media/cards/<id>.jpg`。 |  |
+| <a id="u-e8a8dd1597"></a>L7 | const | `source` | 常量 source：写死的卡面立绘源站根地址 https://ark.rainfall.asia，用于离线脚本拼接源站图片下载 URL。 |  |
+| <a id="u-e8cbff79e7"></a>L8 | const | `publicBase` | 常量 publicBase：本地通行证静态资源基地址，读取环境变量 ARK_PASS_PUBLIC_BASE（缺省回退到本机地址对应的游戏子路径）并去掉末尾斜杠，仅在源站图探测不到时用来拼本地兜底卡面 URL。 |  |
 | <a id="u-f23298283a"></a>L10–17 | 函数 | `async ok(url)` | 对 `url` 发 `HEAD` 请求（`AbortSignal.timeout(15000)`，15 秒超时）探测资源是否存在：仅当状态码恰为 200 时返回 `true`，其他状态码以及网络错误、超时都返回 `false`，不抛异常。 | ← [`resolve`](#u-bbbdf31fd7) |
 | <a id="u-bbbdf31fd7"></a>L19–40 | 函数 | `async resolve(card, index)` | 为一张卡选主图并返回 `{ ...card, serial: index + 1, art, artKind }`。探测顺序：源站 `full/<id>_<stage>.webp`（`artKind: "full"`）→ 仅 `stage === 2` 时回退 `full/<id>_1.webp`（仍记 `"full"`）→ `assets/char/portrait/<id>_1.webp`（`"portrait"`）→ 都没有则不再探测，直接用 `${publicBase}/media/cards/<id>.jpg`（`"print"`）。`serial` 是从 1 起的预览编号，按 `cards.json` 中的下标生成。 | → [`ok`](#u-f23298283a)<br>← [`Promise.all(Array.from({ length: 18 }, async () => …)`](#u-2d6715a025) |
 | <a id="u-dccb3fa92d"></a>L42 | const | `queue` | `cards` 的浅拷贝，作为并发解析的任务列表；元素下标同时决定结果在 `resolved` 中的位置和 `serial` 编号。 |  |
@@ -879,7 +879,7 @@
 |---|---|---|---|---|
 | <a id="u-8fd2d4f8ef"></a>L7 | const | `root` | 脚本所在目录（`design/card3d-all`）的绝对路径，用于定位输入 `cards-resolved.json` 和输出 `cards-resolved-print.*`。其上方注释说明了本脚本的策略：优先用 1:2 卡面比例的 print 图，精一没有 print 时回退到同干员的精二 print，以保证人物全身且居中。 |  |
 | <a id="u-b19ba7fb20"></a>L8 | const | `cards` | 同步读入并解析 `cards-resolved.json`（`resolve-art.mjs` 的输出），每张卡已带 `serial`、`art`、`artKind`；本脚本在此基础上替换 `art` / `artKind`。 |  |
-| <a id="u-829b652fa0"></a>L9 | const | `source` | 立绘素材源站根地址 `https://ark.rainfall.asia`（写死的常量），用于拼 `/_v024/minigames/pass/print/<id>_<stage>.webp`。 |  |
+| <a id="u-829b652fa0"></a>L9 | const | `source` | 常量 source：写死的卡面立绘源站根地址 https://ark.rainfall.asia，用于离线脚本拼接源站图片下载 URL。 |  |
 | <a id="u-1cc7f3ada3"></a>L11–18 | 函数 | `async ok(url)` | 与 `resolve-art.mjs` 中同名函数相同的存在性探测：对 `url` 发 `HEAD`（15 秒超时），状态码恰为 200 返回 `true`，其余情况及任何异常返回 `false`。 | ← [`resolve`](#u-c5cd9ee906) |
 | <a id="u-faa1f97e72"></a>L20 | const | `queue` | `cards` 的浅拷贝，作为并发解析的任务列表，下标决定结果在 `resolved` 中的位置。 |  |
 | <a id="u-a51dc15951"></a>L21 | const | `resolved` | 与 `queue` 等长的结果数组，按任务原下标写入，使输出顺序与 `cards-resolved.json` 完全一致。 |  |
@@ -1267,7 +1267,7 @@
 
 ### `design/card3d/index.html` <a id="f-2820f42f84"></a>
 
-> 「通行证 3D 检视」v6 视觉提案的静态原型页，只引用同目录 `./viewer.css` 和 `./assets/` 下的样例图（`backdrop-desktop.png`、`backdrop-mobile.png`、`amiya_hd.webp`），所有文案与数值（AMIYA、NO. 0001、磨损 `0.041512`）均为写死的示例。页尾内联脚本只读取 URL 参数 `?mode=front\|back\|holo` 来切换 `body[data-mode]`、标题小字、状态角标和底部按钮高亮，用于截出 `card3d-v6-*.png` 三种状态图；没有任何拖动/翻面/点击事件，也不被 `server/ui` 或线上前端引用（正式实现在 `public/_v024/minigames/pass/card-viewer.js`）。
+> 3D 通行证视觉提案静态原型页（design/card3d/index.html）：独立的视觉设计稿页面，引用同目录 viewer.css 与示例图片展示写死的卡面、磨损和编号文案；页尾脚本只根据 URL 参数 mode（front/back/holo）切换静态样式模式供截图参考，不是线上正式检视器。
 
 - 类型 html · 169 行 · 7,900 字节 · blob `03edca177e` · 解析：parse5 · 索引单元 29
 - 被引用：[`design/card3d/README.md`](07-design-data.md#f-dad68a20dc)

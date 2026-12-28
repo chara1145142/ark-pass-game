@@ -12,16 +12,18 @@
 | [`design/card3d-all/README.md`](#f-f173d66589) | 66 | 7 | `design/card3d-all/` 目录的开发者说明，标题为「v6.1 全卡面导出源文件（居中/全身修复）」，开头声明只是预览导出、未改动线上 `server/ui`、未部… |
 | [`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00`](#f-39f2b7eb54) | — | 1 | 预览合集 `ark-pass-card-v6.1-previews.zip` 按字节硬切出的第 1 分卷（94,371,840 字节 = 90 MiB），因为完整 ZIP 超过 … |
 | [`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-01`](#f-c2cf671d37) | — | 1 | 同一预览 ZIP 的第 2（最后）分卷，81,275,265 字节，包含后半部分卡面 JPEG 以及 ZIP 的中央目录和结尾记录，单独无法解压。与 `.part-00` 拼接后… |
-| [`design/card3d-all/art-list.txt`](#f-7ff3a37f97) | 535 | 1 | 卡面 2D 立绘文件名清单：535 行、每行一个 `{id}_{stage}.webp`，无重复，是 784 张卡去重后实际用到的素材文件集合。它与线上 `public/_v02… |
-| [`design/card3d-all/card-assets.json`](#f-0189182de6) | 6,374 | 7 | （与 `data/card-assets.json` 内容完全相同的副本。）卡片 key（`<干员id>:<stage>`）到卡面资源的映射，共 1062 条、多行格式化 JSO… |
+| [`design/card3d-all/art-list.txt`](#f-7ff3a37f97) | 535 | 1 | 立绘素材文件名参考清单（design/card3d-all/art-list.txt）：535 行不重复的 {id}_{stage}.webp 文件名，对应历史 784 张卡去重… |
+| [`design/card3d-all/card-assets.json`](#f-0189182de6) | 6,374 | 7 | 设计目录卡面映射副本（design/card3d-all/card-assets.json）：与 data/card-assets.json 内容相同的离线设计参考副本，共 10… |
 | [`design/card3d-all/cards-print.json`](#f-95590cf659) | 16,466 | 22 | 印刷图解析的遗留中间数据：784 项，前 17 个字段与 `cards-resolved.json` 逐项相同（`art`/`artKind` 仍是 full/portrait … |
 | [`design/card3d-all/cards-resolved-print.js`](#f-c5a9674f84) | 1 | 22 | v6.1 当前使用的数据型 JS：单行把 784 张卡的数组赋给全局 `window.CARDS`，内容与 `cards-resolved-print.json` 相同，结构比 … |
 | [`design/card3d-all/cards-resolved-print.json`](#f-c98537b68b) | 16,466 | 22 | 当前（v6.1）实际使用的卡面数据：在 `cards-resolved.json` 基础上把 `art`/`artKind` 换成源站 1:2 印刷图（`print` 534、`… |
 | [`design/card3d-all/cards-resolved.js`](#f-452fde6c62) | 1 | 20 | v6 历史素材方案的数据型 JS：单行把 784 张卡（56 期 × 14 张）的数组赋给全局 `window.CARDS`，内容与 `cards-resolved.json` … |
 | [`design/card3d-all/cards-resolved.json`](#f-eac0e4846e) | 14,898 | 20 | 管线第二步产物：`resolve-art.mjs` 读 `cards.json`，对源站 `https://ark.rainfall.asia` 做 HEAD 探测，为每张卡补上… |
 | [`design/card3d-all/cards.json`](#f-51a3e31ac8) | 12,546 | 17 | 卡面导出管线的第一步产物：`build-cards.mjs` 请求服务端 `GET /api/catalog`（基址取 `ARK_PASS_API_BASE`，默认 `http:… |
+| [`design/card3d-all/e1-ref-mapping.json`](#f-584967cbb6) | 3,665 | 10 | 精一参考图映射清单（design/card3d-all/e1-ref-mapping.json）：共 407 条记录的 JSON 数组，每条记录含干员 id、中英文名、stage… |
+| [`design/card3d-all/e2-ref-mapping.json`](#f-a2c07442fa) | 3,398 | 11 | 精二参考图映射清单（design/card3d-all/e2-ref-mapping.json）：共 377 条记录的 JSON 数组（仅含拥有精二阶段的干员），每条含干员 id… |
 | [`design/card3d-all/manifest.csv`](#f-8804eb764f) | 785 | 13 | `manifest.json` 的 CSV 版本，由 `render-cards.mjs` 同时写出：带 UTF-8 BOM，1 行表头加 784 行数据，12 列（`seria… |
-| [`design/card3d-all/manifest.json`](#f-561339371f) | 10,978 | 15 | 784 张导出卡面的映射清单（2 空格缩进的 JSON 数组，每条 12 个字段：编号、期数、卡片 key、英文名、阶段、品质、图片文件名、素材 URL 与类型）。写出它的是 `… |
+| [`design/card3d-all/manifest.json`](#f-561339371f) | 10,978 | 15 | 导出卡面渲染清单（design/card3d-all/manifest.json）：2 空格缩进 JSON 数组，共 784 条导出卡面记录，每条包含预览编号 serial、期号… |
 | [`design/card3d-all/requirements.txt`](#f-47abd9913c) | 4 | 1 | 做卡脚本的 Python 依赖清单，用 `pip install -r` 安装；网站运行时用不到。 |
 | [`design/card3d/README.md`](#f-dad68a20dc) | 54 | 6 | 3D 检视视觉提案的说明文档，开头声明状态为「仅设计稿 / mockup，未修改线上前端、未部署」。内容包括 v6 修订要点（主名改官方英文 `AMIYA`、卡面删除 `.fro… |
 
@@ -81,17 +83,17 @@
 
 ### `design/card3d-all/art-list.txt` <a id="f-7ff3a37f97"></a>
 
-> 卡面 2D 立绘文件名清单：535 行、每行一个 `{id}_{stage}.webp`，无重复，是 784 张卡去重后实际用到的素材文件集合。它与线上 `public/_v024/minigames/pass/media/card-art/` 目录的 535 个文件完全一致，顺序等于 `cards-resolved-print.js` 中 `art` 的首次出现顺序。仓库内没有任何脚本读写它，是整理素材时留下的参考清单。
+> 立绘素材文件名参考清单（design/card3d-all/art-list.txt）：535 行不重复的 {id}_{stage}.webp 文件名，对应历史 784 张卡去重后实际引用的 535 个立绘文件集合，顺序与解析后的卡面数据立绘首次出现顺序一致，仓库代码不直接读取、仅作素材核对参考。
 
 - 类型 text · 535 行 · 12,242 字节 · blob `e8c77aedeb` · 解析：整文件 · 索引单元 1
 
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
-| <a id="u-ebcdc651f7"></a>L1–535 | 文件 | `(整个文件)` | 纯文本清单，每行一个立绘文件名 `{id}_{stage}.webp`（如 `char_002_amiya_1.webp`），共 535 行且无重复：158 个 `_1`（精一图）、377 个 `_2`（精二图），因为 249 张精一卡借用精二图所以远少于 784。顺序等于 `cards-resolved-print.js` 中 `art` 去重后的首次出现顺序（也等于 `cards-resolved.js` 里 `full` 素材的去重文件名），集合与线上 `public/_v024/minigames/pass/media/card-art/` 的 535 个文件完全一致。仓库里没有脚本读取或生成它，推测是下载/核对卡面素材时手工导出的。 |
+| <a id="u-ebcdc651f7"></a>L1–535 | 文件 | `(整个文件)` | 立绘素材文件名纯文本清单（art-list.txt 全文及行）：共 535 行不重复的 {id}_{stage}.webp 文件名（精一与精二立绘去重集合），顺序对应卡片数据中立绘首次出现顺序，为整理素材时保留的参考列表。 |
 
 ### `design/card3d-all/card-assets.json` <a id="f-0189182de6"></a>
 
-> （与 `data/card-assets.json` 内容完全相同的副本。）卡片 key（`<干员id>:<stage>`）到卡面资源的映射，共 1062 条、多行格式化 JSON，为每张卡补上成品卡面 `face`、立绘 `art`、立绘类型 `artKind` 和预览序号 `previewSerial`。`app/catalog.js` 启动时从 `config.dataDir` 可选加载（读不到就当空对象），把每条记录摊平进卡片元数据，再经 `GET /api/catalog` 的 `cards[]` 和展示接口下发给前端 `app.js`、`card-viewer.js`、`showcase.js`。所有路径都相对前端目录 `public/_v024/minigames/pass/`；`design/card3d-all/card-assets.json` 是内容完全相同的副本。
+> 设计目录卡面映射副本（design/card3d-all/card-assets.json）：与 data/card-assets.json 内容相同的离线设计参考副本，共 1062 条以卡片 key 为键的成品卡面 face、立绘 art、artKind 和 previewSerial 映射记录，供设计管线离线核对使用。
 
 - 类型 json · 6,374 行 · 212,645 字节 · blob `699d6ef504` · 解析：JSON.parse + 结构推断 · 索引单元 7
 - 被引用：[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)
@@ -105,7 +107,7 @@
 |---|---|---|---|---|
 | <a id="u-baa3bbf303"></a>`$` | object | 1 | 映射表，键例：`char_002_amiya:1` `char_002_amiya:2` `char_113_cqbw:1` | 顶层是一个对象映射：键为卡片 key `<干员id>:<stage>`（如 `char_002_amiya:1`，`stage` 1 为精一、2 为精二、3、4 为 6 星卡的红色版和白色棱彩版），值为该卡的卡面资源记录，共 1062 条，与 `data/catalog.json` 展开后的卡片一一对应；6 星的 278 条由 `make-stars.py` 写在最后。`app/catalog.js` 模块加载时读取它（可选：读取或解析失败就用空对象 `{}`，服务照常启动），并把每条记录合并进卡片元数据，随 `GET /api/catalog` 的 `cards[]` 下发。 |
 | <a id="u-b34617ff45"></a>`$.*` | object | 1062 | 4 个键 | 单张卡的资源记录，固定 4 个字符串字段 `face`、`art`、`artKind`、`previewSerial`。`app/catalog.js` 把它摊平到卡片对象上，并给 `face`、`art` 加上版本号，所以前端直接读 `card.face`、`card.art`；某张卡没有记录时，前端 `cardFaceSrc()` 回退到缩略图 `card.thumb`。 |
-| <a id="u-ce1407c6a7"></a>`$.*.face` | string | 1062 | 例：`./media/card-faces/0001_issue-01_amiya_e1.jpg` `./media/card-faces/0002_issue-01_amiya_e2.jpg` `./media/card-faces/0003_issue-01_w_e1.jpg`（不同值 >40） | 预渲染成品卡面（700×1400 的 JPG，已含边框、星星标、英文名和 `NO.` 编号）的路径，相对前端目录 `public/_v024/minigames/pass/`，指向 `media/card-faces/`，命名为 `<previewSerial>_issue-<两位期号>_<英文名 slug>_e<stage>.jpg`，1062 条互不重复；英文名是西里尔字母等非拉丁字符时 slug 为空（如 `0029_issue-03__e1.jpg`，共 38 条）。前端 `app.js` 的 `cardFaceSrc()`/`cardFaceHtml()` 用它渲染小卡片、图鉴格子、展示通行证预览和自定义展示候选项，`card-viewer.js` 用它做 3D 卡的正面，`app/showcase.js` 的 `showcasePayload` 原样返回。 |
+| <a id="u-ce1407c6a7"></a>`$.*.face` | string | 1062 | 例：`./media/card-faces/0001_issue-01_amiya_e1.jpg` `./media/card-faces/0002_issue-01_amiya_e2.jpg` `./media/card-faces/0003_issue-01_w_e1.jpg`（不同值 >40） | 设计目录卡面映射字段 face（$.*.face）：design 目录下 card-assets 映射副本的 1062 条卡面文件路径（指向 media/card-faces 下的 JPG 相对路径），供离线卡面脚本与对照清单使用。 |
 | <a id="u-10b8e6256b"></a>`$.*.art` | string | 1062 | 例：`./media/card-art/char_002_amiya_1.webp` `./media/card-art/char_002_amiya_2.webp` `./media/card-art/char_113_cqbw_1.webp`（不同值 >40） | 不带卡框和文字的立绘路径，形如 `./media/card-art/<干员id>_<stage>.webp`，1062 条各指向自己的文件：精一 407 张是 `make-cutout.py` 从成品卡面抠出的 700×1400 透明图，精二除 `char_4037_demetr_2.webp`（2048×2048，唯一 `artKind` 为 `full`）外是 768×1536，6 星 278 张是 `make-stars.py` 做的 700×1400 图：`_3` 是红色背景版，`_4` 是棱彩版，场景提亮、人物不变，没画东西的地方透明。前端把它当作 `cutout` 传给 `box-art.js` 的 `passLayers`，用来把卡面拆成能前后错开的几层；检视器和展示页缺 `face` 时也用它垫底。`app/showcase.js` 的 `showcasePayload` 原样透传。 |
 | <a id="u-6828d65054"></a>`$.*.artKind` | string | 1062 | `print`×1061 `full`×1 | 立绘来源类型：`print`（783 条，1:2 的印刷版式立绘）、`full`（仅 `char_4037_demetr:2` 一条，方形立绘）。取值最初由 `design/card3d-all/` 下的 `resolve-art.mjs`、`resolve-print.mjs` 标注，精一换成抠图后统一为 `print`；运行时只由 `app/showcase.js` 的 `showcasePayload` 透传给展示页，前端不据此分支。 |
 | <a id="u-f054222b05"></a>`$.*.previewSerial` | string | 1062 | 例：`0001` `0002` `0003`（不同值 >40） | 四位补零的预览序号字符串，取值 `0001`~`0784`，即该卡在整个目录中的顺序号，与 `face` 文件名前缀以及成品卡面上印的 `NO.` 一致。`card-viewer.js` 在没有实际持有实例（图鉴预览）时用它充当卡面编号，有实例时改用实例自己的 `serial_number`；它不是全服铸造编号（后者由 `pass_serials` 表在抽卡时分配）。 |
@@ -139,9 +141,9 @@
 | <a id="u-997f81f328"></a>`$[].issue` | number | 784 | 例：`1` `2` `3`（不同值 >40）；范围 1–56 | 期号 1–56，每期恰好 14 张，由 `build-cards.mjs` 从 `catalog.issues[].number` 写入，记录按它升序排列。导出文件名里的 `issue-NN` 和渲染页的 `?issue=N` 过滤都基于这个字段。 |
 | <a id="u-02cedac7e1"></a>`$[].issueTint` | string | 784 | 例：`#ff7f7e` `#7fffff` `#feff7f`（不同值 13） | `build-cards.mjs` 追加的期主题色（取 `issue.tint`），784 行都等于 `tint`。仓库里没有脚本读取这个字段。 |
 | <a id="u-1d0b2e63b5"></a>`$[].serial` | number | 784 | 例：`1` `2` `3`（不同值 >40）；范围 1–784 | 预览用流水号，等于数组下标 + 1（1–784），由 `resolve-art.mjs` 赋值；卡面上显示为 4 位补零的 `NO.0001`，也是导出文件名前缀。README 注明正式实装时应换成实际抽到的序列号。 |
-| <a id="u-946ee82a04"></a>`$[].art` | string | 784 | 例：`https://ark.rainfall.asia/_v024/minigames/pass/full/char_00…` `https://ark.rainfall.asia/_v024/minigames/pass/full/char_00…` `https://ark.rainfall.asia/assets/char/portrait/char_113_cqb…`（不同值 >40） | v6 阶段解析出的主图 URL，与 `cards-resolved.json` 的 `art` 逐行相同：535 张为 `https://ark.rainfall.asia/_v024/minigames/pass/full/{id}_{stage}.webp`，249 张精一卡为 `https://ark.rainfall.asia/assets/char/portrait/{id}_1.webp`。784 个值互不重复。 |
+| <a id="u-946ee82a04"></a>`$[].art` | string | 784 | 例：`https://ark.rainfall.asia/_v024/minigames/pass/full/char_00…` `https://ark.rainfall.asia/_v024/minigames/pass/full/char_00…` `https://ark.rainfall.asia/assets/char/portrait/char_113_cqb…`（不同值 >40） | 印刷方案解析主图字段 art（$[].art）：784 条源站立绘 URL 字符串——其中大部分指向源站 full 目录的全身立绘，部分精一卡因无全身图回退到 portrait 半身图地址，供 v6 历史渲染方案使用。 |
 | <a id="u-77645208b4"></a>`$[].artKind` | string | 784 | `full`×535 `portrait`×249 | `art` 的素材类别：`full`（535，全幅立绘）或 `portrait`（249，全部是 `stage` 1 的半身图）。在本文件中 `portrait` 的行恰好就是 `printKind` 为 `print-e2-fallback` 的那 249 行。 |
-| <a id="u-e2d31d76cb"></a>`$[].printArt` | string | 784 | 例：`https://ark.rainfall.asia/_v024/minigames/pass/print/char_0…` `https://ark.rainfall.asia/_v024/minigames/pass/print/char_0…` `https://ark.rainfall.asia/_v024/minigames/pass/print/char_1…`（不同值 >40） | 1:2 卡面印刷图 URL，形如 `https://ark.rainfall.asia/_v024/minigames/pass/print/{id}_{stage}.webp`；249 张精一卡因源站没有 E1 print 而指向同干员的 `{id}_2.webp`，另有 1 张（`char_4037_demetr:2`）退回 `full/` 图。共 536 个不同 URL，与 `cards-resolved-print.json` 的 `art`/`printArt` 逐行相同。 |
+| <a id="u-e2d31d76cb"></a>`$[].printArt` | string | 784 | 例：`https://ark.rainfall.asia/_v024/minigames/pass/print/char_0…` `https://ark.rainfall.asia/_v024/minigames/pass/print/char_0…` `https://ark.rainfall.asia/_v024/minigames/pass/print/char_1…`（不同值 >40） | 印刷方案字段 printArt（$[].printArt）：784 条源站 1:2 印刷图 URL 字符串，大多指向 print 路径下对应干员与阶段的 webp（部分精一卡共用精二图地址），用于印刷卡面渲染。 |
 | <a id="u-05f6437b30"></a>`$[].printKind` | string | 784 | `print`×534 `print-e2-fallback`×249 `full`×1 | `printArt` 的来源类别：`print`（534，同阶段印刷图）、`print-e2-fallback`（249，全部是 `stage` 1，借用同干员精二印刷图）、`full`（1，即 `char_4037_demetr:2` Bellone E2，沿用 full 图）。README 称这 1 张是源站缺 print，但同文件 `char_4037_demetr:1` 的 `print-e2-fallback` 正指向 `print/char_4037_demetr_2.webp`，两者矛盾，更可能是探测该 URL 时偶发失败（脚本把超时/非 200 一律当缺失）。取值与 `cards-resolved-print.json` 的 `artKind` 逐行一致。 |
 
 ### `design/card3d-all/cards-resolved-print.js` <a id="f-c5a9674f84"></a>
@@ -176,7 +178,7 @@
 | <a id="u-fad64f3cb8"></a>`window.CARDS $[].issue` | number | 784 | 例：`1` `2` `3`（不同值 >40）；范围 1–56 | 期数 1–56，由 `build-cards.mjs` 遍历 `catalog.issues` 时写入，每期恰好 14 张。`render.js` 用 URL 参数 `?issue=N` 按它筛出整期卡面并显示在顶栏 `PASS ARCHIVE / NN`；`gallery.js` 用它生成「第 NN 期」下拉、做筛选并拼进文件名的 `issue-NN`。 |
 | <a id="u-b8d6425b76"></a>`window.CARDS $[].issueTint` | string | 784 | 例：`#ff7f7e` `#7fffff` `#feff7f`（不同值 13） | `build-cards.mjs` 从 `catalog.issues[].tint` 追加的期主题色，784 条都与同一条记录的 `tint` 相同（13 种取值）。属于冗余字段，本目录没有脚本读取。 |
 | <a id="u-6e0c40986a"></a>`window.CARDS $[].serial` | number | 784 | 例：`1` `2` `3`（不同值 >40）；范围 1–784 | 预览用流水号 1–784，由 `resolve-art.mjs` 按数组下标加 1 写入。`render.js` 补零成 4 位印在卡面底部 `NO.` 并写入 `data-serial`，`gallery.js` 和各导出脚本把它作为图片文件名前缀（`0001_issue-01_…`）；线上 `data/card-assets.json` 的 `previewSerial` 与它补零 4 位后的值逐条相同，正式抽到卡时应显示实际序列号。 |
-| <a id="u-d4683aa5dd"></a>`window.CARDS $[].art` | string | 784 | 例：`https://ark.rainfall.asia/_v024/minigames/pass/print/char_0…` `https://ark.rainfall.asia/_v024/minigames/pass/print/char_0…` `https://ark.rainfall.asia/_v024/minigames/pass/print/char_1…`（不同值 >40） | 卡面主图 URL，`render.js` 直接用作 `.front-hero` 里 `<img>` 的 `src`。783 条指向源站 1:2 印刷图 `https://ark.rainfall.asia/_v024/minigames/pass/print/{id}_{stage}.webp`（其中 249 张精一卡用的是同干员的 `_2` 图），只有 `char_4037_demetr:2`（Bellone E2）是 `…/pass/full/char_4037_demetr_2.webp`；去重后 536 个 URL，全是远程地址，渲染时需要联网（`download-print-art.mjs` 可把它们改写为本地 `./art-print/` 路径，但当前文件未被改写）。 |
+| <a id="u-d4683aa5dd"></a>`window.CARDS $[].art` | string | 784 | 例：`https://ark.rainfall.asia/_v024/minigames/pass/print/char_0…` `https://ark.rainfall.asia/_v024/minigames/pass/print/char_0…` `https://ark.rainfall.asia/_v024/minigames/pass/print/char_1…`（不同值 >40） | JS 数据脚本卡面字段 art（window.CARDS 内 $[].art）：784 条卡面主图 URL 字符串（绝大多数为 print 印刷图远程地址、个别回退为 full 图），离线渲染页面直接把它作为正面主图的 src。 |
 | <a id="u-114b2391e8"></a>`window.CARDS $[].artKind` | string | 784 | `print`×534 `print-e2-fallback`×249 `full`×1 | 主图类型：`print` 534（同阶段印刷图）、`print-e2-fallback` 249（全是精一卡，源站没有精一 print 而借用精二 print）、`full` 1（Bellone E2）。`render.js` 把 `print` 和 `print-e2-fallback` 都映射为样式类 `art-print`（`render.css` 里铺满卡面、`object-fit: cover` 顶部对齐），其余值走 `art-full`。数据里 Bellone 的精一卡却回退到了 `print/char_4037_demetr_2.webp`，与「E2 缺 print」的记录矛盾，很可能只是解析时那次 HEAD 探测失败。 |
 | <a id="u-67ca716516"></a>`window.CARDS $[].printArt` | string | 784 | 例：`https://ark.rainfall.asia/_v024/minigames/pass/print/char_0…` `https://ark.rainfall.asia/_v024/minigames/pass/print/char_0…` `https://ark.rainfall.asia/_v024/minigames/pass/print/char_1…`（不同值 >40） | 印刷图 URL 的副本：784 条全部与同条记录的 `art` 逐字相同。仓库里的 `resolve-print.mjs` 只改写 `art`/`artKind`，并不产生这个字段；它同样出现在中间文件 `cards-print.json`（那里 `art` 仍是 full/portrait 图，`printArt` 才是印刷图）。`render.js`/`gallery.js` 都不读取。 |
 | <a id="u-eaefa797c3"></a>`window.CARDS $[].printKind` | string | 784 | `print`×534 `print-e2-fallback`×249 `full`×1 | `printArt` 对应的素材类型，784 条都与 `artKind` 相等（`print` 534、`print-e2-fallback` 249、`full` 1）。和 `printArt` 一样也存在于 `cards-print.json`，属于冗余字段，没有任何脚本读取。 |
@@ -211,7 +213,7 @@
 | <a id="u-a49ab7683a"></a>`$[].issue` | number | 784 | 例：`1` `2` `3`（不同值 >40）；范围 1–56 | 期号 1–56，每期 14 张。`render.js` 读 URL 参数 `?issue=N` 并以 `String(card.issue) === issue` 过滤，同时在卡面顶栏显示 `PASS ARCHIVE / NN`；`render-cards-print.mjs`、`render-print-sheets.mjs` 按它去重排序后逐期打开渲染页（前者支持 `START_ISSUE` 起始期），`gallery.js` 用它生成「第 NN 期」下拉。 |
 | <a id="u-d7edfb780c"></a>`$[].issueTint` | string | 784 | 例：`#ff7f7e` `#7fffff` `#feff7f`（不同值 13） | `build-cards.mjs` 追加的期主题色，784 行都等于 `tint`，没有任何脚本读取。 |
 | <a id="u-7dd6861022"></a>`$[].serial` | number | 784 | 例：`1` `2` `3`（不同值 >40）；范围 1–784 | 预览流水号 1–784（= 数组下标 + 1，继承自 `cards-resolved.json`）。`render.js` 以 4 位补零显示在卡面底部 `NO.` 处并写入 `data-serial`；`fileName()` 把它作为导出 JPEG 文件名的前缀，从而保证文件名唯一。 |
-| <a id="u-fabc3a68c7"></a>`$[].art` | string | 784 | 例：`https://ark.rainfall.asia/_v024/minigames/pass/print/char_0…` `https://ark.rainfall.asia/_v024/minigames/pass/print/char_0…` `https://ark.rainfall.asia/_v024/minigames/pass/print/char_1…`（不同值 >40） | 当前卡面实际使用的主图 URL，`render.js` 把它填进 `.front-hero img` 的 `src`。783 行是 `https://ark.rainfall.asia/_v024/minigames/pass/print/{id}_{1\|2}.webp`，1 行（`char_4037_demetr:2`）是 `full/` 图；因精一回退共用精二图，只有 536 个不同值。`download-print-art.mjs` 按它下载到 `art-print/`，下载成功的行会被改写成 `./art-print/<文件名>`，但当前文件里全是远程 URL。 |
+| <a id="u-fabc3a68c7"></a>`$[].art` | string | 784 | 例：`https://ark.rainfall.asia/_v024/minigames/pass/print/char_0…` `https://ark.rainfall.asia/_v024/minigames/pass/print/char_0…` `https://ark.rainfall.asia/_v024/minigames/pass/print/char_1…`（不同值 >40） | resolved-print 数据卡面字段 art（$[].art）：784 条当前印刷版卡面主图远程 URL 字符串（print 路径为主，个别条目回退到 full 图），下载脚本据此拉取印刷素材到本地。 |
 | <a id="u-b6bd078b68"></a>`$[].artKind` | string | 784 | `print`×534 `print-e2-fallback`×249 `full`×1 | `art` 的来源类别：`print` 534（同阶段印刷图）、`print-e2-fallback` 249（全部是 `stage` 1，借用同干员 E2 印刷图）、`full` 1（`char_4037_demetr:2`，README 称 Bellone E2 源站缺 print；但 `char_4037_demetr:1` 的回退图正是 `print/char_4037_demetr_2.webp`，更可能是 `resolve-print.mjs` 探测偶发失败后原样保留了 full 图）。`render.js` 把前两者映射为 `art-print` class、`full` 映射为 `art-full`；现存 `manifest.csv`/`manifest.json` 的 `art_kind` 列与它逐行一致。 |
 | <a id="u-fcee2631f7"></a>`$[].printArt` | string | 784 | 例：`https://ark.rainfall.asia/_v024/minigames/pass/print/char_0…` `https://ark.rainfall.asia/_v024/minigames/pass/print/char_0…` `https://ark.rainfall.asia/_v024/minigames/pass/print/char_1…`（不同值 >40） | 印刷图 URL 的副本，784 行都与本文件的 `art` 相同。没有脚本读取它，现有 `resolve-print.mjs` 也不产生该字段（它直接覆盖 `art`），是早期解析脚本版本留下的冗余列。 |
 | <a id="u-11e3e4459d"></a>`$[].printKind` | string | 784 | `print`×534 `print-e2-fallback`×249 `full`×1 | 印刷图来源类别的副本（`print` 534 / `print-e2-fallback` 249 / `full` 1），784 行都与 `artKind` 相同。同 `printArt` 一样无人读取，重跑 `resolve-print.mjs` 后不会再出现。 |
@@ -248,7 +250,7 @@
 | <a id="u-3237375e01"></a>`window.CARDS $[].issue` | number | 784 | 例：`1` `2` `3`（不同值 >40）；范围 1–56 | 期数 1–56（每期 14 张），由 `build-cards.mjs` 按 `catalog.issues` 顺序写入。`render.js` 通过 `?issue=N` 只渲染该期卡面并在顶栏显示 `PASS ARCHIVE / NN`，`render-cards*.mjs` 也按它逐期开页截图，可用环境变量 `START_ISSUE` 从某一期续跑。 |
 | <a id="u-5f2e62a122"></a>`window.CARDS $[].issueTint` | string | 784 | 例：`#ff7f7e` `#7fffff` `#feff7f`（不同值 13） | `build-cards.mjs` 追加的期主题色，取自 `catalog.issues[].tint`，784 条都与 `tint` 相同。冗余字段，无脚本读取。 |
 | <a id="u-0ba1b5b18d"></a>`window.CARDS $[].serial` | number | 784 | 例：`1` `2` `3`（不同值 >40）；范围 1–784 | 预览流水号 1–784，`resolve-art.mjs` 以「下标 + 1」写入，是后续 print 版数据和清单沿用的编号来源。`render.js` 补零 4 位印在卡面 `NO.` 处并写入 `data-serial`，`render-cards-skip.mjs` 还用它在一期内定位缺失的卡。 |
-| <a id="u-02c6e6f685"></a>`window.CARDS $[].art` | string | 784 | 例：`https://ark.rainfall.asia/_v024/minigames/pass/full/char_00…` `https://ark.rainfall.asia/_v024/minigames/pass/full/char_00…` `https://ark.rainfall.asia/assets/char/portrait/char_113_cqb…`（不同值 >40） | v6 历史方案的主图 URL：535 条是源站全身立绘 `https://ark.rainfall.asia/_v024/minigames/pass/full/{id}_{stage}.webp`（精一 158、精二 377），249 条精一卡因为没有 full 图而用半身图 `https://ark.rainfall.asia/assets/char/portrait/{id}_1.webp`（README 称其为 180×360 的 bust 图）。由 `resolve-art.mjs` 逐个 HEAD 探测后写入，784 个 URL 互不相同；`render.js` 用作 `.front-hero img` 的 `src`。 |
+| <a id="u-02c6e6f685"></a>`window.CARDS $[].art` | string | 784 | 例：`https://ark.rainfall.asia/_v024/minigames/pass/full/char_00…` `https://ark.rainfall.asia/_v024/minigames/pass/full/char_00…` `https://ark.rainfall.asia/assets/char/portrait/char_113_cqb…`（不同值 >40） | resolved 数据主图字段 art（window.CARDS 内 $[].art）：784 条源站主立绘远程 URL 字符串（full 全身图或精一 portrait 半身图），是 v6 立绘方案的主图来源。 |
 | <a id="u-de0285ccbe"></a>`window.CARDS $[].artKind` | string | 784 | `full`×535 `portrait`×249 | 主图类型：`full` 535、`portrait` 249（全部是精一卡）。`render.js` 把 `portrait` 映射成样式类 `art-portrait`（`render.css` 中铺满卡面、`object-fit: cover` 顶部对齐），`full` 走默认的 `art-full`。`resolve-art.mjs` 还定义了第三种兜底值 `print`（本地 `media/cards/{id}.jpg`），但这份数据里没有出现。 |
 
 ### `design/card3d-all/cards-resolved.json` <a id="f-eac0e4846e"></a>
@@ -314,6 +316,51 @@
 | <a id="u-35682ee082"></a>`$[].issue` | number | 784 | 例：`1` `2` `3`（不同值 >40）；范围 1–56 | `build-cards.mjs` 从 `catalog.issues[].number` 追加的期号，1–56，每期恰好 14 张；记录按它升序排列。下游渲染页的 `?issue=N` 过滤、导出文件名的 `issue-NN` 都读这个字段而不是 `number`。 |
 | <a id="u-29a6726a62"></a>`$[].issueTint` | string | 784 | 例：`#ff7f7e` `#7fffff` `#feff7f`（不同值 13） | `build-cards.mjs` 从 `catalog.issues[].tint` 追加的期主题色，784 行都等于卡自带的 `tint`。下游没有任何脚本读取它。 |
 
+### `design/card3d-all/e1-ref-mapping.json` <a id="f-584967cbb6"></a>
+
+> 精一参考图映射清单（design/card3d-all/e1-ref-mapping.json）：共 407 条记录的 JSON 数组，每条记录含干员 id、中英文名、stage 1、精一参考图片文件名 file、备选数组与匹配检索名 via，记录所有 407 位干员精一阶段的参考立绘匹配结果。
+
+- 类型 json · 3,665 行 · 71,662 字节 · blob `5d2ba44213` · 解析：JSON.parse + 结构推断 · 索引单元 10
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-9765a9e951"></a>L1–3665 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-2de02bb8c3"></a>`$` | array | 1 | 长度 407 | 精一参考映射顶层数组 $：e1-ref-mapping.json 的根数组，共 407 条记录，每条对应一位干员精一阶段参考图的匹配信息。 |
+| <a id="u-113c1b2cb3"></a>`$[]` | object | 407 | 7 个键 | 精一映射单条记录 $[]：根数组中的单个元素对象（固定 7 个字段 id、name、title、stage、file、alternates、via），记录某位干员精一图对应的参考文件名与匹配方式。 |
+| <a id="u-41914b2613"></a>`$[].id` | string | 407 | 例：`char_002_amiya` `char_113_cqbw` `char_400_weedy`（不同值 >40） | 精一映射字段 id（$[].id）：干员唯一标识字符串（形如 char_&lt;数字>_&lt;代号>，如 char_002_amiya），共 407 条记录对应 407 位干员，长度 11–16 字符。 |
+| <a id="u-dc8a57caff"></a>`$[].name` | string | 407 | 例：`阿米娅` `W` `温蒂`（不同值 >40） | 精一映射字段 name（$[].name）：干员中文名称字符串（如阿米娅、温蒂，W 等短名也包含在内），长度 1–14 字符，用于核对映射是否对得上角色。 |
+| <a id="u-0410cd832a"></a>`$[].title` | string | 407 | 例：`Amiya` `W` `Weedy`（不同值 >40） | 精一映射字段 title（$[].title）：干员官方英文名/外文名字符串（如 Amiya、Weedy），用于标注该参考图对应的角色正式外文名。 |
+| <a id="u-0a338f49ba"></a>`$[].stage` | number | 407 | `1`×407 | 精一映射字段 stage（$[].stage）：精英化阶段数值字段，407 条记录取值全部为数字 1（代表精一阶段参考图）。 |
+| <a id="u-d87a8fee3e"></a>`$[].file` | string | 407 | 例：`阿米娅_1.png` `W_1.png` `温蒂_1.png`（不同值 >40） | 精一映射字段 file（$[].file）：精一参考图片的文件名字符串（如 阿米娅_1.png、W_1.png，中文名加下划线和阶段号 _1.png），指向参考图库中的图片。 |
+| <a id="u-dd2ffefe78"></a>`$[].alternates` | array | 407 | 长度 0（共 0 项） | 精一映射字段 alternates（$[].alternates）：备选参考图片文件名数组，在本精一映射文件中 407 条记录全部为空数组 []（无备选图）。 |
+| <a id="u-de8c1dcc9d"></a>`$[].via` | string | 407 | 例：`阿米娅` `w` `温蒂`（不同值 >40） | 精一映射字段 via（$[].via）：匹配参考图时实际使用的检索名/别名（如阿米娅、小写 w、温蒂），记录系统是通过哪个名字匹配到该参考图的。 |
+
+### `design/card3d-all/e2-ref-mapping.json` <a id="f-a2c07442fa"></a>
+
+> 精二参考图映射清单（design/card3d-all/e2-ref-mapping.json）：共 377 条记录的 JSON 数组（仅含拥有精二阶段的干员），每条含干员 id、名称、stage 2、主精二参考图片 file、异格等备选图 alternates 和匹配依据 via。
+
+- 类型 json · 3,398 行 · 66,477 字节 · blob `d735b83358` · 解析：JSON.parse + 结构推断 · 索引单元 11
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-af46f09ef9"></a>L1–3398 | 文件 | `(整个文件)` |  |
+
+| 路径 | 类型 | 出现次数 | 取值 | 说明 |
+|---|---|---|---|---|
+| <a id="u-eecc64f5b9"></a>`$` | array | 1 | 长度 377 | 精二参考映射顶层数组 $：e2-ref-mapping.json 的根数组，包含 377 条记录（有精二阶段的干员数），每条记录描述一位干员精二阶段参考图的匹配。 |
+| <a id="u-95bc8e169e"></a>`$[]` | object | 377 | 7 个键 | 精二映射单条记录 $[]：根数组中的单个元素对象（固定 7 个键 id、name、title、stage、file、alternates、via），对应一位干员精二参考图的文件名及可选替换形态列表。 |
+| <a id="u-f18ed00086"></a>`$[].id` | string | 377 | 例：`char_002_amiya` `char_113_cqbw` `char_400_weedy`（不同值 >40） | 精二映射字段 id（$[].id）：干员唯一 id 字符串（char_ 前缀格式），本文件 377 条记录对应 377 位拥有精二形态的干员。 |
+| <a id="u-7c8824b361"></a>`$[].name` | string | 377 | 例：`阿米娅` `W` `温蒂`（不同值 >40） | 精二映射字段 name（$[].name）：干员中文名字符串（如阿米娅、温蒂等），用于人工核对精二参考图与角色中文名的对应关系。 |
+| <a id="u-b325476c2b"></a>`$[].title` | string | 377 | 例：`Amiya` `W` `Weedy`（不同值 >40） | 精二映射字段 title（$[].title）：干员官方英文/外文字符串，作为精二参考图条目的外文名标注（与卡面 title 字段同源）。 |
+| <a id="u-1a42311bc9"></a>`$[].stage` | number | 377 | `2`×377 | 精二映射字段 stage（$[].stage）：精英化阶段数值，377 条记录取值固定全部为数字 2，表示精二阶段参考图。 |
+| <a id="u-c10462b406"></a>`$[].file` | string | 377 | 例：`阿米娅_2.png` `W_2.png` `温蒂_2.png`（不同值 >40） | 精二映射字段 file（$[].file）：精二主参考图片文件名（如 阿米娅_2.png、W_2.png，以 _2.png 结尾），对应角色默认精二立绘参考。 |
+| <a id="u-696461d619"></a>`$[].alternates` | array | 377 | 长度 0–2（共 2 项） | 精二映射字段 alternates（$[].alternates）：该干员精二的备选参考图文件名数组——大多数干员为空数组，少数有异格/多形态干员（如阿米娅）含 1–2 个备选文件名。 |
+| <a id="u-d6e065ac60"></a>`$[].alternates[]` | string | 2 | `阿米娅(医疗)_2.png`×1 `阿米娅(近卫)_2.png`×1 | 精二备选图列表元素（$[].alternates[]）：alternates 数组里的具体备选图片文件名字符串，实际取值示例为阿米娅的异格精二参考图文件名（医疗/近卫形态）。 |
+| <a id="u-0c5ea0524f"></a>`$[].via` | string | 377 | 例：`阿米娅` `w` `温蒂`（不同值 >40） | 精二映射字段 via（$[].via）：匹配精二参考图所用的检索名/别名（如阿米娅、w、温蒂等），标明该参考图匹配命中的依据名称。 |
+
 ### `design/card3d-all/manifest.csv` <a id="f-8804eb764f"></a>
 
 > `manifest.json` 的 CSV 版本，由 `render-cards.mjs` 同时写出：带 UTF-8 BOM，1 行表头加 784 行数据，12 列（`serial,issue,key,id,title,display_title,stage,rarity,rarity_label,filename,art,art_kind`）。表头行是不带引号的裸列名，784 行数据的每个单元格都用双引号包裹（所以 `stage` 在这里是文本），逐行逐字段与 JSON 版取值相同。没有代码读取它，用途是随预览 ZIP 给人用表格软件查阅卡面编号、文件名和素材来源。
@@ -333,13 +380,13 @@
 | <a id="u-b09a8d700a"></a> | 列 | `stage` 取值：`1`×407 `2`×377 | 精英阶段，`1`（精一，407 行）或 `2`（精二，377 行），与文件名后缀 `_e1`/`_e2` 一致。CSV 中是带引号的文本，JSON 版里是数字。 |
 | <a id="u-9b47675cae"></a> | 列 | `rarity` 取值：`epic`×139 `legendary`×139 `common`×268 `rare`×238 | 品质英文档位：`common` 268、`rare` 238、`epic` 139、`legendary` 139，取值与线上 `TIERS` 相同。与 `stage` 联动：同一干员的精二卡比精一卡高一档。 |
 | <a id="u-12a25b350f"></a> | 列 | `rarity_label` 取值：`史诗`×139 `传说`×139 `普通`×268 `稀有`×238 | `rarity` 的游戏内中文标签，由 `render-cards.mjs` 里的映射表得到：`common` 对应 `普通`、`rare` 对应 `稀有`、`epic` 对应 `史诗`、`legendary` 对应 `传说`。行数分布与 `rarity` 完全相同（268/238/139/139）。 |
-| <a id="u-d558fea421"></a> | 列 | `filename` 例：`0001_issue-01_amiya_e1.jpg` `0002_issue-01_amiya_e2.jpg` `0003_issue-01_w_e1.jpg`（不同值 784） | 导出卡面图片的文件名 `{4 位 serial}_issue-{2 位期数}_{slug}_e{stage}.jpg`，784 行唯一；slug 由 `title` 去变音符和撇号、非字母数字转下划线再小写得到，因此 14 名西里尔名干员（28 行）的 slug 为空，形如 `0029_issue-03__e1.jpg`。这些名字就是预览 ZIP `cards/` 下的条目名，也与线上 `public/_v024/minigames/pass/media/card-faces/` 的 784 个文件、`data/card-assets.json` 的 `face` 路径一致。 |
-| <a id="u-4f3ccbffc2"></a> | 列 | `art` 例：`https://ark.rainfall.asia/_v024/minigames/pass/print/char_002_amiya_1.webp` `https://ark.rainfall.asia/_v024/minigames/pass/print/char_002_amiya_2.webp` `https://ark.rainfall.asia/_v024/minigames/pass/print/char_113_cqbw_2.webp`（不同值 536） | 该卡面所用主图的源站 URL，共 536 个不同值：535 个 `https://ark.rainfall.asia/_v024/minigames/pass/print/{id}_{n}.webp` 加 1 个 `…/pass/full/char_4037_demetr_2.webp`。249 张精一卡填的是同干员的 `_2` 印刷图地址，其中 248 张与对应精二卡的地址完全相同，例外是 `0731` Bellone 精一：它指向 `print/char_4037_demetr_2.webp`，而它的精二 `0732` 用的是 full 图。逐行与 `cards-resolved-print.js` 的 `art` 相同。 |
+| <a id="u-d558fea421"></a> | 列 | `filename` 例：`0001_issue-01_amiya_e1.jpg` `0002_issue-01_amiya_e2.jpg` `0003_issue-01_w_e1.jpg`（不同值 784） | 导出清单列 filename：manifest.csv 中的文件名栏——记录每张导出卡面图片的唯一文件名（由四位预览编号、期号、名称 slug 与阶段号组成），与卡面 JPG 文件及数据目录中的 face 路径一一对应。 |
+| <a id="u-4f3ccbffc2"></a> | 列 | `art` 例：`https://ark.rainfall.asia/_v024/minigames/pass/print/char_002_amiya_1.webp` `https://ark.rainfall.asia/_v024/minigames/pass/print/char_002_amiya_2.webp` `https://ark.rainfall.asia/_v024/minigames/pass/print/char_113_cqbw_2.webp`（不同值 536） | 导出清单列 art：manifest.csv 中的素材 URL 栏——记录该卡面所用主图的源站远程 URL（绝大多数为印刷图 print 路径地址，个别回退到 full 立绘地址），用于追溯渲染该卡面时用的原图来源。 |
 | <a id="u-1857c16248"></a> | 列 | `art_kind` 取值：`print`×534 `print-e2-fallback`×249 `full`×1 | 主图来源类型：`print` 534（同阶段 1:2 印刷图）、`print-e2-fallback` 249（精一卡借用精二印刷图，这些卡面与对应精二共用同一张全身立绘）、`full` 1（第 `0732` 号 Bellone E2）。取自卡片数据的 `artKind`，是筛出「精一精二同图」卡面的依据。 |
 
 ### `design/card3d-all/manifest.json` <a id="f-561339371f"></a>
 
-> 784 张导出卡面的映射清单（2 空格缩进的 JSON 数组，每条 12 个字段：编号、期数、卡片 key、英文名、阶段、品质、图片文件名、素材 URL 与类型）。写出它的是 `render-cards.mjs` 的收尾步骤，但现有内容的 `art`/`art_kind` 与 print 版数据逐条一致，说明生成时喂的是 `cards-resolved-print` 数据；`crop-print-sheets.py` 读取它来给整期截图裁出的单卡命名。其中 `filename` 与线上 `public/_v024/minigames/pass/media/card-faces/` 的 784 个文件及 `data/card-assets.json` 的 `face` 一一对应，文件也随预览 ZIP 分发。
+> 导出卡面渲染清单（design/card3d-all/manifest.json）：2 空格缩进 JSON 数组，共 784 条导出卡面记录，每条包含预览编号 serial、期号、卡片 key、干员 id 与外文名、阶段、稀有度、导出文件名 filename 及主图 URL（art/art_kind）信息，供批量裁切和分发核对。
 
 - 类型 json · 10,978 行 · 318,284 字节 · blob `8b4287066f` · 解析：JSON.parse + 结构推断 · 索引单元 15
 - 被引用：[`design/card3d-all/PREVIEW-README.txt`](#f-f311b32ff3)、[`design/card3d-all/README.md`](#f-f173d66589)、[`design/card3d-all/crop-print-sheets.py`](06-design-code.md#f-464fe36cd2)、[`design/card3d-all/render-cards.mjs`](06-design-code.md#f-7ce67e8e54)
@@ -362,7 +409,7 @@
 | <a id="u-378efcbff6"></a>`$[].rarity` | string | 784 | `epic`×139 `legendary`×139 `common`×268 `rare`×238 | 品质英文档位：`common` 268、`rare` 238、`epic` 139、`legendary` 139，原样取自卡片数据的 `rarity`。 |
 | <a id="u-23e68ec3c6"></a>`$[].rarity_label` | string | 784 | `史诗`×139 `传说`×139 `普通`×268 `稀有`×238 | 品质的中文标签，取值 `普通` 268、`稀有` 238、`史诗` 139、`传说` 139，由 `render-cards.mjs` 内联的映射表从 `rarity` 换算，与 `render.js`、`gallery.js` 里的 `RARITY_LABEL` 用词一致。 |
 | <a id="u-420ccef449"></a>`$[].filename` | string | 784 | 例：`0001_issue-01_amiya_e1.jpg` `0002_issue-01_amiya_e2.jpg` `0003_issue-01_w_e1.jpg`（不同值 >40） | 卡面图片文件名 `{4 位 serial}_issue-{2 位期数}_{slug}_e{stage}.jpg`，784 条唯一；纯西里尔名干员的 slug 为空（如 `0029_issue-03__e1.jpg`），靠 `serial` 前缀保证不重名。`crop-print-sheets.py` 把裁出的卡面按这个名字存进 `cards-print/`（尺寸不是 700×1400 时会打印告警）；这些名字也与预览 ZIP 的 `cards/` 条目和线上 `media/card-faces/` 的 784 个文件一致。 |
-| <a id="u-7ff9a730ce"></a>`$[].art` | string | 784 | 例：`https://ark.rainfall.asia/_v024/minigames/pass/print/char_0…` `https://ark.rainfall.asia/_v024/minigames/pass/print/char_0…` `https://ark.rainfall.asia/_v024/minigames/pass/print/char_1…`（不同值 >40） | 该卡面主图的源站 URL，536 个不同值：除第 `0732` 号 Bellone E2 用 `…/pass/full/char_4037_demetr_2.webp` 外，其余都是 `https://ark.rainfall.asia/_v024/minigames/pass/print/{id}_{n}.webp`。逐条与 `cards-resolved-print.js` 的 `art` 相同，而不是 `render-cards.mjs` 默认读取的 `cards-resolved.json` 里的 full/portrait 地址。 |
+| <a id="u-7ff9a730ce"></a>`$[].art` | string | 784 | 例：`https://ark.rainfall.asia/_v024/minigames/pass/print/char_0…` `https://ark.rainfall.asia/_v024/minigames/pass/print/char_0…` `https://ark.rainfall.asia/_v024/minigames/pass/print/char_1…`（不同值 >40） | JSON 清单卡面字段 art（$[].art）：784 条主图远程 URL 字符串，与 cards-resolved-print 系列文件中的 art 数组逐行一致，供离线渲染脚本读取该卡的展示主图地址。 |
 | <a id="u-80f30e4a62"></a>`$[].art_kind` | string | 784 | `print`×534 `print-e2-fallback`×249 `full`×1 | 主图来源类型，取自卡片数据的 `artKind`：`print` 534、`print-e2-fallback` 249（全部是 `stage` 为 1 的卡）、`full` 1。线上 `data/card-assets.json` 的 `artKind` 与它逐条相同；其中 Bellone 精一卡标为 `print-e2-fallback` 并指向 `print/char_4037_demetr_2.webp`，与精二卡「缺 print 用 full 兜底」的说法并存，属于数据里的一处不一致。 |
 
 ### `design/card3d-all/requirements.txt` <a id="f-47abd9913c"></a>

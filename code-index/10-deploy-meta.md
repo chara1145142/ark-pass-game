@@ -13,6 +13,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | [`CLAUDE.md`](#f-2d5d10cfc5) | 34 | 3 | 给 Claude Code 的项目规则，每次会话自动加载。规定两件事：找代码、加功能之前先读 `code-index/` 索引再按位置核实源码，不凭印象；改了 `code-ind… |
 | [`NOTICE.md`](#f-392074a183) | 6 | 1 | 权利声明文件，共四条：本项目是非商业同人作品，与 Hypergryph / 鹰角网络及《明日方舟》官方无隶属关系；角色名称、形象与素材权利归原权利方，权利方要求时应下架或删除；代… |
 | [`README.md`](#f-8ec9a00bfd) | 283 | 19 | 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 1062 张通行证、2–6 星和两个卡池的固定概率、278 张 6 星卡（139 名有五星… |
+| [`VERSION.txt`](#f-9266624b88) | 5 | 1 | 仓库版本与内容说明文件 VERSION.txt：文本声明包名（缘缘庄通行证完整网站源码）、当前 UI 版本号 20261229-55 与归档日期 2026-12-26，并说明包内… |
 | [`android/AndroidManifest.xml`](#f-b6e80bbb65) | 30 | 1 | 安卓 APP 的清单：包名、权限、主题、网络安全规则、唯一的界面 `MainActivity` 和分享图片用的 `ShareProvider`。 |
 | [`android/assets/offline.html`](#f-80750b0a06) | 21 | 22 | APP 内置的断网页，明暗跟随系统：主页面加载失败或服务器返回 5xx 时显示，「重新连接」按钮调用 `ArkApp.retry()` 重新打开首页。 |
 | [`android/build.mjs`](#f-d790f97635) | 81 | 47 | 安卓 APP 打包脚本，不依赖 Gradle：传入游戏网址和签名文件，依次编译资源、Java 和 dex，对齐并签名，输出 `android/build/ark-pass-<版本… |
@@ -27,18 +28,21 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | [`android/src/app/arkpass/MainActivity.java`](#f-ce7a1418fa) | 265 | 1 | 安卓外壳的唯一界面：用 WebView 打开打包时写入的游戏网址，处理系统栏留空与明暗、返回键、外部链接、断网页、登录 Cookie 保存、网页选图、图片分享与存相册，并把在线更… |
 | [`android/src/app/arkpass/ShareProvider.java`](#f-ab6fbcb9a8) | 98 | 1 | 把网页传来的分享图交给系统分享面板，或存进相册。 |
 | [`android/src/app/arkpass/Updater.java`](#f-bf98112844) | 152 | 1 | APP 的在线更新：引导授权、下载安装包、调起系统安装并回报结果。 |
-| [`deploy/ark-game.nginx.conf`](#f-7899303cbe) | 78 | 11 | 生产环境的 nginx 站点配置，由 `deploy/bootstrap.sh` 安装为 `/etc/nginx/conf.d/ark-game.conf`。只有一个 `serv… |
+| [`deploy/ark-game.nginx.conf`](#f-7899303cbe) | 78 | 11 | Nginx 站点配置文件 deploy/ark-game.nginx.conf：由部署脚本安装到 /etc/nginx/conf.d/ 下，监听 80 端口并以 /opt/ark… |
 | [`deploy/ark-game.service`](#f-d0262d13f3) | 20 | 3 | API 进程的 systemd 单元文件，由 `deploy/bootstrap.sh` 安装为 `/etc/systemd/system/ark-game.service` 并… |
 | [`deploy/bootstrap.sh`](#f-f6fa93b13c) | 58 | 11 | 一键部署脚本（可重复执行），在目标 Linux 服务器上以 root 运行 `sudo bash deploy/bootstrap.sh`，前提是完整仓库已放在 `/opt/ar… |
 | [`package-lock.json`](#f-fa288d1472) | 1,080 | 120 | npm 自动生成的依赖锁文件（`lockfileVersion` 3，1080 行），把 `package.json` 的两个直接依赖连同全部传递依赖锁定到确定版本和完整性哈希，… |
 | [`package.json`](#f-7030d0b2f7) | 19 | 16 | 服务端的 npm 清单：包名 `ark-game-server`、版本 `0.1.0`、`private`、ES Module（`type` 为 `module`）、要求 Nod… |
-| [`test/account.test.mjs`](#f-1c8d3be68c) | 249 | 92 | 账号测试：用临时数据库核对绑定和重开存档不会多出缘元、签到低保不能靠换存档重复领，以及昵称头像的校验、6 星的张数与概率、款式概率、磨损分布、特殊款式不自动售卖，以及钢印号的分布… |
+| [`test/account.test.mjs`](#f-1c8d3be68c) | 273 | 99 | 账号与抽卡单元测试文件（test/account.test.mjs）：使用系统临时 SQLite 库和固定种子随机源运行 node:test——覆盖游客绑定/福利防刷、昵称头像校… |
 | [`test/dev.test.mjs`](#f-74e3acff70) | 79 | 28 | 本地预览 `app/dev.js` 的测试：用临时数据库和空闲端口真正启动一次，核对页面、图片、接口转发、登录状态和越界路径；`npm test` 运行。 |
-| [`test/farm.test.mjs`](#f-2992658507) | 291 | 81 | 农庄测试：用固定时钟和随机源直接测引擎规则，用临时数据库测 `app/farm.js` 的存取与串门，`npm test` 运行。 |
+| [`test/farm.test.mjs`](#f-2992658507) | 114 | 26 | 农庄接口集成测试文件（test/farm.test.mjs）：连接临时 SQLite 数据库调用真实服务端 farm.js 模块（新版模块化农庄接口）——验证读档自动初始化与钱包… |
 | [`test/market-engine.test.mjs`](#f-ee7c61ab26) | 156 | 35 | 行情引擎的性质测试，不用数据库：单跳上限、涨跌对称、不穿仓、强平价一致、盯盘等级单调、汇率系数有界、散户一边倒时仍无正期望、囤股估值和财报夜日程。 |
 | [`test/market.test.mjs`](#f-0e40c5d9ad) | 320 | 59 | 股市流程测试：在系统临时目录建库，跑初始化与当日走势、下单、撤单、容量限制、随机交易守恒、囤股买卖、自动卖出、匿名、注销、拆股、每周结算、签到与低保，结束后删除临时目录。 |
 | [`test/release.test.mjs`](#f-bf40e70210) | 59 | 30 | `app/release.js` 的测试：未发布、缺文件、正常发布、下载、越界路径和损坏的发布信息。 |
 | [`test/seeded.mjs`](#f-c3eaed9d23) | 10 | 2 | 测试共用的可复现随机源，不用于线上行情。 |
+| [`tests/test-draw-merge-offline.mjs`](#f-b4bb348da0) | 572 | 84 | 抽卡合并离线回归脚本（tests/test-draw-merge-offline.mjs）：零第三方依赖、不连网不碰真实数据库的独立测试——把真实业务模块复制到系统临时目录并配合… |
+| [`tests/test-farm-v41-engine.mjs`](#f-11d35240b9) | 451 | 148 | 模块化农庄引擎离线测试脚本（tests/test-farm-v41-engine.mjs）：零依赖离线测试——在 Node vm 沙箱内直接加载 app/farm-engine … |
+| [`tools/sync-farm.mjs`](#f-d3c24d9802) | 111 | 32 | 农庄同步与缓存版本升级脚本（tools/sync-farm.mjs）：本地构建维护工具——以 data/farm-catalog.json 为准重写前端 farm/js/data… |
 
 ## 逐文件索引
 
@@ -112,7 +116,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 > 项目总说明（中文）：介绍「缘缘庄通行证」是非商业同人网页游戏及其功能清单（56 期 / 1062 张通行证、2–6 星和两个卡池的固定概率、278 张 6 星卡（139 名有五星卡的干员，红色和白色棱彩各一张）、仓库、图鉴、3D 卡面检视、默认款式（素面，6 星红卡叫猩红、棱彩卡叫殿堂）与小概率特殊款式（每个星级四种，含按深度图分前后的立体卡与光栅卡，磨损最高 50%）、随机且同款不重复的钢印号、默认款式单抽与连抽的磨损差别、分享图片、逐张翻开的连抽、公开展示、模拟股市（囤股与杠杆）、每日签到与每周低保、农庄、手机五个入口与安卓 APP、设备绑定游客（新手缘元每台设备只发一次）、自定义昵称和头像、正式账号等）、技术栈和仓库目录结构。给出在 Linux 上克隆到 `/opt/ark-game` 后执行 `deploy/bootstrap.sh` 的搭建步骤与首次运行行为、用 `npm run dev` 在本地运行的方法、需要的 Node 版本、`node app/admin.js` 的七个管理子命令（含清空违规昵称头像的 `clear-profile` 和手动发卡的 `give-pass`）。「模拟股市」一节说明两种玩法、财报夜和相关环境变量，并提醒改数值前先看 `app/market-engine.js` 开头的说明，「农庄」一节说明收入没有每日上限、施肥和客栈点菜规则、串门和数值所在的 `data/farm-catalog.json`，「签到与低保」一节说明发放数额与来源、领取记录同时记在设备上，「安卓 APP」一节说明打包命令、发布方法、两个下载接口、在线更新的规则、签名文件备份、换网址要重新打包和版本号修改。还说明 `design/` 下脚本的用途、用 `make-cards.py` 一条命令做卡（补缺、重做某一张、整套换卡面）和加新干员的步骤、预览包两个分卷的大小与合并校验方法（含 SHA-256）、设计脚本用的 `ARK_PASS_API_BASE` 与 `ARK_PASS_PUBLIC_BASE` 环境变量，以及数据隐私和权利声明。
 
 - 类型 markdown · 283 行 · 17,895 字节 · blob `231b4fc994` · 解析：Markdown 标题 · 索引单元 19
-- 引用：[`android/build.mjs`](#f-d790f97635)、[`app/admin.js`](02-backend.md#f-fefad14ecf)、[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/market-engine.js`](02-backend.md#f-f47d7fe5fa)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`app/release.js`](02-backend.md#f-39429b437c)、[`app/state.js`](02-backend.md#f-607e749407)、[`app/welfare.js`](02-backend.md#f-3d3e3342a2)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`data/farm-catalog.json`](08-data.md#f-06002241b1)、[`data/seed-state.json`](08-data.md#f-8b7f2f70cc)、[`deploy/ark-game.nginx.conf`](#f-7899303cbe)、[`deploy/ark-game.service`](#f-d0262d13f3)、[`deploy/bootstrap.sh`](#f-f6fa93b13c)、[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00`](07-design-data.md#f-39f2b7eb54)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-01`](07-design-data.md#f-c2cf671d37)、[`design/card3d-all/build-cards.mjs`](06-design-code.md#f-9302ab176e)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`design/card3d-all/requirements.txt`](07-design-data.md#f-47abd9913c)、[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563)、[`test/account.test.mjs`](#f-1c8d3be68c)
+- 引用：[`android/build.mjs`](#f-d790f97635)、[`app/admin.js`](02-backend.md#f-fefad14ecf)、[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/market-engine.js`](02-backend.md#f-f47d7fe5fa)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`app/release.js`](02-backend.md#f-39429b437c)、[`app/state.js`](02-backend.md#f-607e749407)、[`app/welfare.js`](02-backend.md#f-3d3e3342a2)、[`data/card-assets.json`](08-data.md#f-38644af639)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`data/farm-catalog.json`](08-data.md#f-06002241b1)、[`data/seed-state.json`](08-data.md#f-8b7f2f70cc)、[`deploy/ark-game.nginx.conf`](#f-7899303cbe)、[`deploy/ark-game.service`](#f-d0262d13f3)、[`deploy/bootstrap.sh`](#f-f6fa93b13c)、[`design/card3d-all/README.md`](07-design-data.md#f-f173d66589)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-00`](07-design-data.md#f-39f2b7eb54)、[`design/card3d-all/ark-pass-card-v6.1-previews.zip.part-01`](07-design-data.md#f-c2cf671d37)、[`design/card3d-all/build-cards.mjs`](06-design-code.md#f-9302ab176e)、[`design/card3d-all/make-cards.py`](06-design-code.md#f-3f3bcfa378)、[`design/card3d-all/make-cutout.py`](06-design-code.md#f-c17ab7df34)、[`design/card3d-all/make-depth.py`](06-design-code.md#f-2c3ea336fb)、[`design/card3d-all/make-people.py`](06-design-code.md#f-7deb328357)、[`design/card3d-all/make-stars.py`](06-design-code.md#f-65bb56b07f)、[`design/card3d-all/requirements.txt`](07-design-data.md#f-47abd9913c)、[`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563)、[`test/account.test.mjs`](#f-1c8d3be68c)
 
 - <a id="u-175d58d8fa"></a>L1–283 `# 缘缘庄通行证 · Ark Pass Game`
   - <a id="u-046c57aca3"></a>L7–35 `## 功能`
@@ -133,6 +137,17 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
     - <a id="u-c53df9b4b0"></a>L259–273 `### 加新干员`
   - <a id="u-794d3fabad"></a>L274–280 `## 数据与隐私`
   - <a id="u-88ed604c87"></a>L281–283 `## 权利声明`
+
+### `VERSION.txt` <a id="f-9266624b88"></a>
+
+> 仓库版本与内容说明文件 VERSION.txt：文本声明包名（缘缘庄通行证完整网站源码）、当前 UI 版本号 20261229-55 与归档日期 2026-12-26，并说明包内包含服务端、前端、数据库结构与素材及不包含线上数据库和凭据。
+
+- 类型 text · 5 行 · 307 字节 · blob `7248428c39` · 解析：整文件 · 索引单元 1
+- 被引用：[`tools/sync-farm.mjs`](#f-d3c24d9802)
+
+| 位置 | 类型 | 名称 | 说明 |
+|---|---|---|---|
+| <a id="u-842e8c8113"></a>L1–5 | 文件 | `(整个文件)` | 仓库版本与归档说明文件 VERSION.txt：标明缘缘庄通行证完整源码包，UI/线上版本号为 20261229-55，归档日期 2026-12-26，并列出包含的服务端、前端、数据库结构与素材内容和排除的数据库/账号凭据等项。 |
 
 ### `android/AndroidManifest.xml` <a id="f-b6e80bbb65"></a>
 
@@ -359,7 +374,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `deploy/ark-game.nginx.conf` <a id="f-7899303cbe"></a>
 
-> 生产环境的 nginx 站点配置，由 `deploy/bootstrap.sh` 安装为 `/etc/nginx/conf.d/ark-game.conf`。只有一个 `server` 块：监听 80 端口，以 `/opt/ark-game/public` 为根提供前端静态文件，把 `/_v024/minigames/pass/api/` 反向代理到 `127.0.0.1:3010/api/`、把 `/healthz` 反向代理到后端健康检查，并按文件类别设置缓存策略（外壳目录下一层的 HTML、JS、CSS、manifest、SVG 文件 `no-store`，`media/` 素材缓存 7 天）。不含 HTTPS 配置，`server_name _` 是占位符（README 让用 `sed` 换成自己的域名），后端端口 `3010` 写死，改 `ARK_PORT` 时要同步改这里。
+> Nginx 站点配置文件 deploy/ark-game.nginx.conf：由部署脚本安装到 /etc/nginx/conf.d/ 下，监听 80 端口并以 /opt/ark-game/public 为静态根目录，将游戏子路径下的 api 请求反代到 127.0.0.1:3010（透传 Host 与 X-Forwarded-* 头）、配置 gzip 压缩及 HTML/脚本不缓存和媒体素材 7 天缓存策略。
 
 - 类型 nginx · 78 行 · 2,249 字节 · blob `0017985568` · 解析：nginx 花括号/分号 · 索引单元 11
 - 被引用：[`README.md`](#f-8ec9a00bfd)、[`app/dev.js`](02-backend.md#f-533c6ec596)
@@ -367,14 +382,14 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | 位置 | 类型 | 名称 | 说明 |
 |---|---|---|---|
 | <a id="u-3b7e3ca2aa"></a>L1–78 | 区块 | `server` <br>`listen 80` `server_name _` `root /opt/ark-game/public` `index index.html` `charset utf-8` `client_max_body_size 2m` `access_log /var/log/nginx/ark-game.access.log` `error_log /var/log/nginx/ark-game.error.log` `gzip on` `gzip_min_length 512` `gzip_comp_level 5` `gzip_vary on` `gzip_proxied any` `gzip_types text/css application/javascript application/json application/manifest+json ima…` | 整个站点唯一的 `server` 块：`listen 80`（没有 TLS）、`server_name _`（占位，README 让替换成自己的域名）、`root /opt/ark-game/public`、`charset utf-8`、`client_max_body_size 2m`（与后端 `config.bodyLimit` 默认的 2 MiB 一致）、访问/错误日志写到 `/var/log/nginx/ark-game.access.log` 和 `ark-game.error.log`。开启 gzip（响应不小于 512 字节、压缩级别 5，覆盖 CSS、JS、JSON、manifest、SVG），内含 10 个 `location`：API 反代、健康检查、外壳文件（HTML、JS、CSS、manifest、SVG）禁缓存、`media/` 长缓存、其余静态文件、根路径跳转、兜底 404 和隐藏文件拒绝访问。 |
-| <a id="u-f19090b782"></a>L24–34 | 区块 | ↳ `location /_v024/minigames/pass/api/` <br>`proxy_pass http://127.0.0.1:3010/api/` `proxy_http_version 1.1` `proxy_set_header Host $host` `proxy_set_header X-Real-IP $remote_addr` `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for` `proxy_set_header X-Forwarded-Proto $scheme` `proxy_connect_timeout 5s` `proxy_read_timeout 60s` `proxy_send_timeout 60s` | 把公开路径 `/_v024/minigames/pass/api/*` 去掉页面前缀后反向代理到 `http://127.0.0.1:3010/api/*`；之所以带前缀，是因为前端 `app.js`、`showcase.js` 用相对路径 `./api/...` 发请求。使用 HTTP/1.1，转发 `Host`、`X-Real-IP`、`X-Forwarded-For`、`X-Forwarded-Proto`：后端开启了 `trustProxy`，靠这些头得到真实 `req.ip`（限流、会话记录用），`app/auth.js` 的 `isSecureRequest` 靠 `X-Forwarded-Proto` 决定 Cookie 是否加 `Secure`。连接超时 5 秒，读、写超时各 60 秒；端口 `3010` 写死，需与 `ARK_PORT` 一致。 |
+| <a id="u-f19090b782"></a>L24–34 | 区块 | ↳ `location /_v024/minigames/pass/api/` <br>`proxy_pass http://127.0.0.1:3010/api/` `proxy_http_version 1.1` `proxy_set_header Host $host` `proxy_set_header X-Real-IP $remote_addr` `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for` `proxy_set_header X-Forwarded-Proto $scheme` `proxy_connect_timeout 5s` `proxy_read_timeout 60s` `proxy_send_timeout 60s` | nginx 接口反代 location 块：匹配公开路径 /_v024/minigames/pass/api/ 并去掉前缀转发到本机 127.0.0.1:3010/api/，使用 HTTP/1.1 并透传 Host、X-Real-IP、X-Forwarded-For 和 X-Forwarded-Proto 供后端获取真实 IP 与 Secure Cookie 判断，超时分别 5 秒与 60 秒。 |
 | <a id="u-6c866c4c4f"></a>L36–40 | 区块 | ↳ `location = /healthz` <br>`proxy_pass http://127.0.0.1:3010/healthz` `proxy_set_header Host $host` `proxy_set_header X-Forwarded-Proto $scheme` | 精确匹配 `/healthz`，反向代理到后端的 `GET /healthz`（`app/server.js` 返回 `{ ok: true }`），只转发 `Host` 和 `X-Forwarded-Proto`。供外部探活或监控确认 API 进程在线。 |
-| <a id="u-420c03d21b"></a>L44–47 | 区块 | ↳ `location = /_v024/minigames/pass/` <br>`add_header Cache-Control "no-store"` `try_files /_v024/minigames/pass/index.html =404` | 精确匹配游戏入口目录 URL `/_v024/minigames/pass/`，用 `try_files` 直接返回同目录的 `index.html`（文件不存在则 404），并加 `Cache-Control: no-store`。UI 壳文件名不带内容哈希，禁止缓存是为了重新部署后浏览器下一次请求就能拿到新版。 |
+| <a id="u-420c03d21b"></a>L44–47 | 区块 | ↳ `location = /_v024/minigames/pass/` <br>`add_header Cache-Control "no-store"` `try_files /_v024/minigames/pass/index.html =404` | nginx 精确匹配游戏入口目录的 location 块：对游戏子路径入口直接返回目录下 index.html（缺失返回 404），并设置 Cache-Control 为 no-store 保证重新部署后浏览器立刻拿到新版外壳。 |
 | <a id="u-0afd62271e"></a>L49–52 | 区块 | ↳ `location ~ ^/_v024/minigames/pass/[\w-]+\.(html\|js\|css\|webmanifest\|svg)$` <br>`add_header Cache-Control "no-store"` `try_files $uri =404` | 正则匹配外壳目录下一层的 HTML、JS、CSS、manifest 和 SVG 文件，返回 `Cache-Control: no-store`，重新部署后刷新就能看到新版；用文件类型匹配，新增同类文件不用再改配置。`media/`、`fonts/` 等子目录和 PNG 图标不走这条。 |
-| <a id="u-11a3f11630"></a>L54–57 | 区块 | ↳ `location ~* ^/_v024/minigames/pass/media/` <br>`add_header Cache-Control "public, max-age=604800"` `try_files $uri =404` | 不区分大小写地匹配 `/_v024/minigames/pass/media/` 下的运行时图片素材（`card-faces/`、`card-art/`、`cards/`、`thumbs/`、`showcase/` 等目录），加 `Cache-Control: public, max-age=604800`（7 天）后按 `try_files $uri =404` 提供。素材文件名不带哈希，同名替换图片后客户端最长要 7 天才会更新。 |
+| <a id="u-11a3f11630"></a>L54–57 | 区块 | ↳ `location ~* ^/_v024/minigames/pass/media/` <br>`add_header Cache-Control "public, max-age=604800"` `try_files $uri =404` | nginx 静态媒体素材 location 块：匹配游戏 media 子路径下的图片文件，设置 7 天公共缓存（max-age=604800）并按原 URI 查找文件，找不到返回 404。 |
 | <a id="u-00b284939e"></a>L59–61 | 区块 | ↳ `location /_v024/` <br>`try_files $uri $uri/ =404` | `/_v024/` 前缀下其余静态文件的通用规则：`try_files $uri $uri/ =404`，从 `/opt/ark-game/public` 直接读文件，不加任何缓存头。`card-viewer.js`、`card-viewer.css`、`showcase.html`、`showcase.js`、`showcase.css` 这些没被前面正则覆盖的前端文件都走这里。 |
 | <a id="u-068866de96"></a>L63–65 | 区块 | ↳ `location /assets/` <br>`try_files $uri =404` | 把 `/assets/*` 作为 `public/assets/` 下的静态文件提供，找不到返回 404。当前仓库的 `public/` 下并没有 `assets/` 目录，`app/` 和 `public/` 的代码里也没有引用 `/assets/` 的地方，这条规则目前不会命中任何文件。 |
-| <a id="u-2f86702552"></a>L67–69 | 区块 | ↳ `location = /` <br>`return 302 /_v024/minigames/pass/` | 精确匹配站点根路径 `/`，返回 302 跳转到游戏入口 `/_v024/minigames/pass/`。 |
+| <a id="u-2f86702552"></a>L67–69 | 区块 | ↳ `location = /` <br>`return 302 /_v024/minigames/pass/` | nginx 站点根路径跳转块：精确匹配 URL /，返回 302 重定向到游戏入口子路径 /_v024/minigames/pass/。 |
 | <a id="u-cc8bfd9948"></a>L71–73 | 区块 | ↳ `location /` <br>`return 404` | 兜底规则：没有被其它 `location` 匹配的路径一律返回 404，避免 `root` 目录下预期之外的内容被访问到。 |
 | <a id="u-2b06173c1d"></a>L75–77 | 区块 | ↳ `location ~ /\.` <br>`deny all` | 正则 `/\.` 匹配路径里任何以点开头的文件或目录（如 `.git`、`.env`），`deny all` 返回 403。它在声明顺序上排在最后，nginx 按顺序取第一个命中的正则 `location`，所以已被前面 UI 壳文件正则或 `media/` 正则命中的路径不会走到这条规则。 |
 
@@ -406,7 +421,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 | <a id="u-0f227aebdc"></a>L11–13 | 步骤 | `if ! id -u "$APP_USER" >/dev/null 2>&1; then` | 系统里没有 `arkgame` 用户时，用 `useradd --system` 创建它，家目录设为 `/opt/ark-game`，登录 shell 设为 `/usr/sbin/nologin`（不可登录）。用户已存在则跳过。 |
 | <a id="u-8c05728c8e"></a>L15 | 步骤 | `install -d -m 0755 -o "$APP_USER" -g "$APP_USER" "$APP_DIR" "$APP_DIR…` | 用 `install -d -m 0755 -o arkgame -g arkgame` 创建 `/opt/ark-game` 和 `/opt/ark-game/data`，已存在时把属主和权限修正为该值。`data/` 是 SQLite 数据库文件所在目录，服务用户必须可写。 |
 | <a id="u-9cf363da3b"></a>L17–32 | 步骤 | `if [ ! -f "$ENV_FILE" ]; then` | 仅当 `/etc/ark-game.env` 不存在时生成它：在 `umask 077` 的子 shell 里用 heredoc 写入 `ARK_HOST=127.0.0.1`、`ARK_PORT=3010`、`ARK_DB_PATH=/opt/ark-game/data/ark-game.sqlite`、`ARK_SESSION_DAYS=30`、`ARK_DAILY_RESET_HOUR=4`、`ARK_LOG_LEVEL=info`、`NODE_ENV=production`（与 `.env.example` 相同），再 `chown root:root` 并 `chmod 600`。已有文件不会被覆盖，重复运行不会冲掉手工改过的配置。 |
-| <a id="u-bd62f2aa8a"></a>L34–38 | 步骤 | `if [ ! -f "$APP_DIR/public/_v024/minigames/pass/index.html" ]; then` | 前置检查：`/opt/ark-game/public/_v024/minigames/pass/index.html` 不存在时，向标准错误输出 `Missing public/_v024/minigames/pass/index.html; copy the full repository first.` 并以退出码 1 结束，防止只拷了部分仓库就继续部署。 |
+| <a id="u-bd62f2aa8a"></a>L34–38 | 步骤 | `if [ ! -f "$APP_DIR/public/_v024/minigames/pass/index.html" ]; then` | 部署脚本前置检查步骤：检查部署目录下前端入口 index.html 是否存在，缺失则向标准错误输出提示并以退出码 1 中止，防止只复制部分仓库就开始安装。 |
 | <a id="u-1372f1e4a6"></a>L40–43 | 步骤 | `cd "$APP_DIR"` | 切到 `/opt/ark-game`，当 `node_modules/fastify` 或 `node_modules/better-sqlite3` 任一目录缺失时执行 `npm ci --omit=dev --no-audit --no-fund`，按 `package-lock.json` 安装生产依赖。两个目录都在就跳过，所以更新了依赖版本后要先删掉 `node_modules` 才会重装。 |
 | <a id="u-557122ca2b"></a>L45–46 | 步骤 | `chown -R "$APP_USER:$APP_USER" "$APP_DIR"` | 把 `/opt/ark-game` 整棵目录树递归 `chown` 给 `arkgame:arkgame`，再 `chmod -R u=rwX,go=rX`：属主可读写，其他人只读，目录和原本可执行的文件保留执行位。这样服务用户能写 `data/`，nginx 的工作进程也能读 `public/`。 |
 | <a id="u-dc5b63e59f"></a>L48–49 | 步骤 | `install -m 0644 "$APP_DIR/deploy/ark-game.service" /etc/systemd/syste…` | 用 `install -m 0644` 把 `deploy/ark-game.service` 复制为 `/etc/systemd/system/ark-game.service`，把 `deploy/ark-game.nginx.conf` 复制为 `/etc/nginx/conf.d/ark-game.conf`。每次运行都会覆盖目标文件，直接在服务器上改过的这两个文件会被仓库版本替换。 |
@@ -576,111 +591,118 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `test/account.test.mjs` <a id="f-1c8d3be68c"></a>
 
-> 账号测试：用临时数据库核对绑定和重开存档不会多出缘元、签到低保不能靠换存档重复领，以及昵称头像的校验、6 星的张数与概率、款式概率、磨损分布、特殊款式不自动售卖，以及钢印号的分布、不重复、特殊号、旧号迁移和手动发卡；`npm test` 运行。
+> 账号与抽卡单元测试文件（test/account.test.mjs）：使用系统临时 SQLite 库和固定种子随机源运行 node:test——覆盖游客绑定/福利防刷、昵称头像校验、新版官方卡池与权重规则、离线抽卡合并回归子进程集成、普通款式与磨损分布、自动售卖和钢印号分布/唯一/旧表迁移/手动发卡。
 
-- 类型 js · 249 行 · 15,116 字节 · blob `17e5e5defe` · 解析：acorn (module) · 索引单元 92
+- 类型 js · 273 行 · 16,122 字节 · blob `b23897fe32` · 解析：acorn (module) · 索引单元 99
 - 被引用：[`README.md`](#f-8ec9a00bfd)
-- 引用：[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/market.js`](02-backend.md#f-e2b32bc91f)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`app/welfare.js`](02-backend.md#f-3d3e3342a2)、[`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563)、[`test/seeded.mjs`](#f-c3eaed9d23)
+- 引用：[`app/auth.js`](02-backend.md#f-e8a50a699f)、[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/market.js`](02-backend.md#f-e2b32bc91f)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`app/welfare.js`](02-backend.md#f-3d3e3342a2)、[`sql/sqlite-schema.sql`](09-sql.md#f-3869af7563)、[`test/seeded.mjs`](#f-c3eaed9d23)、[`tests/test-draw-merge-offline.mjs`](#f-b4bb348da0)
 
 **导入**
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
 | <a id="u-b9379b3b26"></a>L4 | `node:assert/strict` | `assert` | 外部模块 |
-| <a id="u-124f8f5886"></a>L5 | `node:fs` | `fs` | 外部模块 |
-| <a id="u-cc23dca6e6"></a>L6 | `node:os` | `os` | 外部模块 |
-| <a id="u-b74c391c2f"></a>L7 | `node:path` | `path` | 外部模块 |
-| <a id="u-a072a3a6e8"></a>L8 | `node:test` | `after, test` | 外部模块 |
-| <a id="u-2c04e02820"></a>L9 | `better-sqlite3` | `Database` | 外部模块 |
+| <a id="u-40fe8ad700"></a>L5 | `node:child_process` | `execFile` | 外部模块 |
+| <a id="u-178f0a4140"></a>L6 | `node:fs` | `fs` | 外部模块 |
+| <a id="u-219737bab0"></a>L7 | `node:os` | `os` | 外部模块 |
+| <a id="u-89a45bb995"></a>L8 | `node:path` | `path` | 外部模块 |
+| <a id="u-504fc3b396"></a>L9 | `node:test` | `after, test` | 外部模块 |
+| <a id="u-e5a51c277d"></a>L10 | `node:url` | `fileURLToPath` | 外部模块 |
+| <a id="u-32261c69d2"></a>L11 | `node:util` | `promisify` | 外部模块 |
+| <a id="u-89c1f10bd6"></a>L12 | `better-sqlite3` | `Database` | 外部模块 |
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-27f79cbbce"></a>L11 | const | `dir` | 本次测试用的临时目录，结束时删除。 |  |
-| <a id="u-8261bcf74f"></a>L12 | 语句 | `process.env.ARK_DB_PATH =` | 在导入后端模块前把数据库指向临时目录，避免碰到真实存档。 |  |
-| <a id="u-b006953c86"></a>L13 | 语句 | `process.env.ARK_FX_ENABLED =` | 测试时关闭汇率请求，不访问外网。 |  |
-| <a id="u-73aaa6c5ec"></a>L15 | const | `{ createGuest, deleteGuestAccount, registerAccount, requestDeviceHash }` | 动态导入的账号函数：游客进入、注销、绑定和设备哈希。 |  |
-| <a id="u-d537f6c33b"></a>L16 | const | `{ closeDb, one, query }` | 动态导入数据库的 `closeDb`、`one`、`query`。 |  |
-| <a id="u-32c4574076"></a>L17 | const | `{ SERIAL_LOW, TIERS, getCard, getPoolKeys, lowSerialOdds }` | 从 `app/catalog.js` 动态导入星级列表、查卡、取卡池的函数，以及钢印小号的界线和概率。 |  |
-| <a id="u-9f51a4d78b"></a>L18 | const | `{ buildPool, draw, givePass, keepSerial, rollFinish, rollSerial, rollWear, setA…` | 从 `app/draw.js` 动态导入抽卡、手动发卡、自动售卖设置、卡池概率，以及款式、钢印号和磨损的随机函数。 |  |
-| <a id="u-2bf50099d7"></a>L19 | const | `{ stopMarket }` | 动态导入的股市停止函数，收尾时调用。 |  |
-| <a id="u-1eeece9d28"></a>L20 | const | `{ clearProfile, ownerLabel, saveProfile, sendAvatar }` | 动态导入的昵称头像函数。 |  |
-| <a id="u-c48e0bb5d7"></a>L21 | const | `{ claimCheckin, claimRelief, welfareStatus }` | 动态导入的签到、低保函数。 |  |
-| <a id="u-a61edc475d"></a>L22 | const | `{ seeded }` | 动态导入的可复现随机源。 |  |
-| <a id="u-b695439aac"></a>L24–28 | 语句 | `after(fn)` | 全部测试结束后停掉股市、关数据库并删除临时目录。 |  |
-| <a id="u-d841c362fc"></a>L24–28 | 回调 | ↳ `async after(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-2fc43563ed"></a>L30 | 函数 | `request(device)` | 造一个带设备头的假请求，参数是重复 32 次的一个十六进制字符。 | ← [`enter`](#u-a94b66de94) |
-| <a id="u-a94b66de94"></a>L31–35 | 函数 | `async enter(device)` | 用指定设备以游客身份进入，返回进入结果、请求和带设备号的会话。 | → [`request`](#u-2fc43563ed)<br>← [`test('绑定账号不改余额；同一台设备再开新存档不再发缘元，也不能重复签到和领低保')`](#u-ef025b8648) [`test('新存档隔天照常签到')`](#u-b55a463ab5) [`test('昵称：清理隐藏字符，限制长度，清空后恢复编号')`](#u-2bcc6deb03) [`test('头像：只收小的正方形 JPEG，换图换编号，删存档一起删')`](#u-d7327ff802) [`test('抽卡：每张都记下款式，特殊款式磨损不超过 50%，也不会被自动售卖')`](#u-dd7125b3d0) [`test('钢印号：同一款不重复，发过的号和旧号都不再发，快发完时扩大范围')`](#u-d78fc3c436) …+1 |
-| <a id="u-5e081a4dd1"></a>L36 | 函数 | `async stateOf(id)` | 读出并解析某玩家存库的 `state_json`。 | ← [`test('绑定账号不改余额；同一台设备再开新存档不再发缘元，也不能重复签到和领低保')`](#u-ef025b8648) [`test('昵称：清理隐藏字符，限制长度，清空后恢复编号')`](#u-2bcc6deb03) |
-| <a id="u-9361e6517b"></a>L37 | 函数 | `setBalance(id, balance)` | 直接改库里某玩家的余额。 | ← [`test('绑定账号不改余额；同一台设备再开新存档不再发缘元，也不能重复签到和领低保')`](#u-ef025b8648) [`test('抽卡：每张都记下款式，特殊款式磨损不超过 50%，也不会被自动售卖')`](#u-dd7125b3d0) [`test('钢印号：同一款不重复，发过的号和旧号都不再发，快发完时扩大范围')`](#u-d78fc3c436) |
-| <a id="u-b400d002e7"></a>L40–46 | 函数 | `jpeg(width, height = width)` | 造一段只有尺寸信息的最小 JPEG，返回 Base64。 | ← [`test('头像：只收小的正方形 JPEG，换图换编号，删存档一起删')`](#u-d7327ff802) |
-| <a id="u-ef025b8648"></a>L48–69 | 语句 | `test('绑定账号不改余额；同一台设备再开新存档不再发缘元，也不能重复签到和领低保')` | 绑定后余额不变；之后同一台设备反复开新存档都是 0 缘元，也不能再签到和领低保；换一台设备照常发新手缘元。 | → [`enter`](#u-a94b66de94) [`stateOf`](#u-5e081a4dd1) [`setBalance`](#u-9361e6517b) |
-| <a id="u-19fed4bd88"></a>L48–69 | 回调 | ↳ `async test('绑定账号不改余额；同一台设备再开新存档不再发缘元，也不能重复签到和领低保') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-b55a463ab5"></a>L71–80 | 语句 | `test('新存档隔天照常签到')` | 注销后新开的存档当天算签过到，第二天可以照常签到。 | → [`enter`](#u-a94b66de94) |
-| <a id="u-2f88534fb7"></a>L71–80 | 回调 | ↳ `async test('新存档隔天照常签到') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-2bcc6deb03"></a>L82–92 | 语句 | `test('昵称：清理隐藏字符，限制长度，清空后恢复编号')` | 昵称会去掉隐藏字符和多余空白，过长、格式不对、组合符号过多会被拒绝，清空后恢复编号，且不影响余额。 | → [`enter`](#u-a94b66de94) [`stateOf`](#u-5e081a4dd1) |
-| <a id="u-63ff3dbb67"></a>L82–92 | 回调 | ↳ `async test('昵称：清理隐藏字符，限制长度，清空后恢复编号') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-d7327ff802"></a>L94–110 | 语句 | `test('头像：只收小的正方形 JPEG，换图换编号，删存档一起删')` | 非 JPEG、非正方形、过大和残缺的图片都被拒绝；换头像后旧编号失效；清除资料和删除存档后图片取不到。 | → [`enter`](#u-a94b66de94) [`jpeg`](#u-b400d002e7) |
-| <a id="u-cd41059dbf"></a>L94–110 | 回调 | ↳ `async test('头像：只收小的正方形 JPEG，换图换编号，删存档一起删') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-f21d623ef0"></a>L96 | 函数 | 　↳ `reply.header()` | 假的响应对象方法，返回自身以便连写。 |  |
-| <a id="u-de42d14baf"></a>L96 | 函数 | 　↳ `reply.type()` | 假的响应对象方法，返回自身以便连写。 |  |
-| <a id="u-21f39cb87d"></a>L96 | 函数 | 　↳ `reply.send(data)` | 假的响应对象方法，直接返回图片数据供断言。 |  |
-| <a id="u-153c6b6bf3"></a>L112–120 | 语句 | `test('磨损：素面单抽偏旧，连抽成色更好，两种都覆盖全部范围')` | 各抽两万次素面磨损，核对单抽平均约 0.645、十连约 0.435，并且两种都出得到极新和极旧的。 | → [`sample`](#u-4129677565) [`mean`](#u-b2758f45dd) |
-| <a id="u-9224bab144"></a>L112–120 | 回调 | ↳ `test('磨损：素面单抽偏旧，连抽成色更好，两种都覆盖全部范围') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-4129677565"></a>L114 | 函数 | 　↳ `sample(count)` | 按给定张数抽两万个素面磨损值。 | ← [`test('磨损：素面单抽偏旧，连抽成色更好，两种都覆盖全部范围')`](#u-153c6b6bf3) |
-| <a id="u-f3dfa22e94"></a>L114 | 回调 | 　　↳ `Array.from({ length: 20000 }) callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-b2758f45dd"></a>L115 | 函数 | 　↳ `mean(list)` | 求一组数的平均值，用来核对磨损的分布。 | ← [`test('磨损：素面单抽偏旧，连抽成色更好，两种都覆盖全部范围')`](#u-153c6b6bf3) |
-| <a id="u-992d678ea4"></a>L115 | 回调 | 　　↳ `list.reduce(fn) callback(sum, value)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-a4da98157f"></a>L119 | 回调 | 　↳ `list.some(fn) callback(wear)` | （内联小回调） |  |
-| <a id="u-68376361c4"></a>L119 | 回调 | 　↳ `list.some(fn) callback(wear)` | （内联小回调） |  |
-| <a id="u-d91e8859e4"></a>L119 | 回调 | 　↳ `list.every(fn) callback(wear)` | （内联小回调） |  |
-| <a id="u-5afa91c1f6"></a>L122–134 | 语句 | `test('六星：每张五星卡都有红色和白色棱彩两张六星卡，素材齐全，概率从二星里扣')` | 核对 6 星卡：混盒里每张五星卡都恰好对应红色和白色棱彩两张，`prism` 标记正确，`face`、`art` 都有值，全部卡面互不重复，早先的 6 星卡编号没变；6 星的概率从二星里扣，混盒和每一期的各档概率都符合预期。 | → [`near`](#u-3e8e66dc88) |
-| <a id="u-562c7c605b"></a>L122–134 | 回调 | ↳ `test('六星：每张五星卡都有红色和白色棱彩两张六星卡，素材齐全，概率从二星里扣') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-8c5e064cb8"></a>L124 | 回调 | 　↳ `all.filter(fn) callback(key)` | （内联小回调） |  |
-| <a id="u-5bd69f4094"></a>L125 | 回调 | 　↳ `all.filter(fn) callback(key)` | （内联小回调） |  |
-| <a id="u-e5d42b1125"></a>L127 | 回调 | 　↳ `five.flatMap(fn) callback(key)` | （内联小回调） |  |
-| <a id="u-0f5eb26750"></a>L128 | 回调 | 　↳ `six.every(fn) callback(key)` | （内联小回调） |  |
-| <a id="u-c9c7a5a25b"></a>L129 | 回调 | 　↳ `all.map(fn) callback(key)` | （内联小回调） |  |
-| <a id="u-3e8e66dc88"></a>L131 | 函数 | 　↳ `near(series, expected)` | 断言某个卡池各档的概率和预期一致。 | ← [`test('六星：每张五星卡都有红色和白色棱彩两张六星卡，素材齐全，概率从二星里扣')`](#u-5afa91c1f6) |
-| <a id="u-b830c40a93"></a>L131 | 回调 | 　　↳ `buildPool({}, series).weights.forEach(fn) callback(weight, tier)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-7d0f9b0912"></a>L133 | 回调 | 　↳ `all.map(fn) callback(key)` | （内联小回调） |  |
-| <a id="u-b9a234bd55"></a>L136–148 | 语句 | `test('特殊款式：约一成概率，四种均等，磨损偏低且不超过 50%')` | 用固定随机数抽四万次款式，核对素面约九成、四种特殊款式各约 2.5%，并检查分界处的取值；再核对单抽和百连的特殊款式磨损都不超过 0.5、平均约 0.2。 | → [`share`](#u-43306b1477) |
-| <a id="u-7ec556e876"></a>L136–148 | 回调 | ↳ `test('特殊款式：约一成概率，四种均等，磨损偏低且不超过 50%') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-199ac87a02"></a>L138 | 回调 | 　↳ `Array.from({ length: 40000 }) callback()` | （内联小回调） |  |
-| <a id="u-43306b1477"></a>L139 | 函数 | 　↳ `share(finish)` | 某个款式在样本里占的比例。 | ← [`test('特殊款式：约一成概率，四种均等，磨损偏低且不超过 50%')`](#u-b9a234bd55) |
-| <a id="u-b39310e3f5"></a>L139 | 回调 | 　　↳ `styles.filter(fn) callback(one)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-7d9b139c40"></a>L142 | 回调 | 　↳ `[0, 0.0999999, 0.1, 0.999999].every(fn) callback(unit, index)` | （内联小回调） |  |
-| <a id="u-b4ed2bf093"></a>L144 | 回调 | 　↳ `Array.from({ length: 20000 }) callback()` | （内联小回调） |  |
-| <a id="u-135810bbd6"></a>L145 | 回调 | 　↳ `wears.every(fn) callback(wear)` | （内联小回调） |  |
-| <a id="u-8ae04a3561"></a>L145 | 回调 | 　↳ `wears.some(fn) callback(wear)` | （内联小回调） |  |
-| <a id="u-e3067f6120"></a>L146 | 回调 | 　↳ `wears.reduce(fn) callback(sum, wear)` | （内联小回调） |  |
-| <a id="u-dd7125b3d0"></a>L150–165 | 语句 | `test('抽卡：每张都记下款式，特殊款式磨损不超过 50%，也不会被自动售卖')` | 真实抽 1000 张并打开全部品质的自动售卖：每张都记有 0–4 的款式，素面全部卖掉，特殊款式全部留下、受保护且磨损不超过 0.5，数量在合理范围内。 | → [`enter`](#u-a94b66de94) [`setBalance`](#u-9361e6517b) |
-| <a id="u-04ddea740b"></a>L150–165 | 回调 | ↳ `async test('抽卡：每张都记下款式，特殊款式磨损不超过 50%，也不会被自动售卖') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-a2bf536dbe"></a>L154 | 回调 | 　↳ `TIERS.map(fn) callback(tier)` | （内联小回调） |  |
-| <a id="u-b84293ac67"></a>L157 | 回调 | 　↳ `results.filter(fn) callback({ drawn })` | （内联小回调） |  |
-| <a id="u-392db16ffb"></a>L164 | 回调 | 　↳ `state.instances.filter(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-843da4b2ee"></a>L167–188 | 语句 | `test('钢印号：越小越难出，小号只给特殊款式，两端都抽得到')` | 核对 `rollSerial`：两端能取到 0 和 9999，素面从 100 起，小号份额的分界正确；再按一成特殊款式均匀取样二十万次，和 1.25 次方曲线误差在 2% 内，并且每一百个号的概率逐段变大。 | → [`below`](#u-8d46994252) |
-| <a id="u-d2e9b08e0a"></a>L167–188 | 回调 | ↳ `test('钢印号：越小越难出，小号只给特殊款式，两端都抽得到') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-8d46994252"></a>L184 | 函数 | 　↳ `below(n)` | 小于 n 的钢印号的概率之和。 | ← [`test('钢印号：越小越难出，小号只给特殊款式，两端都抽得到')`](#u-843da4b2ee) |
-| <a id="u-977579cc9d"></a>L184 | 回调 | 　　↳ `chance.slice(0, n).reduce(fn) callback(sum, value)` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-546330b42f"></a>L186 | 回调 | 　↳ `Array.from({ length: 100 }) callback(_, index)` | （内联小回调） |  |
-| <a id="u-8e49a62cbc"></a>L187 | 回调 | 　↳ `blocks.every(fn) callback(value, index)` | （内联小回调） |  |
-| <a id="u-d78fc3c436"></a>L190–211 | 语句 | `test('钢印号：同一款不重复，发过的号和旧号都不再发，快发完时扩大范围')` | 把某期每款卡的 100–8999 都标成已发，再抽 8000 张：同款没有重复，每张都记进 `pass_stamps`，标过的号和 0 都没出现，小号都是受保护的特殊款式，四位数快发完后出现五位数。 | → [`enter`](#u-a94b66de94) [`setBalance`](#u-9361e6517b) |
-| <a id="u-c75af3f481"></a>L190–211 | 回调 | ↳ `async test('钢印号：同一款不重复，发过的号和旧号都不再发，快发完时扩大范围') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-7907b1a9c0"></a>L203 | 回调 | 　↳ `results.map(fn) callback(result)` | （内联小回调） |  |
-| <a id="u-71362ad50c"></a>L205 | 回调 | 　↳ `drawn.map(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-33d6a9c6e4"></a>L207 | 回调 | 　↳ `drawn.every(fn) callback({ serial_number: serial })` | （内联小回调） |  |
-| <a id="u-66e8eda982"></a>L208 | 回调 | 　↳ `drawn.filter(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-57b4faedbe"></a>L209 | 回调 | 　↳ `low.every(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-5007a4b979"></a>L210 | 回调 | 　↳ `drawn.some(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-6e8474089f"></a>L213–217 | 语句 | `test('钢印号：0 不会抽到，有特殊含义的号十次只留一次')` | 核对 `keepSerial`：0 一律不要，520、1314、叠号和顺子按 0.1 的界线留下，普通号和五位数都要。 |  |
-| <a id="u-bd8652df41"></a>L213–217 | 回调 | ↳ `test('钢印号：0 不会抽到，有特殊含义的号十次只留一次') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-20fb122cf4"></a>L214 | 回调 | 　↳ `[0, 0.05, 0.99].some(fn) callback(unit)` | （内联小回调） |  |
-| <a id="u-17c3b0e6f5"></a>L219–234 | 语句 | `test('手动发卡：可以发 0000，同一款的同一个号只能发一次')` | 核对 `givePass`：能发 0000，不改缘元和抽数，图鉴和持有数跟着更新；同款同号再发、款式不对、卡号不对、玩家不存在都报错，失败的不占号。 | → [`enter`](#u-a94b66de94) |
-| <a id="u-e06dd8f8e9"></a>L219–234 | 回调 | ↳ `async test('手动发卡：可以发 0000，同一款的同一个号只能发一次') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-fd3209b30f"></a>L236–249 | 语句 | `test('钢印号：改成随机之前按顺序发的号只搬一次')` | 用带旧 `pass_serials` 的临时库执行表结构脚本：旧号 1 到 `last_serial` 搬进 `pass_stamps`，再执行一次不会重复搬。 | → [`stamps`](#u-338f4ec1a6) |
-| <a id="u-ccf19d907d"></a>L236–249 | 回调 | ↳ `test('钢印号：改成随机之前按顺序发的号只搬一次') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-338f4ec1a6"></a>L243 | 函数 | 　↳ `stamps()` | 列出临时库里 `pass_stamps` 的全部记录，写成「卡面键#号」。 | ← [`test('钢印号：改成随机之前按顺序发的号只搬一次')`](#u-fd3209b30f) |
-| <a id="u-a63933bb31"></a>L243 | 回调 | 　　↳ `db.prepare("SELECT card_key \|\| '#' \|\| serial AS s FROM pass…(row)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-977bc40930"></a>L14 | const | `runFile` | 常量 runFile：把 Node 子进程执行函数 execFile 用 promisify 包装成返回 Promise 的版本，供测试中异步运行离线测试脚本并收集标准输出。 |  |
+| <a id="u-064a488c4a"></a>L16 | const | `dir` | 本次测试用的临时目录，结束时删除。 |  |
+| <a id="u-cbcb78e594"></a>L17 | 语句 | `process.env.ARK_DB_PATH =` | 在导入后端模块前把数据库指向临时目录，避免碰到真实存档。 |  |
+| <a id="u-73d30621e8"></a>L18 | 语句 | `process.env.ARK_FX_ENABLED =` | 测试时关闭汇率请求，不访问外网。 |  |
+| <a id="u-f6ab2985d6"></a>L20 | const | `{ createGuest, deleteGuestAccount, registerAccount, requestDeviceHash }` | 动态导入的账号函数：游客进入、注销、绑定和设备哈希。 |  |
+| <a id="u-950c5b2c6d"></a>L21 | const | `{ closeDb, one, query }` | 动态导入数据库的 `closeDb`、`one`、`query`。 |  |
+| <a id="u-6da4812306"></a>L22 | const | `{ SERIAL_LOW, TIERS, getCard, getPoolKeys, lowSerialOdds }` | 从 `app/catalog.js` 动态导入星级列表、查卡、取卡池的函数，以及钢印小号的界线和概率。 |  |
+| <a id="u-6ab688fde8"></a>L23 | const | `{ buildPool, draw, givePass, keepSerial, rollFinish, rollSerial, rollWear, setA…` | 从 `app/draw.js` 动态导入抽卡、手动发卡、自动售卖设置、卡池概率，以及款式、钢印号和磨损的随机函数。 |  |
+| <a id="u-486e59f93e"></a>L24 | const | `{ stopMarket }` | 动态导入的股市停止函数，收尾时调用。 |  |
+| <a id="u-4433bb87c9"></a>L25 | const | `{ clearProfile, ownerLabel, saveProfile, sendAvatar }` | 动态导入的昵称头像函数。 |  |
+| <a id="u-ed73f9004a"></a>L26 | const | `{ claimCheckin, claimRelief, welfareStatus }` | 动态导入的签到、低保函数。 |  |
+| <a id="u-bdc7a777b8"></a>L27 | const | `{ seeded }` | 动态导入的可复现随机源。 |  |
+| <a id="u-c531266e09"></a>L29–33 | 语句 | `after(fn)` | 全部测试结束后停掉股市、关数据库并删除临时目录。 |  |
+| <a id="u-8ee93c5eb3"></a>L29–33 | 回调 | ↳ `async after(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-8e2dd78cc4"></a>L35 | 函数 | `request(device)` | 造一个带设备头的假请求，参数是重复 32 次的一个十六进制字符。 | ← [`enter`](#u-47bf393e37) |
+| <a id="u-47bf393e37"></a>L36–40 | 函数 | `async enter(device)` | 用指定设备以游客身份进入，返回进入结果、请求和带设备号的会话。 | → [`request`](#u-8e2dd78cc4)<br>← [`test('绑定账号不改余额；同一台设备再开新存档不再发缘元，也不能重复签到和领低保')`](#u-d56e3b601d) [`test('新存档隔天照常签到')`](#u-e8c1b27312) [`test('昵称：清理隐藏字符，限制长度，清空后恢复编号')`](#u-21a016fde2) [`test('头像：只收小的正方形 JPEG，换图换编号，删存档一起删')`](#u-56e927400a) [`test('抽卡：每张都记下款式，特殊款式磨损不超过 50%，也不会被自动售卖')`](#u-8d51ffa474) [`test('钢印号：同一款不重复，发过的号和旧号都不再发，快发完时扩大范围')`](#u-9438bc441a) …+1 |
+| <a id="u-c5a7e38628"></a>L41 | 函数 | `async stateOf(id)` | 读出并解析某玩家存库的 `state_json`。 | ← [`test('绑定账号不改余额；同一台设备再开新存档不再发缘元，也不能重复签到和领低保')`](#u-d56e3b601d) [`test('昵称：清理隐藏字符，限制长度，清空后恢复编号')`](#u-21a016fde2) |
+| <a id="u-d37a376004"></a>L42 | 函数 | `setBalance(id, balance)` | 直接改库里某玩家的余额。 | ← [`test('绑定账号不改余额；同一台设备再开新存档不再发缘元，也不能重复签到和领低保')`](#u-d56e3b601d) [`test('抽卡：每张都记下款式，特殊款式磨损不超过 50%，也不会被自动售卖')`](#u-8d51ffa474) [`test('钢印号：同一款不重复，发过的号和旧号都不再发，快发完时扩大范围')`](#u-9438bc441a) |
+| <a id="u-96185d9764"></a>L45–51 | 函数 | `jpeg(width, height = width)` | 造一段只有尺寸信息的最小 JPEG，返回 Base64。 | ← [`test('头像：只收小的正方形 JPEG，换图换编号，删存档一起删')`](#u-56e927400a) |
+| <a id="u-d56e3b601d"></a>L53–74 | 语句 | `test('绑定账号不改余额；同一台设备再开新存档不再发缘元，也不能重复签到和领低保')` | 绑定后余额不变；之后同一台设备反复开新存档都是 0 缘元，也不能再签到和领低保；换一台设备照常发新手缘元。 | → [`enter`](#u-47bf393e37) [`stateOf`](#u-c5a7e38628) [`setBalance`](#u-d37a376004) |
+| <a id="u-7ddd80a6ad"></a>L53–74 | 回调 | ↳ `async test('绑定账号不改余额；同一台设备再开新存档不再发缘元，也不能重复签到和领低保') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-e8c1b27312"></a>L76–85 | 语句 | `test('新存档隔天照常签到')` | 注销后新开的存档当天算签过到，第二天可以照常签到。 | → [`enter`](#u-47bf393e37) |
+| <a id="u-44aa3ed7ad"></a>L76–85 | 回调 | ↳ `async test('新存档隔天照常签到') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-21a016fde2"></a>L87–97 | 语句 | `test('昵称：清理隐藏字符，限制长度，清空后恢复编号')` | 昵称会去掉隐藏字符和多余空白，过长、格式不对、组合符号过多会被拒绝，清空后恢复编号，且不影响余额。 | → [`enter`](#u-47bf393e37) [`stateOf`](#u-c5a7e38628) |
+| <a id="u-f33a3c62a3"></a>L87–97 | 回调 | ↳ `async test('昵称：清理隐藏字符，限制长度，清空后恢复编号') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-56e927400a"></a>L99–115 | 语句 | `test('头像：只收小的正方形 JPEG，换图换编号，删存档一起删')` | 非 JPEG、非正方形、过大和残缺的图片都被拒绝；换头像后旧编号失效；清除资料和删除存档后图片取不到。 | → [`enter`](#u-47bf393e37) [`jpeg`](#u-96185d9764) |
+| <a id="u-6bf058f724"></a>L99–115 | 回调 | ↳ `async test('头像：只收小的正方形 JPEG，换图换编号，删存档一起删') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-25f5e5b264"></a>L101 | 函数 | 　↳ `reply.header()` | 假的响应对象方法，返回自身以便连写。 |  |
+| <a id="u-7c00702a8f"></a>L101 | 函数 | 　↳ `reply.type()` | 假的响应对象方法，返回自身以便连写。 |  |
+| <a id="u-54a1f6d1eb"></a>L101 | 函数 | 　↳ `reply.send(data)` | 假的响应对象方法，直接返回图片数据供断言。 |  |
+| <a id="u-206f06006c"></a>L117–125 | 语句 | `test('磨损：素面单抽偏旧，连抽成色更好，两种都覆盖全部范围')` | 各抽两万次素面磨损，核对单抽平均约 0.645、十连约 0.435，并且两种都出得到极新和极旧的。 | → [`sample`](#u-3bf4b87691) [`mean`](#u-3231f0fdc8) |
+| <a id="u-f913641b07"></a>L117–125 | 回调 | ↳ `test('磨损：素面单抽偏旧，连抽成色更好，两种都覆盖全部范围') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-3bf4b87691"></a>L119 | 函数 | 　↳ `sample(count)` | 按给定张数抽两万个素面磨损值。 | ← [`test('磨损：素面单抽偏旧，连抽成色更好，两种都覆盖全部范围')`](#u-206f06006c) |
+| <a id="u-a1b0ba8b1d"></a>L119 | 回调 | 　　↳ `Array.from({ length: 20000 }) callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-3231f0fdc8"></a>L120 | 函数 | 　↳ `mean(list)` | 求一组数的平均值，用来核对磨损的分布。 | ← [`test('磨损：素面单抽偏旧，连抽成色更好，两种都覆盖全部范围')`](#u-206f06006c) |
+| <a id="u-437a273fd8"></a>L120 | 回调 | 　　↳ `list.reduce(fn) callback(sum, value)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-1a9a25c2eb"></a>L124 | 回调 | 　↳ `list.some(fn) callback(wear)` | （内联小回调） |  |
+| <a id="u-b2101c3fb8"></a>L124 | 回调 | 　↳ `list.some(fn) callback(wear)` | （内联小回调） |  |
+| <a id="u-c5a462a80e"></a>L124 | 回调 | 　↳ `list.every(fn) callback(wear)` | （内联小回调） |  |
+| <a id="u-56292d94dc"></a>L127–152 | 语句 | `test('卡池：活跃池为官方 :1/:2 形态、135 个五星、旧 :3/:4 软退役保留解析且不进池')` | 卡池结构测试用例：断言混池活跃 key 共 784 款且全部为 stage 1 或 2、135 个五星而 active 池内 ultimate 为 0，旧 :3/:4 卡带 retired 标记保留元数据可解析但不在活跃池内，并核对混池与各精选期卡池权重符合新规则。 |  |
+| <a id="u-121ed1ec8b"></a>L127–152 | 回调 | ↳ `test('卡池：活跃池为官方 :1/:2 形态、135 个五星、旧 :3/:4 软退役保留解析且不进池') call…()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-e5fc882226"></a>L129 | 回调 | 　↳ `all.filter(fn) callback(key)` | （内联小回调） |  |
+| <a id="u-67062e8017"></a>L130 | 回调 | 　↳ `all.filter(fn) callback(key)` | （内联小回调） |  |
+| <a id="u-8a9a441cea"></a>L134 | 回调 | 　↳ `all.every(fn) callback(key)` | （内联小回调） |  |
+| <a id="u-2eed7d5e74"></a>L140 | 回调 | 　↳ `all.every(fn) callback(key)` | （内联小回调） |  |
+| <a id="u-77b5820905"></a>L144 | 回调 | 　↳ `[0.733, 0.21, 0.045, 0.012, 0].forEach(fn) callback(expected, tier)` | （内联小回调） |  |
+| <a id="u-e3715385da"></a>L146 | 回调 | 　↳ `all.map(fn) callback(key)` | （内联小回调） |  |
+| <a id="u-fa16b5b8a5"></a>L147 | 回调 | 　↳ `getPoolKeys(series).map(fn) callback(key)` | （内联小回调） |  |
+| <a id="u-40c9e76c7c"></a>L148 | 回调 | 　↳ `base.map(fn) callback(weight, tier)` | （内联小回调） |  |
+| <a id="u-2bef1690f1"></a>L150 | 回调 | 　↳ `expected.forEach(fn) callback(value, tier)` | （内联小回调） |  |
+| <a id="u-977669a3b5"></a>L154–158 | 语句 | `test('抽卡合并离线回归：tests/test-draw-merge-offline.mjs 全部通过')` | 离线回归集成测试用例：通过子进程运行 tests/test-draw-merge-offline.mjs 离线抽卡合并测试脚本（超时 120 秒），断言脚本正常退出且输出 JSON 包含通过标记。 |  |
+| <a id="u-81167bb4b6"></a>L154–158 | 回调 | ↳ `async test('抽卡合并离线回归：tests/test-draw-merge-offline.mjs 全部通过') cal…()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-43cc22b161"></a>L160–172 | 语句 | `test('特殊款式：约一成概率，四种均等，磨损偏低且不超过 50%')` | 用固定随机数抽四万次款式，核对素面约九成、四种特殊款式各约 2.5%，并检查分界处的取值；再核对单抽和百连的特殊款式磨损都不超过 0.5、平均约 0.2。 | → [`share`](#u-a404a65fd9) |
+| <a id="u-8fdb0af2bc"></a>L160–172 | 回调 | ↳ `test('特殊款式：约一成概率，四种均等，磨损偏低且不超过 50%') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-1de742dd9c"></a>L162 | 回调 | 　↳ `Array.from({ length: 40000 }) callback()` | （内联小回调） |  |
+| <a id="u-a404a65fd9"></a>L163 | 函数 | 　↳ `share(finish)` | 某个款式在样本里占的比例。 | ← [`test('特殊款式：约一成概率，四种均等，磨损偏低且不超过 50%')`](#u-43cc22b161) |
+| <a id="u-a38e94d266"></a>L163 | 回调 | 　　↳ `styles.filter(fn) callback(one)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-db7b5421d2"></a>L166 | 回调 | 　↳ `[0, 0.0999999, 0.1, 0.999999].every(fn) callback(unit, index)` | （内联小回调） |  |
+| <a id="u-bd68ff249e"></a>L168 | 回调 | 　↳ `Array.from({ length: 20000 }) callback()` | （内联小回调） |  |
+| <a id="u-0641922e58"></a>L169 | 回调 | 　↳ `wears.every(fn) callback(wear)` | （内联小回调） |  |
+| <a id="u-df7e322d1f"></a>L169 | 回调 | 　↳ `wears.some(fn) callback(wear)` | （内联小回调） |  |
+| <a id="u-336ca9381e"></a>L170 | 回调 | 　↳ `wears.reduce(fn) callback(sum, wear)` | （内联小回调） |  |
+| <a id="u-8d51ffa474"></a>L174–189 | 语句 | `test('抽卡：每张都记下款式，特殊款式磨损不超过 50%，也不会被自动售卖')` | 真实抽 1000 张并打开全部品质的自动售卖：每张都记有 0–4 的款式，素面全部卖掉，特殊款式全部留下、受保护且磨损不超过 0.5，数量在合理范围内。 | → [`enter`](#u-47bf393e37) [`setBalance`](#u-d37a376004) |
+| <a id="u-c811518dc6"></a>L174–189 | 回调 | ↳ `async test('抽卡：每张都记下款式，特殊款式磨损不超过 50%，也不会被自动售卖') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-2a53ea2c60"></a>L178 | 回调 | 　↳ `TIERS.map(fn) callback(tier)` | （内联小回调） |  |
+| <a id="u-7327acfb34"></a>L181 | 回调 | 　↳ `results.filter(fn) callback({ drawn })` | （内联小回调） |  |
+| <a id="u-ce7403424b"></a>L188 | 回调 | 　↳ `state.instances.filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-147cb9ae6d"></a>L191–212 | 语句 | `test('钢印号：越小越难出，小号只给特殊款式，两端都抽得到')` | 核对 `rollSerial`：两端能取到 0 和 9999，素面从 100 起，小号份额的分界正确；再按一成特殊款式均匀取样二十万次，和 1.25 次方曲线误差在 2% 内，并且每一百个号的概率逐段变大。 | → [`below`](#u-fa853d2df8) |
+| <a id="u-58d6e2c5a2"></a>L191–212 | 回调 | ↳ `test('钢印号：越小越难出，小号只给特殊款式，两端都抽得到') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-fa853d2df8"></a>L208 | 函数 | 　↳ `below(n)` | 小于 n 的钢印号的概率之和。 | ← [`test('钢印号：越小越难出，小号只给特殊款式，两端都抽得到')`](#u-147cb9ae6d) |
+| <a id="u-8a875364cf"></a>L208 | 回调 | 　　↳ `chance.slice(0, n).reduce(fn) callback(sum, value)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-219a31a1de"></a>L210 | 回调 | 　↳ `Array.from({ length: 100 }) callback(_, index)` | （内联小回调） |  |
+| <a id="u-66f140fa73"></a>L211 | 回调 | 　↳ `blocks.every(fn) callback(value, index)` | （内联小回调） |  |
+| <a id="u-9438bc441a"></a>L214–235 | 语句 | `test('钢印号：同一款不重复，发过的号和旧号都不再发，快发完时扩大范围')` | 把某期每款卡的 100–8999 都标成已发，再抽 8000 张：同款没有重复，每张都记进 `pass_stamps`，标过的号和 0 都没出现，小号都是受保护的特殊款式，四位数快发完后出现五位数。 | → [`enter`](#u-47bf393e37) [`setBalance`](#u-d37a376004) |
+| <a id="u-4a295db061"></a>L214–235 | 回调 | ↳ `async test('钢印号：同一款不重复，发过的号和旧号都不再发，快发完时扩大范围') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-a195627a97"></a>L227 | 回调 | 　↳ `results.map(fn) callback(result)` | （内联小回调） |  |
+| <a id="u-e54821a31f"></a>L229 | 回调 | 　↳ `drawn.map(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-8aba84237b"></a>L231 | 回调 | 　↳ `drawn.every(fn) callback({ serial_number: serial })` | （内联小回调） |  |
+| <a id="u-5f1a2f41e9"></a>L232 | 回调 | 　↳ `drawn.filter(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-b04f5c8be0"></a>L233 | 回调 | 　↳ `low.every(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-3883ecf7c7"></a>L234 | 回调 | 　↳ `drawn.some(fn) callback(item)` | （内联小回调） |  |
+| <a id="u-f64b40c177"></a>L237–241 | 语句 | `test('钢印号：0 不会抽到，有特殊含义的号十次只留一次')` | 核对 `keepSerial`：0 一律不要，520、1314、叠号和顺子按 0.1 的界线留下，普通号和五位数都要。 |  |
+| <a id="u-9e5eaf9865"></a>L237–241 | 回调 | ↳ `test('钢印号：0 不会抽到，有特殊含义的号十次只留一次') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-a819e3b157"></a>L238 | 回调 | 　↳ `[0, 0.05, 0.99].some(fn) callback(unit)` | （内联小回调） |  |
+| <a id="u-747d0cd181"></a>L243–258 | 语句 | `test('手动发卡：可以发 0000，同一款的同一个号只能发一次')` | 核对 `givePass`：能发 0000，不改缘元和抽数，图鉴和持有数跟着更新；同款同号再发、款式不对、卡号不对、玩家不存在都报错，失败的不占号。 | → [`enter`](#u-47bf393e37) |
+| <a id="u-c7431908a6"></a>L243–258 | 回调 | ↳ `async test('手动发卡：可以发 0000，同一款的同一个号只能发一次') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-0cdebe511c"></a>L260–273 | 语句 | `test('钢印号：改成随机之前按顺序发的号只搬一次')` | 用带旧 `pass_serials` 的临时库执行表结构脚本：旧号 1 到 `last_serial` 搬进 `pass_stamps`，再执行一次不会重复搬。 | → [`stamps`](#u-9705cb6e0b) |
+| <a id="u-e1dac47885"></a>L260–273 | 回调 | ↳ `test('钢印号：改成随机之前按顺序发的号只搬一次') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-9705cb6e0b"></a>L267 | 函数 | 　↳ `stamps()` | 列出临时库里 `pass_stamps` 的全部记录，写成「卡面键#号」。 | ← [`test('钢印号：改成随机之前按顺序发的号只搬一次')`](#u-0cdebe511c) |
+| <a id="u-7f7f69ec12"></a>L267 | 回调 | 　　↳ `db.prepare("SELECT card_key \|\| '#' \|\| serial AS s FROM pass…(row)` | （与所在语句同范围，说明见其上级） |  |
 
 ### `test/dev.test.mjs` <a id="f-74e3acff70"></a>
 
@@ -727,99 +749,44 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 
 ### `test/farm.test.mjs` <a id="f-2992658507"></a>
 
-> 农庄测试：用固定时钟和随机源直接测引擎规则，用临时数据库测 `app/farm.js` 的存取与串门，`npm test` 运行。
+> 农庄接口集成测试文件（test/farm.test.mjs）：连接临时 SQLite 数据库调用真实服务端 farm.js 模块（新版模块化农庄接口）——验证读档自动初始化与钱包同步、publicState 剥离 farm 隐私、好友申请审批与串门偷菜权限、以及加工/游商/合并养殖白名单与 5 道菜开业门槛，更深层引擎守恒测试由离线脚本覆盖。
 
-- 类型 js · 291 行 · 13,510 字节 · blob `d27db90b5d` · 解析：acorn (module) · 索引单元 81
-- 引用：[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/farm-engine.js`](02-backend.md#f-59335ec287)、[`app/farm.js`](02-backend.md#f-91f4013c4d)、[`app/state.js`](02-backend.md#f-607e749407)、[`data/seed-state.json`](08-data.md#f-8b7f2f70cc)、[`test/seeded.mjs`](#f-c3eaed9d23)
+- 类型 js · 114 行 · 5,351 字节 · blob `8a9ca66c44` · 解析：acorn (module) · 索引单元 26
+- 引用：[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/farm.js`](02-backend.md#f-91f4013c4d)、[`app/state.js`](02-backend.md#f-607e749407)、[`data/farm-catalog.json`](08-data.md#f-06002241b1)、[`tests/test-farm-v41-engine.mjs`](#f-11d35240b9)
 
 **导入**
 
 | 位置 | 模块 | 绑定 | 解析到 |
 |---|---|---|---|
-| <a id="u-35f0d4639f"></a>L4 | `node:assert/strict` | `assert` | 外部模块 |
-| <a id="u-33e86f399d"></a>L5 | `node:fs` | `fs` | 外部模块 |
-| <a id="u-6a7002d140"></a>L6 | `node:os` | `os` | 外部模块 |
-| <a id="u-49c57556ad"></a>L7 | `node:path` | `path` | 外部模块 |
-| <a id="u-c332fa89c8"></a>L8 | `node:test` | `after, test` | 外部模块 |
+| <a id="u-cc5727c0b9"></a>L5 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-38596b7e0b"></a>L6 | `node:fs` | `fs` | 外部模块 |
+| <a id="u-4cd0392356"></a>L7 | `node:os` | `os` | 外部模块 |
+| <a id="u-330228e530"></a>L8 | `node:path` | `path` | 外部模块 |
+| <a id="u-77f90e5b03"></a>L9 | `node:test` | `after, test` | 外部模块 |
 
 | 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
 |---|---|---|---|---|
-| <a id="u-6bbcc4e38c"></a>L10 | const | `dir` | 测试用临时目录，存放本次的 SQLite 数据库。 |  |
-| <a id="u-c63d0050b3"></a>L11 | 语句 | `process.env.ARK_DB_PATH =` | 在导入后端模块前把数据库指向临时目录，避免碰到真实存档。 |  |
-| <a id="u-a0803aef24"></a>L13 | const | `{ ACTIONS, advance, catalog, createFarm, normalizeFarm }` | 从农庄引擎取出被测的动作表、推进函数、数值表和存档函数。 |  |
+| <a id="u-44deb4e4c6"></a>L11 | const | `dir` | 测试临时目录常量 dir：在系统临时目录下创建带 ark-farm-v54- 前缀的唯一文件夹路径，用于存放本次测试创建的隔离 SQLite 数据库文件。 |  |
+| <a id="u-4402ea63c0"></a>L12 | 语句 | `process.env.ARK_DB_PATH =` | 在导入后端模块前把数据库指向临时目录，避免碰到真实存档。 |  |
 | <a id="u-e5933dfabc"></a>L14 | const | `farm` | 动态导入农庄存取与好友模块 `app/farm.js`。 |  |
 | <a id="u-ce759cb910"></a>L15 | const | `{ closeDb, one, query }` | 动态导入数据库的 `closeDb`、`one`、`query`。 |  |
 | <a id="u-1eaba3c8dd"></a>L16 | const | `{ publicState }` | 动态导入 `publicState`，用来验证主站状态不含农庄。 |  |
-| <a id="u-7a1a06bb68"></a>L17 | const | `{ seeded }` | 动态导入的可复现随机源。 |  |
-| <a id="u-2d77ba5ab6"></a>L19–22 | 语句 | `after(fn)` | 全部测试结束后关闭数据库并删除临时目录。 |  |
-| <a id="u-3cda57d993"></a>L19–22 | 回调 | ↳ `async after(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-357d45080c"></a>L24 | const | `START` | 固定的测试起始时刻：2027-01-04 02:00 UTC（北京时间 10 点）。 |  |
-| <a id="u-86d8e10ba6"></a>L25 | 函数 | `calm()` | 恒返回 0.99 的随机源，使作物不变异、不出问题。 |  |
-| <a id="u-8f103d1aa7"></a>L26 | 函数 | `newGame(extra = {})` | 构造一局引擎用的 game：新农庄、钱包 1000、固定时钟和 `calm` 随机源，可用 `extra` 覆盖。 | ← [`test('种植：扣种子钱，到点成熟，收获进仓库')`](#u-f731d8e3a8) [`test('一键播种：缘元不够时能种几块种几块')`](#u-3a4d5b9722) [`test('杂草从出现那一刻起停止生长，离线多久都一样')`](#u-7e5bf7a8cd) [`test('施肥：剩下的时间减半，每茬一次，下一茬重新计')`](#u-965bc7b3d1) [`test('牧场和鱼塘走完一轮')`](#u-ff4c5c8993) [`test('放走动物：腾出畜栏，不退钱，任何状态都可以')`](#u-b3622060b6) …+6 |
-| <a id="u-a70083bfc2"></a>L27 | 函数 | `run(game, action, body = {})` | 按动作名调用 `ACTIONS` 执行一次农庄操作。 | ← [`test('种植：扣种子钱，到点成熟，收获进仓库')`](#u-f731d8e3a8) [`test('一键播种：缘元不够时能种几块种几块')`](#u-3a4d5b9722) [`test('杂草从出现那一刻起停止生长，离线多久都一样')`](#u-7e5bf7a8cd) [`test('施肥：剩下的时间减半，每茬一次，下一茬重新计')`](#u-965bc7b3d1) [`test('牧场和鱼塘走完一轮')`](#u-ff4c5c8993) [`test('放走动物：腾出畜栏，不退钱，任何状态都可以')`](#u-b3622060b6) …+5 |
-| <a id="u-f6fa5df592"></a>L28–31 | 函数 | `pass(game, ms)` | 把测试时钟拨快 `ms` 毫秒并调用 `advance`，返回期间事件。 | ← [`test('种植：扣种子钱，到点成熟，收获进仓库')`](#u-f731d8e3a8) [`test('杂草从出现那一刻起停止生长，离线多久都一样')`](#u-7e5bf7a8cd) [`test('施肥：剩下的时间减半，每茬一次，下一茬重新计')`](#u-965bc7b3d1) [`test('牧场和鱼塘走完一轮')`](#u-ff4c5c8993) [`test('放走动物：腾出畜栏，不退钱，任何状态都可以')`](#u-b3622060b6) [`test('客栈：食材齐用仓库，不齐高价采买，客人等久了会走')`](#u-e2e3fd40bc) …+3 |
-| <a id="u-4f4c88c1e3"></a>L32 | 函数 | `session(id)` | 由玩家编号构造最小会话对象。 | ← [`test('存取：钱包与主站共用，主站状态不带农庄')`](#u-b264c9b4bb) [`test('串门：互关才能摘，每人每茬一次，对方收到来信和祈福')`](#u-5daaf7e6b7) |
-| <a id="u-22915a65f3"></a>L33–35 | 函数 | `async addPlayer(id, balance = 100)` | 向临时库插入一个指定余额（默认 100）的玩家。 | ← [`test('存取：钱包与主站共用，主站状态不带农庄')`](#u-b264c9b4bb) [`test('串门：互关才能摘，每人每茬一次，对方收到来信和祈福')`](#u-5daaf7e6b7) |
-| <a id="u-4ae33f2a11"></a>L36 | 函数 | `async stateOf(id)` | 读出并解析某玩家存库的 `state_json`。 | ← [`test('存取：钱包与主站共用，主站状态不带农庄')`](#u-b264c9b4bb) |
-| <a id="u-f731d8e3a8"></a>L38–49 | 语句 | `test('种植：扣种子钱，到点成熟，收获进仓库')` | 验证播种扣钱、未熟不能收、等级与非法序号被拒，成熟后收获入库并清空田块。 | → [`newGame`](#u-8f103d1aa7) [`run`](#u-a70083bfc2) [`pass`](#u-f6fa5df592) |
-| <a id="u-8c3c515874"></a>L38–49 | 回调 | ↳ `test('种植：扣种子钱，到点成熟，收获进仓库') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-2835da6c00"></a>L42 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-5db62d6af0"></a>L43 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-b75170bf34"></a>L44 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-3a4d5b9722"></a>L51–57 | 语句 | `test('一键播种：缘元不够时能种几块种几块')` | 验证钱只够 3 块时 `plant_all` 种 3 块，再种时报缘元不够。 | → [`newGame`](#u-8f103d1aa7) [`run`](#u-a70083bfc2) |
-| <a id="u-9cd041ffb0"></a>L51–57 | 回调 | ↳ `test('一键播种：缘元不够时能种几块种几块') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-a658f3bead"></a>L55 | 回调 | 　↳ `game.farm.plots.filter(fn) callback(plot)` | （内联小回调） |  |
-| <a id="u-6236bb098e"></a>L56 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-7e5bf7a8cd"></a>L59–68 | 语句 | `test('杂草从出现那一刻起停止生长，离线多久都一样')` | 验证杂草在预定时刻起让作物停长，离线一小时后照料仍剩原来的 13 秒。 | → [`newGame`](#u-8f103d1aa7) [`run`](#u-a70083bfc2) [`pass`](#u-f6fa5df592) |
-| <a id="u-19c8a284be"></a>L59–68 | 回调 | ↳ `test('杂草从出现那一刻起停止生长，离线多久都一样') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-749af81d07"></a>L60 | 函数 | 　↳ `random()` | 恒返回 0 的随机源，让播种必定预定杂草且在最早时刻出现。 |  |
-| <a id="u-965bc7b3d1"></a>L70–81 | 语句 | `test('施肥：剩下的时间减半，每茬一次，下一茬重新计')` | 验证施肥让剩下的时间减半、每茬只能一次、没到时间不能收，下一茬可以再施。 | → [`newGame`](#u-8f103d1aa7) [`run`](#u-a70083bfc2) [`pass`](#u-f6fa5df592) |
-| <a id="u-57ddef8f46"></a>L70–81 | 回调 | ↳ `test('施肥：剩下的时间减半，每茬一次，下一茬重新计') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-9af3475cd2"></a>L75 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-f9ecfcc244"></a>L76 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-ff4c5c8993"></a>L83–98 | 语句 | `test('牧场和鱼塘走完一轮')` | 验证买鸡喂食与投鱼撒食的完整一轮：撒食缩短时间、到点事件、收蛋、玉米不足和起网产出。 | → [`newGame`](#u-8f103d1aa7) [`run`](#u-a70083bfc2) [`pass`](#u-f6fa5df592) |
-| <a id="u-4d04d02c4b"></a>L83–98 | 回调 | ↳ `test('牧场和鱼塘走完一轮') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-2ec322084f"></a>L91 | 回调 | 　↳ `pass(game, 40000).map(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-c5d4d89ecd"></a>L94 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-b3622060b6"></a>L100–118 | 语句 | `test('放走动物：腾出畜栏，不退钱，任何状态都可以')` | 放走动物的测试：买进指定畜栏、已占用时报错；待喂食和已喂食两种状态下放走都腾空畜栏，且缘元和仓库不变；空栏再放走报错。 | → [`newGame`](#u-8f103d1aa7) [`run`](#u-a70083bfc2) [`pass`](#u-f6fa5df592) |
-| <a id="u-d20436159a"></a>L100–118 | 回调 | ↳ `test('放走动物：腾出畜栏，不退钱，任何状态都可以') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-a8acb09580"></a>L105 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-720d645c1a"></a>L113 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-e2e3fd40bc"></a>L120–132 | 语句 | `test('客栈：食材齐用仓库，不齐高价采买，客人等久了会走')` | 验证上菜：食材齐时扣库存并赚钱，缺料时花钱采买而净亏；超时客人离开并换上新客。 | → [`newGame`](#u-8f103d1aa7) [`run`](#u-a70083bfc2) [`pass`](#u-f6fa5df592) |
-| <a id="u-0f98602c2d"></a>L120–132 | 回调 | ↳ `test('客栈：食材齐用仓库，不齐高价采买，客人等久了会走') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-f372516fe5"></a>L129 | 回调 | 　↳ `pass(game, 58000).some(fn) callback(event)` | （内联小回调） |  |
-| <a id="u-1da0f7fe3a"></a>L131 | 回调 | 　↳ `game.farm.orders.every(fn) callback(order)` | （内联小回调） |  |
-| <a id="u-4c9d47c5c9"></a>L134–170 | 语句 | `test('客人只点做得出来的菜，耐心够现做一份，邻座不重样')` | 1 级农场、没有牲口和库存时，客人只会点三道做得出来的菜，三桌互不重样，耐心比现做时间多留余地；等级到顶、牲口齐全后所有菜都会出现。 | → [`newGame`](#u-8f103d1aa7) [`nextGuests`](#u-c43f6ae5ee) |
-| <a id="u-5967c472d2"></a>L134–170 | 回调 | ↳ `test('客人只点做得出来的菜，耐心够现做一份，邻座不重样') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-c43f6ae5ee"></a>L140–149 | 函数 | 　↳ `nextGuests()` | 婉拒所有在等的客人并推进时间，返回新来的三位，同时断言菜不重样。 | → [`run`](#u-a70083bfc2) [`pass`](#u-f6fa5df592)<br>← [`test('客人只点做得出来的菜，耐心够现做一份，邻座不重样')`](#u-4c9d47c5c9) |
-| <a id="u-bfd6845745"></a>L141 | 回调 | 　　↳ `game.farm.orders.forEach(fn) callback(order, index)` | （内联小回调） |  |
-| <a id="u-e88c60722e"></a>L143 | 回调 | 　　↳ `game.farm.orders.map(fn) callback(order)` | （内联小回调） |  |
-| <a id="u-a313985943"></a>L144–148 | 回调 | 　　↳ `game.farm.orders.map(fn) callback(order)` | 确认客人在等菜，并记下出现过的菜。 |  |
-| <a id="u-b8c3c58eda"></a>L154 | 回调 | 　↳ `catalog.DISHES.find(fn) callback(dish)` | （内联小回调） |  |
-| <a id="u-0f1701e545"></a>L155 | 回调 | 　↳ `catalog.CROPS.find(fn) callback(item)` | （内联小回调） |  |
-| <a id="u-dc48fd92bf"></a>L172–181 | 语句 | `test('婉拒客人：不扣东西，吃饭中的不能婉拒')` | 婉拒不扣缘元和食材；重复婉拒、吃饭中的客人和不存在的客位都会报错。 | → [`newGame`](#u-8f103d1aa7) [`run`](#u-a70083bfc2) |
-| <a id="u-3fd3691d96"></a>L172–181 | 回调 | ↳ `test('婉拒客人：不扣东西，吃饭中的不能婉拒') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-a0bf9cf848"></a>L177 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-9fa464f367"></a>L179 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-fb2c0c2be9"></a>L180 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-db83261cf2"></a>L183–198 | 语句 | `test('卖货没有每日上限，庄务奖励每天领一次')` | 验证卖货没有每日上限，庄务奖励当天只能领一次、第二天能再领。 | → [`newGame`](#u-8f103d1aa7) [`run`](#u-a70083bfc2) [`pass`](#u-f6fa5df592) |
-| <a id="u-170200f660"></a>L183–198 | 回调 | ↳ `test('卖货没有每日上限，庄务奖励每天领一次') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-d5ce7922f3"></a>L194 | 回调 | 　↳ `assert.throws(fn) callback()` | （内联小回调） |  |
-| <a id="u-596530b7ba"></a>L201–215 | 函数 | `mash(game, steps, check)` | 随机挑动作和参数乱点 `steps` 次，只允许抛 `HttpError`，每步检查缘元是非负整数、库存不为负，再调用 `check`。 | → [`any`](#u-b952646698) [`run`](#u-a70083bfc2)<br>← [`test('随便怎么操作一整天，缘元和库存都不会变成负数或小数')`](#u-39643341e6) [`test('时间不走就赚不到钱：手头的东西处理完，再怎么操作缘元都不增加')`](#u-b41ce53db4) |
-| <a id="u-b952646698"></a>L203 | 函数 | ↳ `any(list)` | 用种子随机源从列表中任取一项。 | ← [`mash`](#u-596530b7ba) |
-| <a id="u-a707736168"></a>L212 | 回调 | ↳ `Object.values(game.farm.inventory).every(fn) callback(count)` | （内联小回调） |  |
-| <a id="u-39643341e6"></a>L217–223 | 语句 | `test('随便怎么操作一整天，缘元和库存都不会变成负数或小数')` | 随机操作一整天，确认缘元和库存始终合法，农场经验确实涨了。 | → [`newGame`](#u-8f103d1aa7) [`mash`](#u-596530b7ba) [`pass`](#u-f6fa5df592) |
-| <a id="u-e0c5e3db29"></a>L217–223 | 回调 | ↳ `test('随便怎么操作一整天，缘元和库存都不会变成负数或小数') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-08a2e44e6e"></a>L219–221 | 回调 | 　↳ `mash(game) callback(step)` | 每三步把时钟推进 1 秒。 |  |
-| <a id="u-b41ce53db4"></a>L225–237 | 语句 | `test('时间不走就赚不到钱：手头的东西处理完，再怎么操作缘元都不增加')` | 防刷钱：满级、缘元充足、时钟不动，先把手头的东西处理完，之后再怎么操作缘元都不能增加；用五个种子各跑一遍。 | → [`newGame`](#u-8f103d1aa7) [`mash`](#u-596530b7ba) |
-| <a id="u-8104ed7235"></a>L225–237 | 回调 | ↳ `test('时间不走就赚不到钱：手头的东西处理完，再怎么操作缘元都不增加') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-8148859814"></a>L232–235 | 回调 | 　↳ `mash(game) callback()` | 断言缘元不比上一步多，并记下当前值。 |  |
-| <a id="u-67c4685b0a"></a>L239–248 | 语句 | `test('旧存档补齐字段，去掉重复记账的 yuan')` | 验证 `normalizeFarm` 删掉 `yuan`、补齐田块与字段并保留经验，种子存档里的占位农庄会换成新农庄。 |  |
-| <a id="u-c942bb1a4d"></a>L239–248 | 回调 | ↳ `test('旧存档补齐字段，去掉重复记账的 yuan') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-b264c9b4bb"></a>L250–263 | 语句 | `test('存取：钱包与主站共用，主站状态不带农庄')` | 验证农庄与主站共用余额、`publicState` 不带农庄，非法动作名和序号被拒绝。 | → [`addPlayer`](#u-22915a65f3) [`session`](#u-4f4c88c1e3) [`stateOf`](#u-4ae33f2a11) |
-| <a id="u-fa547ec19b"></a>L250–263 | 回调 | ↳ `async test('存取：钱包与主站共用，主站状态不带农庄') callback()` | （与所在语句同范围，说明见其上级） |  |
-| <a id="u-5daaf7e6b7"></a>L265–291 | 语句 | `test('串门：互关才能摘，每人每茬一次，对方收到来信和祈福')` | 验证串门流程：互关才能访问和摘取、未熟与重复摘被拒、来信未读与已读、主人收获后得到同比例祈福、取关后失去权限。 | → [`addPlayer`](#u-22915a65f3) [`session`](#u-4f4c88c1e3) |
-| <a id="u-71cca280dd"></a>L265–291 | 回调 | ↳ `async test('串门：互关才能摘，每人每茬一次，对方收到来信和祈福') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-56cc77e269"></a>L18 | const | `catalog` | 测试数值表常量 catalog：同步读取并解析 data/farm-catalog.json 得到的农庄配置数据（用于测试中取作物 id、最大栏位上限等预期参数）。 |  |
+| <a id="u-2b4a6ab37e"></a>L20–23 | 语句 | `after(fn)` | 全部测试结束后关闭数据库并删除临时目录。 |  |
+| <a id="u-2a403d7f9c"></a>L20–23 | 回调 | ↳ `async after(fn) callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-4625395ef3"></a>L25 | let | `seq` | 测试计数器变量 seq：递增编号计数器（初始 0），供测试辅助函数 makePlayer 为每次创建的测试玩家生成互不重复的编号。 |  |
+| <a id="u-edc84207ff"></a>L26–34 | 函数 | `async makePlayer(balance = 100000)` | 测试辅助函数 makePlayer：创建一名测试用玩家——递增 seq 生成形如 RI-V54T 加序号的玩家编号，向临时 SQLite 库 players 表插入带初始 balance 的简化 JSON 存档并返回含 player_id 的对象。 | ← [`test('v54 读存档自动初始化农场且主站 publicState 不泄露 farm，种植落库并同步钱包')`](#u-4f27dcbac4) [`test('v54 好友申请审批、串门权限与偷菜熟成校验')`](#u-0dc3e4875d) [`test('v54 新合并动作在服务端白名单内且门槛生效（processing/merchant/livestock/5道菜门槛）')`](#u-1f97cf2565) |
+| <a id="u-2c21bef4ef"></a>L35 | 函数 | `session(id)` | 测试辅助函数 session：把玩家编号包装成服务端函数要求的最小会话对象 { player_id: id }，供直接调用农庄接口函数测试。 |  |
+| <a id="u-4f27dcbac4"></a>L37–60 | 语句 | `test('v54 读存档自动初始化农场且主站 publicState 不泄露 farm，种植落库并同步钱包')` | 测试用例：验证首次读取农庄时服务端自动初始化 v1（缩放版本 2）存档并落库到 state_json，公开状态 publicState 会剥除 farm 字段不泄露给普通接口，同时验证主钱包与农庄余额一致及播种动作真实扣费落库。 | → [`makePlayer`](#u-edc84207ff) |
+| <a id="u-1a86f9638c"></a>L37–60 | 回调 | ↳ `async test('v54 读存档自动初始化农场且主站 publicState 不泄露 farm，种植落库并同步钱包') ca…()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-0dc3e4875d"></a>L62–92 | 语句 | `test('v54 好友申请审批、串门权限与偷菜熟成校验')` | 测试用例：验证好友全流程与偷菜权限——非好友不能拜访或偷菜，发送申请后重复发送报错，对方同意后进入双方好友列表，随后验证拜访视图与偷菜需满足成熟条件等限制。 | → [`makePlayer`](#u-edc84207ff) |
+| <a id="u-ab566fcdfa"></a>L62–92 | 回调 | ↳ `async test('v54 好友申请审批、串门权限与偷菜熟成校验') callback()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-b1840db352"></a>L75 | 回调 | 　↳ `acc.friends.some(fn) callback(row)` | （内联小回调） |  |
+| <a id="u-cf041b7fe9"></a>L78 | 回调 | 　↳ `socialA.friends.some(fn) callback(row)` | （内联小回调） |  |
+| <a id="u-1f97cf2565"></a>L94–114 | 语句 | `test('v54 新合并动作在服务端白名单内且门槛生效（processing/merchant/livestock/5道菜门槛）')` | 测试用例：验证 v54 合并动作白名单与业务门槛——非白名单旧动作返回「未知的农场操作。」，而加工、游商出售等白名单内动作进入各自参数/库存业务校验，以及客栈最低 5 道可做菜的开业门槛。 | → [`makePlayer`](#u-edc84207ff) |
+| <a id="u-736a5f5b8e"></a>L94–114 | 回调 | ↳ `async test('v54 新合并动作在服务端白名单内且门槛生效（processing/merchant/livestock/…()` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-19b4f7258b"></a>L100–104 | 回调 | 　↳ `assert.rejects(farm.farmAction(me, { action: 'process'…) ca…(err)` | 白名单测试内的断言回调：验证白名单内的 process 动作传入空参数时返回 HTTP 400 业务校验错误，但错误消息不是「未知的农场操作。」（证明已通过动作白名单进入业务校验）。 |  |
+| <a id="u-cb35a55e77"></a>L105–109 | 回调 | 　↳ `assert.rejects(farm.farmAction(me, { action: 'merchant…) ca…(err)` | 白名单测试内的断言回调：验证白名单内的 merchant_sell 动作传入空商品参数时返回 HTTP 400 业务校验错误而非白名单拒绝消息。 |  |
 
 ### `test/market-engine.test.mjs` <a id="f-ee7c61ab26"></a>
 
@@ -995,7 +962,7 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 > 测试共用的可复现随机源，不用于线上行情。
 
 - 类型 js · 10 行 · 305 字节 · blob `ed9e33bf8d` · 解析：acorn (module) · 索引单元 2
-- 被引用：[`test/account.test.mjs`](#f-1c8d3be68c)、[`test/farm.test.mjs`](#f-2992658507)、[`test/market-engine.test.mjs`](#f-ee7c61ab26)、[`test/market.test.mjs`](#f-0e40c5d9ad)
+- 被引用：[`test/account.test.mjs`](#f-1c8d3be68c)、[`test/market-engine.test.mjs`](#f-ee7c61ab26)、[`test/market.test.mjs`](#f-0e40c5d9ad)
 
 **导出**：[`seeded`](#u-b145cf7dfa)
 
@@ -1003,4 +970,315 @@ nginx / systemd / 一键部署脚本，以及仓库根目录的说明、依赖�
 |---|---|---|---|---|
 | <a id="u-b145cf7dfa"></a>L2–10 | 函数 | `seeded(seed)` | 按整数种子创建 mulberry32 伪随机数函数，结果可复现。 | ← [`test('单跳不超过上限，加最高手续费仍小于维持保证金率')`](#u-0612311aff) [`test('同样的历史下，涨和跌严格对称（期望为 0）')`](#u-a9f855ed02) [`test('死扛到强平也不会穿仓')`](#u-4aa30a2cf7) [`test('散户一边倒时诱多诱空的比例会偏，但跟着买和反着买都没有正期望')`](#u-ca3fff55f9) [`test('财报夜每天两场，按北京时间 12:30 和 20:30 开始')`](#u-0a0ea21423) |
 | <a id="u-b125b4b76e"></a>L4–9 | 回调 | ↳ `(returned fn)()` | 推进内部状态并返回下一个 [0, 1) 伪随机数。 |  |
+
+### `tests/test-draw-merge-offline.mjs` <a id="f-b4bb348da0"></a>
+
+> 抽卡合并离线回归脚本（tests/test-draw-merge-offline.mjs）：零第三方依赖、不连网不碰真实数据库的独立测试——把真实业务模块复制到系统临时目录并配合同快照回滚的内存版 mock 数据库执行 14 项断言（新版卡池、1062 素材、权重、三层款式漏斗、钢印与抽卡上限、自动售卖钱包同步、发卡与公开分享），结束清理临时目录并按结果退出 0/1。
+
+- 类型 js · 572 行 · 30,216 字节 · blob `7ead58a82a` · 解析：acorn (module) · 索引单元 84
+- 被引用：[`test/account.test.mjs`](#f-1c8d3be68c)
+- 引用：[`app/catalog.js`](02-backend.md#f-46d4d69acf)、[`app/config.js`](02-backend.md#f-ac5176d362)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`app/draw.js`](02-backend.md#f-4d730287a9)、[`app/errors.js`](02-backend.md#f-e9332ddcda)、[`app/profile.js`](02-backend.md#f-cac0d9f37d)、[`app/state.js`](02-backend.md#f-607e749407)、[`app/util.js`](02-backend.md#f-232b5e880d)、[`data/catalog.json`](08-data.md#f-1ae6b22425)、[`data/seed-state.json`](08-data.md#f-8b7f2f70cc)、[`public/_v024/minigames/pass/pass-traits.js`](03-frontend-js.md#f-ecaf34567e)、[`public/_v024/minigames/pass/showcase.js`](03-frontend-js.md#f-eebb43dc84)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-eec2f0f27d"></a>L14 | `node:assert/strict` | `assert` | 外部模块 |
+| <a id="u-011f580d57"></a>L15 | `node:fs` | `fs` | 外部模块 |
+| <a id="u-002e5ca5fd"></a>L16 | `node:os` | `os` | 外部模块 |
+| <a id="u-f44fd843ae"></a>L17 | `node:path` | `path` | 外部模块 |
+| <a id="u-11c165aa01"></a>L18 | `node:url` | `fileURLToPath, pathToFileURL` | 外部模块 |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-90eb345472"></a>L20 | const | `rootDir` | 常量 rootDir：通过 import.meta.url 定位脚本所在目录后向上一级解析得到的仓库根目录绝对路径，用于拼接 data 与 public 资源路径。 |  |
+| <a id="u-bcc89ba158"></a>L21 | const | `dataDir` | 常量 dataDir：仓库根目录下 data 子目录的绝对路径，供离线测试读取卡池目录 catalog.json 数据。 |  |
+| <a id="u-5577e3f1ca"></a>L22 | const | `passDir` | 常量 passDir：游戏前端静态目录的绝对路径（public 下的版本化游戏子目录），用于离线校验卡面与立绘素材文件是否存在。 |  |
+| <a id="u-6d10cfe3fa"></a>L24 | let | `passed` | 测试通过计数器 passed：记录离线测试中成功通过的用例数量（初始 0），每次测试回调不抛错时递增（离线脚本与引擎测试共用同一计数写法）。 |  |
+| <a id="u-701aa5a794"></a>L25 | const | `failures` | 失败记录数组 failures：收集测试或截图过程中失败条目名称与原因信息的数组（初始为空），测试结束时用于计算失败数和打印失败详情（离线测试与渲染脚本共用的声明写法）。 |  |
+| <a id="u-ed0d1484a6"></a>L26–35 | 函数 | `async test(name, fn)` | 离线测试运行器函数 test：执行单个测试回调 fn——通过则递增 passed 并打印 PASS 与用例名，抛错则把错误信息收入 failures 数组并打印失败堆栈而不立即中断后续用例。 | ← [`try`](#u-8feab78afb) |
+| <a id="u-8d342fdd5f"></a>L37–148 | const | `MOCK_DB_JS` | 内存 mock 数据库源码字符串常量 MOCK_DB_JS：一段嵌入的多行 JS 代码文本（定义内存 players/pass_counters/pass_stamps/idempotency 表、快照回滚机制与模拟 SQL 事务查询接口），在离线测试时被写入临时目录的 db.js 替代真实 better-sqlite3 连接。 |  |
+| <a id="u-6c1bab7713"></a>L150 | const | `tmpRoot` | 离线抽卡测试的临时目录常量 tmpRoot：在系统临时目录创建带 yyz-draw-merge-test- 前缀的独立文件夹，用于复制真实业务模块和写入内存 mock 数据库，避免污染仓库目录。 |  |
+| <a id="u-a9cab86c3d"></a>L151 | let | `exitCode` | 离线测试退出码变量 exitCode：记录测试结束后进程退出状态的变量（初始 0），保留在离线回归测试骨架中用于退出状态控制。 |  |
+| <a id="u-8feab78afb"></a>L153–569 | 语句 | `try` | 离线抽卡回归测试主执行块（try...finally）：把真实的抽卡、目录、状态、展示与工具模块复制到系统临时目录，用内存版 mock 数据库替代 SQLite，动态导入后依次运行卡池结构、素材齐全性、权重、款式漏斗、钢印唯一、自动售卖与钱包同步、发卡与公开分享等 14 项断言，finally 中彻底删除临时目录。 | → [`test`](#u-ed0d1484a6) [`urlToPath`](#u-e0f778c4bb) [`countFiles`](#u-a424cfba1e) [`near`](#u-397e5209ed) [`mean`](#u-9f3ea065df) [`makePlayer`](#u-baea22f6b1) …+1 |
+| <a id="u-baea22f6b1"></a>L183–192 | 函数 | ↳ `makePlayer(overrides = {}, farmExtra = {})` | 离线测试造人辅助函数 makePlayer：基于克隆的种子存档生成一个带唯一玩家编号和初始钱包/农场的测试玩家并写入内存表 __tables.players，返回该玩家的 session 会话与 playerId。 | ← [`try`](#u-8feab78afb) |
+| <a id="u-fab02e051b"></a>L193–195 | 函数 | ↳ `getStored(playerId)` | 离线测试读档辅助函数 getStored：从内存数据库表 __tables.players 中取出指定玩家的 state_json 并 JSON.parse 返回解析后的存档对象。 | ← [`try`](#u-8feab78afb) |
+| <a id="u-397e5209ed"></a>L196 | 函数 | ↳ `near(a, b, eps = 1e-9)` | 浮点近似断言函数 near：判断两个浮点数 a 和 b 的绝对差值是否不超过指定容差 eps（默认 1e-9），用于精确比较概率权重。 | ← [`try`](#u-8feab78afb) |
+| <a id="u-ba6d22cfe7"></a>L198–247 | 回调 | ↳ `test('新版卡池：784 款活跃官方形态（:1/:2）、56 期、135 适格干员、旧 :3/:4 软退役') c…()` | 离线测试用例：验证新版卡池构成——活跃池为 784 款官方 :1/:2 形态、0 张 ultimate、56 期、core 干员 135 名且旧六星卡软退役保留元数据，并核对每期卡数、官方星级一致性与目录概率常量。 |  |
+| <a id="u-20c0c03e36"></a>L204 | 回调 | 　↳ `active.every(fn) callback(k)` | （内联小回调） |  |
+| <a id="u-4b205013c0"></a>L205 | 回调 | 　↳ `active.filter(fn) callback(k)` | （内联小回调） |  |
+| <a id="u-2d55c6301e"></a>L216 | 回调 | 　↳ `[...rawOps.values()].filter(fn) callback(op)` | （内联小回调） |  |
+| <a id="u-f99d3d8de0"></a>L227 | 回调 | 　↳ `rawCatalog.find(fn) callback(x)` | （内联小回调） |  |
+| <a id="u-f83142bc81"></a>L228 | 回调 | 　↳ `raw.operators.reduce(fn) callback(sum, op)` | （内联小回调） |  |
+| <a id="u-45557e4984"></a>L230 | 回调 | 　↳ `issue.cards.every(fn) callback(k)` | （内联小回调） |  |
+| <a id="u-5284c36110"></a>L248–275 | 回调 | ↳ `test('784 活跃卡面 + 旧 278 材质位共 1062 卡面/缩略图/立绘与 794 深度图齐全、URL 带…()` | 素材齐全性测试回调：遍历全部 1062 张目录卡（784 活跃 + 278 旧材质位）断言卡面/立绘/缩略图 URL 均带 v=9 缓存参数且对应文件存在非空，并检查活跃卡深度图、光栅配对卡面以及四个媒体目录的文件数量。 |  |
+| <a id="u-e0f778c4bb"></a>L250 | 函数 | 　↳ `urlToPath(u)` | 路径转换辅助函数 urlToPath：把前端相对的素材 URL 去掉 ?v= 版本查询串和开头 ./ 后拼接到游戏前端目录 passDir 上，转换为本地文件系统绝对路径用于 fs 存在性检查。 | ← [`try`](#u-8feab78afb) |
+| <a id="u-a424cfba1e"></a>L268 | 函数 | 　↳ `countFiles(sub)` | 目录文件计数函数 countFiles：统计游戏 media 目录下指定子目录（如卡面、缩略图、立绘或深度图目录）中文件的数量。 | ← [`try`](#u-8feab78afb) |
+| <a id="u-8ab2d5632e"></a>L274 | 回调 | 　↳ `fs.readdirSync(path.join(passDir, 'media', 'card-art')).fil…(n)` | （内联小回调） |  |
+| <a id="u-cdadfd6d3a"></a>L276–290 | 回调 | ↳ `test('概率权重：新普通池无 ultimate，混盒 73.3/21/4.5/1.2/0%，系列 70/27/2.…()` | 概率权重测试用例：验证混盒卡池五档权重为 73.3/21/4.5/1.2/0% 且总和为 1，并逐期校验精选系列池的权重（基础 70/27/2.75/0.25%）在池内缺失的稀有度档位自动归零、其余档位保持基础值。 |  |
+| <a id="u-a8a22f9dae"></a>L278 | 回调 | 　↳ `buildPool({}, 0).weights.map(fn) callback(w)` | （内联小回调） |  |
+| <a id="u-9a20c6fc4b"></a>L279 | 回调 | 　↳ `buildPool({}, 0).weights.reduce(fn) callback(a, b)` | （内联小回调） |  |
+| <a id="u-c26716639e"></a>L281 | 回调 | 　↳ `catalogMod.getPoolKeys(0).map(fn) callback(k)` | （内联小回调） |  |
+| <a id="u-86918e3899"></a>L283 | 回调 | 　↳ `keys.map(fn) callback(k)` | （内联小回调） |  |
+| <a id="u-eae5d04fa6"></a>L286 | 回调 | 　↳ `raw.map(fn) callback(w, i)` | （内联小回调） |  |
+| <a id="u-b845ce7ba4"></a>L286 | 回调 | 　　↳ `cards.some(fn) callback(c)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-945418a2ef"></a>L288 | 回调 | 　↳ `w.every(fn) callback(x, i)` | （内联小回调） |  |
+| <a id="u-be694c8020"></a>L291–306 | 回调 | ↳ `test('rollWear 与 rollFinish 分布区间符合仓库口径') callback()` | 磨损与款式分布测试回调：用 2 万/10 万规模的均匀随机样本验证单抽/十连素面磨损均值以及特殊款式磨损不超过 50% 且均值约 0.2，并核对普通特殊款式概率约 10%、四种款式各约 2.5% 的概率分布。 |  |
+| <a id="u-d8ac0f3342"></a>L293 | 回调 | 　↳ `Array.from({ length: 20000 }) callback(_, i)` | （内联小回调） |  |
+| <a id="u-16f83c8a10"></a>L294 | 回调 | 　↳ `Array.from({ length: 20000 }) callback(_, i)` | （内联小回调） |  |
+| <a id="u-2572754feb"></a>L295 | 回调 | 　↳ `Array.from({ length: 20000 }) callback(_, i)` | （内联小回调） |  |
+| <a id="u-9f3ea065df"></a>L296 | 函数 | 　↳ `mean(a)` | 均值计算函数 mean：求数值数组所有元素之和除以元素个数的算术平均值，用于对随机抽样结果计算均值。 | ← [`try`](#u-8feab78afb) |
+| <a id="u-11e757e9aa"></a>L296 | 回调 | 　　↳ `a.reduce(fn) callback(s, x)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-90e223bf36"></a>L297 | 回调 | 　↳ `single.every(fn) callback(w)` | （内联小回调） |  |
+| <a id="u-beae3a6263"></a>L298 | 回调 | 　↳ `many.every(fn) callback(w)` | （内联小回调） |  |
+| <a id="u-fba6de5d00"></a>L301 | 回调 | 　↳ `spec.every(fn) callback(w)` | （内联小回调） |  |
+| <a id="u-2660e27ca8"></a>L303 | 回调 | 　↳ `Array.from({ length: 100000 }) callback(_, i)` | （内联小回调） |  |
+| <a id="u-492f47db18"></a>L304 | 回调 | 　↳ `fs.filter(fn) callback(x)` | （内联小回调） |  |
+| <a id="u-696f83d400"></a>L305 | 回调 | 　↳ `fs.filter(fn) callback(x)` | （内联小回调） |  |
+| <a id="u-2a6da253aa"></a>L308–346 | 回调 | ↳ `test('rollStyle 三层漏斗：仅六星精二/阿米娅精二隐藏，C 档 H=5%，猩红殿堂各半，其余 90% 素…()` | 隐藏款漏斗测试回调：验证 isHiddenEligible 只对六星精二和阿米娅精二为真，非特殊分支恒为素面，特殊分支内满足资格的卡按 5% 出隐藏（猩红与殿堂各半），其余分配给四档普通特殊款式。 |  |
+| <a id="u-16cb46413d"></a>L348–359 | 回调 | ↳ `test('随机钢印 rollSerial / keepSerial：小号只给特殊款、0000 抽不到、吉利号低保留率…()` | 钢印号抽取测试用例：验证普通素面卡钢印号落在 100–9999 区间而特殊款可从 0 起，0000 保留函数 keepSerial 恒不保留以及 520/1314 等吉利号只在低概率档位被保留。 |  |
+| <a id="u-ccbc8be362"></a>L361–376 | 回调 | ↳ `test('本地 finishOf / finishNameOf：默认素面、按官方星级模板查款式、大隐藏显示猩红/殿堂…()` | 款式名映射测试回调：验证前端纯函数 finishOf 读取实例 finish（缺失或无效为 0）以及 finishNameOf 按官方星级分组查表返回对应款式名（5 星星轨、6 星星轨/熔金、4 星光栅等）且隐藏款优先显示猩红或殿堂。 |  |
+| <a id="u-64b183b8e0"></a>L378–404 | 回调 | ↳ `async test('draw() 全流程：钱包 balance/farm.yuan 同步、剔除 farm、扣费、finish …()` | 抽卡全流程测试回调：模拟 100 连抽验证返回 100 条结果、扣费 1000 且钱包 balance 与 farm.yuan 同步减少并落库、响应中剔除 farm 字段、每次抽卡结果都带合法 finish 与 hidden（隐藏款普通 finish 为 0），并测试相同 request_id 幂等回放与不同内容 409 冲突。 |  |
+| <a id="u-12226585ea"></a>L406–453 | 回调 | ↳ `async test('自动售卖：特殊款式不被回收、普通素面按规则回收并回款同步 farm.yuan、六星默认不卖') callb…()` | 自动售卖规则测试回调：在压测关闭混盒上限并开启普通档自动回收后，验证普通素面被自动卖出回款同步到钱包、特殊款式不被回收且受保护、未启用档位与六星默认不被售卖，以及非法设置被拒绝。 |  |
+| <a id="u-08700ae2c5"></a>L430 | 回调 | 　↳ `res.results.filter(fn) callback(r)` | （内联小回调） |  |
+| <a id="u-ce00ee9c28"></a>L432 | 回调 | 　↳ `plainCommonSold.every(fn) callback(r)` | （内联小回调） |  |
+| <a id="u-146fe455da"></a>L433 | 回调 | 　↳ `res.results.filter(fn) callback(r)` | （内联小回调） |  |
+| <a id="u-98f35a7f30"></a>L435 | 回调 | 　↳ `specialInResults.every(fn) callback(r)` | （内联小回调） |  |
+| <a id="u-40e4641ad5"></a>L436 | 回调 | 　↳ `specialInResults.every(fn) callback(r)` | （内联小回调） |  |
+| <a id="u-83debc6a78"></a>L437 | 回调 | 　↳ `res.results.filter(fn) callback(r)` | （内联小回调） |  |
+| <a id="u-d56f116664"></a>L438 | 回调 | 　↳ `hiddenInResults.every(fn) callback(r)` | （内联小回调） |  |
+| <a id="u-93293e8154"></a>L439 | 回调 | 　↳ `hiddenInResults.every(fn) callback(r)` | （内联小回调） |  |
+| <a id="u-3c1d7bf97a"></a>L441 | 回调 | 　↳ `stored.instances.filter(fn) callback(it)` | （内联小回调） |  |
+| <a id="u-2b4eed2f61"></a>L444 | 回调 | 　↳ `res.results.reduce(fn) callback(s, r)` | （内联小回调） |  |
+| <a id="u-ff9c271a48"></a>L455–469 | 回调 | ↳ `async test('混盒 180 抽上限：原站提示文案、抽满后精选池仍可抽、非 featured 期拒绝') callback()` | 混盒 180 抽上限测试用例：验证混盒抽数接近 180 上限时多抽请求按剩余额度报中文提示、抽满后再抽被拒绝，但精选池（如第 27 期）不受混盒上限影响可正常抽取，而非 featured 开放列表的期号会被拒绝。 |  |
+| <a id="u-54254c36f1"></a>L458 | 回调 | 　↳ `assert.rejects(draw(session, { series: 0, mode: 'many'…) ca…(e)` | （内联小回调） |  |
+| <a id="u-1e01656de4"></a>L462 | 回调 | 　↳ `assert.rejects(draw(session, { series: 0, mode: 'singl…) ca…(e)` | （内联小回调） |  |
+| <a id="u-687935301c"></a>L466 | 回调 | 　↳ `s.results.every(fn) callback(r)` | （内联小回调） |  |
+| <a id="u-4ec9fcc071"></a>L468 | 回调 | 　↳ `assert.rejects(draw(session, { series: 2, mode: 'singl…) ca…(e)` | （内联小回调） |  |
+| <a id="u-adac4791d1"></a>L471–492 | 回调 | ↳ `async test('随机钢印唯一性：已发号不再发、快发完扩 range 出五位数、0000 不出') callback()` | 钢印号唯一性测试用例：预先在内存表占满某精选期 100–8999 的大量四位号后连续抽卡，断言发出的新钢印号与历史不重复且正常扩展到五位数区间、小号保底与 0000 规则生效。 |  |
+| <a id="u-652a84374a"></a>L484 | 回调 | 　↳ `results.map(fn) callback(r)` | （内联小回调） |  |
+| <a id="u-312de5219a"></a>L486 | 回调 | 　↳ `seen.map(fn) callback(it)` | （内联小回调） |  |
+| <a id="u-49641c8f66"></a>L488 | 回调 | 　↳ `seen.every(fn) callback(it)` | （内联小回调） |  |
+| <a id="u-54095853c5"></a>L489 | 回调 | 　↳ `seen.every(fn) callback(it)` | （内联小回调） |  |
+| <a id="u-fbf1349714"></a>L490 | 回调 | 　↳ `seen.some(fn) callback(it)` | （内联小回调） |  |
+| <a id="u-f0fa5f65ee"></a>L491 | 回调 | 　↳ `seen.filter(fn) callback(it)` | （内联小回调） |  |
+| <a id="u-b20fb9aa8b"></a>L491 | 回调 | 　↳ `seen.filter((it) => it.serial_number < 100).every(fn) callb…(it)` | （内联小回调） |  |
+| <a id="u-c0938f3cbd"></a>L494–518 | 回调 | ↳ `async test('givePass 手动发卡：可发 0000 特殊款全新、扣号原子唯一、失败回滚不占号不扣钱') callb…()` | givePass 手动发卡测试回调：验证手动发卡可指定钢印号 0 和特殊款式、不扣玩家余额，重复钢印号或非法款式抛 409/400 并整体回滚不占号，以及手动发隐藏款时正确记录 hidden_unlocked 历史解锁字段。 |  |
+| <a id="u-b0f7e454e9"></a>L503 | 回调 | 　↳ `assert.rejects(givePass(playerId, 'char_002_amiya:3', …) ca…(e)` | （内联小回调） |  |
+| <a id="u-5e1fae9cfa"></a>L504 | 回调 | 　↳ `assert.rejects(givePass(playerId, 'char_002_amiya:3', …) ca…(e)` | （内联小回调） |  |
+| <a id="u-1b42b577f6"></a>L520–529 | 回调 | ↳ `async test('setNickname 保留可用并同步 farm.yuan') callback()` | 昵称兼容测试回调：验证 setNickname 修改昵称成功并同步到存档 nickname 字段、返回给前端的状态不含 farm 数据，同时玩家的农庄钱包 farm.yuan 与主钱包 balance 保持一致。 |  |
+| <a id="u-48377aeab8"></a>L531–566 | 回调 | ↳ `async test('公开分享 showcase：5 档排序、返回 finish/prism/pair 且不泄露邮箱、免登录可读…()` | 公开展示测试回调：验证默认展示自动选择磨损最低的实例，手动设置展示后返回对应卡与 finish/prism/pair 字段、大隐藏实例借用棱彩材质图但星数仍是官方 5 星，返回内容不泄露邮箱等账号信息。 |  |
+| <a id="u-f761175265"></a>L571 | 语句 | `console.log(JSON.stringify({ ok: failures.length ==…)` | 离线测试结束汇总输出：向标准输出打印 JSON 格式的测试总结（ok 是否全部通过、passed 通过数、failed 失败数及 failures 失败详情列表），供外部工具或集成测试解析。 |  |
+| <a id="u-e6a86ee292"></a>L572 | 语句 | `process.exit(failures.length ? 1 : 0)` | 离线测试进程退出语句：当 failures 数组长度大于 0（有失败用例）时以退出码 1 结束当前 Node 进程，全部通过时以退出码 0 正常退出。 |  |
+
+### `tests/test-farm-v41-engine.mjs` <a id="f-11d35240b9"></a>
+
+> 模块化农庄引擎离线测试脚本（tests/test-farm-v41-engine.mjs）：零依赖离线测试——在 Node vm 沙箱内直接加载 app/farm-engine 下 5 个真实引擎文件（数值表与服务端一致），检查北京时间 04:00 日切与任务确定性、品质 70/22/8 分布与变异独立池、加工高级标签优先及守恒、养殖上限/升级计时、批次接待/用餐 5 秒/流失惩罚和游商与饮品配餐规则。
+
+- 类型 js · 451 行 · 23,563 字节 · blob `b9ce615fc9` · 解析：acorn (module) · 索引单元 148
+- 被引用：[`test/farm.test.mjs`](#f-2992658507)
+- 引用：[`app/farm.js`](02-backend.md#f-91f4013c4d)、[`data/farm-catalog.json`](08-data.md#f-06002241b1)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-da3324b1a1"></a>L8 | `node:fs` | `fs` | 外部模块 |
+| <a id="u-0a31ed9711"></a>L9 | `node:path` | `path` | 外部模块 |
+| <a id="u-70a5e5d391"></a>L10 | `node:vm` | `vm` | 外部模块 |
+| <a id="u-00af592273"></a>L11 | `node:url` | `fileURLToPath` | 外部模块 |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-488c1699c2"></a>L13 | const | `rootDir` | 常量 rootDir：通过 import.meta.url 定位脚本所在目录后向上一级解析得到的仓库根目录绝对路径，用于拼接 data 与 public 资源路径。 |  |
+| <a id="u-cd6db07b2e"></a>L14 | const | `catalog` | 农庄测试数值表常量 catalog：读取 data/farm-catalog.json 解析得到的数值表对象，在离线引擎测试中读取加工单份耗时等配置。 |  |
+| <a id="u-612aeda5b4"></a>L17–20 | 函数 | `byId(list, id)` | 测试内辅助函数 byId：在给定对象数组 list 中遍历查找 id 字段等于目标值的那一项，找到返回对象，找不到返回 null。 |  |
+| <a id="u-cbd18887fe"></a>L21–23 | 函数 | `productName(id)` | 测试辅助函数 productName：从数值表 catalog.PRODUCTS 中查询物品 id 对应的中文名称，查不到时返回 id 本身。 |  |
+| <a id="u-be088ce75b"></a>L24–28 | 函数 | `getLevel(xp, thresholds)` | 函数 getLevel：根据经验值 xp 在递增等级门槛数组 thresholds 中计算等级（从 1 级起，满足第 i 项门槛则至少为 i+1 级），测试文件中也有一份相同实现。 |  |
+| <a id="u-365271b5eb"></a>L29–40 | 函数 | `getRating(rep)` | 测试内评级辅助函数 getRating：根据声望 rep 对照数值表 RATINGS 评级门槛计算当前评级下标与名称、下一档名称及 0–1 进度和带正负号的进度值。 |  |
+| <a id="u-1cd44cbe8d"></a>L42 | const | `sandbox` 键：`window` `console` `Math` `Date` `JSON` | 测试沙箱常量 sandbox：构造 Node vm 沙箱的全局对象，向 window.YYZ_DATA 注入农庄数值表与 byId/getLevel/getRating/productName 辅助函数，并挂载 console、Math、Date、JSON 运行环境。 |  |
+| <a id="u-17bb3c80bb"></a>L43 | 语句 | `sandbox.globalThis =` | 沙箱全局对象对齐语句：把沙箱对象的 globalThis 指向 sandbox 自身，使 vm 内运行的引擎代码中访问全局对象的行为与浏览器环境一致。 |  |
+| <a id="u-aded382cea"></a>L44 | 语句 | `vm.createContext(sandbox)` | 沙箱上下文初始化语句：调用 vm.createContext(sandbox) 把配置好的普通对象转成可在其中运行脚本的独立 V8 沙箱上下文。 |  |
+| <a id="u-89217f6088"></a>L45–47 | 语句 | `for (… of ['engine-state.js', 'engine-farm.js', '…)` | 引擎文件加载循环：依次读取 app/farm-engine 目录下 5 个引擎模块文件源码并用 vm.runInContext 加载进测试沙箱，拼出完整的共享农庄引擎。 |  |
+| <a id="u-0918117ce6"></a>L48 | const | `E` | 引擎对象常量 E：取出测试沙箱 window 上挂载好的共享规则引擎对象 YYZ_ENGINE，供后续所有规则与不变量测试调用。 |  |
+| <a id="u-2908609064"></a>L49 | const | `C` | 常量 C：引用农庄数值目录 catalog 中的全局数值配置节 CONFIG（初始资金、生长/照料参数、扩建上限与成本等）。 |  |
+| <a id="u-9542bdc57e"></a>L50 | const | `I` | 客栈配置常量 I：引用农庄数值表 catalog 中的客栈配置节 INN，用于测试中读取批次人数上下限等参数。 |  |
+| <a id="u-dd257a89a0"></a>L52–55 | 语句 | `E.dayKey =` | 测试用北京时间 dayKey 覆盖：把沙箱引擎的 E.dayKey 覆盖为固定按 UTC+8（北京时间）扣除每日重置小时（默认 4 点）计算日期键的函数，消除测试宿主机本地时区差异影响。 |  |
+| <a id="u-1b39a43bb7"></a>L52–55 | 函数 | ↳ `E.dayKey(ms)` | 测试用北京时间 dayKey 覆盖：把沙箱引擎的 E.dayKey 覆盖为固定按 UTC+8（北京时间）扣除每日重置小时（默认 4 点）计算日期键的函数，消除测试宿主机本地时区差异影响。 | ← [`d359`](#u-3d99173459) [`d400`](#u-c99478004e) |
+| <a id="u-c139cea27e"></a>L57 | let | `passed` | 测试通过计数器 passed：记录离线测试中成功通过的用例数量（初始 0），每次测试回调不抛错时递增（离线脚本与引擎测试共用同一计数写法）。 |  |
+| <a id="u-7606902906"></a>L58 | const | `failures` | 失败记录数组 failures：收集测试或截图过程中失败条目名称与原因信息的数组（初始为空），测试结束时用于计算失败数和打印失败详情（离线测试与渲染脚本共用的声明写法）。 |  |
+| <a id="u-aa3ceb1e06"></a>L59–62 | 函数 | `ok(cond, name)` | 断言辅助函数 ok：若条件 cond 为真则把成功计数器 passed 加 1，否则把测试名称 name 加入失败列表 failures。 | ← [`invariant`](#u-554f07f2b7) [`ok(d359 === '2026-12-27' && d400 === '2026…)`](#u-25f04250a1) [`ok(JSON.stringify(tA) === JSON.stringify(t…)`](#u-6b682a6916) [`ok(tA.length === 6 && tA.every(t => [15, 2…)`](#u-26acd77eae) [`ok(orphan.length === 0)`](#u-9570183d3c) [`ok(runs.slice(1, -1).every(r => r.n === C.…)`](#u-75d6b5a2d6) …+29 |
+| <a id="u-554f07f2b7"></a>L63–78 | 函数 | `invariant(st, label)` | 品质守恒核心校验函数 invariant：全面检查存档中库存为非负整数、各物品精良加优质标签数不超过库存总数、变异库存为非负整数且主钱包缘元为非负整数，发现违反就通过 ok 记录失败详情。 | → [`ok`](#u-aa3ceb1e06)<br>← [`invariant(st)`](#u-3c9b0db47c) [`invariant(st)`](#u-1d9cdefb5f) [`invariant(st)`](#u-1aa6b87d90) [`{ block }`](#u-5b781d3139) [`{ block }`](#u-ef2d88d005) [`{ block }`](#u-173de40ccd) …+1 |
+| <a id="u-3d99173459"></a>L81 | const | `d359` | 日切前时间常量 d359：计算北京时间 2026-12-28 凌晨 03:59:59 对应经引擎 dayKey 转换后的业务日期字符串。 | → [`E.dayKey`](#u-1b39a43bb7) |
+| <a id="u-c99478004e"></a>L82 | const | `d400` | 日切后时间常量 d400：计算北京时间 2026-12-28 凌晨 04:00:00 对应经引擎 dayKey 转换后的业务日期字符串。 | → [`E.dayKey`](#u-1b39a43bb7) |
+| <a id="u-25f04250a1"></a>L83 | 语句 | `ok(d359 === '2026-12-27' && d400 === '2026…)` | 04:00 日切断言：验证北京时间凌晨 3:59:59 的业务日期仍是前一天（2026-12-27），而到 4:00:00 整点已翻为当天（2026-12-28）。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-01fd2f2ff6"></a>L86 | const | `tA` | 同日任务抽取常量 tA：对固定日期键 2026-12-28 第一次调用 E.rollDailyTasks 得到的当日任务列表。 |  |
+| <a id="u-b5d51efc76"></a>L87 | const | `tB` | 同日任务重抽常量 tB：对同一个日期键 2026-12-28 再次调用 E.rollDailyTasks 得到的任务列表，用于验证确定性。 |  |
+| <a id="u-6b682a6916"></a>L88 | 语句 | `ok(JSON.stringify(tA) === JSON.stringify(t…)` | 日任务确定性断言：比较两次对同一日期调用 rollDailyTasks 的结果 JSON 序列化字符串完全相等，证明每日任务抽取按日种子可复现。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-26acd77eae"></a>L89 | 语句 | `ok(tA.length === 6 && tA.every(t => [15, 2…)` | 任务数量与奖励档位断言：验证每日任务列表恰好 6 条，且每条任务奖励金额属于按难度划分的 15、25、40 三档之一。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-b6c2b2ae50"></a>L89 | 回调 | ↳ `tA.every(fn) callback(t)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-56a58c1411"></a>L90 | const | `poolKeys` | 任务池 key 集合常量 poolKeys：把数值表 TASK_POOL 中所有任务定义的唯一 key 收集成 Set 集合。 |  |
+| <a id="u-e274f08c33"></a>L90 | 回调 | ↳ `catalog.TASK_POOL.map(fn) callback(t)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-eb7ee423c6"></a>L91 | const | `triggered` | 已触发任务类型集合常量 triggered：记录扫描引擎源码找到的有实际进度触发点的任务 key 的 Set 集合（初始为空）。 |  |
+| <a id="u-1311b33f06"></a>L92–95 | 语句 | `for (… of fs.readdirSync(path.join(rootDir, 'app'…)` | 进度触发点扫描循环：遍历 app/farm-engine 目录下所有引擎文件源码，用正则找出所有 progressTask(state, 'key') 调用中的任务 key 并加入 triggered 集合。 |  |
+| <a id="u-81e1f1833e"></a>L96 | const | `orphan` | 孤儿任务过滤常量 orphan：筛选出配置在任务池 TASK_POOL 里、但所有引擎源码中都没有触发进度点（progressTask 未引用）的任务 key 列表。 |  |
+| <a id="u-d0130cbd3d"></a>L96 | 回调 | ↳ `[...poolKeys].filter(fn) callback(k)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-9570183d3c"></a>L97 | 语句 | `ok(orphan.length === 0)` | 任务触发完整性断言：验证孤儿任务列表为空（orphan.length 为 0），确保任务池里配置的每一个任务都有对应的引擎行为能够推进进度。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-699e155360"></a>L100 | const | `baseMs` | 测试基准时间常量 baseMs：固定解析 2027-01-04T00:00:00Z 的毫秒时间戳，作为季节轮换周期测试的起点日期。 |  |
+| <a id="u-9e827d4067"></a>L101 | const | `sIds` | 季节 id 序列数组 sIds：收集连续多个日期经 rollDailyClimate 计算出的每日季节 id 的有序数组（初始为空）。 |  |
+| <a id="u-665301d997"></a>L102–105 | 语句 | `for` | 季节序列采样循环：连续取四个季节周期加 2 天的日期字符串调用 rollDailyClimate 并把每天对应的季节 id 依次压入 sIds 数组。 |  |
+| <a id="u-25d37e7c3b"></a>L106 | const | `runs` | 季节连续段统计数组 runs：用于把按日季节序列合并成连续相同季节段的数组（每项记录 { id, n }，初始为空）。 |  |
+| <a id="u-f96c4f50b8"></a>L107–110 | 语句 | `for (… of sIds)` | 连续季节段合并循环：遍历每日季节 id 列表，若与上一段季节相同则该段天数 n 加 1，否则新开一个长度为 1 的季节段。 |  |
+| <a id="u-75d6b5a2d6"></a>L111 | 语句 | `ok(runs.slice(1, -1).every(r => r.n === C.…)` | 季节周期断言：验证除去首尾可能不完整的首末段外，中间每个连续季节段的天数都恰好等于配置的 seasonDays（证明季节按固定周期定时轮换）。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-7fdf86f984"></a>L111 | 回调 | ↳ `runs.slice(1, -1).every(fn) callback(r)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-2939de04d1"></a>L114 | const | `now` | 测试当前时间常量 now：记录测试运行时刻的本地时间戳 Date.now() 毫秒值，供初始化和模拟操作时间使用。 |  |
+| <a id="u-c9894ab563"></a>L115 | const | `st` | 初始测试存档常量 st：调用引擎 E.createInitialState(now) 创建的一份基准农庄初始存档对象，后续多个规则测试在其基础上修改验证。 |  |
+| <a id="u-cd79e572f7"></a>L116 | 语句 | `st.yuan =` | 测试资金设置语句：把测试存档的缘元余额 st.yuan 直接设为 200000，为后续反复播种、扩建与升级测试提供充足资金。 |  |
+| <a id="u-3e27eb08a6"></a>L117 | 语句 | `ok(!!st.quality && !!st.mutant && !!st.upg…)` | 初始字段断言：验证新建存档包含品质标签 quality、变异池 mutant、升级状态 upgrades、施工 builds、队列 queue 以及每日 6 条庄务任务等 v41 新增结构。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-42ab62b75d"></a>L118 | let | `mutTotal` | 变异累计变量 mutTotal：记录连续多次收获测试中累计获得的变异材料总份数（初始 0），用于验证独立变异池累加。 |  |
+| <a id="u-7702b0d919"></a>L119–127 | 语句 | `for` | 反复收获压测循环：连续执行 300 次强制成熟的糯米播种与 E.harvest 收获，检查每次均成功并累计变异产出到 mutTotal，检验品质与变异结算稳定性。 | → [`okNoSilent`](#u-79588fd25c) |
+| <a id="u-79588fd25c"></a>L128 | 函数 | `okNoSilent(cond)` | 断言辅助函数 okNoSilent：当传入条件 cond 为假时向 failures 数组记录一条收获不应失败的问题信息，避免静默吞掉收获失败。 | ← [`for`](#u-7702b0d919) |
+| <a id="u-3c9b0db47c"></a>L129 | 语句 | `invariant(st)` | 品质守恒断言调用：在 300 次收获后调用 invariant 检查存档 st 中普通库存减去品质标签库存不小于 0 且非负等品质守恒约束。 | → [`invariant`](#u-554f07f2b7) |
+| <a id="u-734d7ccbda"></a>L130 | 语句 | `ok(mutTotal > 0 && st.mutant.nuomi === mut…)` | 变异池断言：验证累计获得的变异材料数量大于 0，且存档独立变异池中的糯米变异库存 st.mutant.nuomi 恰好等于累计变异总数。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-3aab8119eb"></a>L133 | const | `sp` | 品质拆分样本常量 sp：调用 E.qualitySplit 对 20000 件产出进行一次性品质随机拆分得到的 { plain, fine, premium } 结果对象。 |  |
+| <a id="u-cd7dfde991"></a>L134 | 语句 | `ok(Math.abs(sp.plain / 20000 - 0.70) < 0.0…)` | 品质概率分布断言：用 20000 件大样本验证普通、精良、优质三档占比分别接近 70%、22%、8%（允许误差 ±3% / ±2%）。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-060cc20113"></a>L137 | 语句 | `st.inventory.corn =` | 测试库存设置语句：把测试存档中的玉米库存直接设为 20 件，准备验证加工队列的品质标签扣减。 |  |
+| <a id="u-ee79c87a25"></a>L138 | 语句 | `st.quality.corn =` | 测试品质标签设置语句：把测试玉米的品质标签手动设为精良 5 件、优质 3 件（其余为普通无标签），用于验证高级料优先加工规则。 |  |
+| <a id="u-3151f08f6d"></a>L139 | const | `pr` | 加工入队调用常量 pr：调用 E.processItem 把全部 20 件玉米投入加工队列并返回引擎返回的操作结果对象。 |  |
+| <a id="u-66c0f731dc"></a>L140 | 语句 | `ok(pr.ok && st.inventory.corn === 0 && Arr…)` | 加工入队结果断言：验证玉米加工成功返回 ok、库存玉米扣减为 0 且加工队列 processQueue 中恰好新增 1 条工单。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-7d174f51a1"></a>L141 | 语句 | `ok(st.processQueue[0].premium === 3 && st.…)` | 高级标签优先消耗断言：验证入队工单上记录的优质标签为 3、精良标签为 5，证明所有高级品质标签被优先投入加工。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-f70b45482c"></a>L142 | const | `beforeCg` | 加工产物前置库存常量 beforeCg：记录加工完成前仓库中半成品玉米粉（corn_g）已有的库存数量，用于差值比对。 |  |
+| <a id="u-d430c0c0ce"></a>L143 | 语句 | `E.tick(st)` | 加工中途推进语句：把引擎时间向前推进 1000ms 调用 E.tick，模拟加工尚未完成的中间时刻。 |  |
+| <a id="u-a08e618665"></a>L144 | 语句 | `ok((st.inventory.corn_g \|\| 0) === beforeCg)` | 加工非即时完成断言：验证在工单耗时未完成前调用 tick 不会把半成品提前放入仓库（产物库存保持 beforeCg 不变）。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-11641655ed"></a>L145 | 语句 | `E.tick(st)` | 加工到期推进语句：把引擎时间推进到全部 20 份加工工单理论总耗时之后再调用 E.tick，触发队列全部完工结算。 |  |
+| <a id="u-a6d31ca357"></a>L146 | const | `cq` | 产物品质记录常量 cq：读取完工后仓库中半成品 corn_g 对应的品质标签记录对象（缺省为 0）。 |  |
+| <a id="u-a4efa3b3c8"></a>L147 | 语句 | `ok((st.inventory.corn_g \|\| 0) === beforeCg…)` | 批量加工完工断言：验证时间到点后 20 份产物按 1:1 全部入库且加工队列清空，同时产物的精良 5、优质 3 品质标签完整无损地随料转移。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-1d9cdefb5f"></a>L148 | 语句 | `invariant(st)` | 加工后守恒断言：再次调用 invariant 验证批量加工结算完成后仓库品质标签数量仍满足守恒约束。 | → [`invariant`](#u-554f07f2b7) |
+| <a id="u-e7052f462b"></a>L151 | const | `mutantDish` | 变异特菜常量 mutantDish：从菜品表中按 id mutantnuomici 查找出需要消耗变异糯米原料的指定菜品配置对象。 |  |
+| <a id="u-d896cf9f43"></a>L151 | 回调 | ↳ `catalog.DISHES.find(fn) callback(d)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-796cdb1fe2"></a>L152 | 语句 | `st.mutant.nuomi =` | 变异库存设置语句：把测试存档中糯米的独立变异库存设为 10 件。 |  |
+| <a id="u-70685ec937"></a>L153 | 语句 | `st.inventory.nuomi_g =` | 普通原料库存设置语句：把测试存档中糯米粉的普通仓库库存设为 50 件以满足变异特菜的普通原料需求。 |  |
+| <a id="u-7e01afbea2"></a>L154 | 语句 | `ok(E.hasNeed(st, mutantDish))` | 变异配方可制作断言：验证仓库拥有充足普通原料和变异材料时，引擎判断函数 E.hasNeed 对变异特菜返回可制作（true）。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-a834087207"></a>L155 | const | `usedM` | 变异配方扣料调用常量 usedM：调用 E.takeNeed 按变异特菜配方实际扣减一次库存，返回本次消耗的用量与品质加成统计对象。 |  |
+| <a id="u-f5a8b72772"></a>L156 | 语句 | `ok(st.mutant.nuomi === 8 && usedM && Numbe…)` | 变异扣料守恒断言：验证制作一份变异特菜后独立变异池中的糯米从 10 扣减到 8（扣 2 件），并且返回了有限数值的品质加成百分比 bonusPct。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-fd8f86b922"></a>L159 | 语句 | `st.farmXp =` | 测试经验值批量设置语句：一次性把测试存档的农场、牧场、鱼塘经验设为 5000、客栈声望设为 2000，使后续扩建升级测试满足高等级门槛（多个相近测试语句共享代码行哈希）。 |  |
+| <a id="u-059c9d9196"></a>L159 | 语句 | `st.ranchXp =` | 测试经验值批量设置语句：一次性把测试存档的农场、牧场、鱼塘经验设为 5000、客栈声望设为 2000，使后续扩建升级测试满足高等级门槛（多个相近测试语句共享代码行哈希）。 |  |
+| <a id="u-c17630e7b0"></a>L159 | 语句 | `st.pondXp =` | 测试经验值批量设置语句：一次性把测试存档的农场、牧场、鱼塘经验设为 5000、客栈声望设为 2000，使后续扩建升级测试满足高等级门槛（多个相近测试语句共享代码行哈希）。 |  |
+| <a id="u-dad585b5cf"></a>L159 | 语句 | `st.innRep =` | 测试经验值批量设置语句：一次性把测试存档的农场、牧场、鱼塘经验设为 5000、客栈声望设为 2000，使后续扩建升级测试满足高等级门槛（多个相近测试语句共享代码行哈希）。 |  |
+| <a id="u-8638adae78"></a>L160 | 语句 | `for` | 批量扩建畜栏循环：连续调用 10 次 E.expand 尝试扩建畜栏，用于验证扩建数量不会超过配置的最大栏位上限。 |  |
+| <a id="u-c79a9ea309"></a>L161 | 语句 | `for` | 批量扩建鱼塘循环：连续调用 10 次 E.expand 尝试扩建鱼塘，用于验证鱼塘数量上限限制生效。 |  |
+| <a id="u-6fa60db400"></a>L162 | 语句 | `for` | 批量扩建田地循环：连续调用 10 次 E.expand 尝试扩建农场地块，用于验证地块数量上限限制生效。 |  |
+| <a id="u-673a646cca"></a>L163 | 语句 | `E.tick(st)` | 扩建施工完工推进语句：调用 E.tick 并把时间推进到一块扩建施工时长加 5 秒之后，使已排期的扩建工程全部完工生效。 | → [`D_buildMs`](#u-992065dec4) |
+| <a id="u-992065dec4"></a>L164 | 函数 | `D_buildMs()` | 测试辅助函数 D_buildMs：从数值表 catalog 中读取田块扩建配置项 EXPAND.plot 的施工时长 buildMs（毫秒）并返回。 | ← [`E.tick(st)`](#u-673a646cca) |
+| <a id="u-f18f980879"></a>L165 | 语句 | `ok(st.pens.length === C.maxPens && st.pond…)` | 扩建上限断言：验证经过超量扩建和施工结算后，畜栏数、鱼塘数与地块数分别严格等于配置最大值 maxPens、maxPonds 和 maxPlots。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-6590b44e58"></a>L168 | const | `up1` | 客栈升级调用常量 up1：调用 E.startUpgrade 发起一次客栈升级并保存返回结果对象（含 ok 与提示信息）。 |  |
+| <a id="u-37a3edf954"></a>L169 | 语句 | `ok(up1.ok && Number.isFinite(st.upgrades.i…)` | 升级计时有效性断言：验证客栈升级发起成功且升级状态中的完工时间戳 busyUntil 是大于当前时间 now 的有限数值（未发生计时异常）。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-e6e491edfc"></a>L170 | const | `up2` | 第二次升级调用常量 up2：在客栈已经处于升级施工中的状态下再次调用 E.startUpgrade 发起同项升级，返回被拒绝的操作结果对象。 |  |
+| <a id="u-81e3ca57c0"></a>L171 | 语句 | `ok(!up2.ok)` | 重复升级拦截断言：验证客栈施工尚未完成时再次发起升级返回 ok:false（拒绝并发重复施工）。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-bbfafa2f63"></a>L172 | 语句 | `E.tick(st)` | 升级完工推进语句：把引擎时间推进到客栈当前施工的完工时间 busyUntil 之后 1 秒并调用 E.tick，使客栈升级完成。 |  |
+| <a id="u-3f44e0cc6d"></a>L173 | 语句 | `ok(st.upgrades.inn.level === 1 && E.innSlo…)` | 客栈升级收益断言：验证施工结束后客栈等级升到 1 级、可用座位数变为配置表第一级的 slots 值，且小费加成比例 tipPct 大于 0。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-5a7b830c36"></a>L176–178 | 语句 | `for (… of catalog.DISHES)` | 备货材料循环：遍历全部菜品配方，把每道菜所需普通原料的数量按 30 份库存补进测试存档 inventory，确保营业批次测试食材充足。 |  |
+| <a id="u-a08dd99c7c"></a>L179 | const | `bStart` | 开始营业调用常量 bStart：调用 E.startBatch 在充足备货下开启一轮客栈营业，保存返回的操作结果对象。 |  |
+| <a id="u-20ccf238a2"></a>L180 | 语句 | `ok(bStart.ok && st.daily.batch.total >= I.…)` | 批次人数范围断言：验证开启营业成功，且本批次接待总人数落在数值表配置的 batchMin 到 batchMax（10–15 位）之间。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-0b066b35aa"></a>L182 | const | `firstWaiting` | 首个等餐座位下标常量 firstWaiting：在订单数组中找到第一个处于 waiting 状态的顾客座位下标（没有时为 -1）。 |  |
+| <a id="u-2e57cacb70"></a>L182 | 回调 | ↳ `st.orders.findIndex(fn) callback(o)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-d40d82ada9"></a>L183–187 | 语句 | `if (firstWaiting >= 0)` | 口味范围校验块：若找到等餐座位，则挑一道不符合该客人口味偏好（dishMatchesPref 为假）的菜去上菜，验证引擎拒绝不符合范围的上菜请求。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-8018f2828e"></a>L185 | 回调 | ↳ `catalog.DISHES.find(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-fdd7f06e6b"></a>L188 | let | `t` | 模拟接待时钟变量 t 与保护计数器 guard：初始化模拟接待当前时刻为 now 加 100 秒、循环步数计数为 0（多个紧凑测试段共用的声明写法）。 |  |
+| <a id="u-b873bcf19c"></a>L188 | let | `guard` | 模拟接待时钟变量 t 与保护计数器 guard：初始化模拟接待当前时刻为 now 加 100 秒、循环步数计数为 0（多个紧凑测试段共用的声明写法）。 |  |
+| <a id="u-2eae6707e6"></a>L189–193 | 函数 | `matches(d, pref)` | 测试内偏好匹配辅助函数 matches：判断菜品 d 是否满足客人的偏好范围 pref——无偏好恒真，type 为 cat 时比对菜品分类，否则检查配方是否含该材料。 | ← [`while (st.daily.batch.active && guard++ < 20000)`](#u-0de6f64bc8) |
+| <a id="u-0de6f64bc8"></a>L194–206 | 语句 | `while (st.daily.batch.active && guard++ < 20000)` | 自动接待模拟循环：在营业批次仍处进行中且保护步数未超 2 万时不断把时钟推进 1 秒，自动给每位等餐客人挑选符合偏好且库存够做的菜和配饮上菜，再调用 E.tick 推进客人用餐与离店补位直到整轮结束。 | → [`matches`](#u-2eae6707e6) |
+| <a id="u-3cffd76203"></a>L196–204 | 回调 | ↳ `st.orders.forEach(fn) callback(o, idx)` | 自动上菜座位遍历回调：对每位当前处于 waiting 阶段的客人，分别寻找符合口味且库存可做的食物和对应配饮并调用 E.serveOrder 上菜扣料。 |  |
+| <a id="u-1ae1d45a19"></a>L198 | 回调 | 　↳ `catalog.DISHES.find(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-71a2e4490a"></a>L201 | 回调 | 　↳ `catalog.DISHES.find(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-f39013fe34"></a>L207 | 语句 | `ok(!st.daily.batch.active && st.daily.batc…)` | 批次自然完成断言：验证整轮营业模拟结束后批次不再处于 active 进行中状态，且批次完成标记 done 已为 true。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-2bf2b3c4da"></a>L208 | 语句 | `ok(st.daily.batch.served + st.daily.batch.…)` | 批次人数守恒断言：验证本批次已接待人数 served 与流失人数 left 之和恰好等于批次初始总人数 total。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-1aa6b87d90"></a>L209 | 语句 | `invariant(st)` | 营业后品质守恒断言：调用 invariant 检查整轮客栈营业结算后，测试存档所有原料库存与品质标签仍满足非负整数及品质数量守恒。 | → [`invariant`](#u-554f07f2b7) |
+| <a id="u-0c89162cd4"></a>L212 | 语句 | `st.daily.tasks.forEach(fn)` | 任务进度拉满语句：遍历当天每日庄务任务列表，把每项任务的 progress 直接设为它的目标值 target，模拟所有任务已完成但未领奖的状态。 |  |
+| <a id="u-e7d8fa6d14"></a>L212 | 回调 | ↳ `st.daily.tasks.forEach(fn) callback(t2)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-dede588a97"></a>L213 | const | `y0` | 领奖前余额常量 y0：记录领取任务奖励前存档当前的缘元数量，用于核对领奖增量。 |  |
+| <a id="u-a0a8ad2280"></a>L214 | const | `cFirst` | 首次领赏调用常量 cFirst：调用 E.claimTask 对第一项已完成任务领取奖励，保存返回的操作结果。 |  |
+| <a id="u-1a33680442"></a>L215 | const | `cAgain` | 重复领赏调用常量 cAgain：紧接着对同一项任务再次调用 E.claimTask 尝试重复领取奖励，保存返回结果。 |  |
+| <a id="u-f3056bba4e"></a>L216 | 语句 | `ok(cFirst.ok && !cAgain.ok && st.yuan === …)` | 防重复领赏断言：验证第一次领赏成功、第二次同任务领赏失败，且账户缘元只增加了这一项任务的奖励数额 reward（没有多发）。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-bb15537e6c"></a>L217 | 语句 | `st.daily.tasks.forEach(fn)` | 剩余任务领奖语句：遍历当天任务列表，对所有尚未标记 claimed 的任务逐一调用 E.claimTask 把剩余任务奖励领完。 |  |
+| <a id="u-6a2cd916f6"></a>L217 | 回调 | ↳ `st.daily.tasks.forEach(fn) callback(t2)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-39a773ea37"></a>L218 | const | `y1` | 全清奖励前余额常量 y1：记录领完所有单项任务奖励之后、领取每日全清大奖之前的缘元数量。 |  |
+| <a id="u-37b4a28682"></a>L219 | const | `dOk` | 每日全清奖励调用常量 dOk：在当日所有任务均已完成并领完单项奖励的状态下调用 E.claimDaily 领取每日全清额外大奖。 |  |
+| <a id="u-7a0bcd55ac"></a>L220 | 语句 | `ok(dOk.ok && st.yuan === y1 + E.TASK_BONUS)` | 全清额外奖励断言：验证全清大奖领取成功，且账户缘元比领奖前恰好增加了常量 E.TASK_BONUS 对应的额外奖励金额。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-cc735f12bd"></a>L224–260 | 语句 | `{ block }` | 田间问题时机测试块：验证两种边界——作物已越过成熟时间后才到点的排期问题自动作废不再触发、可直接收获；而提前触发的田间问题在停工处理时按冻结剩余时间恢复生长而不会卡在 0 秒。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-ec16a34aaa"></a>L263–266 | 语句 | `{ block }` | 作物成熟周期断言块：读取所有作物品种的生长时长，断言每个品种生长时间不少于 120 秒且按列表顺序严格递增差异化。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-b721ff6a46"></a>L264 | 回调 | ↳ `catalog.CROPS.map(fn) callback(c)` | （内联小回调） |  |
+| <a id="u-75f09dc17d"></a>L265 | 回调 | ↳ `gs.every(fn) callback(g)` | （内联小回调） |  |
+| <a id="u-3413e9ca39"></a>L265 | 回调 | ↳ `gs.every(fn) callback(g, i)` | （内联小回调） |  |
+| <a id="u-124737a54b"></a>L269–284 | 语句 | `{ block }` | 用餐 5 秒计时测试块：构造顾客点单并上好一道菜后，断言订单进入 eating 用餐阶段、用餐时长恰为配置 eatMs（5000ms），用餐 2.5 秒时进度条为 0.5，到 5.1 秒时准时离开用餐阶段进入离开流程。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-5c643447c3"></a>L275 | 回调 | ↳ `s6.orders.findIndex(fn) callback(o)` | （内联小回调） |  |
+| <a id="u-7352604619"></a>L278 | 回调 | ↳ `catalog.DISHES.find(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-d7444e0627"></a>L287–313 | 语句 | `{ block }` | 最低开业门槛与单菜上限测试块：构造只有 1 道菜库存的场景验证不能开始营业（提示需满 5 道菜），补足 5 种以上非饮品库存后验证可开业，并继续检查批次内同一道菜点单数量上限 cap 限制。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-32c2f152a4"></a>L298 | 回调 | ↳ `catalog.DISHES.filter(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-c5c55a0be5"></a>L299 | 回调 | ↳ `normalDishes.forEach(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-5b533b6efa"></a>L316–335 | 语句 | `{ block }` | 怠工流失惩罚测试块：在 0 声望下开营业批次后完全不上菜直到全部客人超时流失，断言批次自然结束且 left 大于 0、产生收益罚款 penaltyYuan 和声望扣减 penaltyRep、客栈声望进度降为负数，并验证重复结算惩罚不会重复扣款。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-9cd0de9ee9"></a>L320 | 回调 | ↳ `catalog.DISHES.filter(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-b0bc8b1081"></a>L321 | 回调 | ↳ `normalDishes.forEach(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-5b781d3139"></a>L338–359 | 语句 | `{ block }` | 原料直售限制与游商收购测试块：验证原材料（糯米）不能按常价直接卖而半成品可出售，推进时间到游商首次到访后检查游商已激活且有至少 3 条报价，再把原料卖给游商验证成交与额度扣减。 | → [`ok`](#u-aa3ceb1e06) [`invariant`](#u-554f07f2b7) |
+| <a id="u-9c0a3f3d8d"></a>L350 | 回调 | ↳ `m.offers.find(fn) callback(o)` | （内联小回调） |  |
+| <a id="u-587b5076ca"></a>L363–390 | 语句 | `{ block }` | 饮品扩充与配饮点单测试块：断言菜品表中饮品数量不少于 6 种，统计 200 次随机点单中带配饮的比例较高且 drinkId 都是真饮品，并验证主菜与配饮分别上齐后客人才进入 5 秒用餐阶段。 | → [`ok`](#u-aa3ceb1e06) |
+| <a id="u-6f2c388e70"></a>L364 | 回调 | ↳ `catalog.DISHES.filter(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-b0ea42edd9"></a>L373 | 回调 | ↳ `catalog.DISHES.find(fn) callback(x)` | （内联小回调） |  |
+| <a id="u-bb0772f206"></a>L382 | 回调 | ↳ `drinks.find(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-d85963b3a6"></a>L386 | 回调 | ↳ `drinks.find(fn) callback(d)` | （内联小回调） |  |
+| <a id="u-ef2d88d005"></a>L393–417 | 语句 | `{ block }` | 加工队列优先级测试块：准备普通糯米、全精良番茄和高占比优质玉米三批原料依次入队，断言队首首单不被打断、后两单按高级占比排序（高占比优质料排在全精良料之前）、预计开工完工时间首尾衔接，并模拟离线一次 tick 结算全部工单。 | → [`ok`](#u-aa3ceb1e06) [`invariant`](#u-554f07f2b7) |
+| <a id="u-4290363c36"></a>L405 | 回调 | ↳ `pq.map(fn) callback(j)` | （内联小回调） |  |
+| <a id="u-173de40ccd"></a>L420–432 | 语句 | `{ block }` | 喂养低级料优先测试块：构造饥饿母鸡栏和含普通/精良/优质的玉米库存，调用 E.feedPen 喂食后验证优先扣光了普通玉米而精良与优质标签原封不动，且喂食顺带提升了栏舍洁净度并保持品质守恒。 | → [`ok`](#u-aa3ceb1e06) [`penCleanRaised`](#u-c42655167d) [`invariant`](#u-554f07f2b7) |
+| <a id="u-c42655167d"></a>L430 | 函数 | ↳ `penCleanRaised(s, i)` | 喂养洁净辅助函数 penCleanRaised：判断指定下标的畜栏在喂食后洁净度数值是否大于测试初始设定的 60。 | ← [`{ block }`](#u-173de40ccd) |
+| <a id="u-107301e308"></a>L435–448 | 语句 | `{ block }` | 养殖一键照料与收获测试块：验证合并照料接口 E.livestockCareAll 能对空栏初始存档自动喂食/清洁并覆盖到鱼塘投喂，推进时间让部分塘出产后调用 E.livestockHarvestAll 成功执行收获且品质库存守恒。 | → [`ok`](#u-aa3ceb1e06) [`invariant`](#u-554f07f2b7) |
+| <a id="u-2d4ada3c51"></a>L440 | 回调 | ↳ `sl.ponds.some(fn) callback(p)` | （内联小回调） |  |
+| <a id="u-c901553563"></a>L450 | 语句 | `console.log(JSON.stringify({ ok: failures.length ==…)` | 离线测试结束汇总输出：向标准输出打印 JSON 格式的测试总结（ok 是否全部通过、passed 通过数、failed 失败数及 failures 失败详情列表），供外部工具或集成测试解析。 |  |
+| <a id="u-4ac2b743bf"></a>L451 | 语句 | `process.exit(failures.length ? 1 : 0)` | 离线测试进程退出语句：当 failures 数组长度大于 0（有失败用例）时以退出码 1 结束当前 Node 进程，全部通过时以退出码 0 正常退出。 |  |
+
+### `tools/sync-farm.mjs` <a id="f-d3c24d9802"></a>
+
+> 农庄同步与缓存版本升级脚本（tools/sync-farm.mjs）：本地构建维护工具——以 data/farm-catalog.json 为准重写前端 farm/js/data.js 的 DATA 数据段（保留辅助函数并做结构防呆检查）、把服务端 5 个引擎文件同步到前端 farm/js 目录；传入 --bump=版本 时统一更新 VERSION.txt 及主站和农庄前端 HTML/JS/CSS 引用中的 ?v= 参数，不执行 git 或服务器操作。
+
+- 类型 js · 111 行 · 5,162 字节 · blob `281467d6f4` · 解析：acorn (module) · 索引单元 32
+- 引用：[`VERSION.txt`](#f-9266624b88)、[`data/farm-catalog.json`](08-data.md#f-06002241b1)、[`public/_v024/minigames/pass/app.js`](03-frontend-js.md#f-c21d574608)、[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`public/_v024/minigames/pass/farm/js/data.js`](03-frontend-js.md#f-3e5e698b92)、[`public/_v024/minigames/pass/farm/styles.css`](05-frontend-css.md#f-43be2680e5)、[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)
+
+**导入**
+
+| 位置 | 模块 | 绑定 | 解析到 |
+|---|---|---|---|
+| <a id="u-1e3efcbd38"></a>L16 | `node:fs` | `fs` | 外部模块 |
+| <a id="u-77ebcb0da3"></a>L17 | `node:path` | `path` | 外部模块 |
+| <a id="u-0b92ba6eb9"></a>L18 | `node:url` | `fileURLToPath` | 外部模块 |
+
+| 位置 | 类型 | 名称 | 说明 | 调用 → / 被调用 ← |
+|---|---|---|---|---|
+| <a id="u-94318301a4"></a>L20 | const | `pkgRoot` | 包根目录常量 pkgRoot：根据同步脚本自身位置（位于 tools 子目录）向上解析一级得到的仓库根目录绝对路径。 |  |
+| <a id="u-b6458a9a3a"></a>L22 | const | `srcDir` | 源码根目录常量 srcDir：指定同步脚本读取源文件（数值表与后端引擎）的根目录，与包根目录 pkgRoot 相同。 |  |
+| <a id="u-3f4a36f408"></a>L23 | const | `farmClientJs` | 前端农庄 JS 目录常量 farmClientJs：游戏前端 farm 页面下的 js 子目录完整路径，是引擎同步副本与 data.js 的写入目标。 |  |
+| <a id="u-edbe34a0a5"></a>L24 | const | `farmClientDir` | 前端农庄目录常量 farmClientDir：farmClientJs 的上一级目录路径，即前端独立农庄页根目录（index.html 与 styles.css 所在处）。 |  |
+| <a id="u-075aa936ab"></a>L25 | const | `passDir` | 游戏前端目录常量 passDir：游戏主应用静态根目录路径（public 下的版本化游戏目录），用于定位需要升级缓存版本号的文件。 |  |
+| <a id="u-c309a603ca"></a>L27 | const | `bumpArg` | 版本参数原始值常量 bumpArg：从命令行参数 process.argv 中找出以 --bump= 开头的那一项（未传时返回 undefined）。 |  |
+| <a id="u-b185ff4d30"></a>L27 | 回调 | ↳ `process.argv.find(fn) callback(a)` | （与所在语句同范围，说明见其上级） |  |
+| <a id="u-ac25938c5f"></a>L28 | const | `bumpVersion` | 目标版本号常量 bumpVersion：从 --bump= 参数中截出等号后的字符串并去首尾空白，未传参数时为 null（表示只做数据与引擎同步不升级版本号）。 |  |
+| <a id="u-5af0fdc1d3"></a>L29–32 | 语句 | `if (bumpVersion !== null && !/^[A-Za-z0-9._-]+$/.test…)` | 版本号合法性校验块：如果用户传入了 --bump 参数但其值包含字母数字点短横下划线以外的字符，则打印错误提示并以退出码 1 中止脚本。 |  |
+| <a id="u-11a9aa011d"></a>L34 | const | `report` 键：`dataJsSynced` `enginesSynced` `bumped` | 同步报告对象常量 report：初始化用于记录本次同步结果的对象（dataJsSynced 是否改写、enginesSynced 更新过的引擎文件名数组、bumped 各文件版本替换计数等）。 |  |
+| <a id="u-a8303d184a"></a>L37 | const | `catalogPath` | 数值表路径常量 catalogPath：源端农庄数值配置文件的完整路径（data 目录下的 farm-catalog.json）。 |  |
+| <a id="u-0c66c11294"></a>L38 | const | `dataJsPath` | 前端数据文件路径常量 dataJsPath：前端农庄页 js 目录下承载浏览器端数值对象的 data.js 完整文件路径。 |  |
+| <a id="u-d1d2d82947"></a>L39 | const | `catalog` | 源数值表对象常量 catalog：同步读取并 JSON 解析 farm-catalog.json 得到的最新数值表对象，作为重写前端 DATA 的权威来源。 |  |
+| <a id="u-ba212e9589"></a>L40 | const | `oldJs` | 原前端数据脚本内容常量 oldJs：读取现有前端 data.js 文件的完整文本，用于定位数据段起止边界并保留辅助函数部分。 |  |
+| <a id="u-cfc39505f5"></a>L41 | const | `startMark` | 数据段起始标记常量 startMark：字符串常量 const DATA = （含末尾空格），用于在 data.js 中定位内嵌数值对象字面量的开始位置。 |  |
+| <a id="u-435b58afc0"></a>L42 | const | `startIdx` | 起始位置下标常量 startIdx：起始标记 startMark 在 oldJs 文本中首次出现的字符索引（找不到时为 -1）。 |  |
+| <a id="u-f4d3bb9478"></a>L43 | const | `tailMatch` | 数据段结尾匹配常量 tailMatch：在 startIdx 之后的文本中用正则查找分号换行后紧接 function byId( 的位置匹配对象，确定 DATA 字面量结束、辅助函数开始的边界。 |  |
+| <a id="u-478a1d951a"></a>L44–46 | 语句 | `if (startIdx < 0 \|\| !tailMatch)` | 结构安全检查块：如果起始标记或结尾辅助函数边界任一未找到，抛出异常拒绝盲目覆盖文件（提示 data.js 布局已改变需人工核对）。 |  |
+| <a id="u-bf1024fd58"></a>L47 | const | `tailStart` | 尾部起点索引常量 tailStart：计算 from 匹配点对应的绝对字符下标（startIdx 加上相对匹配位置 tailMatch.index），作为原文件尾部保留部分的切分点。 |  |
+| <a id="u-015fc6b1bf"></a>L48 | const | `header` | 头部保留串常量 header：截取 oldJs 从开头到 startMark 末尾的前缀文本（含 IIFE 头部与 const DATA = 声明）。 |  |
+| <a id="u-ff6ae9955f"></a>L49 | const | `tail` | 尾部保留串常量 tail：截取从 tailStart 开始的剩余文本（以数据结束分号开头，包含后续 byId 等全部辅助函数定义）保持原样不动。 |  |
+| <a id="u-a20e7cae91"></a>L50 | const | `nextJs` | 新数据脚本拼接常量 nextJs：把保留头部 header、最新数值表格式化后的 JSON 字符串以及保留尾部 tail 三段拼成完整的新 data.js 文本。 |  |
+| <a id="u-a3c24e8737"></a>L51–54 | 语句 | `if (nextJs !== oldJs)` | 差异写入判断块：仅当新拼出的 nextJs 与原文件 oldJs 内容不完全相同时才把新内容写入 data.js 并将报告中的 dataJsSynced 标记为 true。 |  |
+| <a id="u-06d7911b61"></a>L57–66 | 语句 | `for (… of ['engine-farm.js', 'engine-inn.js', 'en…)` | 引擎文件同步循环：把服务端 app/farm-engine 目录下的 5 个共享引擎文件逐个以二进制方式读取，与前端 farm/js 目录下目标文件比较内容，不一致时覆盖复制并把文件名记入已同步列表。 |  |
+| <a id="u-de998ac065"></a>L69–78 | 函数 | `replaceInFile(absPath, regex, replacement, label)` | 文件正则替换函数 replaceInFile：读取目标文件文本，用指定正则执行全局替换（支持函数型 replacement），统计替换处数并在内容变化时写回文件，最后把替换计数记录进 report.bumped 对应标签。 | ← [`if (bumpVersion)`](#u-83ac468c5e) |
+| <a id="u-0b1da14143"></a>L72–75 | 回调 | ↳ `before.replace(regex) callback(...args)` | 正则替换计数包装回调：每次正则命中目标串时给计数器 count 加 1，并返回 replacement 函数的计算结果或固定替换字符串作为新匹配文本。 |  |
+| <a id="u-83ac468c5e"></a>L80–109 | 语句 | `if (bumpVersion)` | 版本号统一升级执行块（传入 --bump 时执行）：更新 VERSION.txt 中的 UI 版本行，并调用 replaceInFile 把主站 index.html、app.js、showcase.html、农庄 index.html 及样式表等处的 ?v= 参数全部替换为新版本号。 | → [`replaceInFile`](#u-de998ac065) |
+| <a id="u-125194bf66"></a>L103–106 | 回调 | ↳ `replaceInFile(path.join(farmClientDir, 'styles.css')) callb…(_m, _q, urlPath)` | CSS @import 版本号替换回调：去掉 @import 原 URL 末尾旧 ?v= 参数后重新拼上 bumpVersion 作为新的缓存版本查询串，返回规范的 @import url 语句。 |  |
+| <a id="u-1948bce709"></a>L111 | 语句 | `console.log(JSON.stringify(report, null, 2))` | 同步脚本结果打印语句：把同步与版本号升级的报告对象 report 格式化为 2 空格缩进的 JSON 字符串输出到控制台。 |  |
 

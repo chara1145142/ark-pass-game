@@ -12,7 +12,7 @@
 | [`sql/002_draw.sql`](#f-8398799e54) | 16 | 10 | 历史 MySQL/MariaDB 迁移脚本第 2 步：为抽卡层增加两张全局计数表 `pass_serials`（按卡面 key 的序号）和 `pass_counters`（命名计… |
 | [`sql/003_device_guest.sql`](#f-e04b197218) | 19 | 11 | 历史 MariaDB 迁移脚本第 3 步：实现「每个浏览器设备只有一份游客存档」——给 `sessions` 加 `device_hash` 列、新建 `guest_device… |
 | [`sql/README.md`](#f-fca6a46d45) | 8 | 1 | `sql/` 目录的简短英文说明（8 行）：声明当前生效的数据库是 SQLite，由 `sqlite-schema.sql` 在 `ARK_DB_PATH`（默认 `data/a… |
-| [`sql/sqlite-schema.sql`](#f-3869af7563) | 251 | 188 | 线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 22 张表（`accounts`、`players`、`sessions`、`guest_devices`、`d… |
+| [`sql/sqlite-schema.sql`](#f-3869af7563) | 276 | 204 | SQLite 数据库结构文件（sql/sqlite-schema.sql）：单文件库的完整建表与索引定义（IF NOT EXISTS 幂等执行）——包含账号/玩家/会话/设备/恢… |
 
 ## 逐文件索引
 
@@ -139,9 +139,9 @@
 
 ### `sql/sqlite-schema.sql` <a id="f-3869af7563"></a>
 
-> 线上实际使用的唯一数据库结构定义：SQLite 单文件库里的全部 22 张表（`accounts`、`players`、`sessions`、`guest_devices`、`device_perks`、`avatars`、`recovery_codes`、`idempotency`、`pass_serials`（旧的顺序号）、`pass_stamps`（已发出的钢印号）、`pass_counters`、`schema_migrations`，以及模拟股市的 9 张 `market_*` 表）、9 个索引和初始行。`app/db.js` 在模块加载时（`app/server.js` 启动以及每次运行 `app/admin.js`）用 `db.exec` 把整个文件执行一遍，库文件路径取 `ARK_DB_PATH`（默认 `data/ark-game.sqlite`），同时开启 WAL 和 `foreign_keys = ON`，所以文件里的外键级联是真正生效的。所有语句都是 `IF NOT EXISTS` / `INSERT OR IGNORE`，可重复执行，结尾的旧钢印号迁移靠 `schema_migrations` 里的标记只搬一次；也正因如此，修改已有表的列定义不会作用到现存数据库，项目里没有通用的迁移机制。
+> SQLite 数据库结构文件（sql/sqlite-schema.sql）：单文件库的完整建表与索引定义（IF NOT EXISTS 幂等执行）——包含账号/玩家/会话/设备/恢复码/头像/幂等、钢印与实例号计数、股市交易以及新增的好友关系 friends、好友申请 friend_requests 表与维护索引，由 app/db.js 启动时执行并开启 WAL。
 
-- 类型 sql · 251 行 · 8,767 字节 · blob `f486021189` · 解析：手写 SQL 分词 · 索引单元 188
+- 类型 sql · 276 行 · 9,735 字节 · blob `89ae2b5fed` · 解析：手写 SQL 分词 · 索引单元 204
 - 被引用：[`README.md`](10-deploy-meta.md#f-8ec9a00bfd)、[`app/db.js`](02-backend.md#f-c18ecdc614)、[`sql/README.md`](#f-fca6a46d45)、[`test/account.test.mjs`](10-deploy-meta.md#f-1c8d3be68c)
 
 | 位置 | 类型 | 对象 | 定义 | 说明 |
@@ -334,4 +334,20 @@
 | <a id="u-5cc20ca213"></a>L242 | 语句 | `INSERT OR IGNORE INTO schema_migrations (version) VALUES ('005_market…` |  | 登记股市建表的版本标记 `005_market`，重复执行时忽略。 |
 | <a id="u-1711085861"></a>L244–250 | 语句 | `WITH RECURSIVE old(card_key, serial) AS ( SELECT card_key, last_seria…` |  | 一次性迁移：没有 `006_random_serial` 标记时，把 `pass_serials` 里每款卡从 1 到 `last_serial` 的旧号逐个写进 `pass_stamps`；有标记后每次启动执行都不产生数据。 |
 | <a id="u-d1520930d2"></a>L251 | 语句 | `INSERT OR IGNORE INTO schema_migrations (version) VALUES ('006_random…` |  | 写入迁移标记 `006_random_serial`，表示旧的顺序号已搬进 `pass_stamps`。 |
+| <a id="u-7ca27241cc"></a>L255–261 | 表 | `friends` |  | 数据库表 friends 定义：存储互相关联的好友对关系——player_a 与 player_b 外键引用 players 玩家编号（删除级联清理），复合主键且约束字典序 player_a 小于 player_b 保证每对关系只存一行。 |
+| <a id="u-bb27279338"></a>L256 | 列 | ↳ `friends.player_a` | `TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE` | friends 表字段 player_a：好友关系中字典序较小一方的玩家编号（外键引用 players.player_id，删除玩家时级联删除该关系）。 |
+| <a id="u-562bc2f0dc"></a>L257 | 列 | ↳ `friends.player_b` | `TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE` | friends 表字段 player_b：好友关系中字典序较大一方的玩家编号（外键引用 players.player_id，删除玩家时级联删除该关系）。 |
+| <a id="u-3747337bc0"></a>L258 | 列 | ↳ `friends.created_at` | `TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP` | 表字段 created_at：创建时间列，TEXT 类型非空并默认取 CURRENT_TIMESTAMP 当前时间戳（由共享代码哈希合并的同名建表列定义）。 |
+| <a id="u-5a454c504d"></a>L259 | 约束 | ↳ `PRIMARY KEY (player_a, player_b)` | `PRIMARY KEY (player_a, player_b)` |  |
+| <a id="u-a4f4408efa"></a>L260 | 约束 | ↳ `CHECK (player_a < player_b)` | `CHECK (player_a < player_b)` |  |
+| <a id="u-4e9c54366f"></a>L263 | 索引 | `idx_friends_b` | ON `friends(player_b)` | 索引 idx_friends_b：建在 friends 表 player_b 列上的查询索引，加速按好友对另一方查询关系（好友列表双向查询）的速度。 |
+| <a id="u-6a92c90afc"></a>L265–272 | 表 | `friend_requests` |  | 数据库表 friend_requests 定义：存储好友申请记录——from_id（申请人）与 to_id（接收人）外键引用 players 并支持级联删除，status 默认 pending，联合主键 (from_id, to_id) 且 CHECK 约束禁止向自己发申请。 |
+| <a id="u-02c5b766dd"></a>L266 | 列 | ↳ `friend_requests.from_id` | `TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE` | friend_requests 表字段 from_id：好友申请发起方的玩家编号（外键引用 players.player_id，玩家删除时级联清理）。 |
+| <a id="u-2d786cce98"></a>L267 | 列 | ↳ `friend_requests.to_id` | `TEXT NOT NULL REFERENCES players(player_id) ON DELETE CASCADE` | friend_requests 表字段 to_id：好友申请接收方的玩家编号（外键引用 players.player_id，玩家删除时级联清理）。 |
+| <a id="u-c4a1141100"></a>L268 | 列 | ↳ `friend_requests.status` | `TEXT NOT NULL DEFAULT 'pending'` | friend_requests 表字段 status：好友申请当前状态字符串（默认 'pending' 待处理，处理后可更新为 accepted 或 rejected）。 |
+| <a id="u-f42c17abd8"></a>L269 | 列 | ↳ `friend_requests.created_at` | `TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP` | 表字段 created_at：创建时间列，TEXT 类型非空并默认取 CURRENT_TIMESTAMP 当前时间戳（由共享代码哈希合并的同名建表列定义）。 |
+| <a id="u-8eb5038b0d"></a>L270 | 约束 | ↳ `PRIMARY KEY (from_id, to_id)` | `PRIMARY KEY (from_id, to_id)` |  |
+| <a id="u-0f8210f90c"></a>L271 | 约束 | ↳ `CHECK (from_id <> to_id)` | `CHECK (from_id <> to_id)` |  |
+| <a id="u-2de1f8dd17"></a>L274 | 索引 | `idx_friend_requests_to` | ON `friend_requests(to_id, status)` | 索引 idx_friend_requests_to：建在 friend_requests 表 (to_id, status) 两列上的联合索引，加速查询某玩家收到的指定状态好友申请。 |
+| <a id="u-1d65b49fa2"></a>L276 | 索引 | `idx_idempotency_created` | ON `idempotency(created_at)` | 索引 idx_idempotency_created：建在 idempotency 表 created_at 时间列上的索引，加速定期清理超过 7 天旧幂等记录的删除操作。 |
 

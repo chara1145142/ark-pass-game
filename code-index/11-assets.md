@@ -1,6 +1,6 @@
 # 图片素材（按目录）
 
-共 4,494 张图片，分布在 11 个目录。每张图片的逐条清单见 [素材清单](12-assets-list.md)。
+共 4,506 张图片，分布在 14 个目录。每张图片的逐条清单见 [素材清单](12-assets-list.md)。
 
 [← 返回索引首页](README.md)
 
@@ -9,14 +9,17 @@
 | [`design/card3d-all`](#g-eddf8d8231) | 4 | 1,319,449 | jpg×3 png×1 | 0 | 4 |
 | [`design/card3d/assets`](#g-77aa487ae1) | 10 | 4,631,811 | jpg×2 webp×6 png×2 | 3 | 7 |
 | [`design/card3d`](#g-59ef245e54) | 30 | 63,693,098 | png×30 | 0 | 30 |
-| [`public/_v024/minigames/pass/farm`](#g-f7fb94183c) | 25 | 312,780 | webp×25 | 0 | 25 |
+| [`public/_v024/minigames/pass/farm/assets/art/creatures`](#g-7b46522147) | 7 | 108,437 | png×7 | 0 | 7 |
+| [`public/_v024/minigames/pass/farm/assets/art/dishes`](#g-46cdee277a) | 12 | 745,060 | png×12 | 0 | 12 |
+| [`public/_v024/minigames/pass/farm/assets/art/ingredients`](#g-ba78f6fb01) | 15 | 681,089 | png×15 | 0 | 15 |
+| [`public/_v024/minigames/pass/farm/assets/customers`](#g-6329da2559) | 3 | 1,737,930 | png×3 | 0 | 3 |
 | [`public/_v024/minigames/pass`](#g-e6f970a1ef) | 2 | 152,323 | png×2 | 2 | 0 |
 | [`public/_v024/minigames/pass/media/card-art`](#g-e13e9665c7) | 1062 | 210,012,226 | webp×1062 | 1062 | 0 |
 | [`public/_v024/minigames/pass/media/card-depth`](#g-c3dc03e02e) | 794 | 10,879,456 | webp×794 | 0 | 794 |
-| [`public/_v024/minigames/pass/media/card-faces`](#g-3e819efeb5) | 1062 | 283,288,988 | jpg×1062 | 1062 | 0 |
+| [`public/_v024/minigames/pass/media/card-faces`](#g-3e819efeb5) | 1062 | 324,138,713 | jpg×1062 | 1062 | 0 |
 | [`public/_v024/minigames/pass/media/cards`](#g-ed7c37d9c0) | 407 | 15,797,832 | jpg×407 | 407 | 0 |
 | [`public/_v024/minigames/pass/media/showcase`](#g-a7128e5d40) | 36 | 7,074,380 | webp×36 | 0 | 36 |
-| [`public/_v024/minigames/pass/media/thumbs`](#g-3b47fcdf48) | 1062 | 24,825,382 | jpg×1062 | 1062 | 0 |
+| [`public/_v024/minigames/pass/media/thumbs`](#g-3b47fcdf48) | 1062 | 24,871,125 | jpg×1062 | 1062 | 0 |
 
 ## `design/card3d-all` <a id="g-eddf8d8231"></a>
 
@@ -51,16 +54,49 @@
 - 引用来源：仓库内没有找到对它们的引用
 - 未被引用的文件（30）：`card3d-desktop-back.png` `card3d-desktop-front.png` `card3d-desktop-holo.png` `card3d-mobile-back.png` `card3d-mobile-front.png` `card3d-v2-desktop-back.png` `card3d-v2-desktop-front.png` `card3d-v2-desktop-holo.png` `card3d-v2-mobile-back.png` `card3d-v2-mobile-front.png` `card3d-v3-desktop-back.png` `card3d-v3-desktop-front.png` `card3d-v3-desktop-holo.png` `card3d-v3-mobile-back.png` `card3d-v3-mobile-front.png` `card3d-v4-desktop-back.png` `card3d-v4-desktop-front.png` `card3d-v4-desktop-holo.png` `card3d-v4-mobile-back.png` `card3d-v4-mobile-front.png` `card3d-v5-desktop-back.png` `card3d-v5-desktop-front.png` `card3d-v5-desktop-holo.png` `card3d-v5-mobile-back.png` `card3d-v5-mobile-front.png` `card3d-v6-desktop-back.png` `card3d-v6-desktop-front.png` `card3d-v6-desktop-holo.png` `card3d-v6-mobile-back.png` `card3d-v6-mobile-front.png`
 
-## `public/_v024/minigames/pass/farm` <a id="g-f7fb94183c"></a>
+## `public/_v024/minigames/pass/farm/assets/art/creatures` <a id="g-7b46522147"></a>
 
-> 农庄图标素材：12 个手绘 SVG（牲畜、鱼、玉米、糯米、羊毛、珍珠、珍珠糯米糕）和 25 张 webp（其余作物与产物、其余菜品、三位客人的半身像），文件名即数值表里的 id，由 `farm-art.js` 的 `artUrl` 取用。
+> 养殖生物素材目录（farm/assets/art/creatures/）：存放 7 张 PNG 格式的牧场牲畜与鱼塘游鱼形象素材（鸡、牛、羊、蜂、鲤鱼、鲈鱼、锦鲤），供素材映射层 art-assets.js 在养殖卡片与列表里渲染真实生物图标。
 
-- 数量 25 · 总字节 312,780 · 格式 webp×25
-- 尺寸分布：200x200×22、320x320×3
-- 命名形态（数字记作 #）：`baiguawanzi.webp`×1、`cane.webp`×1、`canejuice.webp`×1、`chili.webp`×1、`cornjuice.webp`×1、`egg.webp`×1
-- 首尾文件名：`baiguawanzi.webp` `cane.webp` `canejuice.webp` … `xiangjianlinrou.webp` `yifeng.webp`
+- 数量 7 · 总字节 108,437 · 格式 png×7
+- 尺寸分布：256x256×7
+- 命名形态（数字记作 #）：`bee.png`×1、`carp.png`×1、`cow.png`×1、`hen.png`×1、`koi.png`×1、`perch.png`×1
+- 首尾文件名：`bee.png` `carp.png` `cow.png` … `perch.png` `sheep.png`
 - 引用来源：仓库内没有找到对它们的引用
-- 未被引用的文件（25）：`baiguawanzi.webp` `cane.webp` `canejuice.webp` `chili.webp` `cornjuice.webp` `egg.webp` `fanqiechaodan.webp` `ginseng.webp` `gourd.webp` `honey.webp` `hongjiaotudou.webp` `laiwanting.webp` `linroushuijiao.webp` `milk.webp` `nuomilianggao.webp` `peilika.webp` `potato.webp` `rice.webp` `scale.webp` `shouganmian.webp` `shouzhuafan.webp` `suanlatang.webp` `tomato.webp` `xiangjianlinrou.webp` `yifeng.webp`
+- 未被引用的文件（7）：`bee.png` `carp.png` `cow.png` `hen.png` `koi.png` `perch.png` `sheep.png`
+
+## `public/_v024/minigames/pass/farm/assets/art/dishes` <a id="g-46cdee277a"></a>
+
+> 菜品图片素材目录（farm/assets/art/dishes/）：存放 12 张 PNG 格式的客栈菜品与饮品图片（如白菜丸子、番茄炒蛋、手擀面、珍珠凉糕及果汁类饮品），供菜品图标函数 A.dish 在菜单与点单界面展示。
+
+- 数量 12 · 总字节 745,060 · 格式 png×12
+- 尺寸分布：256x256×12
+- 命名形态（数字记作 #）：`baiguawanzi.png`×1、`canejuice.png`×1、`cornjuice.png`×1、`fanqiechaodan.png`×1、`hongjiaotudou.png`×1、`linroushuijiao.png`×1
+- 首尾文件名：`baiguawanzi.png` `canejuice.png` `cornjuice.png` … `xiangjianlinrou.png` `zhenzhulianggao.png`
+- 引用来源：仓库内没有找到对它们的引用
+- 未被引用的文件（12）：`baiguawanzi.png` `canejuice.png` `cornjuice.png` `fanqiechaodan.png` `hongjiaotudou.png` `linroushuijiao.png` `nuomilianggao.png` `shouganmian.png` `shouzhuafan.png` `suanlatang.png` `xiangjianlinrou.png` `zhenzhulianggao.png`
+
+## `public/_v024/minigames/pass/farm/assets/art/ingredients` <a id="g-ba78f6fb01"></a>
+
+> 食材原料图片素材目录（farm/assets/art/ingredients/）：存放 15 张 PNG 格式的农作物与加工/副产原料图片（糯米、玉米、辣椒、土豆、蛋奶羊毛及鳞肉珍珠等），供原料物品徽章 A.token 映射渲染。
+
+- 数量 15 · 总字节 681,089 · 格式 png×15
+- 尺寸分布：256x256×15
+- 命名形态（数字记作 #）：`cane.png`×1、`chili.png`×1、`corn.png`×1、`egg.png`×1、`ginseng.png`×1、`gourd.png`×1
+- 首尾文件名：`cane.png` `chili.png` `corn.png` … `tomato.png` `wool.png`
+- 引用来源：仓库内没有找到对它们的引用
+- 未被引用的文件（15）：`cane.png` `chili.png` `corn.png` `egg.png` `ginseng.png` `gourd.png` `honey.png` `milk.png` `nuomi.png` `pearl.png` `potato.png` `rice.png` `scale.png` `tomato.png` `wool.png`
+
+## `public/_v024/minigames/pass/farm/assets/customers` <a id="g-6329da2559"></a>
+
+> 顾客形象素材目录（farm/assets/customers/）：存放 3 张 PNG 格式的客栈到访顾客立绘图片（laiwanting、peilika、yifeng），供客栈座位卡 slotHtml 按订单顾客 img 路径显示人物立绘。
+
+- 数量 3 · 总字节 1,737,930 · 格式 png×3
+- 尺寸分布：568x853×1、504x836×1、732x878×1
+- 命名形态（数字记作 #）：`laiwanting.png`×1、`peilika.png`×1、`yifeng.png`×1
+- 首尾文件名：`laiwanting.png` `peilika.png` `yifeng.png` … `peilika.png` `yifeng.png`
+- 引用来源：仓库内没有找到对它们的引用
+- 未被引用的文件（3）：`laiwanting.png` `peilika.png` `yifeng.png`
 
 ## `public/_v024/minigames/pass` <a id="g-e6f970a1ef"></a>
 
@@ -95,9 +131,9 @@
 
 ## `public/_v024/minigames/pass/media/card-faces` <a id="g-3e819efeb5"></a>
 
-> 成品卡面目录：1062 张 700×1400 JPEG（约 273 MB），每个卡牌 key 一张（56 期 × 14 张，加 278 张 6 星）。画面是立绘加 `RHODES ISLAND` 与 `PASS ARCHIVE / 期号` 顶栏、左侧竖字、星星标（`make-stars.py` 画的）、「精英一/二阶段 E1/E2」、大写英文干员名、`NO.` 预览编号与条码；精一是各自的精一立绘，共用同一张深蓝底图，精二是满幅插画，6 星是精二画面，`_e3` 配红色背景，`_e4` 是白底，保留原画场景，加几道棱镜彩光。文件名 `{previewSerial 4 位}_issue-{期号 2 位}_{title 的 ASCII slug}_e{stage}.jpg`，沿用早先 `design/card3d-all/render-cards*.mjs` 的命名，现在的图是外部成套换入的，不是那几个脚本的产物；slug 只保留字母数字，所以 14 个 `title` 为西里尔字母的干员（如 `Роса`）共 38 个文件（含其中 5 名的 6 星卡）的 slug 为空（形如 `0029_issue-03__e1.jpg`）。由 `data/card-assets.json` 的 `face` 字段引用，前端 `cardFaceSrc()`/`cardFaceHtml()` 用它显示抽卡结果与仓库的小卡片、图鉴、个人展示和自定义展示选项，3D 卡的正面和光栅卡的另一面也用它；`make-cutout.py` 从它抠精一立绘、缩出缩略图。图上的编号是预览序号，`box-art.js` 的 `stampSerial` 会换成真实钢印号；nginx 对 `media/` 缓存 7 天，换图后要把 `app/catalog.js` 的 `ART_VERSION` 加 1。
+> 成品卡面图片目录（media/card-faces/）：共 1062 张 700×1400 竖版 JPG 成品卡面（784 张官方精一/精二活跃卡对应卡面加上 278 张软退役六星材质卡面），全部在卡片目录与卡面资源映射中被引用，用于卡格、图鉴和分享展示。
 
-- 数量 1062 · 总字节 283,288,988 · 格式 jpg×1062
+- 数量 1062 · 总字节 324,138,713 · 格式 jpg×1062
 - 尺寸分布：700x1400×1062
 - 命名形态（数字记作 #）：`#_issue-#__e#.jpg`×38、`#_issue-#_amiya_e#.jpg`×4、`#_issue-#_w_e#.jpg`×4、`#_issue-#_weedy_e#.jpg`×4、`#_issue-#_phantom_e#.jpg`×4、`#_issue-#_eyjafjalla_e#.jpg`×4
 - 首尾文件名：`0001_issue-01_amiya_e1.jpg` `0002_issue-01_amiya_e2.jpg` `0003_issue-01_w_e1.jpg` … `1061_issue-56__e4.jpg` `1062_issue-56_mechanist_e4.jpg`
@@ -111,7 +147,7 @@
 - 尺寸分布：187x375×400、137x136×7
 - 命名形态（数字记作 #）：`char_#_chen#.jpg`×2、`char_#_amiya.jpg`×1、`char_#_kalts.jpg`×1、`char_#_#fce.jpg`×1、`char_#_chen.jpg`×1、`char_#_huang.jpg`×1
 - 首尾文件名：`char_002_amiya.jpg` `char_003_kalts.jpg` `char_009_12fce.jpg` … `char_502_nblade.jpg` `char_503_rang.jpg`
-- 引用来源：`public/_v024/minigames/pass/app.js :: 模板 ./media/cards/${card.id}.jpg (L494)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L132)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L221)`（407 张）
+- 引用来源：`public/_v024/minigames/pass/app.js :: 模板 ./media/cards/${card.id}.jpg (L525)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L137)`（407 张）；`public/_v024/minigames/pass/card-viewer.js :: 模板 ./media/cards/${card.id}.jpg (L229)`（407 张）
 
 ## `public/_v024/minigames/pass/media/showcase` <a id="g-a7128e5d40"></a>
 
@@ -126,13 +162,13 @@
 
 ## `public/_v024/minigames/pass/media/thumbs` <a id="g-3b47fcdf48"></a>
 
-> 每个卡牌 key 一张的小缩略图，1062 张 180×360 的 JPEG，命名 `{干员id}_{stage}.jpg`，由 `design/card3d-all/make-cutout.py` 和 `make-stars.py` 从 `media/card-faces/` 缩小而来，画面和成品卡面一致。`app/catalog.js` 把带版本号的地址放在 `card.thumb`，前端 `performDraw()` 传给开盒动画：连抽进度条和张数多的卡墙用它代替大图；卡片没有 `face` 时 `cardFaceSrc()` 也用它。
+> 卡片缩略图目录（media/thumbs/）：共 1062 张 180×360 小尺寸 JPG 缩略图，按 {干员id}_{stage}.jpg 命名与完整目录卡 key 一一对应（含软退役材质卡），在卡片对象 thumb 字段中引用供列表、登录页扇形展示和轻量卡片快速加载。
 
-- 数量 1062 · 总字节 24,825,382 · 格式 jpg×1062
+- 数量 1062 · 总字节 24,871,125 · 格式 jpg×1062
 - 尺寸分布：180x360×1062
 - 命名形态（数字记作 #）：`char_#_chen#_#.jpg`×8、`char_#_amiya_#.jpg`×4、`char_#_kalts_#.jpg`×4、`char_#_chen_#.jpg`×4、`char_#_huang_#.jpg`×4、`char_#_skadi#_#.jpg`×4
 - 首尾文件名：`char_002_amiya_1.jpg` `char_002_amiya_2.jpg` `char_002_amiya_3.jpg` … `char_502_nblade_1.jpg` `char_503_rang_1.jpg`
-- 引用来源：`app/catalog.js :: 模板 ./media/thumbs/${operator.id}_${stage}.jpg (L81)`（1062 张）；`public/_v024/minigames/pass/index.html :: html:img[src]`（5 张）
+- 引用来源：`app/catalog.js :: 模板 ./media/thumbs/${operator.id}_${stage}.jpg (L86)`（1062 张）；`app/catalog.js :: 模板 ./media/thumbs/${id}_${stage}.jpg (L121)`（1062 张）；`public/_v024/minigames/pass/index.html :: html:img[src]`（5 张）
 
 ## 内容完全相同的图片
 

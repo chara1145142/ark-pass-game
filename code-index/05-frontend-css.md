@@ -8,27 +8,40 @@
 
 | 文件 | 行数 | 单元 | 小结 |
 |---|---|---|---|
-| [`public/_v024/minigames/pass/card-viewer.css`](#f-1199764fdd) | 116 | 92 | 通行证检视器样式表（`.cv` 前缀），由 `index.html` 和 `showcase.html` 用 `<link>` 引入。全屏深色展台、圆形按钮、工具条、信息面板和磨… |
+| [`public/_v024/minigames/pass/card-viewer.css`](#f-1199764fdd) | 123 | 98 | 通行证 3D 检视器样式表（card-viewer.css）：以 .cv 前缀定义全屏深色品质色展台、圆形顶部按钮、触控舞台与背景大字、工具栏胶囊、下方信息面板与磨损刻度、分享弹… |
 | [`public/_v024/minigames/pass/draw.css`](#f-900fc6774e) | 172 | 119 | 抽卡页的样式，由 `index.html` 在 `ui.css` 之后、`reveal.css` 之前加载：卡池按钮、待机盒子与说明、本池卡面、次要入口、抽卡按钮、结果面板和抽卡… |
 | [`public/_v024/minigames/pass/farm.css`](#f-64792203d4) | 301 | 258 | 农庄页样式表，由 `index.html` 引入：场景配色（亮暗两套）、三列菜畦、牧场/鱼塘/客栈卡片、仓房与好友、今日庄务，以及手机端布局和动画。 |
+| [`public/_v024/minigames/pass/farm/css/base.css`](#f-54cda42fda) | 611 | 182 | 农庄基础与主题样式文件（farm/css/base.css）：定义墨绿+金色的农庄色彩与字体 CSS 变量、顶栏与左侧固定导航栏、主工作区内滚布局、页面标题印章头、通用面板、按钮… |
+| [`public/_v024/minigames/pass/farm/css/farm-compact.css`](#f-8787db2a5a) | 48 | 30 | 农庄手机紧凑适配样式（farm/css/farm-compact.css）：针对宽度不超过 820px 的手机屏幕把种子行囊改为横向吸附滑动的紧凑卡片、田块网格改为两列并收紧间距… |
+| [`public/_v024/minigames/pass/farm/css/farm.css`](#f-95ce087537) | 221 | 64 | 农场页样式表（farm/css/farm.css）：定义农场页左右网格布局、三列田块网格与各状态（空地/生长/出问题/可收获）田块卡片的视觉样式，以及种子卡片、扩建与升级面板的排… |
+| [`public/_v024/minigames/pass/farm/css/friends.css`](#f-9344542fe9) | 269 | 96 | 好友社交与收件箱样式表（farm/css/friends.css）：定义好友页顶部三栏摘要面板、好友与申请行（头像/按钮排布）、拜访好友农庄视图网格和右侧收件箱抽屉消息条目的样式。 |
+| [`public/_v024/minigames/pass/farm/css/inn.css`](#f-8123613e2f) | 307 | 115 | 客栈页样式表（farm/css/inn.css）：定义客栈双栏布局、三栏出餐舞台与背景场景、顾客座位卡（立绘、口味气泡、老饕标签与耐心条）、今日菜单列表、批次营业进度面板和升级卡… |
+| [`public/_v024/minigames/pass/farm/css/overlays.css`](#f-0c27bd146c) | 138 | 63 | 弹窗覆盖层样式表（farm/css/overlays.css）：定义仓库抽屉弹窗的汇总统计条与分类标签、物品行与品质标签、原料加工面板以及游商收购面板的样式规则。 |
+| [`public/_v024/minigames/pass/farm/css/overview.css`](#f-69fe19e06c) | 328 | 106 | 总览页样式表（farm/css/overview.css）：定义总览页左右主视觉网格、四时农庄图卡片与地图图钉、天时气候加成卡、右侧今日庄务任务列表（含难度徽章与领赏按钮）及底部… |
+| [`public/_v024/minigames/pass/farm/css/pond.css`](#f-5a470d4c2c) | 182 | 64 | 鱼塘页样式表（farm/css/pond.css）：定义鱼塘页三列水塘卡片、水波视觉区、鱼类图标与产量倒计时、水质进度条、撒食/增氧/起网按钮以及右侧鱼苗行和塘口升级面板样式。 |
+| [`public/_v024/minigames/pass/farm/css/process.css`](#f-907c28e674) | 74 | 53 | 加工台独立页样式表（farm/css/process.css）：定义加工台双栏网格、顶部规则说明条、正在批量生产卡片与进度流、排队工单列表及高级优先/普通标签胶囊、右侧原料排产卡… |
+| [`public/_v024/minigames/pass/farm/css/ranch.css`](#f-61f80bc776) | 286 | 128 | 牧场与合并养殖样式表（farm/css/ranch.css）：定义旧牧场畜栏卡片网格与幼崽商店列表样式，以及合并养殖页（lv- 前缀）陆养与水产混合卡片网格、品种选择行和紧凑高度… |
+| [`public/_v024/minigames/pass/farm/css/responsive.css`](#f-ea88775ab2) | 235 | 188 | 农庄响应式断点样式表（farm/css/responsive.css）：包含 1260/1100/960/720/420px 等多档媒体查询——在平板与手机上把左侧栏移到底部横向… |
+| [`public/_v024/minigames/pass/farm/css/ui-refresh.css`](#f-b549fb529d) | 419 | 114 | 界面收口重构覆盖样式表（farm/css/ui-refresh.css）：最后加载的最高优先级覆盖层，统一实现任务/菜单面板头尾固定与清单独立内滚、恢复细金滚动条与滑动提示胶囊、… |
+| [`public/_v024/minigames/pass/farm/styles.css`](#f-43be2680e5) | 12 | 13 | 独立农庄页样式总入口（farm/styles.css）：仅由 12 条带 ?v=20261229-55 版本参数的 @import 组成，按顺序引入基础、各子页面、响应式、紧凑布… |
 | [`public/_v024/minigames/pass/market.css`](#f-dfdbc2d1e1) | 475 | 274 | 模拟股市页面的样式，由 `index.html` 在 `style.css` 之后加载，桌面、中屏和手机三种布局都在这里。类名以 `mk-` 开头，沿用 `style.css` … |
 | [`public/_v024/minigames/pass/reveal.css`](#f-b22b48b1ea) | 180 | 128 | 开盒动画的样式，由 `index.html` 在 `draw.css` 之后加载：全屏外壳、连抽进度、3D 画布的光晕与撕条提示、摊开全部结果的卡墙、放大亮相和关键帧，并为横屏手… |
-| [`public/_v024/minigames/pass/showcase.css`](#f-3ebf5c792a) | 36 | 33 | 公开展示页 `showcase.html` 的样式表，含字体声明、跟随系统的明暗配色和居中的展示布局。检视器样式另在 `card-viewer.css`。 |
-| [`public/_v024/minigames/pass/style.css`](#f-a56c69a095) | 1,006 | 342 | 「缘缘庄通行证」主界面的基础样式表，只被 `index.html` 引入，其后由 `market.css`、`ui.css`、`draw.css` 等补充或覆盖；公开展示页和 3… |
+| [`public/_v024/minigames/pass/showcase.css`](#f-3ebf5c792a) | 61 | 42 | 公开展示页样式表（showcase.css）：为独立公开分享页面定义深色背景与金色主题变量、最大宽 980px 居中容器与品牌页眉页脚、左右双列展示卡片网格（卡面大图区与右侧信息… |
+| [`public/_v024/minigames/pass/style.css`](#f-a56c69a095) | 1,081 | 399 | 主界面基础样式表（style.css）：游戏主应用最先加载的核心样式——定义深色与浅色主题变量和镭射渐变 --foil、表单按钮/卡片格子/图鉴网格/弹窗提示的基础样式，以及整屏… |
 | [`public/_v024/minigames/pass/ui.css`](#f-bcb1fd8276) | 474 | 333 | 界面层样式，在 `style.css` 和 `market.css` 之后加载并覆盖它们。包含四个本地字体、品牌图标与铜钱、登录页、导航栏与滑块、页面切换过渡、盒面风格的首页轮播… |
 
 ## 逐文件索引
 
 ### `public/_v024/minigames/pass/card-viewer.css` <a id="f-1199764fdd"></a>
 
-> 通行证检视器样式表（`.cv` 前缀），由 `index.html` 和 `showcase.html` 用 `<link>` 引入。全屏深色展台、圆形按钮、工具条、信息面板和磨损刻度、分享面板、无 WebGL 的平面翻面版，含宽屏、横屏手机、矮屏和减少动态效果适配。
+> 通行证 3D 检视器样式表（card-viewer.css）：以 .cv 前缀定义全屏深色品质色展台、圆形顶部按钮、触控舞台与背景大字、工具栏胶囊、下方信息面板与磨损刻度、分享弹层和无 WebGL 时的平面翻面卡片，并包含横屏手机、矮屏与减少动态效果适配。
 
-- 类型 css · 116 行 · 8,732 字节 · blob `04cb492095` · 解析：postcss · 索引单元 92
+- 类型 css · 123 行 · 9,308 字节 · blob `90fd6a4e20` · 解析：postcss · 索引单元 98
 - 被引用：[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)
 
 #### <a id="u-eddc4a69e4"></a>L1–67 · 通行证检视：深色展台，底色带一点品质色（--tier），信息收在下面的面板里。
 
-检视器的主体样式：全屏深色展台 `.cv`（背景带一点品质色 `--tier`），左右上角的返回与分享圆钮 `.cv-head`，舞台 `.cv-stage` 和背后的品质色大字 `.cv-word`，5 秒后淡出的单行操作提示 `.cv-hint`，胶囊工具条 `.cv-tools`，以及信息面板 `.cv-info`：品质与工艺（星级标签底色是 `--tier`，棱彩版用 `--badge` 的彩虹渐变）、按最长单词缩字号的中文名标题、钢印号、磨损刻度 `.cv-scale`、三格资料 `.cv-facts` 和提示条 `.cv-toast`。
+检视器样式表首段布局与主面板规则：定义全屏深色舞台 .cv 网格布局、顶部圆形按钮、检视舞台与背景大字、自动淡出的操作提示、底部胶囊工具栏和信息面板内部各元素（星级徽标、卡名、磨损刻度与三格资料）的外观。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
@@ -108,9 +121,9 @@
 | <a id="u-97f4b8e86c"></a>L90 | `.cv-info h1` | `@media (min-width: 900px)` | 1 |
 | <a id="u-0d1fbe1508"></a>L91 | `.cv-word` | `@media (min-width: 900px)` | 1 |
 
-#### <a id="u-96fbe71f6c"></a>L93–116 · 横屏手机：信息放右边，少占高度
+#### <a id="u-96fbe71f6c"></a>L93–123 · 横屏手机：信息放右边，少占高度
 
-窄屏和矮屏的适配：横屏手机（窄于 900px 且高不超过 520px）把信息面板放到右侧 300px 并可滚动，隐藏提示和大字；矮屏（高不超过 700px）去掉提示、缩小卡名和间距；开启减少动态效果时关掉各种过渡。末尾是动画 `cv-in`、`cv-pop`、`cv-hint`。
+检视器响应式适配段：为横屏手机（宽小于 900 且高不超过 520）把信息面板改到右侧 300px 并隐藏提示文字，为偏矮竖屏压缩信息面板字号与间距，并在用户开启减少动态效果时关闭过渡动画。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
@@ -135,6 +148,12 @@
 | <a id="u-e4e83b2f1b"></a>L116 | `0%` | `@keyframes cv-hint` | 1 |
 | <a id="u-7f88115a8e"></a>L116 | `12%, 78%` | `@keyframes cv-hint` | 1 |
 | <a id="u-daf1415318"></a>L116 | `100%` | `@keyframes cv-hint` | 1 |
+| <a id="u-1180d8d9e8"></a>L117 | `.cv-tier .cv-stage-pill` |  | 6 |
+| <a id="u-156335f461"></a>L118 | `.cv-tier .cv-stage-pill.s1` |  | 3 |
+| <a id="u-d6f2bd2f0a"></a>L119 | `.cv-tier .cv-stage-pill.s2` |  | 2 |
+| <a id="u-817785d262"></a>L120 | `.cv-tier .cv-stage-pill.s3` |  | 2 |
+| <a id="u-dd42cbd959"></a>L121 | `.cv-tier .cv-stage-pill.s4` |  | 2 |
+| <a id="u-9564bb1d45"></a>L123 | `.cv-facts dd` |  | 1 |
 
 ### `public/_v024/minigames/pass/draw.css` <a id="f-900fc6774e"></a>
 
@@ -629,6 +648,1660 @@
 | <a id="u-80aebe790a"></a>L298–301 | `@media (prefers-reduced-motion: reduce)` |  | 2 条子规则 |
 | <a id="u-001a937694"></a>L299 | `.farm-view *` | `@media (prefers-reduced-motion: reduce)` | 2 |
 | <a id="u-55e7e8d00a"></a>L300 | `.fm-fish` | `@media (prefers-reduced-motion: reduce)` | 1 |
+
+### `public/_v024/minigames/pass/farm/css/base.css` <a id="f-54cda42fda"></a>
+
+> 农庄基础与主题样式文件（farm/css/base.css）：定义墨绿+金色的农庄色彩与字体 CSS 变量、顶栏与左侧固定导航栏、主工作区内滚布局、页面标题印章头、通用面板、按钮、字形/图片图标徽章、弹层抽屉和无障碍隐藏样式。
+
+- 类型 css · 611 行 · 21,474 字节 · blob `f244ed8273` · 解析：postcss · 索引单元 182
+
+#### <a id="u-627184edea"></a>L1–69 · (文件开头)
+
+农庄基础样式首段 :root 设计变量定义：声明墨绿深底背景色、面板半透明底色、金色描边、暖白正文与灰绿辅助文字、金色强调色与绿色品质色等整套色彩与尺寸主题变量。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-4e8a43f769"></a>L1–28 | `:root` |  | 26 |
+| <a id="u-284f10adc6"></a>L30 | `*` |  | 1 |
+| <a id="u-ddb4f20147"></a>L31 | `html` |  | 1 |
+| <a id="u-a8c18b83e0"></a>L32–44 | `body` |  | 8 |
+| <a id="u-d009546b8d"></a>L45–55 | `body::before` |  | 9 |
+| <a id="u-a0969fd832"></a>L56 | `button` |  | 6 |
+| <a id="u-08c390f141"></a>L57 | `a` |  | 2 |
+| <a id="u-6217d19f07"></a>L58 | `h1, h2, h3, h4, p` |  | 1 |
+| <a id="u-de39e14e6d"></a>L59 | `em` |  | 1 |
+| <a id="u-9f7b715178"></a>L60 | `::selection` |  | 2 |
+| <a id="u-9772563a13"></a>L61 | `:focus-visible` |  | 2 |
+| <a id="u-bb16444136"></a>L62 | `[hidden]` |  | 1 |
+| <a id="u-4acf975232"></a>L64 | `::-webkit-scrollbar` |  | 2 |
+| <a id="u-46acdf4797"></a>L65 | `::-webkit-scrollbar-thumb` |  | 2 |
+| <a id="u-2b80fa6ced"></a>L66 | `::-webkit-scrollbar-track` |  | 1 |
+| <a id="u-d7aa87f5aa"></a>L68 | `.icon` |  | 3 |
+| <a id="u-ecb0ba6162"></a>L69 | `.icon-sm` |  | 2 |
+
+#### <a id="u-82eb7efec7"></a>L71–170 · ── 顶栏 ──
+
+顶栏样式段：定义农庄顶部固定导航条 .topbar（高度 var(--topbar-h)、横向弹性布局、深色半透明底与底部细金线、横向可滚动但隐藏滚动条）及其内部品牌、状态与按钮排布。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-e5a433c3f5"></a>L72–86 | `.topbar` |  | 13 |
+| <a id="u-1c3175a1a0"></a>L87 | `.topbar::-webkit-scrollbar` |  | 1 |
+| <a id="u-2025c548c7"></a>L88 | `.brand` |  | 5 |
+| <a id="u-e033248fe5"></a>L89–100 | `.brand-mark` |  | 10 |
+| <a id="u-d9c71d62c8"></a>L101 | `.brand-copy` |  | 4 |
+| <a id="u-8bf4bbf48f"></a>L102 | `.brand-copy b` |  | 4 |
+| <a id="u-5f94abed01"></a>L103 | `.brand-copy small` |  | 4 |
+| <a id="u-6dcc88b663"></a>L104 | `.topbar-center` |  | 7 |
+| <a id="u-da7d591016"></a>L105 | `.top-status` |  | 4 |
+| <a id="u-dd9f1f382d"></a>L106 | `.top-status i` |  | 5 |
+| <a id="u-893aea71e7"></a>L107 | `.top-divider` |  | 3 |
+| <a id="u-685bf1af91"></a>L108 | `.top-weather` |  | 1 |
+| <a id="u-7cd5a662e5"></a>L109 | `.topbar-actions` |  | 5 |
+| <a id="u-dbdedbf06c"></a>L110–121 | `.top-coin` |  | 10 |
+| <a id="u-7c7563f220"></a>L122 | `.top-coin .top-icon` |  | 2 |
+| <a id="u-af49aa551f"></a>L123 | `.top-coin .icon` |  | 2 |
+| <a id="u-a50b449591"></a>L124 | `.top-coin-label` |  | 3 |
+| <a id="u-627a08770d"></a>L125 | `.top-coin b` |  | 3 |
+| <a id="u-632c3208ec"></a>L126–138 | `.top-btn` |  | 11 |
+| <a id="u-65e4ef1aa9"></a>L139 | `.top-btn:hover` |  | 3 |
+| <a id="u-2219972741"></a>L140 | `.top-btn em` |  | 1 |
+| <a id="u-6a517c90a1"></a>L141–152 | `.top-badge` |  | 10 |
+| <a id="u-ca00cfacc4"></a>L153–165 | `.fullscreen-btn` |  | 11 |
+| <a id="u-801ba367bb"></a>L166 | `.fullscreen-btn:hover` |  | 2 |
+| <a id="u-62da165c77"></a>L167 | `.fullscreen-btn:focus-visible` |  | 2 |
+| <a id="u-2e59218185"></a>L168 | `.fullscreen-btn .icon` |  | 2 |
+| <a id="u-84b4fa8cb3"></a>L169 | `.fullscreen-btn[aria-pressed="true"]` |  | 3 |
+| <a id="u-a1fda9f35c"></a>L170 | `html.immersive .topbar` |  | 3 |
+
+#### <a id="u-4d9bb22df4"></a>L172–204 · v41：升级面板 / 扩建施工提示（农场·牧场·鱼塘共用）
+
+升级与扩建提示样式段：定义农场/牧场/鱼塘共用的升级面板 .upgrade-body 内边距与纵向布局、当前等级数值行、说明文字以及虚线边框的扩建施工提示条 .build-note 样式。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-d01716b4e6"></a>L173 | `.upgrade-body` |  | 4 |
+| <a id="u-6a17190126"></a>L174 | `.upgrade-desc` |  | 4 |
+| <a id="u-f7fa107d54"></a>L175 | `.upgrade-now` |  | 6 |
+| <a id="u-66cb3937c5"></a>L176 | `.upgrade-now b` |  | 4 |
+| <a id="u-0ecf368843"></a>L177–187 | `.build-note` |  | 9 |
+| <a id="u-6f22e7a9e0"></a>L188 | `.build-note .icon` |  | 4 |
+| <a id="u-810e56903a"></a>L189 | `.upgrade-req` |  | 4 |
+| <a id="u-0c49da7b6e"></a>L190 | `.top-profile` |  | 6 |
+| <a id="u-f6f43019e7"></a>L191–201 | `.profile-seal` |  | 9 |
+| <a id="u-94912b2c43"></a>L202 | `.profile-copy` |  | 4 |
+| <a id="u-19db14d582"></a>L203 | `.profile-copy b` |  | 3 |
+| <a id="u-719e67e411"></a>L204 | `.profile-copy small` |  | 3 |
+
+#### <a id="u-b3c25e6d4f"></a>L206–267 · ── 左侧导航 ──
+
+左侧固定导航栏样式段：定义农庄桌面左侧 .rail 固定侧栏（宽 var(--rail-w)、顶栏以下全高、深色渐变底与细金边框）及纵向导航按钮列表 .rail-nav 的布局。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-3b207029a0"></a>L207–220 | `.rail` |  | 12 |
+| <a id="u-b3ceb8677d"></a>L221 | `.rail-nav` |  | 5 |
+| <a id="u-6fd1617b06"></a>L222–237 | `.rail-item` |  | 14 |
+| <a id="u-b6175f727d"></a>L238 | `.rail-ico` |  | 1 |
+| <a id="u-ce532eaace"></a>L239 | `.rail-ico .icon` |  | 2 |
+| <a id="u-d395dc841d"></a>L240 | `.rail-item:hover` |  | 4 |
+| <a id="u-c0e109cac0"></a>L241–246 | `.rail-item.is-active` |  | 4 |
+| <a id="u-a80c9826f9"></a>L247–257 | `.rail-item.is-active::before` |  | 9 |
+| <a id="u-d5ac367c74"></a>L258–264 | `.rail-foot` |  | 5 |
+| <a id="u-7b017fc64d"></a>L265 | `.rail-foot b` |  | 5 |
+| <a id="u-30e1580678"></a>L266 | `.rail-foot small` |  | 4 |
+| <a id="u-2df6315c23"></a>L267 | `.rail-kicker` |  | 3 |
+
+#### <a id="u-377ade7430"></a>L269–280 · ── 工作区 ──
+
+主工作区布局样式段：定义 .workspace 主内容容器在左侧导航栏与顶栏之外的剩余空间、纵向独立滚动和内边距，以及内部 .view 容器最大宽度 1500px 居中的规则。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-f2f99c9a42"></a>L270–279 | `.workspace` |  | 8 |
+| <a id="u-3769a9a583"></a>L280 | `.view` |  | 3 |
+
+#### <a id="u-20a3c394e8"></a>L282–318 · ── 标题头 ──
+
+页面标题头样式段：定义各子页顶部 .view-head 标题与右侧操作区横向排列、眉标 .eyebrow 小字、主标题 .page-title 衬线大字和朱红印章角标 .title-seal 的外观。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-c0862ae411"></a>L283 | `.view-head` |  | 5 |
+| <a id="u-72fd115a1e"></a>L284 | `.head-main` |  | 1 |
+| <a id="u-f1c8b0fc69"></a>L285 | `.eyebrow` |  | 6 |
+| <a id="u-84da42d1bb"></a>L286 | `.title-row` |  | 4 |
+| <a id="u-598672bc52"></a>L287 | `.page-title` |  | 4 |
+| <a id="u-e34675bcf9"></a>L288–302 | `.title-seal` |  | 13 |
+| <a id="u-2aa9d3caf7"></a>L303 | `.page-sub` |  | 4 |
+| <a id="u-b14f423b8a"></a>L304 | `.head-stats` |  | 6 |
+| <a id="u-e700ceb5ab"></a>L305–315 | `.stat-chip` |  | 9 |
+| <a id="u-e3a5b48ca0"></a>L316 | `.stat-chip em` |  | 3 |
+| <a id="u-2ed3facf1b"></a>L317 | `.stat-chip b` |  | 3 |
+| <a id="u-dcf3733ba6"></a>L318 | `.stat-chip.is-gold b` |  | 1 |
+
+#### <a id="u-ad352df252"></a>L320–348 · ── 面板 ──
+
+通用面板容器样式段：定义农庄卡片面板 .panel 的圆角边框、深绿渐变背景、投影以及顶部 1px 高光亮线伪元素，构成农庄黑金面板的基础视觉。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-313e048535"></a>L321–328 | `.panel` |  | 6 |
+| <a id="u-c79f52da92"></a>L329–338 | `.panel::after` |  | 8 |
+| <a id="u-f34654c66c"></a>L339 | `.panel-pad` |  | 1 |
+| <a id="u-c2deee5ebe"></a>L340 | `.panel-head` |  | 5 |
+| <a id="u-08328ce0e9"></a>L341 | `.panel-head.compact` |  | 1 |
+| <a id="u-699768a095"></a>L342 | `.panel-kicker` |  | 7 |
+| <a id="u-5b1dd9cd00"></a>L343 | `.panel-title-row` |  | 4 |
+| <a id="u-b0a4d1fb94"></a>L344 | `.panel-title` |  | 3 |
+| <a id="u-e673b60842"></a>L345 | `.panel-meta` |  | 3 |
+| <a id="u-14e2dbfb67"></a>L346 | `.panel-actions` |  | 5 |
+| <a id="u-afc06586bb"></a>L347 | `.panel-foot` |  | 3 |
+| <a id="u-5954948fbf"></a>L348 | `.panel-foot .muted` |  | 1 |
+
+#### <a id="u-ee8e4298be"></a>L350–381 · ── 按钮 ──
+
+通用按钮样式段：定义农庄基础按钮 .btn 的内联弹性居中布局、最小高度、金色细边框、半透明背景、字重与悬停/按压过渡效果。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-eeb6cb3100"></a>L351–366 | `.btn` |  | 14 |
+| <a id="u-b9ff6665bd"></a>L367 | `.btn:hover` |  | 3 |
+| <a id="u-74e79c52cf"></a>L368 | `.btn:active` |  | 1 |
+| <a id="u-d3236ad852"></a>L369 | `.btn:disabled, .btn[aria-disabled="true"]` |  | 3 |
+| <a id="u-b06ff34064"></a>L370 | `.btn .icon` |  | 2 |
+| <a id="u-c6d6584db5"></a>L371 | `.btn-primary` |  | 5 |
+| <a id="u-31437aab7e"></a>L372 | `.btn-primary:hover` |  | 2 |
+| <a id="u-ad2431e3dc"></a>L373 | `.btn-green` |  | 3 |
+| <a id="u-a07d1eb19f"></a>L374 | `.btn-green:hover` |  | 1 |
+| <a id="u-83cb923653"></a>L375 | `.btn-warm` |  | 3 |
+| <a id="u-c8e5959dd6"></a>L376 | `.btn-warm:hover` |  | 1 |
+| <a id="u-875b5e41a4"></a>L377 | `.btn-ghost` |  | 3 |
+| <a id="u-bae343a59b"></a>L378 | `.btn-ghost:hover` |  | 2 |
+| <a id="u-9626da7768"></a>L379 | `.btn-sm` |  | 4 |
+| <a id="u-b4c39cada7"></a>L380 | `.btn-wide` |  | 1 |
+| <a id="u-4df8bb5632"></a>L381 | `.btn.is-selected` |  | 3 |
+
+#### <a id="u-b3bdde0b1b"></a>L383–417 · ── 通用小件 ──
+
+通用小件样式段：定义圆形/圆角字形徽章 .glyph-token 的衬线字底样式以及生灵角标 .creature-badge 的居中容器与尺寸规则。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-199016c290"></a>L384–395 | `.glyph-token` |  | 10 |
+| <a id="u-f71902c525"></a>L396–407 | `.creature-badge` |  | 10 |
+| <a id="u-4616803978"></a>L408 | `.creature-animal::after` |  | 2 |
+| <a id="u-5cc125e9e7"></a>L409 | `.creature-badge` |  | 1 |
+| <a id="u-3fb2a13a82"></a>L410–417 | `.creature-animal::before` |  | 6 |
+
+#### <a id="u-6fc48ee97e"></a>L419–486 · ── imported / generated artwork ──
+
+真实图片素材令牌样式段：把字形占位徽章切换为图片素材模式的 .art-token 规则——去除字号占位、隐藏溢出并让其内部 img 铺满容器且保持 object-fit 等比缩放。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-4988d726b6"></a>L420–426 | `.glyph-token.art-token` |  | 5 |
+| <a id="u-847b599645"></a>L427–434 | `.glyph-token.art-token > img` |  | 6 |
+| <a id="u-c59b3a2c18"></a>L435–437 | `.glyph-token.art-token.has-art` |  | 1 |
+| <a id="u-77518caa0f"></a>L438–441 | `.glyph-token.art-token.is-placeholder-art` |  | 2 |
+| <a id="u-105b7f282b"></a>L442–445 | `.creature-badge.art-creature` |  | 2 |
+| <a id="u-489e6a9e6c"></a>L446–455 | `.creature-badge.art-creature > img` |  | 8 |
+| <a id="u-fe235cd75b"></a>L456–460 | `.creature-badge.art-creature.is-placeholder-art` |  | 3 |
+| <a id="u-d9741f7c1c"></a>L461–464 | `.creature-badge.art-creature.is-placeholder-art::before` |  | 2 |
+| <a id="u-511de60c90"></a>L465–467 | `.creature-badge.art-creature.has-art` |  | 1 |
+| <a id="u-933e281aca"></a>L468–480 | `.tag` |  | 11 |
+| <a id="u-dfe246c566"></a>L481 | `.muted` |  | 1 |
+| <a id="u-517a3a7c81"></a>L482 | `.tiny` |  | 1 |
+| <a id="u-3c1ce7c527"></a>L483 | `.gold` |  | 1 |
+| <a id="u-795532c07f"></a>L484 | `.green` |  | 1 |
+| <a id="u-d756fa796e"></a>L485 | `.amber` |  | 1 |
+| <a id="u-6a3f227eee"></a>L486 | `.num` |  | 1 |
+
+#### <a id="u-e3adbae081"></a>L488–595 · ── 弹层 ── · 第1部分
+
+弹层遮罩与抽屉样式段：定义模态弹层背景 .scrim 的半透明黑底与毛玻璃模糊，以及右侧滑出抽屉面板 .sheet/.scrim-sheet 的定位与布局。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-4bf4d87646"></a>L489–497 | `.scrim` |  | 7 |
+| <a id="u-5af9e375bf"></a>L498 | `.scrim-sheet` |  | 1 |
+| <a id="u-a175fd7344"></a>L499–513 | `.sheet` |  | 11 |
+| <a id="u-d41cdbf9a4"></a>L514 | `.sheet-head` |  | 6 |
+| <a id="u-31c17d8195"></a>L515 | `.sheet-title` |  | 3 |
+| <a id="u-981991426c"></a>L516 | `.sheet-sub` |  | 3 |
+| <a id="u-0f37414b16"></a>L517 | `.sheet-body` |  | 3 |
+| <a id="u-cb5563f95b"></a>L518–528 | `.sheet-close, .dialog-close` |  | 9 |
+| <a id="u-ffe755f144"></a>L529 | `.sheet-close:hover, .dialog-close:hover` |  | 2 |
+| <a id="u-e83cbfc81c"></a>L530 | `.dialog-wrap` |  | 3 |
+| <a id="u-2034609af9"></a>L531–543 | `.dialog` |  | 9 |
+| <a id="u-8ff65676ed"></a>L544 | `.dialog-head` |  | 5 |
+| <a id="u-1e9ebb25ee"></a>L545 | `.dialog-kicker` |  | 4 |
+| <a id="u-bb9f1072e6"></a>L546 | `.dialog-title` |  | 4 |
+| <a id="u-d87f938c4f"></a>L547 | `.dialog-body` |  | 1 |
+| <a id="u-c879d9a73f"></a>L548 | `.dialog-close` |  | 3 |
+| <a id="u-380c47a65e"></a>L550–563 | `.toast-root` |  | 12 |
+| <a id="u-861de70314"></a>L564–574 | `.toast` |  | 9 |
+| <a id="u-b53850ab65"></a>L575 | `.toast.is-out` |  | 1 |
+| <a id="u-5a9b256751"></a>L577 | `@keyframes fadeIn` |  | 2 条子规则 |
+| <a id="u-d816382160"></a>L577 | `from` | `@keyframes fadeIn` | 1 |
+| <a id="u-4bc99a57ec"></a>L577 | `to` | `@keyframes fadeIn` | 1 |
+| <a id="u-96634ca6fd"></a>L578 | `@keyframes sheetIn` |  | 2 条子规则 |
+| <a id="u-8fd07448c6"></a>L578 | `from` | `@keyframes sheetIn` | 2 |
+| <a id="u-b41335634a"></a>L578 | `to` | `@keyframes sheetIn` | 2 |
+| <a id="u-b85e54fec7"></a>L579 | `@keyframes dialogIn` |  | 2 条子规则 |
+| <a id="u-564d3eda01"></a>L579 | `from` | `@keyframes dialogIn` | 2 |
+| <a id="u-88057d347a"></a>L579 | `to` | `@keyframes dialogIn` | 2 |
+| <a id="u-83c1e46026"></a>L580 | `@keyframes toastIn` |  | 2 条子规则 |
+| <a id="u-7dc9dd1116"></a>L580 | `from` | `@keyframes toastIn` | 2 |
+| <a id="u-20b6acf2d1"></a>L580 | `to` | `@keyframes toastIn` | 2 |
+| <a id="u-c5d2811adf"></a>L581 | `@keyframes toastOut` |  | 1 条子规则 |
+| <a id="u-24aa13bce3"></a>L581 | `to` | `@keyframes toastOut` | 2 |
+| <a id="u-993765a9a9"></a>L583–588 | `.meter` |  | 4 |
+| <a id="u-3f804fc222"></a>L589–595 | `.meter > i, .meter > b` |  | 5 |
+
+#### <a id="u-89442df17e"></a>L597–611 · ── 弹层 ── · 第2部分
+
+无障碍隐藏与减少动态样式段：提供视觉隐藏但屏幕阅读器可读的 .sr-only 规则，并在系统开启减少动态效果时把全局动画与过渡时长压缩到极短。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-4e5d021a3b"></a>L597–607 | `.sr-only` |  | 9 |
+| <a id="u-4f62f6d06b"></a>L609–611 | `@media (prefers-reduced-motion: reduce)` |  | 1 条子规则 |
+| <a id="u-0060b8224a"></a>L610 | `*, *::before, *::after` | `@media (prefers-reduced-motion: reduce)` | 4 |
+
+### `public/_v024/minigames/pass/farm/css/farm-compact.css` <a id="f-8787db2a5a"></a>
+
+> 农庄手机紧凑适配样式（farm/css/farm-compact.css）：针对宽度不超过 820px 的手机屏幕把种子行囊改为横向吸附滑动的紧凑卡片、田块网格改为两列并收紧间距（文件顶部默认隐藏滚动条的规则会被最后加载的 ui-refresh.css 覆盖）。
+
+- 类型 css · 48 行 · 1,803 字节 · blob `03445b64b2` · 解析：postcss · 索引单元 30
+- 被引用：[`public/_v024/minigames/pass/farm/css/ui-refresh.css`](#f-b549fb529d)
+
+#### <a id="u-1880944186"></a>L1–48 · Phone compaction for the playable farm page (keeps the desktop layout…
+
+手机紧凑布局样式段（farm-compact.css 主体）：默认全局隐藏滚动条，并在宽度不超过 820px 的手机屏幕下把种子行囊改为横向滑动吸附排列、隐藏部分说明文字并压缩面板间距，不影响桌面布局。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-c37aa51cf3"></a>L2 | `*` |  | 2 |
+| <a id="u-b5d100a8fe"></a>L3 | `*::-webkit-scrollbar` |  | 3 |
+| <a id="u-1d27bc3ab6"></a>L5–44 | `@media (max-width: 820px)` |  | 23 条子规则 |
+| <a id="u-36117e12ce"></a>L6 | `.farm-notes` | `@media (max-width: 820px)` | 1 |
+| <a id="u-2dce96cb10"></a>L8 | `.seeds-panel` | `@media (max-width: 820px)` | 1 |
+| <a id="u-6b9a27a0eb"></a>L9 | `.seeds-panel .panel-head` | `@media (max-width: 820px)` | 2 |
+| <a id="u-ac62cd8324"></a>L10–17 | `.seed-grid` | `@media (max-width: 820px)` | 6 |
+| <a id="u-d5ace87c4f"></a>L18–23 | `.seed-card` | `@media (max-width: 820px)` | 4 |
+| <a id="u-c28b9f782e"></a>L24 | `.seed-token .glyph-token` | `@media (max-width: 820px)` | 4 |
+| <a id="u-c10ab36004"></a>L25 | `.seed-copy b` | `@media (max-width: 820px)` | 1 |
+| <a id="u-d552ca6123"></a>L26 | `.seed-copy small` | `@media (max-width: 820px)` | 2 |
+| <a id="u-26c7f7e303"></a>L27 | `.seeds-foot` | `@media (max-width: 820px)` | 1 |
+| <a id="u-53d323c034"></a>L29 | `.farm-board .panel-head` | `@media (max-width: 820px)` | 1 |
+| <a id="u-7e15e1b462"></a>L30 | `.plot-grid` | `@media (max-width: 820px)` | 3 |
+| <a id="u-733f7fda6c"></a>L31 | `.plot` | `@media (max-width: 820px)` | 2 |
+| <a id="u-e930e6f0db"></a>L32 | `.plot-art` | `@media (max-width: 820px)` | 1 |
+| <a id="u-0bf336542a"></a>L33 | `.plot-crop .glyph-token` | `@media (max-width: 820px)` | 4 |
+| <a id="u-d4fba5d6c8"></a>L34 | `.plot-info h3` | `@media (max-width: 820px)` | 1 |
+| <a id="u-7e06ef05cf"></a>L35 | `.plot-info p` | `@media (max-width: 820px)` | 1 |
+| <a id="u-f087c3bd51"></a>L36 | `.plot-meter` | `@media (max-width: 820px)` | 1 |
+| <a id="u-d3947b10c9"></a>L37 | `.plot-meter > span` | `@media (max-width: 820px)` | 2 |
+| <a id="u-72ab147846"></a>L38 | `.plot-actions` | `@media (max-width: 820px)` | 1 |
+| <a id="u-61ff4a4ac5"></a>L39 | `.plot-actions .btn` | `@media (max-width: 820px)` | 2 |
+| <a id="u-0897030a43"></a>L40 | `.plot-bless` | `@media (max-width: 820px)` | 4 |
+| <a id="u-c922fbb448"></a>L41 | `.farm-board-foot` | `@media (max-width: 820px)` | 1 |
+| <a id="u-dfe04645cf"></a>L43 | `.visit-grid` | `@media (max-width: 820px)` | 1 |
+| <a id="u-43c356a918"></a>L45–48 | `@media (max-width: 480px)` |  | 2 条子规则 |
+| <a id="u-ef47a5a81e"></a>L46 | `.plot-grid` | `@media (max-width: 480px)` | 1 |
+| <a id="u-f34aa50803"></a>L47 | `.plot` | `@media (max-width: 480px)` | 1 |
+
+### `public/_v024/minigames/pass/farm/css/farm.css` <a id="f-95ce087537"></a>
+
+> 农场页样式表（farm/css/farm.css）：定义农场页左右网格布局、三列田块网格与各状态（空地/生长/出问题/可收获）田块卡片的视觉样式，以及种子卡片、扩建与升级面板的排版细节。
+
+- 类型 css · 221 行 · 7,931 字节 · blob `2ac91f255a` · 解析：postcss · 索引单元 64
+
+#### <a id="u-0cda6db6d5"></a>L1–110 · (文件开头) · 第1部分
+
+田地页主样式首段：定义农场页左右网格布局 .farm-layout（主田区加右侧 328px 侧栏）与三列田块网格 .plot-grid、田块卡片 .plot 的基础外观。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-076473cb8f"></a>L1–6 | `.farm-layout` |  | 4 |
+| <a id="u-f4478ec7bc"></a>L7 | `.farm-board .panel-head` |  | 1 |
+| <a id="u-063fdee91a"></a>L8 | `.farm-side` |  | 3 |
+| <a id="u-83659fced4"></a>L10–15 | `.plot-grid` |  | 4 |
+| <a id="u-5fc75f389f"></a>L16–30 | `.plot` |  | 11 |
+| <a id="u-574c6e5745"></a>L31–42 | `.plot::before` |  | 10 |
+| <a id="u-13438685ce"></a>L43 | `.plot:hover` |  | 2 |
+| <a id="u-c5933ffeb8"></a>L44 | `.plot-top` |  | 5 |
+| <a id="u-04f9453ffe"></a>L45 | `.plot-no` |  | 4 |
+| <a id="u-7a50639962"></a>L46–57 | `.plot-badge` |  | 10 |
+| <a id="u-3f5913bcae"></a>L58–64 | `.plot-art` |  | 5 |
+| <a id="u-71025502bc"></a>L65–75 | `.plot-art::before, .plot-art::after` |  | 8 |
+| <a id="u-b37db9c8f3"></a>L76 | `.plot-art::before` |  | 3 |
+| <a id="u-19c8ba5242"></a>L77 | `.plot-art::after` |  | 3 |
+| <a id="u-1f4d074443"></a>L78–85 | `.plot-crop .glyph-token` |  | 6 |
+| <a id="u-d28d81e558"></a>L86 | `.plot-info` |  | 3 |
+| <a id="u-8cb0da3a2b"></a>L87 | `.plot-info h3` |  | 3 |
+| <a id="u-094cd949be"></a>L88 | `.plot-info p` |  | 3 |
+| <a id="u-5c15ad6590"></a>L89 | `.plot-meter` |  | 1 |
+| <a id="u-3e85f3cb78"></a>L90 | `.plot-meter .meter` |  | 1 |
+| <a id="u-98c217864f"></a>L91–98 | `.plot-meter > span` |  | 6 |
+| <a id="u-c8ad3ade9b"></a>L99 | `.plot-actions` |  | 4 |
+| <a id="u-114389648b"></a>L100 | `.plot-actions .btn` |  | 2 |
+| <a id="u-c33f91f927"></a>L101 | `.plot-actions .btn .icon` |  | 2 |
+| <a id="u-d836280a88"></a>L103–109 | `.plot-ready` |  | 3 |
+| <a id="u-743db0f656"></a>L110 | `.plot-ready .plot-badge` |  | 3 |
+
+#### <a id="u-ff2a4a1f66"></a>L111–220 · (文件开头) · 第2部分
+
+田块状态变体样式段：分别为可收获地块（绿色光晕）和出问题地块（橙色虚线边框、暖色提示徽标与进度条配色）以及空地变体定义视觉区分样式。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-2cb9b26293"></a>L111 | `.plot-ready .plot-crop .glyph-token` |  | 1 |
+| <a id="u-9907f5ada1"></a>L112 | `.plot-ready .plot-meter > span` |  | 1 |
+| <a id="u-2da7f056e3"></a>L114–120 | `.plot-issue` |  | 3 |
+| <a id="u-c620d0a75c"></a>L121 | `.plot-issue .plot-badge` |  | 3 |
+| <a id="u-bbc8736693"></a>L122 | `.plot-issue .plot-crop .glyph-token` |  | 2 |
+| <a id="u-3e6d98039a"></a>L123 | `.plot-issue .plot-meter .meter i` |  | 1 |
+| <a id="u-912e3a296b"></a>L124 | `.plot-issue .plot-meter > span` |  | 1 |
+| <a id="u-dc5ee1265d"></a>L126–132 | `.plot-empty` |  | 3 |
+| <a id="u-c722cd60f2"></a>L133 | `.plot-empty:hover` |  | 1 |
+| <a id="u-8f65278757"></a>L134–143 | `.plot-plus` |  | 8 |
+| <a id="u-7bfa820264"></a>L144 | `.plot-plus .icon` |  | 2 |
+| <a id="u-3fc82931ca"></a>L145 | `.plot-empty .plot-info h3` |  | 2 |
+| <a id="u-a394c8ab4f"></a>L146 | `.plot-empty .plot-actions` |  | 1 |
+| <a id="u-5a40d0561a"></a>L147 | `.plot-empty .plot-info` |  | 1 |
+| <a id="u-b993e094a8"></a>L149–159 | `.farm-board-foot, .pond-board-foot, .ranch-board-foot` |  | 9 |
+| <a id="u-438f158f51"></a>L160 | `.farm-board-foot span, .pond-board-foot span, .ranch-board-foot span` |  | 3 |
+| <a id="u-1e8ab8a1c7"></a>L161 | `.farm-board-foot .icon, .pond-board-foot .icon, .ranch-board-foot .icon` |  | 3 |
+| <a id="u-95840a8033"></a>L163 | `.seed-selected` |  | 3 |
+| <a id="u-251c4a8086"></a>L164–169 | `.seed-grid` |  | 4 |
+| <a id="u-1acd5f780e"></a>L170–182 | `.seed-card` |  | 11 |
+| <a id="u-e749f14723"></a>L183 | `.seed-card:hover` |  | 3 |
+| <a id="u-1987859c46"></a>L184 | `.seed-token .glyph-token` |  | 5 |
+| <a id="u-ae6d6eb2c0"></a>L185 | `.seed-copy` |  | 4 |
+| <a id="u-e054e57c40"></a>L186 | `.seed-copy b` |  | 6 |
+| <a id="u-0d4d82004a"></a>L187 | `.seed-copy small` |  | 3 |
+| <a id="u-2177e538c6"></a>L188 | `.seed-card.is-selected` |  | 3 |
+| <a id="u-921eb7db3b"></a>L189 | `.seed-card.is-selected .seed-copy b` |  | 1 |
+| <a id="u-31e74038d6"></a>L190 | `.seed-card.is-locked` |  | 3 |
+| <a id="u-410c88fc81"></a>L191 | `.seed-card.is-locked:hover` |  | 3 |
+| <a id="u-74e491e5df"></a>L192–202 | `.seeds-foot` |  | 9 |
+| <a id="u-546b099258"></a>L203 | `.seeds-foot .btn` |  | 1 |
+| <a id="u-a4e86014bb"></a>L205–212 | `.note-list` |  | 6 |
+| <a id="u-3fb8c5bb8d"></a>L213–219 | `.note-list li` |  | 5 |
+| <a id="u-9a35937900"></a>L220 | `.note-list b` |  | 3 |
+
+#### <a id="u-9bc89f5d0b"></a>L221 · (文件开头) · 第3部分
+
+田块说明列表文字样式：定义田块面板底部说明列表 .note-list 内 span 小字的字号、行高与灰绿颜色。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-e34ca68c86"></a>L221 | `.note-list span` |  | 3 |
+
+### `public/_v024/minigames/pass/farm/css/friends.css` <a id="f-9344542fe9"></a>
+
+> 好友社交与收件箱样式表（farm/css/friends.css）：定义好友页顶部三栏摘要面板、好友与申请行（头像/按钮排布）、拜访好友农庄视图网格和右侧收件箱抽屉消息条目的样式。
+
+- 类型 css · 269 行 · 8,112 字节 · blob `3f72d40380` · 解析：postcss · 索引单元 96
+
+#### <a id="u-73b2ddb66a"></a>L1–108 · Friends, visits and the farm inbox. · 第1部分
+
+好友页样式首段：定义好友/串门与收件箱页面基础样式，包括返回按钮图标方向、未读角标隐藏规则、加载中占位容器与好友页顶部区域布局。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-009e285522"></a>L2 | `.top-btn-back` |  | 1 |
+| <a id="u-1a41549ca3"></a>L3 | `.top-btn-back .icon` |  | 1 |
+| <a id="u-a9f5cbcce8"></a>L4 | `.top-badge[hidden]` |  | 1 |
+| <a id="u-739576e910"></a>L5–13 | `.farm-loading` |  | 7 |
+| <a id="u-e8e19375c2"></a>L15 | `.friends-page` |  | 1 |
+| <a id="u-3aab3bb845"></a>L16–21 | `.friends-top` |  | 4 |
+| <a id="u-100c616292"></a>L22–27 | `.friends-panel, .friends-me, .friends-add, .friends-inbox-card` |  | 1 |
+| <a id="u-a4f44cbc80"></a>L28–30 | `.friends-me h2, .friends-add h2, .friends-inbox-card h2` |  | 1 |
+| <a id="u-d66447c7ef"></a>L31–37 | `.friends-me p, .friends-add p` |  | 4 |
+| <a id="u-2e6d9b5d1f"></a>L38–44 | `.my-farm-id, .friend-add-row` |  | 4 |
+| <a id="u-5f81faebac"></a>L45–57 | `.my-farm-id code` |  | 11 |
+| <a id="u-9a08c7a57f"></a>L58–70 | `.friend-add-row input` |  | 11 |
+| <a id="u-995243800b"></a>L71 | `.friend-add-row input::placeholder` |  | 1 |
+| <a id="u-a9e08f9f0e"></a>L72 | `.friend-add-row input:focus` |  | 2 |
+| <a id="u-574cbb8520"></a>L73–84 | `.friends-loading, .friend-empty` |  | 9 |
+| <a id="u-5d019fa386"></a>L85–86 | `.friends-loading .icon, .friend-empty .icon` |  | 1 |
+| <a id="u-2299a08178"></a>L87–88 | `.friends-loading b, .friend-empty b` |  | 1 |
+| <a id="u-af0e4643fe"></a>L90–95 | `.panel-head` |  | 4 |
+| <a id="u-0412fdb687"></a>L96–101 | `.panel-title em` |  | 4 |
+| <a id="u-416b8deea1"></a>L102–108 | `.friend-list, .inbox-mini-list, .inbox-list` |  | 3 |
+
+#### <a id="u-26b5ae8085"></a>L109–217 · Friends, visits and the farm inbox. · 第2部分
+
+好友列表条目样式段：定义好友行 .friend-row 的横向弹性排列与分隔线，以及圆角头像框 .friend-avatar 的尺寸、背景与居中布局。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-bcc57ca5f3"></a>L109–115 | `.friend-row` |  | 5 |
+| <a id="u-d37e439229"></a>L116 | `.friend-row:first-child` |  | 2 |
+| <a id="u-98d2c67bf0"></a>L117–128 | `.friend-avatar` |  | 10 |
+| <a id="u-87c033dce9"></a>L129 | `.friend-copy` |  | 2 |
+| <a id="u-7d47314f0e"></a>L130 | `.friend-copy b` |  | 3 |
+| <a id="u-82a76f22c0"></a>L131 | `.friend-copy small` |  | 4 |
+| <a id="u-211c1a70b7"></a>L132 | `.friends-toolbar .btn .icon` |  | 2 |
+| <a id="u-3824f7013e"></a>L133 | `.friends-toolbar .btn[data-action="friend-back"] .icon` |  | 1 |
+| <a id="u-fe66f4137e"></a>L134 | `.friend-row-actions` |  | 5 |
+| <a id="u-19fa903ac2"></a>L135 | `.friend-wait` |  | 3 |
+| <a id="u-6b8320bc96"></a>L136–140 | `.friends-columns` |  | 3 |
+| <a id="u-13f85a2359"></a>L141 | `.friends-columns .panel` |  | 1 |
+| <a id="u-aead8e1521"></a>L142 | `.inbox-mini-list` |  | 1 |
+| <a id="u-6760168531"></a>L143–151 | `.inbox-mini` |  | 7 |
+| <a id="u-133bb24851"></a>L152 | `.inbox-mini:first-child` |  | 1 |
+| <a id="u-9c4ca15a86"></a>L153 | `.inbox-mini b` |  | 1 |
+| <a id="u-09178088cf"></a>L154 | `.inbox-mini span:not(.inbox-dot)` |  | 5 |
+| <a id="u-917908c765"></a>L155 | `.inbox-mini time` |  | 3 |
+| <a id="u-73fd423270"></a>L156 | `.inbox-dot` |  | 5 |
+| <a id="u-f3c5311541"></a>L157 | `.inbox-dot.is-unread` |  | 2 |
+| <a id="u-95c4bb524b"></a>L158–163 | `.friends-toolbar` |  | 4 |
+| <a id="u-86b4e13ad6"></a>L164–169 | `.visit-grid` |  | 4 |
+| <a id="u-3729b3fb38"></a>L170–176 | `.visit-card` |  | 5 |
+| <a id="u-b141d0b561"></a>L177 | `.visit-card.tone-ready` |  | 1 |
+| <a id="u-8d1c92e8f3"></a>L178 | `.visit-card.tone-issue` |  | 1 |
+| <a id="u-04f33e6b3d"></a>L179 | `.visit-card-top` |  | 3 |
+| <a id="u-436b8a1f80"></a>L180 | `.visit-token` |  | 5 |
+| <a id="u-ceee648fa6"></a>L181–182 | `.visit-token .token, .visit-token img` |  | 2 |
+| <a id="u-4c5315beae"></a>L183 | `.visit-card-title` |  | 1 |
+| <a id="u-c7ac1c99af"></a>L184 | `.visit-card-title b` |  | 3 |
+| <a id="u-05281f2482"></a>L185 | `.visit-card-title small` |  | 6 |
+| <a id="u-3a90d8144d"></a>L186–193 | `.visit-meta` |  | 6 |
+| <a id="u-22e7161f42"></a>L194–201 | `.visit-visitors` |  | 6 |
+| <a id="u-0d5c7ab0c1"></a>L202 | `.visit-action` |  | 4 |
+| <a id="u-3e1e07d833"></a>L203 | `.visit-note` |  | 3 |
+| <a id="u-43a43d0e9c"></a>L204 | `.visit-note.is-warn` |  | 1 |
+| <a id="u-c082ad5f16"></a>L205–213 | `.friends-rule-panel` |  | 7 |
+| <a id="u-9659330c09"></a>L214 | `.friends-rule-panel b` |  | 1 |
+| <a id="u-057bc661ca"></a>L215 | `.friends-rule-panel ul` |  | 2 |
+| <a id="u-35dde935db"></a>L217 | `.inbox-list` |  | 1 |
+
+#### <a id="u-f31b150e66"></a>L218–269 · Friends, visits and the farm inbox. · 第3部分
+
+收件箱与祈福样式段：定义收件箱消息行 .inbox-row 的排列、正文与金额的字体配色，以及地块祈福标签 .plot-bless 的外观。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-d25f24382a"></a>L218–224 | `.inbox-row` |  | 5 |
+| <a id="u-e0a45063a2"></a>L225 | `.inbox-row:first-child` |  | 1 |
+| <a id="u-d069a73e62"></a>L226 | `.inbox-copy` |  | 2 |
+| <a id="u-ca3e0240dd"></a>L227 | `.inbox-copy b` |  | 2 |
+| <a id="u-dc83849b85"></a>L228 | `.inbox-copy p` |  | 4 |
+| <a id="u-2a53b28cdd"></a>L229 | `.inbox-copy small` |  | 2 |
+| <a id="u-ac84f61578"></a>L230 | `.inbox-amount` |  | 3 |
+| <a id="u-0351fff96c"></a>L232–240 | `.plot-bless` |  | 7 |
+| <a id="u-416376edd9"></a>L242–246 | `@media (max-width: 1100px)` |  | 3 条子规则 |
+| <a id="u-8404155a9d"></a>L243 | `.friends-top` | `@media (max-width: 1100px)` | 1 |
+| <a id="u-797760131c"></a>L244 | `.friends-inbox-card` | `@media (max-width: 1100px)` | 1 |
+| <a id="u-e6bcf5abf5"></a>L245 | `.visit-grid` | `@media (max-width: 1100px)` | 1 |
+| <a id="u-cbce19615e"></a>L247–264 | `@media (max-width: 820px)` |  | 16 条子规则 |
+| <a id="u-adedf89af5"></a>L248 | `.friends-page` | `@media (max-width: 820px)` | 1 |
+| <a id="u-779087beed"></a>L249 | `.friends-top` | `@media (max-width: 820px)` | 3 |
+| <a id="u-b23b0e37f3"></a>L250 | `.friends-me, .friends-add, .friends-inbox-card` | `@media (max-width: 820px)` | 1 |
+| <a id="u-b187a66f15"></a>L251 | `.friends-columns` | `@media (max-width: 820px)` | 2 |
+| <a id="u-553eea9d00"></a>L252 | `.friends-columns .panel` | `@media (max-width: 820px)` | 2 |
+| <a id="u-4b30325f66"></a>L253 | `.friend-row` | `@media (max-width: 820px)` | 1 |
+| <a id="u-b05a53205a"></a>L254 | `.friend-row-actions .btn` | `@media (max-width: 820px)` | 1 |
+| <a id="u-e943fc7331"></a>L255 | `.friend-wait` | `@media (max-width: 820px)` | 1 |
+| <a id="u-c6196c15c3"></a>L256 | `.friends-me p, .friends-add p` | `@media (max-width: 820px)` | 1 |
+| <a id="u-a7055374f2"></a>L257 | `.visit-grid` | `@media (max-width: 820px)` | 2 |
+| <a id="u-686c1961c4"></a>L258 | `.visit-card` | `@media (max-width: 820px)` | 1 |
+| <a id="u-d11052247c"></a>L259 | `.visit-token` | `@media (max-width: 820px)` | 2 |
+| <a id="u-e3701a4452"></a>L260 | `.visit-card-title b` | `@media (max-width: 820px)` | 1 |
+| <a id="u-d16c11b592"></a>L261 | `.visit-visitors` | `@media (max-width: 820px)` | 1 |
+| <a id="u-a30c6e1be6"></a>L262 | `.friends-rule-panel` | `@media (max-width: 820px)` | 2 |
+| <a id="u-bea17fab00"></a>L263 | `.friends-toolbar .friend-wait` | `@media (max-width: 820px)` | 1 |
+| <a id="u-56b6bb337d"></a>L265–269 | `@media (max-width: 480px)` |  | 3 条子规则 |
+| <a id="u-4a7f072e9b"></a>L266 | `.visit-grid` | `@media (max-width: 480px)` | 1 |
+| <a id="u-477e7df8dc"></a>L267 | `.friend-row-actions` | `@media (max-width: 480px)` | 3 |
+| <a id="u-a58439821f"></a>L268 | `.my-farm-id code` | `@media (max-width: 480px)` | 1 |
+
+### `public/_v024/minigames/pass/farm/css/inn.css` <a id="f-8123613e2f"></a>
+
+> 客栈页样式表（farm/css/inn.css）：定义客栈双栏布局、三栏出餐舞台与背景场景、顾客座位卡（立绘、口味气泡、老饕标签与耐心条）、今日菜单列表、批次营业进度面板和升级卡片的样式。
+
+- 类型 css · 307 行 · 12,707 字节 · blob `96102fe816` · 解析：postcss · 索引单元 115
+
+#### <a id="u-8b5f43ff97"></a>L1–110 · (文件开头) · 第1部分
+
+客栈页样式首段：定义客栈页左右网格布局 .inn-layout（主舞台加 328px 侧栏）、侧栏纵向堆叠与营业中状态标签 .live-tag 的外观。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-42ca428701"></a>L1–6 | `.inn-layout` |  | 4 |
+| <a id="u-a76aaf8f9f"></a>L7 | `.inn-side` |  | 3 |
+| <a id="u-3c243ac948"></a>L8 | `.inn-stage-panel .panel-head` |  | 1 |
+| <a id="u-9310edc797"></a>L10–21 | `.live-tag` |  | 10 |
+| <a id="u-8fdd05a972"></a>L22 | `.live-tag i` |  | 5 |
+| <a id="u-40f1a04a54"></a>L24–33 | `.inn-stage` |  | 8 |
+| <a id="u-42713b32c7"></a>L34 | `.inn-scene-svg` |  | 5 |
+| <a id="u-14678f6124"></a>L35–41 | `.inn-stage::after` |  | 5 |
+| <a id="u-b899150327"></a>L42–51 | `.inn-stage-head` |  | 8 |
+| <a id="u-031b2aa727"></a>L52 | `.inn-stage-head .map-kicker` |  | 3 |
+| <a id="u-d58b1b32ed"></a>L53 | `.inn-stage-head b` |  | 4 |
+| <a id="u-d63ab945e4"></a>L55–63 | `.inn-slots` |  | 7 |
+| <a id="u-43acda8fe4"></a>L64–72 | `.guest-slot` |  | 7 |
+| <a id="u-ef4664659d"></a>L73–84 | `.guest-bubble` |  | 10 |
+| <a id="u-bf6076fe6a"></a>L85–96 | `.guest-bubble::after` |  | 10 |
+| <a id="u-fba9791b1a"></a>L97 | `.guest-name` |  | 4 |
+| <a id="u-f10fc6d30f"></a>L98 | `.guest-name b` |  | 3 |
+| <a id="u-1ff3fcb152"></a>L99–109 | `.guest-name span` |  | 9 |
+| <a id="u-ffe3c29100"></a>L110 | `.guest-order` |  | 4 |
+
+#### <a id="u-ca2d0fde3f"></a>L111–220 · (文件开头) · 第2部分
+
+客栈需求标签与顾客造型样式段：定义上菜需求小胶囊 .need-chip 的基础样式（含满足 is-ok 绿色与不足 is-bad 红色两种状态）以及顾客立绘容器 .guest-figure 规则。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-6f0157d469"></a>L111 | `.need-list` |  | 3 |
+| <a id="u-8fea49760a"></a>L112–122 | `.need-chip` |  | 9 |
+| <a id="u-bf92479415"></a>L123 | `.need-chip.is-ok` |  | 3 |
+| <a id="u-c85b8e4a2c"></a>L124 | `.need-chip.is-bad` |  | 3 |
+| <a id="u-1eefd4d1f9"></a>L126–135 | `.guest-figure` |  | 8 |
+| <a id="u-5dc59d7f93"></a>L136–145 | `.guest-img` |  | 8 |
+| <a id="u-e21059c09e"></a>L146–160 | `.guest-foot` |  | 13 |
+| <a id="u-90680f57f9"></a>L161 | `.patience` |  | 7 |
+| <a id="u-2e026dcd04"></a>L162 | `.patience-meter` |  | 6 |
+| <a id="u-1ae88f32fd"></a>L163 | `.patience-meter i` |  | 6 |
+| <a id="u-95658e614e"></a>L164 | `.patience.is-eating .patience-meter i` |  | 1 |
+| <a id="u-2db8d9a079"></a>L165 | `.patience b` |  | 4 |
+| <a id="u-0c05360bb4"></a>L166 | `.guest-foot .btn` |  | 4 |
+| <a id="u-af443ad430"></a>L167 | `.guest-reward` |  | 9 |
+| <a id="u-1ac265f8a8"></a>L169 | `.guest-empty` |  | 2 |
+| <a id="u-ccbf410729"></a>L170 | `.guest-placeholder` |  | 6 |
+| <a id="u-88a4530317"></a>L171 | `.guest-dots` |  | 4 |
+| <a id="u-1bab0ee304"></a>L172 | `.guest-dots i` |  | 6 |
+| <a id="u-3155ead54a"></a>L173 | `.guest-dots i:nth-child(2)` |  | 1 |
+| <a id="u-b1714b9e39"></a>L174 | `.guest-dots i:nth-child(3)` |  | 1 |
+| <a id="u-610ff2a4c2"></a>L176 | `.inn-rating .panel-pad` |  | 1 |
+| <a id="u-c2fabaaf8e"></a>L177 | `.rating-top` |  | 4 |
+| <a id="u-1c5a36441d"></a>L178–190 | `.rating-badge` |  | 11 |
+| <a id="u-49e613ecd5"></a>L191 | `.rating-badge .icon` |  | 2 |
+| <a id="u-0d23ffb85d"></a>L192 | `.rating-bar` |  | 5 |
+| <a id="u-04856b646d"></a>L193 | `.rating-bar i` |  | 4 |
+| <a id="u-09f91b7c24"></a>L194 | `.rating-line` |  | 7 |
+| <a id="u-7c7086630f"></a>L195 | `.rating-line b` |  | 3 |
+| <a id="u-71d302f3b9"></a>L196 | `.rating-facts` |  | 7 |
+| <a id="u-2da4a0d9b5"></a>L197 | `.rating-facts b` |  | 3 |
+| <a id="u-97abf53011"></a>L199–204 | `.menu-grid` |  | 4 |
+| <a id="u-db889d5537"></a>L205–214 | `.menu-item` |  | 8 |
+| <a id="u-f6ec66be47"></a>L215 | `.menu-glyph .glyph-token` |  | 4 |
+| <a id="u-8052857a02"></a>L216 | `.menu-copy` |  | 6 |
+| <a id="u-6e76b49396"></a>L217 | `.menu-copy b` |  | 6 |
+| <a id="u-72faa17dbf"></a>L218 | `.menu-copy em` |  | 3 |
+| <a id="u-dc0adf15bc"></a>L219 | `.menu-copy small` |  | 6 |
+| <a id="u-9bb5e5dfef"></a>L220 | `.menu-note` |  | 5 |
+
+#### <a id="u-9595b2ace9"></a>L222–271 · v41：营业批次 / 选菜器 / 老饕
+
+营业批次与老饕徽标样式段：定义客栈营业批次面板（待机/进行中/已结束三种状态块）、进度条 .batch-bar、数据行与惩罚提示，以及老饕客人的徽标 .gourmet-badge 样式。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-88ef8deccf"></a>L223 | `.batch-panel .upgrade-body, .batch-live, .batch-idle, .batch-done` |  | 1 |
+| <a id="u-9fa9691e41"></a>L224 | `.batch-bar` |  | 4 |
+| <a id="u-8d7d4e1ce7"></a>L225 | `.batch-bar i` |  | 5 |
+| <a id="u-b6b7493761"></a>L226 | `.batch-line` |  | 6 |
+| <a id="u-876c202e13"></a>L227 | `.batch-line b` |  | 3 |
+| <a id="u-a84d7f5ecb"></a>L228 | `.batch-note, .batch-idle p, .batch-done p` |  | 4 |
+| <a id="u-9c9afec4f4"></a>L229 | `.batch-idle, .batch-done` |  | 1 |
+| <a id="u-9d0a3118b7"></a>L230 | `.batch-idle p, .batch-done p` |  | 1 |
+| <a id="u-ccae172c50"></a>L231 | `.batch-idle .btn, .batch-done .btn` |  | 1 |
+| <a id="u-8102512b77"></a>L233–245 | `.gourmet-badge` |  | 11 |
+| <a id="u-2586fe23ee"></a>L246 | `.gourmet-badge .icon` |  | 2 |
+| <a id="u-0a797f9b71"></a>L247 | `.guest-slot.is-gourmet` |  | 1 |
+| <a id="u-a7c7c90bec"></a>L249 | `.dish-picker` |  | 5 |
+| <a id="u-48f25ba2ad"></a>L250 | `.dish-picker-label` |  | 3 |
+| <a id="u-1dc8612a4f"></a>L251 | `.dish-picker-empty` |  | 4 |
+| <a id="u-a00df2b7db"></a>L252 | `.dish-pick` |  | 4 |
+| <a id="u-66dc9264fa"></a>L254–263 | `.dish-special` |  | 8 |
+| <a id="u-8d902348d0"></a>L264 | `.menu-item.is-locked` |  | 1 |
+| <a id="u-cd7d291d5b"></a>L265 | `.menu-state` |  | 8 |
+| <a id="u-c8e09ea730"></a>L266 | `.menu-item.is-locked .menu-state` |  | 2 |
+| <a id="u-0bec9aaedb"></a>L268–271 | `@keyframes dotPulse` |  | 2 条子规则 |
+| <a id="u-60bb96f570"></a>L269 | `0%, 100%` | `@keyframes dotPulse` | 2 |
+| <a id="u-85d02afcfd"></a>L270 | `50%` | `@keyframes dotPulse` | 2 |
+
+#### <a id="u-8ecb9bf0c1"></a>L273–288 · 字号调大后压缩部分留白，让排版整齐紧凑
+
+客栈面板紧凑排版调整：在放大字号后收紧面板标题与菜单说明的留白，限制菜单网格高度并允许内部滚动，为警告提示和扣罚数字提供红/金色高亮。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-780a216251"></a>L274 | `.panel-head` |  | 1 |
+| <a id="u-b8ac5b2dcf"></a>L275 | `.menu-panel .menu-note` |  | 2 |
+| <a id="u-92aaf5a500"></a>L276 | `.menu-grid` |  | 3 |
+| <a id="u-375f93a2e6"></a>L277 | `.batch-note, .batch-idle p, .batch-done p` |  | 2 |
+| <a id="u-147cd53055"></a>L278 | `.batch-note b` |  | 1 |
+| <a id="u-c561aa0a0b"></a>L279 | `.batch-note.is-warn` |  | 1 |
+| <a id="u-bf51f9de7d"></a>L280 | `.batch-note.is-warn b` |  | 1 |
+| <a id="u-09a74fc9fd"></a>L281 | `.batch-penalty` |  | 2 |
+| <a id="u-9163f3d313"></a>L282 | `.rating-line b` |  | 1 |
+| <a id="u-64b92c799b"></a>L283 | `.rating-line.is-neg b` |  | 1 |
+| <a id="u-f6fbb0f077"></a>L284 | `.dish-pick small` |  | 3 |
+| <a id="u-e2511a5f29"></a>L285 | `.dish-pick[disabled]` |  | 2 |
+| <a id="u-7383089aa6"></a>L286 | `.dish-picker` |  | 6 |
+| <a id="u-67c563f1d9"></a>L287 | `.dish-picker-label` |  | 1 |
+| <a id="u-e11cd5e4b7"></a>L288 | `.dish-picker-empty` |  | 1 |
+
+#### <a id="u-d94fdf65a2"></a>L290–301 · 饮品与随菜点单样式
+
+饮品与随菜点单样式段：定义饮品角标 .drink-tag、饮品菜单行高亮背景、客人饮品需求提示文字以及上菜选择器按食物/饮品分组排列（含饮品专用按钮配色）的规则。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-9aad1f74b3"></a>L291 | `.drink-tag` |  | 11 |
+| <a id="u-3a05155b32"></a>L292 | `.menu-item.is-drink` |  | 1 |
+| <a id="u-343678dd06"></a>L293 | `.guest-drink-req` |  | 4 |
+| <a id="u-c5b53873e2"></a>L294 | `.dish-picker` |  | 5 |
+| <a id="u-c2383966a9"></a>L295 | `.picker-group` |  | 4 |
+| <a id="u-fd8e4fa3ea"></a>L296 | `.picker-group.drink-group` |  | 2 |
+| <a id="u-41683381b9"></a>L297 | `.dish-picker-label.is-drink` |  | 1 |
+| <a id="u-ef5311b0cc"></a>L298 | `.btn-drink` |  | 3 |
+| <a id="u-af2a7e09a2"></a>L299 | `.btn-drink[disabled]` |  | 1 |
+| <a id="u-cd6125bd70"></a>L301 | `.menu-copy b` |  | 5 |
+
+#### <a id="u-e744be254c"></a>L303–307 · 客栈选菜栏限高可滑动 + 饮品徽标不折行（效果图精修）
+
+客栈选菜栏限高精修规则：禁止饮品徽标换行、菜名取消强制断字，食物选菜分组限制最大高度 118px 并可纵向细条滚动，饮品组固定在上方。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-46a985b508"></a>L304 | `.drink-tag` |  | 2 |
+| <a id="u-c35b6dd813"></a>L305 | `.menu-copy b` |  | 1 |
+| <a id="u-56d68b7d69"></a>L306 | `.picker-group:not(.drink-group)` |  | 4 |
+| <a id="u-fb4b5f4868"></a>L307 | `.picker-group.drink-group` |  | 1 |
+
+### `public/_v024/minigames/pass/farm/css/overlays.css` <a id="f-0c27bd146c"></a>
+
+> 弹窗覆盖层样式表（farm/css/overlays.css）：定义仓库抽屉弹窗的汇总统计条与分类标签、物品行与品质标签、原料加工面板以及游商收购面板的样式规则。
+
+- 类型 css · 138 行 · 6,209 字节 · blob `dff1e797a3` · 解析：postcss · 索引单元 63
+
+#### <a id="u-35197fbf18"></a>L1–56 · (文件开头)
+
+仓库弹窗概览条样式段：定义仓库弹窗顶部汇总卡片 .bag-summary 的横向三栏排列及各汇总小卡片内文字、数值与标签的纵向排布。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-6f4bf713e4"></a>L1–5 | `.bag-summary` |  | 3 |
+| <a id="u-645b4885d8"></a>L6–15 | `.bag-summary span` |  | 8 |
+| <a id="u-205dde51db"></a>L16 | `.bag-summary em` |  | 4 |
+| <a id="u-3aad612f48"></a>L17 | `.bag-summary b` |  | 3 |
+| <a id="u-16d7d89230"></a>L18 | `.filter-tabs` |  | 7 |
+| <a id="u-891b35eab5"></a>L19 | `.filter-tabs::-webkit-scrollbar` |  | 1 |
+| <a id="u-86fe4c0152"></a>L20 | `.filter-tabs .filter-tab` |  | 2 |
+| <a id="u-a7ede3daba"></a>L21–30 | `.filter-tab` |  | 8 |
+| <a id="u-5530cb9aa7"></a>L31 | `.filter-tab:hover` |  | 2 |
+| <a id="u-ff31a0dd11"></a>L32 | `.filter-tab.is-active` |  | 3 |
+| <a id="u-dc545c19a6"></a>L33 | `.bag-list` |  | 3 |
+| <a id="u-10a945fd36"></a>L34–43 | `.bag-row` |  | 8 |
+| <a id="u-a5dee9e1ea"></a>L44 | `.bag-token` |  | 4 |
+| <a id="u-f02fc7c752"></a>L45 | `.bag-copy` |  | 5 |
+| <a id="u-6488b96185"></a>L46 | `.bag-copy b` |  | 3 |
+| <a id="u-345c62fdf3"></a>L47 | `.bag-copy small` |  | 2 |
+| <a id="u-457835f781"></a>L48 | `.bag-count` |  | 6 |
+| <a id="u-6de9a0d128"></a>L49 | `.bag-count b` |  | 4 |
+| <a id="u-7503ad35e7"></a>L50 | `.bag-count small` |  | 2 |
+| <a id="u-305d15d263"></a>L51 | `.bag-row .btn` |  | 4 |
+| <a id="u-29dd38cfe2"></a>L52 | `.bag-note` |  | 4 |
+| <a id="u-e6c044751a"></a>L53 | `.bag-empty` |  | 7 |
+| <a id="u-cc71497cbf"></a>L54 | `.bag-empty .icon` |  | 3 |
+| <a id="u-9013e83632"></a>L55 | `.bag-empty b` |  | 3 |
+| <a id="u-aff5ab506a"></a>L56 | `.bag-empty span` |  | 1 |
+
+#### <a id="u-61c2096c2c"></a>L58–133 · v41：品质标签 / 加工面板
+
+品质标签与加工面板样式段：定义仓库内品质标签文字 .bag-quality 以及弹窗内加工面板 .process-panel 的边框背景、标题说明与加工条目行布局。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-6bad6d359e"></a>L59 | `.bag-quality` |  | 4 |
+| <a id="u-fabe043942"></a>L60–66 | `.process-panel` |  | 5 |
+| <a id="u-d7b53e762f"></a>L67 | `.process-title` |  | 5 |
+| <a id="u-59fec891a4"></a>L68 | `.process-note` |  | 4 |
+| <a id="u-d929457a30"></a>L69 | `.process-row` |  | 5 |
+| <a id="u-a46347934d"></a>L70 | `.process-row:first-of-type` |  | 1 |
+| <a id="u-861e217eff"></a>L71 | `.process-copy` |  | 5 |
+| <a id="u-ba2a4656c5"></a>L72 | `.process-copy b` |  | 3 |
+| <a id="u-17c5922751"></a>L73 | `.process-copy small` |  | 2 |
+| <a id="u-139817627e"></a>L74 | `.process-row .btn` |  | 4 |
+| <a id="u-8e2d3975be"></a>L75 | `.process-empty` |  | 4 |
+| <a id="u-458b53faa5"></a>L77 | `.guide-intro` |  | 4 |
+| <a id="u-d999947988"></a>L78–88 | `.loop-strip` |  | 9 |
+| <a id="u-2068e0e9f2"></a>L89 | `.loop-node` |  | 6 |
+| <a id="u-6071015a47"></a>L90 | `.loop-node b` |  | 4 |
+| <a id="u-6ef1a634b0"></a>L91 | `.loop-strip i` |  | 2 |
+| <a id="u-e24fe30a87"></a>L92 | `.loop-strip i .icon` |  | 2 |
+| <a id="u-7cad269e84"></a>L93 | `.guide-grid` |  | 3 |
+| <a id="u-6224bc43dd"></a>L94–101 | `.guide-card` |  | 6 |
+| <a id="u-f610b0eab4"></a>L102–112 | `.guide-icon` |  | 9 |
+| <a id="u-654c2ac64c"></a>L113 | `.guide-icon .icon` |  | 2 |
+| <a id="u-9876399eb7"></a>L114 | `.guide-card-title` |  | 3 |
+| <a id="u-3801bd5ef1"></a>L115 | `.guide-card-title b` |  | 3 |
+| <a id="u-e2d071908f"></a>L116 | `.guide-card-title span` |  | 8 |
+| <a id="u-8f3a8e8092"></a>L117 | `.guide-card p` |  | 4 |
+| <a id="u-7ede5204e1"></a>L118 | `.guide-card small` |  | 4 |
+| <a id="u-850b1d6523"></a>L119–128 | `.guide-note` |  | 8 |
+| <a id="u-5be78ee798"></a>L129 | `.guide-note > .icon` |  | 5 |
+| <a id="u-558673e069"></a>L130 | `.guide-note div` |  | 3 |
+| <a id="u-0061b26cb3"></a>L131 | `.guide-note b` |  | 3 |
+| <a id="u-8a7607aaac"></a>L132 | `.guide-note span` |  | 3 |
+| <a id="u-13ecb231c6"></a>L133 | `.guide-actions` |  | 5 |
+
+#### <a id="u-55c8b04816"></a>L135–138 · 游商面板（沿用 process-panel 家族样式）
+
+游商面板细节样式：在加工面板通用样式基础上覆盖游商面板的价格文字金色高亮、出售按钮尺寸和背包物品上的游商收购角标样式。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-a7d3621d42"></a>L136 | `.merchant-panel .process-copy em` |  | 3 |
+| <a id="u-4a9c745da8"></a>L137 | `.merchant-panel .process-row .btn` |  | 2 |
+| <a id="u-b35b3223a3"></a>L138 | `.bag-merchant-tag` |  | 4 |
+
+### `public/_v024/minigames/pass/farm/css/overview.css` <a id="f-69fe19e06c"></a>
+
+> 总览页样式表（farm/css/overview.css）：定义总览页左右主视觉网格、四时农庄图卡片与地图图钉、天时气候加成卡、右侧今日庄务任务列表（含难度徽章与领赏按钮）及底部四张系统入口卡和循环流程带样式。
+
+- 类型 css · 328 行 · 11,530 字节 · blob `4923d692bd` · 解析：postcss · 索引单元 106
+
+#### <a id="u-3dc0dd0883"></a>L1–10 · (文件开头)
+
+总览页顶部布局样式：定义总览视图标题间距与主视觉网格 .hero-grid（左侧农庄图主区 + 右侧 348px 任务栏）及左列纵向卡片排列。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-043cb3b228"></a>L1 | `.view-overview .view-head` |  | 1 |
+| <a id="u-8dade1b9af"></a>L3–8 | `.hero-grid` |  | 4 |
+| <a id="u-a05c06cfff"></a>L9 | `.hero-left` |  | 4 |
+| <a id="u-6cc4b6ba9e"></a>L10 | `.hero-left .map-card` |  | 1 |
+
+#### <a id="u-7da5ca5a95"></a>L12–118 · v41：天时与经营加成速览（填平 6 任务撑高后的左栏高度） · 第1部分
+
+天时气候卡与农庄地图卡样式段：定义总览页展示天气/季节加成的 .climate-card 胶囊标签与三格加成数值网格，以及四时农庄图卡片 .map-card 的容器高度与定位。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-5caef1004d"></a>L13 | `.climate-card` |  | 7 |
+| <a id="u-0e67dbdd50"></a>L14 | `.climate-head` |  | 4 |
+| <a id="u-9943b76075"></a>L15 | `.climate-head .panel-kicker` |  | 1 |
+| <a id="u-2b21bc0766"></a>L16 | `.climate-tags` |  | 2 |
+| <a id="u-281fb672a1"></a>L17 | `.climate-pill` |  | 6 |
+| <a id="u-6d4246beda"></a>L18 | `.climate-pill.is-weather` |  | 2 |
+| <a id="u-e0419fb5da"></a>L19 | `.climate-desc` |  | 4 |
+| <a id="u-f2d47d1dc3"></a>L20 | `.climate-grid` |  | 3 |
+| <a id="u-384fb5e305"></a>L21 | `.climate-grid span` |  | 7 |
+| <a id="u-63f1a494d7"></a>L22 | `.climate-grid em` |  | 4 |
+| <a id="u-b71d9dcbb7"></a>L23 | `.climate-grid b` |  | 4 |
+| <a id="u-a6c6649cf7"></a>L25–32 | `.map-card` |  | 6 |
+| <a id="u-4d3287344f"></a>L33–39 | `.hero-map` |  | 5 |
+| <a id="u-026ca77328"></a>L40–47 | `.map-shade` |  | 4 |
+| <a id="u-7f5f899314"></a>L48–54 | `.map-head` |  | 5 |
+| <a id="u-8733c4e8cb"></a>L55–62 | `.map-kicker` |  | 6 |
+| <a id="u-db6ff09ff6"></a>L63–68 | `.map-head h2` |  | 4 |
+| <a id="u-d9de038b2c"></a>L69–75 | `.map-head p` |  | 5 |
+| <a id="u-db6fe55360"></a>L77–92 | `.map-pin` |  | 14 |
+| <a id="u-d620c8d9c2"></a>L93–97 | `.map-pin:hover` |  | 3 |
+| <a id="u-55c2f010dc"></a>L98–108 | `.pin-dot` |  | 9 |
+| <a id="u-873a0a4fab"></a>L109 | `.pin-dot .icon` |  | 2 |
+| <a id="u-8302cc55ff"></a>L110 | `.pin-copy` |  | 3 |
+| <a id="u-0016b53b46"></a>L111 | `.pin-copy b` |  | 4 |
+| <a id="u-7caf9d5c45"></a>L112 | `.pin-copy em` |  | 3 |
+| <a id="u-5c33536086"></a>L113 | `.pin-farm` |  | 2 |
+| <a id="u-594876c570"></a>L114 | `.pin-ranch` |  | 2 |
+| <a id="u-a800a998dc"></a>L115 | `.pin-pond` |  | 2 |
+| <a id="u-7fd9842680"></a>L116 | `.pin-inn` |  | 2 |
+| <a id="u-27b1f54dfe"></a>L118 | `.map-caption` |  | 1 |
+
+#### <a id="u-b88384ea51"></a>L120–190 · v41：天时与经营加成速览（填平 6 任务撑高后的左栏高度） · 第2部分
+
+今日庄务任务面板样式段：定义右侧任务面板 .task-panel 的最小高度与弹性纵向排布、面板标题字号以及右上角天气胶囊标签外观。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-04bd4a5f0c"></a>L120–125 | `.task-panel` |  | 4 |
+| <a id="u-b6dfc63449"></a>L126 | `.task-head` |  | 4 |
+| <a id="u-df9b0c2705"></a>L127 | `.task-panel .panel-title` |  | 1 |
+| <a id="u-286df57f76"></a>L128–139 | `.task-weather` |  | 10 |
+| <a id="u-75c16b8596"></a>L140 | `.task-weather .icon` |  | 3 |
+| <a id="u-f99b15aaf0"></a>L141–147 | `.task-motto` |  | 5 |
+| <a id="u-990bc1ebea"></a>L148 | `.task-list` |  | 7 |
+| <a id="u-109ad7565d"></a>L149–158 | `.task-item` |  | 8 |
+| <a id="u-2db0d66664"></a>L159–168 | `.task-mark` |  | 8 |
+| <a id="u-8400bd3265"></a>L169 | `.task-mark .icon` |  | 2 |
+| <a id="u-da674bf06c"></a>L170 | `.task-item.is-done .task-mark` |  | 2 |
+| <a id="u-696b0ffdba"></a>L171 | `.task-item.is-done .task-copy b` |  | 1 |
+| <a id="u-f26e34c734"></a>L172 | `.task-copy` |  | 5 |
+| <a id="u-b7d7bdf9ea"></a>L173 | `.task-copy b` |  | 4 |
+| <a id="u-bd71b313c6"></a>L174 | `.task-copy small` |  | 2 |
+| <a id="u-5c71a22e92"></a>L175 | `.task-count` |  | 4 |
+| <a id="u-56a120e6fd"></a>L176 | `.task-count b` |  | 3 |
+| <a id="u-63bd48f550"></a>L177 | `.task-count em` |  | 2 |
+| <a id="u-596a2fc236"></a>L178–186 | `.task-reward` |  | 7 |
+| <a id="u-b89cf1c2cc"></a>L187 | `.task-reward div` |  | 3 |
+| <a id="u-6bcb81b68c"></a>L188 | `.task-reward span` |  | 3 |
+| <a id="u-8595609d13"></a>L189 | `.task-reward b` |  | 3 |
+| <a id="u-e16b36f51c"></a>L190 | `.task-reward .btn` |  | 1 |
+
+#### <a id="u-0b78963802"></a>L192–288 · v41：任务难度徽章 / 单项领赏 · 第1部分
+
+任务难度徽章与系统入口网格样式：为简单/中等/困难三档任务提供不同颜色的难度小标签与领赏按钮布局，并定义底部四个玩法系统入口卡片网格 .system-grid。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-7508e9ab47"></a>L193 | `.task-copy b` |  | 3 |
+| <a id="u-25e78d3081"></a>L194 | `.task-diff` |  | 8 |
+| <a id="u-6e3b6672d1"></a>L195 | `.task-diff-1 .task-diff` |  | 2 |
+| <a id="u-52f8649b19"></a>L196 | `.task-diff-2 .task-diff` |  | 2 |
+| <a id="u-9e02a2d776"></a>L197 | `.task-diff-3 .task-diff` |  | 2 |
+| <a id="u-862a33afe2"></a>L198 | `.task-claim` |  | 4 |
+| <a id="u-32f89dc5f3"></a>L199 | `.task-reward-tag` |  | 4 |
+| <a id="u-9cab083a8b"></a>L200 | `.task-claimed` |  | 3 |
+| <a id="u-6ce58df2e1"></a>L201 | `.task-note` |  | 4 |
+| <a id="u-968058e64d"></a>L203–208 | `.system-grid` |  | 4 |
+| <a id="u-d172ea9e9d"></a>L209–226 | `.system-card` |  | 14 |
+| <a id="u-a446ad668c"></a>L227–236 | `.system-card::after` |  | 8 |
+| <a id="u-6389aa42e5"></a>L237–241 | `.system-card:hover` |  | 3 |
+| <a id="u-40c6f055b5"></a>L242 | `.tone-farm` |  | 3 |
+| <a id="u-be986e769c"></a>L243 | `.tone-ranch` |  | 3 |
+| <a id="u-f6d980304f"></a>L244 | `.tone-pond` |  | 3 |
+| <a id="u-758e0e06c4"></a>L245 | `.tone-inn` |  | 3 |
+| <a id="u-17f2fa4486"></a>L246–255 | `.sys-watermark` |  | 8 |
+| <a id="u-5198f6443b"></a>L256 | `.system-card:hover .sys-watermark` |  | 2 |
+| <a id="u-89940200c9"></a>L257 | `.sys-top` |  | 4 |
+| <a id="u-77a089cdc5"></a>L258–267 | `.sys-icon` |  | 8 |
+| <a id="u-12a83148a1"></a>L268 | `.sys-icon .icon` |  | 2 |
+| <a id="u-71674cdec7"></a>L269 | `.sys-index` |  | 4 |
+| <a id="u-9fe4a47d18"></a>L270 | `.sys-arrow` |  | 2 |
+| <a id="u-b3cac3551d"></a>L271 | `.sys-arrow .icon` |  | 2 |
+| <a id="u-6403070bbe"></a>L272 | `.sys-title` |  | 3 |
+| <a id="u-f2cb45a827"></a>L273 | `.sys-title b` |  | 3 |
+| <a id="u-a35787e37e"></a>L274 | `.sys-title small` |  | 3 |
+| <a id="u-e26aa2787b"></a>L275 | `.sys-desc` |  | 4 |
+| <a id="u-f5562bc149"></a>L276 | `.sys-meta` |  | 3 |
+| <a id="u-de7213085d"></a>L277–287 | `.sys-status` |  | 9 |
+| <a id="u-83bb41fd90"></a>L288 | `.sys-status i` |  | 6 |
+
+#### <a id="u-a4c0087d31"></a>L290–328 · v41：任务难度徽章 / 单项领赏 · 第2部分
+
+底部玩法循环提示横带样式：定义总览页底部的循环玩法说明条 .loop-band（三栏网格布局、圆角细金边框与柔和径向底光）和左侧标题区样式。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-550972368b"></a>L290–302 | `.loop-band` |  | 9 |
+| <a id="u-7ac023576b"></a>L303 | `.loop-band-title` |  | 3 |
+| <a id="u-47cae599e4"></a>L304 | `.loop-band-title .panel-kicker` |  | 1 |
+| <a id="u-494e299d73"></a>L305 | `.loop-band-title b` |  | 3 |
+| <a id="u-aa1209d644"></a>L306 | `.loop-flow` |  | 5 |
+| <a id="u-728cb31d31"></a>L307–316 | `.loop-step` |  | 8 |
+| <a id="u-375f279e46"></a>L317 | `.loop-step i` |  | 4 |
+| <a id="u-e1272cb86f"></a>L318 | `.loop-step b` |  | 3 |
+| <a id="u-275f7302e7"></a>L319 | `.loop-step em` |  | 3 |
+| <a id="u-ab1969b82a"></a>L320 | `.loop-link` |  | 2 |
+| <a id="u-f4014d7186"></a>L321 | `.loop-link .icon` |  | 2 |
+| <a id="u-fda260ab9e"></a>L322–328 | `.loop-band p` |  | 5 |
+
+### `public/_v024/minigames/pass/farm/css/pond.css` <a id="f-5a470d4c2c"></a>
+
+> 鱼塘页样式表（farm/css/pond.css）：定义鱼塘页三列水塘卡片、水波视觉区、鱼类图标与产量倒计时、水质进度条、撒食/增氧/起网按钮以及右侧鱼苗行和塘口升级面板样式。
+
+- 类型 css · 182 行 · 6,804 字节 · blob `8c221512d9` · 解析：postcss · 索引单元 64
+
+#### <a id="u-8508c7011f"></a>L1–110 · (文件开头) · 第1部分
+
+鱼塘页样式首段：定义鱼塘页左右布局 .pond-layout（主塘区 + 328px 侧栏）与三列鱼塘卡片网格 .pond-grid 的基础排布。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-ffc3dec950"></a>L1–6 | `.pond-layout` |  | 4 |
+| <a id="u-60490e5ca5"></a>L7 | `.pond-side` |  | 3 |
+| <a id="u-4de16c52d2"></a>L8 | `.pond-board .panel-head` |  | 1 |
+| <a id="u-20aa46622b"></a>L10–15 | `.pond-grid` |  | 4 |
+| <a id="u-43458ac9f5"></a>L16–27 | `.pond-card` |  | 8 |
+| <a id="u-0534572198"></a>L28 | `.pond-card:hover` |  | 2 |
+| <a id="u-8369236ca9"></a>L29 | `.pond-top` |  | 6 |
+| <a id="u-c28f7f2b66"></a>L30 | `.pond-no` |  | 3 |
+| <a id="u-c0e65ded3d"></a>L31–41 | `.pond-badge` |  | 9 |
+| <a id="u-6d8f432d57"></a>L42–54 | `.pond-water` |  | 8 |
+| <a id="u-041c8dad8b"></a>L55–65 | `.pond-water::before` |  | 9 |
+| <a id="u-ec883629de"></a>L66–77 | `.pond-water::after` |  | 10 |
+| <a id="u-d607533eef"></a>L78–88 | `.water-glint` |  | 9 |
+| <a id="u-cd9cb4708e"></a>L89–97 | `.fish-school` |  | 7 |
+| <a id="u-1dff1ea7b2"></a>L98–106 | `.school-fish` |  | 7 |
+| <a id="u-76bb4c583f"></a>L107 | `.school-fish.f1` |  | 1 |
+| <a id="u-bd3688ae54"></a>L108 | `.school-fish.f2` |  | 2 |
+| <a id="u-65b8148fbc"></a>L109 | `.school-fish.f3` |  | 2 |
+| <a id="u-5a05159507"></a>L110 | `.fish-school-empty` |  | 1 |
+
+#### <a id="u-4369764784"></a>L111–182 · (文件开头) · 第2部分
+
+鱼塘信息卡与水质条样式段：定义鱼塘卡片内标题、产出倒计时文字、进度条以及水质数值条（青绿渐变水条 .water-meter）和底部操作按钮排列。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-4147c66285"></a>L111 | `.fish-school-empty .icon` |  | 3 |
+| <a id="u-7be97745d9"></a>L113 | `.pond-info` |  | 2 |
+| <a id="u-eb5f5a6db8"></a>L114 | `.pond-info h3` |  | 6 |
+| <a id="u-6b242712cc"></a>L115 | `.pond-info h3 small` |  | 3 |
+| <a id="u-d2de32fe68"></a>L116 | `.pond-info p` |  | 5 |
+| <a id="u-3f0596b6de"></a>L117 | `.pond-output` |  | 7 |
+| <a id="u-8979451417"></a>L118 | `.pond-output [data-pond-time]` |  | 3 |
+| <a id="u-82dac21e56"></a>L119 | `.pond-info > .meter` |  | 2 |
+| <a id="u-a31a16ae5b"></a>L120 | `.water-line` |  | 6 |
+| <a id="u-8cdf2c9c7b"></a>L121 | `.water-label` |  | 1 |
+| <a id="u-7811a5788a"></a>L122 | `.water-meter` |  | 2 |
+| <a id="u-1c2873edaa"></a>L123 | `.water-meter > i` |  | 1 |
+| <a id="u-ea41e83e3f"></a>L124 | `.water-line b` |  | 4 |
+| <a id="u-46b414c48d"></a>L125 | `.pond-actions` |  | 3 |
+| <a id="u-8b0b4f953b"></a>L126 | `.pond-actions .btn` |  | 4 |
+| <a id="u-39e32c13ac"></a>L127 | `.pond-actions .btn .icon` |  | 2 |
+| <a id="u-4cc57de3a9"></a>L129 | `.pond-ready` |  | 2 |
+| <a id="u-d7667ab64a"></a>L130 | `.pond-ready .pond-badge` |  | 3 |
+| <a id="u-047742a7d6"></a>L131 | `.pond-empty` |  | 3 |
+| <a id="u-2655f17df5"></a>L132 | `.pond-water-empty` |  | 1 |
+| <a id="u-02a902dc2f"></a>L133 | `.pond-empty .pond-info` |  | 1 |
+| <a id="u-632d6034fc"></a>L134 | `.pond-empty .pond-info h3` |  | 2 |
+| <a id="u-c5b0f17f41"></a>L135 | `.pond-empty .pond-actions` |  | 1 |
+| <a id="u-a99c131c63"></a>L136 | `.pond-empty .pond-actions .btn` |  | 1 |
+| <a id="u-bdbde4f4d4"></a>L138 | `.pond-summary` |  | 1 |
+| <a id="u-c43ee32fb7"></a>L139 | `.catch-row` |  | 3 |
+| <a id="u-a18cdea5dc"></a>L140–152 | `.catch-chip` |  | 11 |
+| <a id="u-875f327b51"></a>L153 | `.catch-chip .glyph-token` |  | 4 |
+| <a id="u-46ffd18438"></a>L154 | `.catch-chip b` |  | 3 |
+| <a id="u-1e883d4af4"></a>L155 | `.catch-chip em` |  | 5 |
+| <a id="u-97c266c507"></a>L157 | `.fry-list` |  | 4 |
+| <a id="u-fb5753ee44"></a>L158–169 | `.fry-row` |  | 10 |
+| <a id="u-f7be254adc"></a>L170 | `.fry-row:hover` |  | 2 |
+| <a id="u-3388303085"></a>L171 | `.fry-row.is-selected` |  | 2 |
+| <a id="u-26c87d08bb"></a>L172 | `.fry-row.is-locked` |  | 2 |
+| <a id="u-e10d796d47"></a>L173 | `.fry-badge` |  | 4 |
+| <a id="u-11d37ab8d5"></a>L174 | `.fry-copy` |  | 5 |
+| <a id="u-ddc4a2319f"></a>L175 | `.fry-copy b` |  | 3 |
+| <a id="u-3fa03127a8"></a>L176 | `.fry-copy small` |  | 2 |
+| <a id="u-03fed1f7ac"></a>L177 | `.fry-price` |  | 3 |
+| <a id="u-d9e8fc81a4"></a>L179–182 | `@keyframes fishFloat` |  | 2 条子规则 |
+| <a id="u-627178056b"></a>L180 | `0%, 100%` | `@keyframes fishFloat` | 1 |
+| <a id="u-93f174810c"></a>L181 | `50%` | `@keyframes fishFloat` | 1 |
+
+### `public/_v024/minigames/pass/farm/css/process.css` <a id="f-907c28e674"></a>
+
+> 加工台独立页样式表（farm/css/process.css）：定义加工台双栏网格、顶部规则说明条、正在批量生产卡片与进度流、排队工单列表及高级优先/普通标签胶囊、右侧原料排产卡片行的黑金墨绿视觉。
+
+- 类型 css · 74 行 · 5,084 字节 · blob `edf3c0638f` · 解析：postcss · 索引单元 53
+
+#### <a id="u-2821bb9b43"></a>L1–74 · 加工台独立页面样式：黑金墨绿主题，信息层级清晰
+
+加工台独立页样式首段：定义加工台双栏网格布局 .process-layout、顶部黑金规则说明条 .process-rule-bar 与空闲状态的图标提示块样式。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-a77b1a201a"></a>L2 | `.process-layout` |  | 4 |
+| <a id="u-39e661e4a1"></a>L4–9 | `.process-rule-bar` |  | 10 |
+| <a id="u-1a67ef29fe"></a>L10 | `.process-rule-bar span::before` |  | 2 |
+| <a id="u-7fe8ba2ad4"></a>L12 | `.process-idle` |  | 3 |
+| <a id="u-be709c4525"></a>L13 | `.process-idle-ico` |  | 3 |
+| <a id="u-a73b67d1a7"></a>L14 | `.process-idle b` |  | 4 |
+| <a id="u-768206f849"></a>L15 | `.process-idle p` |  | 3 |
+| <a id="u-3a765ab583"></a>L17–20 | `.running-card` |  | 4 |
+| <a id="u-262208d184"></a>L21 | `.running-head` |  | 4 |
+| <a id="u-cfb0e06480"></a>L22 | `.running-total` |  | 2 |
+| <a id="u-c389260089"></a>L24–27 | `.prio-badge` |  | 9 |
+| <a id="u-fb3d58cfbf"></a>L28 | `.prio-badge.run` |  | 2 |
+| <a id="u-86fe6a6eba"></a>L29 | `.prio-badge.plain` |  | 2 |
+| <a id="u-0ebac48f95"></a>L31 | `.running-flow` |  | 5 |
+| <a id="u-8ed51ca352"></a>L32 | `.flow-node` |  | 9 |
+| <a id="u-eadf97cf86"></a>L33 | `.flow-node b` |  | 2 |
+| <a id="u-9948d60cd6"></a>L34 | `.flow-node small` |  | 2 |
+| <a id="u-e6edc51619"></a>L35 | `.flow-node.out` |  | 1 |
+| <a id="u-875c8f606c"></a>L36 | `.flow-token` |  | 2 |
+| <a id="u-2d2d72c8a6"></a>L37 | `.flow-arrow` |  | 2 |
+| <a id="u-30b79e9534"></a>L39 | `.process-meter` |  | 4 |
+| <a id="u-db702da2b7"></a>L40 | `.process-meter i` |  | 5 |
+| <a id="u-5e9777a210"></a>L41 | `.process-line` |  | 8 |
+| <a id="u-0942db0b30"></a>L42 | `.process-line b` |  | 2 |
+| <a id="u-c85348920e"></a>L43 | `.process-guarantee` |  | 3 |
+| <a id="u-8b1995f92f"></a>L45 | `.queue-head` |  | 8 |
+| <a id="u-465065351d"></a>L46 | `.queue-head span` |  | 2 |
+| <a id="u-9d7ee9b94e"></a>L47 | `.queue-list` |  | 3 |
+| <a id="u-b15dea13be"></a>L48 | `.queue-item` |  | 5 |
+| <a id="u-4bf1340a35"></a>L49 | `.queue-pos` |  | 10 |
+| <a id="u-02a21be95f"></a>L50 | `.queue-main` |  | 2 |
+| <a id="u-f4fde4aceb"></a>L51 | `.queue-main b` |  | 3 |
+| <a id="u-45a9fbe1d1"></a>L52 | `.queue-main small` |  | 2 |
+| <a id="u-60adb1b095"></a>L53 | `.queue-time` |  | 4 |
+| <a id="u-77493606a8"></a>L55 | `.process-rec-note` |  | 5 |
+| <a id="u-ac16b5c1f1"></a>L56 | `.rec-list` |  | 3 |
+| <a id="u-72329e9e5c"></a>L57 | `.rec-row` |  | 2 |
+| <a id="u-6c00df3863"></a>L58 | `.rec-row:first-child` |  | 1 |
+| <a id="u-9d3e91e850"></a>L59 | `.rec-top` |  | 3 |
+| <a id="u-b54128d09a"></a>L60 | `.rec-copy` |  | 2 |
+| <a id="u-14b16f2220"></a>L61 | `.rec-copy b` |  | 3 |
+| <a id="u-94cc3505fb"></a>L62 | `.rec-copy b em` |  | 4 |
+| <a id="u-c331933ef3"></a>L63 | `.rec-copy small` |  | 2 |
+| <a id="u-e257027518"></a>L64 | `.rec-tags` |  | 4 |
+| <a id="u-30879c6b3a"></a>L65 | `.tag-pill` |  | 5 |
+| <a id="u-b8602faadd"></a>L66 | `.tag-pill.p` |  | 3 |
+| <a id="u-9c019316c5"></a>L67 | `.tag-pill.f` |  | 3 |
+| <a id="u-4a95b71873"></a>L68 | `.tag-pill.n` |  | 2 |
+| <a id="u-e98454cfe1"></a>L69 | `.rec-btns` |  | 5 |
+| <a id="u-506d517fd6"></a>L70 | `.rec-btns .btn` |  | 2 |
+| <a id="u-bd827300a6"></a>L72–74 | `@media (max-width: 960px)` |  | 1 条子规则 |
+| <a id="u-9d18450c56"></a>L73 | `.process-layout` | `@media (max-width: 960px)` | 1 |
+
+### `public/_v024/minigames/pass/farm/css/ranch.css` <a id="f-61f80bc776"></a>
+
+> 牧场与合并养殖样式表（farm/css/ranch.css）：定义旧牧场畜栏卡片网格与幼崽商店列表样式，以及合并养殖页（lv- 前缀）陆养与水产混合卡片网格、品种选择行和紧凑高度规则。
+
+- 类型 css · 286 行 · 12,047 字节 · blob `9de91981e7` · 解析：postcss · 索引单元 128
+
+#### <a id="u-522ce8b4dd"></a>L1–110 · (文件开头) · 第1部分
+
+牧场页样式首段：定义牧场页左右网格布局 .ranch-layout（主栏舍区 + 328px 侧栏）与两列畜栏卡片网格 .pen-grid。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-ede9f62fba"></a>L1–6 | `.ranch-layout` |  | 4 |
+| <a id="u-d72ae43526"></a>L7 | `.ranch-side` |  | 3 |
+| <a id="u-0f3f3e26b1"></a>L8 | `.ranch-board .panel-head` |  | 1 |
+| <a id="u-71effe6bb2"></a>L10–15 | `.pen-grid` |  | 4 |
+| <a id="u-56df72b4ae"></a>L16–29 | `.pen-card` |  | 10 |
+| <a id="u-db9d8cc3b9"></a>L30 | `.pen-card:hover` |  | 2 |
+| <a id="u-766cd39455"></a>L31 | `.pen-head` |  | 5 |
+| <a id="u-ddf2f22d54"></a>L32 | `.pen-no` |  | 3 |
+| <a id="u-a40adfcc16"></a>L33–43 | `.pen-badge` |  | 9 |
+| <a id="u-54fdbc564d"></a>L44 | `.pen-main` |  | 4 |
+| <a id="u-b145ede435"></a>L45–58 | `.pen-art` |  | 10 |
+| <a id="u-7a87057c70"></a>L59–65 | `.pen-art::before` |  | 5 |
+| <a id="u-379edd134f"></a>L66–74 | `.pen-art .creature-badge` |  | 7 |
+| <a id="u-80497e6d12"></a>L75 | `.pen-art .creature-badge::before` |  | 2 |
+| <a id="u-94cdafc25b"></a>L76–87 | `.pen-fence` |  | 10 |
+| <a id="u-1e3be23afc"></a>L88–98 | `.pen-hay` |  | 9 |
+| <a id="u-723c5c8185"></a>L99–105 | `.pen-art-empty` |  | 5 |
+| <a id="u-344f0d3823"></a>L106 | `.pen-art-empty .icon` |  | 2 |
+| <a id="u-dfe840da7c"></a>L108 | `.pen-info` |  | 2 |
+| <a id="u-f89c21bb22"></a>L109 | `.pen-info h3` |  | 3 |
+| <a id="u-4297b83d99"></a>L110 | `.pen-info p` |  | 4 |
+
+#### <a id="u-056cf33d34"></a>L111–215 · (文件开头) · 第2部分
+
+畜栏产出与底部操作样式段：定义畜栏卡片内产出数量/倒计时行 .pen-output、进度条以及栏位信息行与底部按钮区的排布。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-aa076b11d5"></a>L111–119 | `.pen-output` |  | 7 |
+| <a id="u-9440504616"></a>L120 | `.pen-time` |  | 3 |
+| <a id="u-cbbeb28c75"></a>L121 | `.pen-meter` |  | 2 |
+| <a id="u-e5f826e341"></a>L122 | `.pen-line` |  | 4 |
+| <a id="u-98a7b74d71"></a>L123–131 | `.pen-foot` |  | 7 |
+| <a id="u-ae032c0d93"></a>L132–142 | `.pen-clean` |  | 9 |
+| <a id="u-5aa104ff5b"></a>L143 | `.pen-clean:hover` |  | 1 |
+| <a id="u-28ae0687f6"></a>L144 | `.pen-clean:disabled` |  | 2 |
+| <a id="u-3d5f8d9205"></a>L145 | `.pen-clean .icon` |  | 3 |
+| <a id="u-f0c21852d4"></a>L146 | `.pen-clean .meter` |  | 4 |
+| <a id="u-41cd411ccc"></a>L147 | `.pen-clean .meter b` |  | 1 |
+| <a id="u-4082bbe507"></a>L148 | `.pen-actions` |  | 5 |
+| <a id="u-cd87ceb4e6"></a>L149 | `.pen-actions .btn` |  | 3 |
+| <a id="u-ccb0841246"></a>L150 | `.pen-actions .btn .icon` |  | 2 |
+| <a id="u-09c533013d"></a>L151 | `.pen-wait` |  | 5 |
+| <a id="u-e2d6465066"></a>L152 | `.pen-wait .icon` |  | 2 |
+| <a id="u-22fa162500"></a>L154 | `.pen-ready` |  | 2 |
+| <a id="u-6c74871292"></a>L155 | `.pen-ready .pen-badge` |  | 3 |
+| <a id="u-0d521f2555"></a>L156 | `.pen-ready .pen-time` |  | 1 |
+| <a id="u-abca25e2f5"></a>L157 | `.pen-producing .pen-badge` |  | 3 |
+| <a id="u-c92fbf1b4c"></a>L158 | `.pen-hungry` |  | 2 |
+| <a id="u-1f216e480f"></a>L159 | `.pen-hungry .pen-badge` |  | 3 |
+| <a id="u-23dbf735bb"></a>L160–165 | `.pen-empty` |  | 4 |
+| <a id="u-e40f8d06fd"></a>L166 | `.pen-empty .pen-main` |  | 1 |
+| <a id="u-864e4ba535"></a>L167 | `.pen-empty .pen-info h3` |  | 2 |
+| <a id="u-42deeb2d0a"></a>L168 | `.pen-empty .pen-foot` |  | 1 |
+| <a id="u-ce77d61abe"></a>L169 | `.pen-empty-note` |  | 5 |
+| <a id="u-a665d69c23"></a>L170 | `.pen-empty-note .icon` |  | 3 |
+| <a id="u-0c535956e1"></a>L172 | `.ranch-summary` |  | 1 |
+| <a id="u-615614266e"></a>L173 | `.ranch-level` |  | 4 |
+| <a id="u-2b8665e9bd"></a>L174 | `.ranch-level b` |  | 3 |
+| <a id="u-632bba397c"></a>L175 | `.ranch-level span` |  | 2 |
+| <a id="u-7cf855625a"></a>L176–183 | `.ranch-facts` |  | 6 |
+| <a id="u-05b2a13ce8"></a>L184 | `.ranch-facts span` |  | 3 |
+| <a id="u-bd194d336a"></a>L185 | `.ranch-facts em` |  | 3 |
+| <a id="u-ca5247b68b"></a>L186 | `.ranch-facts b` |  | 3 |
+| <a id="u-11f4392d2e"></a>L188 | `.stock-list` |  | 4 |
+| <a id="u-17f5a03b36"></a>L189–200 | `.stock-row` |  | 10 |
+| <a id="u-62cb363a69"></a>L201 | `.stock-row:hover` |  | 2 |
+| <a id="u-a786a4ea52"></a>L202 | `.stock-row.is-disabled` |  | 2 |
+| <a id="u-5826ce2467"></a>L203 | `.stock-row.is-disabled:hover` |  | 2 |
+| <a id="u-5f9d78550f"></a>L204–210 | `.stock-badge` |  | 5 |
+| <a id="u-01d09a5596"></a>L211 | `.stock-badge::before` |  | 2 |
+| <a id="u-2912baa058"></a>L212 | `.stock-copy` |  | 5 |
+| <a id="u-09102b3284"></a>L213 | `.stock-copy b` |  | 3 |
+| <a id="u-62dd1c18d3"></a>L214 | `.stock-copy small` |  | 2 |
+| <a id="u-e50725a2c4"></a>L215 | `.stock-go` |  | 3 |
+
+#### <a id="u-77f6196f3b"></a>L216–235 · (文件开头) · 第3部分
+
+牧场商店底部与提示卡样式：定义牧场幼崽商店底部说明条 .ranch-shop-foot 以及侧栏提示卡片 .tip-card 的圆角边框与横向图标排版。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-06b6a71d4b"></a>L216–221 | `.ranch-shop-foot` |  | 4 |
+| <a id="u-449c06738f"></a>L223–231 | `.tip-card` |  | 7 |
+| <a id="u-2980b8bd4a"></a>L232 | `.tip-card > .icon` |  | 4 |
+| <a id="u-2828154fdb"></a>L233 | `.tip-card div` |  | 3 |
+| <a id="u-9e15ba8724"></a>L234 | `.tip-card b` |  | 3 |
+| <a id="u-ae5bae0ee1"></a>L235 | `.tip-card span` |  | 3 |
+
+#### <a id="u-cd28a1fd94"></a>L237–272 · 合并养殖页：统一槽位网格与简洁卡片
+
+合并养殖页卡片网格样式：定义合并后的养殖页布局 .lv-layout、三列槽位网格 .lv-grid、陆畜与鱼池两类卡片的配色区分以及饥饿/可收状态角标颜色。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-5de64a15a8"></a>L238 | `.lv-layout` |  | 4 |
+| <a id="u-4f787b9f37"></a>L239 | `.lv-grid` |  | 4 |
+| <a id="u-627b010120"></a>L240 | `.lv-card` |  | 8 |
+| <a id="u-b5027f9362"></a>L241 | `.lv-card.pond-card` |  | 2 |
+| <a id="u-455d7d90ee"></a>L242 | `.lv-card.lv-empty` |  | 2 |
+| <a id="u-1085d93a56"></a>L243 | `.lv-top` |  | 5 |
+| <a id="u-039a2b9ae3"></a>L244 | `.lv-kind` |  | 4 |
+| <a id="u-f114876285"></a>L245 | `.lv-kind.land` |  | 2 |
+| <a id="u-69cf5da492"></a>L246 | `.lv-kind.fish` |  | 2 |
+| <a id="u-bf043696fa"></a>L247 | `.lv-badge.is-ready` |  | 2 |
+| <a id="u-d0581d8e44"></a>L248 | `.lv-badge.is-hungry` |  | 2 |
+| <a id="u-f554a8b7ed"></a>L249 | `.lv-hero` |  | 3 |
+| <a id="u-a8e320fd82"></a>L250 | `.lv-art` |  | 3 |
+| <a id="u-a8fd7f57f6"></a>L251 | `.lv-title h3` |  | 3 |
+| <a id="u-d0cbb58e24"></a>L252 | `.lv-title p` |  | 3 |
+| <a id="u-afaea9d5ec"></a>L253 | `.lv-meter` |  | 3 |
+| <a id="u-c8016f9b42"></a>L254 | `.lv-meter .meter` |  | 1 |
+| <a id="u-b9f393ba9d"></a>L255 | `.lv-meter span` |  | 5 |
+| <a id="u-d0a807070b"></a>L256 | `.lv-sub` |  | 2 |
+| <a id="u-2903fef3bb"></a>L257 | `.lv-actions` |  | 3 |
+| <a id="u-75624e5cdd"></a>L258 | `.lv-actions .btn:first-child` |  | 1 |
+| <a id="u-4f878d7518"></a>L259 | `.lv-empty-copy b` |  | 2 |
+| <a id="u-70cb87914c"></a>L260 | `.lv-empty-copy p` |  | 3 |
+| <a id="u-0d9762d607"></a>L261 | `.lv-stats` |  | 4 |
+| <a id="u-03ad274d94"></a>L262 | `.lv-stat` |  | 4 |
+| <a id="u-d99c869675"></a>L263 | `.lv-stat b` |  | 3 |
+| <a id="u-2990cd9d6e"></a>L264 | `.lv-stat small` |  | 2 |
+| <a id="u-55c4dd7032"></a>L265 | `.lv-mt` |  | 1 |
+| <a id="u-3b7c68194b"></a>L266 | `.lv-simplify-note` |  | 5 |
+| <a id="u-f13777a0d2"></a>L267 | `.lv-buy-group` |  | 1 |
+| <a id="u-1e9211bd1c"></a>L268 | `.lv-group-title` |  | 4 |
+| <a id="u-66a50a5e8a"></a>L269 | `.lv-expand-row` |  | 3 |
+| <a id="u-3d87a3d455"></a>L270 | `.lv-expand-row .btn` |  | 1 |
+| <a id="u-9ce9181409"></a>L271 | `@media (max-width: 1280px)` |  | 1 条子规则 |
+| <a id="u-7842c12876"></a>L271 | `.lv-grid` | `@media (max-width: 1280px)` | 1 |
+| <a id="u-a1cf868474"></a>L272 | `@media (max-width: 960px)` |  | 1 条子规则 |
+| <a id="u-ad09ab7b16"></a>L272 | `.lv-layout` | `@media (max-width: 960px)` | 1 |
+
+#### <a id="u-f669451c91"></a>L274–286 · 合并养殖页精修：卡片高度自然紧凑，不被旧牧场/鱼塘 min-height 撑高
+
+合并养殖页精修样式：取消卡片旧最小高度限制使其自然紧凑包裹，并定义品种选择行 .lv-opt 的悬停、选中高亮与禁用半透明状态及价格文字样式。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-945da6dac2"></a>L275 | `.lv-grid` |  | 1 |
+| <a id="u-dc24061814"></a>L276 | `.lv-grid .lv-card, .lv-grid .pen-card, .lv-grid .pond-card, .lv-card.lv-empty` |  | 5 |
+| <a id="u-69c2e92c60"></a>L277 | `.lv-card .lv-actions` |  | 1 |
+| <a id="u-a63894f3ec"></a>L278 | `.lv-opt` |  | 11 |
+| <a id="u-c0b3601e93"></a>L279 | `.lv-opt:hover:not([disabled])` |  | 2 |
+| <a id="u-1d9883c6e1"></a>L280 | `.lv-opt.is-selected` |  | 2 |
+| <a id="u-5a416bfa33"></a>L281 | `.lv-opt[disabled]` |  | 2 |
+| <a id="u-e988db4f67"></a>L282 | `.lv-opt-ico` |  | 3 |
+| <a id="u-c94edc60cb"></a>L283 | `.lv-opt-txt` |  | 5 |
+| <a id="u-570b3c3731"></a>L284 | `.lv-opt-txt b` |  | 3 |
+| <a id="u-f4162d787e"></a>L285 | `.lv-opt-txt small` |  | 3 |
+| <a id="u-00aa77a697"></a>L286 | `.lv-opt-price` |  | 4 |
+
+### `public/_v024/minigames/pass/farm/css/responsive.css` <a id="f-ea88775ab2"></a>
+
+> 农庄响应式断点样式表（farm/css/responsive.css）：包含 1260/1100/960/720/420px 等多档媒体查询——在平板与手机上把左侧栏移到底部横向导航、压缩顶栏与网格列数、调整菜单内滚和字号以保证小屏不溢出。
+
+- 类型 css · 235 行 · 10,674 字节 · blob `e541a91d18` · 解析：postcss · 索引单元 188
+
+#### <a id="u-2eaac47b46"></a>L1–52 · (文件开头) · 第1部分
+
+响应式断点样式首段：针对 1260px、1100px、960px 三档屏幕宽度收窄顶栏与品牌宽度、隐藏中央状态条，并在平板宽度下把左侧导航改为底部横向栏。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-2daaabf8c1"></a>L1–4 | `@media (max-width: 1260px)` |  | 2 条子规则 |
+| <a id="u-deb467eccd"></a>L2 | `.brand` | `@media (max-width: 1260px)` | 1 |
+| <a id="u-47750c0ecd"></a>L3 | `.topbar-center` | `@media (max-width: 1260px)` | 1 |
+| <a id="u-4e6f2889f0"></a>L6–10 | `@media (max-width: 1100px)` |  | 3 条子规则 |
+| <a id="u-825e58aef9"></a>L7 | `.topbar-center` | `@media (max-width: 1100px)` | 1 |
+| <a id="u-6a3b0733f9"></a>L8 | `.hero-grid` | `@media (max-width: 1100px)` | 1 |
+| <a id="u-1706c0e6e9"></a>L9 | `.system-card` | `@media (max-width: 1100px)` | 1 |
+| <a id="u-26097fb7ef"></a>L12–52 | `@media (max-width: 960px)` |  | 20 条子规则 |
+| <a id="u-6b70bb00b3"></a>L13 | `:root` | `@media (max-width: 960px)` | 2 |
+| <a id="u-bcb96406ed"></a>L14 | `.topbar` | `@media (max-width: 960px)` | 2 |
+| <a id="u-edeca0965c"></a>L15 | `.brand` | `@media (max-width: 960px)` | 1 |
+| <a id="u-9703e7471a"></a>L16–30 | `.rail` | `@media (max-width: 960px)` | 13 |
+| <a id="u-4563014c1f"></a>L31 | `.rail-nav` | `@media (max-width: 960px)` | 4 |
+| <a id="u-17368b9c1c"></a>L32 | `.rail-item` | `@media (max-width: 960px)` | 6 |
+| <a id="u-894301803b"></a>L33 | `.rail-ico .icon` | `@media (max-width: 960px)` | 2 |
+| <a id="u-0b600e9eff"></a>L34 | `.rail-item.is-active::before` | `@media (max-width: 960px)` | 6 |
+| <a id="u-45291622e4"></a>L35 | `.rail-foot` | `@media (max-width: 960px)` | 1 |
+| <a id="u-27104c0da3"></a>L36–41 | `.workspace` | `@media (max-width: 960px)` | 4 |
+| <a id="u-891293f59a"></a>L42 | `.farm-layout, .ranch-layout, .pond-layout, .inn-layout` | `@media (max-width: 960px)` | 1 |
+| <a id="u-8f985137e6"></a>L43 | `.farm-side, .ranch-side, .pond-side, .inn-side` | `@media (max-width: 960px)` | 3 |
+| <a id="u-1864a81ba1"></a>L44 | `.farm-notes, .ranch-side .tip-card, .pond-side .tip-card` | `@media (max-width: 960px)` | 1 |
+| <a id="u-d4a3ee0bfa"></a>L45 | `.hero-grid` | `@media (max-width: 960px)` | 1 |
+| <a id="u-8f55f4e914"></a>L46 | `.task-panel` | `@media (max-width: 960px)` | 1 |
+| <a id="u-99a596440f"></a>L47 | `.system-grid` | `@media (max-width: 960px)` | 1 |
+| <a id="u-d04a3eec19"></a>L48 | `.profile-copy` | `@media (max-width: 960px)` | 1 |
+| <a id="u-bcf75b10e5"></a>L49 | `.top-profile` | `@media (max-width: 960px)` | 1 |
+| <a id="u-dd8f027a70"></a>L50 | `.inn-slots` | `@media (max-width: 960px)` | 1 |
+| <a id="u-ec1faa86d2"></a>L51 | `.guest-figure` | `@media (max-width: 960px)` | 1 |
+
+#### <a id="u-de55e81f8d"></a>L54–183 · (文件开头) · 第2部分
+
+中小屏综合响应式规则：在不超过 720px 宽度下进一步压缩顶栏按钮与品牌尺寸、隐藏副标题与部分文字标签、单列显示气候信息并收紧操作区间距。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-b086e68d78"></a>L54–183 | `@media (max-width: 720px)` |  | 110 条子规则 |
+| <a id="u-242b8e2792"></a>L55 | `.topbar` | `@media (max-width: 720px)` | 2 |
+| <a id="u-2cca6aeb04"></a>L56 | `.brand` | `@media (max-width: 720px)` | 1 |
+| <a id="u-fc2c24d2d0"></a>L57 | `.brand-mark` | `@media (max-width: 720px)` | 4 |
+| <a id="u-15698e71b7"></a>L58 | `.brand-copy b` | `@media (max-width: 720px)` | 1 |
+| <a id="u-b4bbfe72b7"></a>L59 | `.brand-copy small` | `@media (max-width: 720px)` | 1 |
+| <a id="u-c77e28091a"></a>L60 | `.top-btn` | `@media (max-width: 720px)` | 1 |
+| <a id="u-a87f149800"></a>L61 | `.top-btn em` | `@media (max-width: 720px)` | 1 |
+| <a id="u-b5db585de0"></a>L62 | `.climate-grid` | `@media (max-width: 720px)` | 1 |
+| <a id="u-0063384a7d"></a>L63 | `.climate-card` | `@media (max-width: 720px)` | 1 |
+| <a id="u-8ceda2993f"></a>L64 | `.fullscreen-btn` | `@media (max-width: 720px)` | 2 |
+| <a id="u-ded7c3d452"></a>L65 | `.fullscreen-btn .icon` | `@media (max-width: 720px)` | 2 |
+| <a id="u-121aefb8a1"></a>L66 | `.top-profile` | `@media (max-width: 720px)` | 1 |
+| <a id="u-98137237e7"></a>L67 | `.top-coin` | `@media (max-width: 720px)` | 2 |
+| <a id="u-f18b29a401"></a>L68 | `.top-coin-label` | `@media (max-width: 720px)` | 1 |
+| <a id="u-b0f77a7dd6"></a>L69 | `.topbar-actions` | `@media (max-width: 720px)` | 1 |
+| <a id="u-73ba25df74"></a>L70 | `.top-badge` | `@media (max-width: 720px)` | 2 |
+| <a id="u-be5774606f"></a>L71 | `.workspace` | `@media (max-width: 720px)` | 1 |
+| <a id="u-f99b5b98dd"></a>L72 | `.view-head` | `@media (max-width: 720px)` | 4 |
+| <a id="u-70fb335b7d"></a>L73 | `.page-title` | `@media (max-width: 720px)` | 1 |
+| <a id="u-64186a3a65"></a>L74 | `.page-sub` | `@media (max-width: 720px)` | 2 |
+| <a id="u-4ad9edbb97"></a>L75 | `.eyebrow` | `@media (max-width: 720px)` | 3 |
+| <a id="u-7a73165682"></a>L76 | `.head-stats` | `@media (max-width: 720px)` | 3 |
+| <a id="u-2975dec642"></a>L77 | `.stat-chip` | `@media (max-width: 720px)` | 4 |
+| <a id="u-eb465eea51"></a>L78 | `.stat-chip em` | `@media (max-width: 720px)` | 1 |
+| <a id="u-8ae2b25a51"></a>L79 | `.stat-chip b` | `@media (max-width: 720px)` | 1 |
+| <a id="u-7a1860fee0"></a>L80 | `.title-seal` | `@media (max-width: 720px)` | 2 |
+| <a id="u-91b1c6d2cb"></a>L82 | `.map-card` | `@media (max-width: 720px)` | 3 |
+| <a id="u-a4d848871e"></a>L83 | `.map-head` | `@media (max-width: 720px)` | 2 |
+| <a id="u-52ae38a24c"></a>L84 | `.map-head h2` | `@media (max-width: 720px)` | 1 |
+| <a id="u-8b78db7126"></a>L85 | `.map-head p` | `@media (max-width: 720px)` | 2 |
+| <a id="u-5fd18b03fa"></a>L86 | `.map-pin` | `@media (max-width: 720px)` | 2 |
+| <a id="u-7ef0dec2cc"></a>L87 | `.pin-dot` | `@media (max-width: 720px)` | 2 |
+| <a id="u-b41002f524"></a>L88 | `.pin-dot .icon` | `@media (max-width: 720px)` | 2 |
+| <a id="u-22256e4404"></a>L89 | `.pin-copy b` | `@media (max-width: 720px)` | 2 |
+| <a id="u-55c70dcb90"></a>L90 | `.pin-copy em` | `@media (max-width: 720px)` | 1 |
+| <a id="u-e1ab50e197"></a>L91 | `.pin-farm` | `@media (max-width: 720px)` | 2 |
+| <a id="u-f9c3674e48"></a>L92 | `.pin-ranch` | `@media (max-width: 720px)` | 2 |
+| <a id="u-019cb00ed5"></a>L93 | `.pin-pond` | `@media (max-width: 720px)` | 2 |
+| <a id="u-ce58ca0dae"></a>L94 | `.pin-inn` | `@media (max-width: 720px)` | 2 |
+| <a id="u-462d7a019e"></a>L95 | `.map-caption` | `@media (max-width: 720px)` | 1 |
+| <a id="u-e8715b487d"></a>L96 | `.task-panel` | `@media (max-width: 720px)` | 2 |
+| <a id="u-89db143e6d"></a>L97 | `.task-panel .panel-title` | `@media (max-width: 720px)` | 1 |
+| <a id="u-d9f994f832"></a>L98 | `.system-grid` | `@media (max-width: 720px)` | 2 |
+| <a id="u-739e99922f"></a>L99 | `.system-card` | `@media (max-width: 720px)` | 3 |
+| <a id="u-214aa68cd2"></a>L100 | `.sys-title b` | `@media (max-width: 720px)` | 1 |
+| <a id="u-94777e046a"></a>L101 | `.sys-desc` | `@media (max-width: 720px)` | 1 |
+| <a id="u-2325513f17"></a>L102 | `.sys-meta` | `@media (max-width: 720px)` | 2 |
+| <a id="u-8c5d66f12a"></a>L103 | `.sys-status` | `@media (max-width: 720px)` | 1 |
+| <a id="u-47869dae40"></a>L104 | `.sys-watermark` | `@media (max-width: 720px)` | 2 |
+| <a id="u-84930f88ed"></a>L106 | `.panel` | `@media (max-width: 720px)` | 1 |
+| <a id="u-d8b735de89"></a>L107 | `.panel-head` | `@media (max-width: 720px)` | 3 |
+| <a id="u-6da355f768"></a>L108 | `.panel-title` | `@media (max-width: 720px)` | 1 |
+| <a id="u-cb7fb7cd7d"></a>L109 | `.panel-actions` | `@media (max-width: 720px)` | 1 |
+| <a id="u-2839e3d56a"></a>L110 | `.panel-actions .btn` | `@media (max-width: 720px)` | 1 |
+| <a id="u-6598d420ab"></a>L112 | `.farm-layout, .ranch-layout, .pond-layout, .inn-layout` | `@media (max-width: 720px)` | 3 |
+| <a id="u-73f293f747"></a>L113 | `.farm-side, .ranch-side, .pond-side, .inn-side` | `@media (max-width: 720px)` | 4 |
+| <a id="u-3814c6c3e1"></a>L114 | `.farm-side` | `@media (max-width: 720px)` | 1 |
+| <a id="u-3ea4edb1d2"></a>L115 | `.seeds-panel` | `@media (max-width: 720px)` | 1 |
+| <a id="u-7469f6b92a"></a>L116 | `.farm-board` | `@media (max-width: 720px)` | 1 |
+| <a id="u-cc87b27460"></a>L117 | `.farm-notes` | `@media (max-width: 720px)` | 1 |
+| <a id="u-d3400df0a9"></a>L118 | `.plot-grid` | `@media (max-width: 720px)` | 3 |
+| <a id="u-3693c36f8e"></a>L119 | `.plot` | `@media (max-width: 720px)` | 2 |
+| <a id="u-dfcb39d58f"></a>L120 | `.plot-art::before` | `@media (max-width: 720px)` | 1 |
+| <a id="u-27189fdeb9"></a>L121 | `.plot-art::after` | `@media (max-width: 720px)` | 1 |
+| <a id="u-f05ba4d371"></a>L122 | `.plot-crop .glyph-token` | `@media (max-width: 720px)` | 3 |
+| <a id="u-4f0758b3e5"></a>L123 | `.farm-board-foot, .pond-board-foot, .ranch-board-foot` | `@media (max-width: 720px)` | 4 |
+| <a id="u-06fd6cd9ae"></a>L124 | `.seed-grid` | `@media (max-width: 720px)` | 1 |
+| <a id="u-89db2758e3"></a>L125 | `.seed-card` | `@media (max-width: 720px)` | 1 |
+| <a id="u-165dadfada"></a>L126 | `.seed-copy small` | `@media (max-width: 720px)` | 1 |
+| <a id="u-ffd6d9933b"></a>L127 | `.seeds-foot` | `@media (max-width: 720px)` | 1 |
+| <a id="u-1d50f8b02f"></a>L129 | `.pen-grid` | `@media (max-width: 720px)` | 2 |
+| <a id="u-c87fe57289"></a>L130 | `.pen-card` | `@media (max-width: 720px)` | 1 |
+| <a id="u-65d9b4a0ef"></a>L131 | `.pen-art` | `@media (max-width: 720px)` | 2 |
+| <a id="u-5c2e74c965"></a>L132 | `.pen-art .creature-badge` | `@media (max-width: 720px)` | 3 |
+| <a id="u-8336ba7c6f"></a>L133 | `.ranch-board .panel-head, .pond-board .panel-head, .inn-stage-panel .panel-head` | `@media (max-width: 720px)` | 1 |
+| <a id="u-dad7b2a45d"></a>L135 | `.pond-grid` | `@media (max-width: 720px)` | 3 |
+| <a id="u-5e262e07e5"></a>L136 | `.pond-card` | `@media (max-width: 720px)` | 1 |
+| <a id="u-d6de1aaef5"></a>L137 | `.pond-water` | `@media (max-width: 720px)` | 1 |
+| <a id="u-8c3f801696"></a>L138 | `.pond-actions` | `@media (max-width: 720px)` | 1 |
+| <a id="u-e1ef7fbbb1"></a>L140 | `.inn-stage` | `@media (max-width: 720px)` | 5 |
+| <a id="u-1f6277e886"></a>L141 | `.inn-scene-svg, .inn-stage::after` | `@media (max-width: 720px)` | 1 |
+| <a id="u-5713b59620"></a>L142 | `.inn-stage-head` | `@media (max-width: 720px)` | 2 |
+| <a id="u-97d4c799e5"></a>L143 | `.inn-stage-head b` | `@media (max-width: 720px)` | 1 |
+| <a id="u-c465941d62"></a>L144 | `.inn-slots` | `@media (max-width: 720px)` | 6 |
+| <a id="u-151f37f61e"></a>L145–156 | `.guest-slot:not(.guest-empty)` | `@media (max-width: 720px)` | 10 |
+| <a id="u-9182df637a"></a>L157 | `.guest-bubble` | `@media (max-width: 720px)` | 8 |
+| <a id="u-a66a4089e2"></a>L158 | `.guest-bubble::after` | `@media (max-width: 720px)` | 1 |
+| <a id="u-1b43164afe"></a>L159 | `.guest-order` | `@media (max-width: 720px)` | 2 |
+| <a id="u-eae8d434c5"></a>L160 | `.guest-figure` | `@media (max-width: 720px)` | 4 |
+| <a id="u-043f326a0e"></a>L161 | `.guest-img` | `@media (max-width: 720px)` | 2 |
+| <a id="u-f5625df347"></a>L162 | `.guest-foot` | `@media (max-width: 720px)` | 5 |
+| <a id="u-90361f6c98"></a>L163 | `.guest-empty` | `@media (max-width: 720px)` | 1 |
+| <a id="u-c8d775f439"></a>L164 | `.guest-slot.guest-empty` | `@media (max-width: 720px)` | 3 |
+| <a id="u-c24a2f2477"></a>L165 | `.guest-foot .btn` | `@media (max-width: 720px)` | 1 |
+| <a id="u-ed8ebfb296"></a>L166 | `.menu-grid` | `@media (max-width: 720px)` | 2 |
+| <a id="u-c040355586"></a>L167 | `.menu-item` | `@media (max-width: 720px)` | 1 |
+| <a id="u-8819da1500"></a>L168 | `.menu-copy b` | `@media (max-width: 720px)` | 1 |
+| <a id="u-071241871a"></a>L170 | `.guide-grid` | `@media (max-width: 720px)` | 1 |
+| <a id="u-a63556bdc3"></a>L171 | `.dialog-wrap` | `@media (max-width: 720px)` | 2 |
+| <a id="u-1d51659c9d"></a>L172 | `.dialog` | `@media (max-width: 720px)` | 3 |
+| <a id="u-8ca0886bd7"></a>L173 | `.dialog-head` | `@media (max-width: 720px)` | 1 |
+| <a id="u-4e0fa02b00"></a>L174 | `.dialog-title` | `@media (max-width: 720px)` | 1 |
+| <a id="u-9db81cf77e"></a>L175 | `.dialog-body` | `@media (max-width: 720px)` | 1 |
+| <a id="u-01f5268747"></a>L176 | `.dialog-close` | `@media (max-width: 720px)` | 2 |
+| <a id="u-a9ae11c7f7"></a>L177 | `.loop-strip` | `@media (max-width: 720px)` | 2 |
+| <a id="u-f513702aaa"></a>L178 | `.loop-node` | `@media (max-width: 720px)` | 1 |
+| <a id="u-3661e18dda"></a>L179 | `.guide-actions` | `@media (max-width: 720px)` | 1 |
+| <a id="u-41c3624462"></a>L180 | `.sheet` | `@media (max-width: 720px)` | 1 |
+| <a id="u-89bcca021a"></a>L181 | `.sheet-head` | `@media (max-width: 720px)` | 1 |
+| <a id="u-ce129f5fde"></a>L182 | `.sheet-body` | `@media (max-width: 720px)` | 1 |
+
+#### <a id="u-ff31ec03ba"></a>L185–191 · (文件开头) · 第3部分
+
+超窄手机适配规则（不超过 420px）：压缩顶栏金币字号、把系统入口网格改为单列并调小卡片最小高度与背景水印字号。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-cd3985dbd6"></a>L185–191 | `@media (max-width: 420px)` |  | 5 条子规则 |
+| <a id="u-9da09e2276"></a>L186 | `.top-coin b` | `@media (max-width: 420px)` | 1 |
+| <a id="u-a195bb61e2"></a>L187 | `.system-grid` | `@media (max-width: 420px)` | 1 |
+| <a id="u-771508df0a"></a>L188 | `.system-card` | `@media (max-width: 420px)` | 1 |
+| <a id="u-6b63ccf04a"></a>L189 | `.sys-watermark` | `@media (max-width: 420px)` | 2 |
+| <a id="u-e21735c686"></a>L190 | `.map-head p` | `@media (max-width: 420px)` | 1 |
+
+#### <a id="u-82a4bb3e90"></a>L193–235 · 手机端客栈适配：大字号、不挤压、长栏可横滑、UI 整齐
+
+手机端导航横滑与客栈菜单适配：在窄屏下让左侧导航变为横向可滑按钮条，工作区禁止横向溢出，菜单网格改为单列内滚并放大菜品文字与行高。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-0d4abedfd9"></a>L194–198 | `@media (max-width: 960px)` |  | 3 条子规则 |
+| <a id="u-4dfee81efc"></a>L195 | `.rail-nav` | `@media (max-width: 960px)` | 3 |
+| <a id="u-fc8be09c7c"></a>L196 | `.rail-nav::-webkit-scrollbar` | `@media (max-width: 960px)` | 1 |
+| <a id="u-d0324bde1b"></a>L197 | `.rail-item` | `@media (max-width: 960px)` | 4 |
+| <a id="u-616a69fb47"></a>L199–220 | `@media (max-width: 720px)` |  | 20 条子规则 |
+| <a id="u-8be3bf1532"></a>L200 | `.workspace` | `@media (max-width: 720px)` | 1 |
+| <a id="u-dedb1a7104"></a>L201 | `.topbar` | `@media (max-width: 720px)` | 3 |
+| <a id="u-3e18f76a76"></a>L202 | `.topbar .brand` | `@media (max-width: 720px)` | 1 |
+| <a id="u-529c3085e4"></a>L203 | `.topbar .topbar-actions` | `@media (max-width: 720px)` | 1 |
+| <a id="u-9f5a5526c5"></a>L204 | `.guest-order` | `@media (max-width: 720px)` | 2 |
+| <a id="u-32a1be8e73"></a>L205 | `.menu-grid` | `@media (max-width: 720px)` | 4 |
+| <a id="u-bd434c3330"></a>L206 | `.menu-item` | `@media (max-width: 720px)` | 1 |
+| <a id="u-f4cdedf727"></a>L207 | `.menu-copy b` | `@media (max-width: 720px)` | 1 |
+| <a id="u-fd77f2fc8b"></a>L208 | `.menu-copy em, .menu-copy small, .menu-copy .menu-state` | `@media (max-width: 720px)` | 1 |
+| <a id="u-cd95f9b9a3"></a>L209 | `.menu-note, .batch-note, .batch-idle p, .batch-done p, .rating-line, .rating-facts, .upgrade-req` | `@media (max-width: 720px)` | 1 |
+| <a id="u-622138c3d8"></a>L210 | `.panel-title` | `@media (max-width: 720px)` | 1 |
+| <a id="u-6c060d4751"></a>L211 | `.panel-kicker` | `@media (max-width: 720px)` | 1 |
+| <a id="u-17acbf9e4e"></a>L212 | `.dish-pick` | `@media (max-width: 720px)` | 2 |
+| <a id="u-ed0b00ca75"></a>L213 | `.guest-foot .btn` | `@media (max-width: 720px)` | 1 |
+| <a id="u-9692f827e8"></a>L214 | `.guest-foot .patience` | `@media (max-width: 720px)` | 1 |
+| <a id="u-e0f0b2bfa5"></a>L215 | `.guest-foot .patience b` | `@media (max-width: 720px)` | 1 |
+| <a id="u-ccc636edf0"></a>L216 | `.bag-row .btn, .process-row .btn` | `@media (max-width: 720px)` | 2 |
+| <a id="u-389b67fc59"></a>L217 | `.process-copy b, .bag-copy b` | `@media (max-width: 720px)` | 1 |
+| <a id="u-0c204f2c7f"></a>L218 | `.process-copy small, .bag-copy small` | `@media (max-width: 720px)` | 1 |
+| <a id="u-6b192e59ab"></a>L219 | `.filter-tabs` | `@media (max-width: 720px)` | 2 |
+| <a id="u-048c9d30a6"></a>L222–234 | `@media (max-width: 720px)` |  | 11 条子规则 |
+| <a id="u-21f5400069"></a>L223 | `.lv-grid` | `@media (max-width: 720px)` | 3 |
+| <a id="u-099fda72a0"></a>L224 | `.lv-card` | `@media (max-width: 720px)` | 2 |
+| <a id="u-90b2d71045"></a>L225 | `.lv-title h3` | `@media (max-width: 720px)` | 1 |
+| <a id="u-2613f7e855"></a>L226 | `.lv-sub, .lv-meter span` | `@media (max-width: 720px)` | 1 |
+| <a id="u-ec926f11a4"></a>L227 | `.process-rule-bar` | `@media (max-width: 720px)` | 2 |
+| <a id="u-a233583b96"></a>L228 | `.running-flow` | `@media (max-width: 720px)` | 1 |
+| <a id="u-834954518c"></a>L229 | `.flow-node` | `@media (max-width: 720px)` | 2 |
+| <a id="u-a718d8d440"></a>L230 | `.flow-node b` | `@media (max-width: 720px)` | 1 |
+| <a id="u-11892f9f06"></a>L231 | `.queue-item` | `@media (max-width: 720px)` | 1 |
+| <a id="u-b576685ca9"></a>L232 | `.rec-btns .btn` | `@media (max-width: 720px)` | 2 |
+| <a id="u-5a59b46e27"></a>L233 | `.guest-drink-req` | `@media (max-width: 720px)` | 1 |
+| <a id="u-3f7d59bde6"></a>L235 | `@media (max-width: 430px)` |  | 1 条子规则 |
+| <a id="u-5c1ee8f147"></a>L235 | `.lv-grid` | `@media (max-width: 430px)` | 1 |
+
+### `public/_v024/minigames/pass/farm/css/ui-refresh.css` <a id="f-b549fb529d"></a>
+
+> 界面收口重构覆盖样式表（farm/css/ui-refresh.css）：最后加载的最高优先级覆盖层，统一实现任务/菜单面板头尾固定与清单独立内滚、恢复细金滚动条与滑动提示胶囊、客栈出餐舞台桌面三栏对齐不越底线（1024px 以下改自然文档流）及底注文字完整显示。
+
+- 类型 css · 419 行 · 14,600 字节 · blob `b1d2db6b42` · 解析：postcss · 索引单元 114
+- 引用：[`public/_v024/minigames/pass/farm/css/farm-compact.css`](#f-8787db2a5a)
+
+#### <a id="u-bc230761a3"></a>L1–7 · 界面收口与清单滑动重构（最后加载，统一覆盖旧面板规则）： * 1) 任务模块 / 今日菜单模块：头部固定 + 清单框内独立滚动 + 底部栏…
+
+农庄界面收口重构样式表的头部注释说明：概述该文件作为最后加载层统一覆盖的三件事——任务与菜单面板头尾固定内部独立滚动、客栈三栏舞台对齐不越底线（1024px 以下改自然文档流）以及恢复细金滚动条并加滑动提示。
+
+#### <a id="u-9b73531b4b"></a>L9–46 · ── 1. 细金滚动条（覆盖 farm-compact.css 的全局隐藏规则） ──
+
+细金滚动条恢复规则：针对任务列表、菜单网格与选菜器等滚动容器重新启用细滚动条（覆盖手机紧凑样式里的全局隐藏），并在 WebKit 内核显示 5px 细金滚动条。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-1f4926ba57"></a>L10–14 | `.task-list, .menu-grid, .picker-group, .queue-list, .rec-list, .bag-list` |  | 3 |
+| <a id="u-63a6955d38"></a>L15–24 | `.task-list::-webkit-scrollbar, .menu-grid::-webkit-scrollbar, .picker-group::-webkit-scrollbar, .queue-list::-webkit-scrollbar, .rec-list::-webkit-scrollbar, .bag-list::-webkit-scrollbar` |  | 3 |
+| <a id="u-ff0880c26a"></a>L25–33 | `.task-list::-webkit-scrollbar-track, .menu-grid::-webkit-scrollbar-track, .picker-group::-webkit-scrollbar-track, .queue-list::-webkit-scrollbar-track, .rec-list::-webkit-scrollbar-track, .bag-list::-webkit-scrollbar-track` |  | 2 |
+| <a id="u-2eb843f355"></a>L34–42 | `.task-list::-webkit-scrollbar-thumb, .menu-grid::-webkit-scrollbar-thumb, .picker-group::-webkit-scrollbar-thumb, .queue-list::-webkit-scrollbar-thumb, .rec-list::-webkit-scrollbar-thumb, .bag-list::-webkit-scrollbar-thumb` |  | 2 |
+| <a id="u-feeb4ab3a6"></a>L43–46 | `.task-list::-webkit-scrollbar-thumb:hover, .menu-grid::-webkit-scrollbar-thumb:hover` |  | 1 |
+
+#### <a id="u-aee01e9db2"></a>L48–120 · ── 2. 任务模块（今日庄务）：固定头尾 + 清单独立内滚 ──
+
+任务面板头尾固定内滚规则：定义任务面板为带最大高度的弹性纵向列，固定顶部标题与底部说明，中间任务清单容器独立纵向滚动以吸收多余内容。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-ca137cfe25"></a>L49–56 | `.task-panel` |  | 6 |
+| <a id="u-c9ea144223"></a>L57 | `.task-panel .task-head` |  | 2 |
+| <a id="u-d6b3d06c2a"></a>L58 | `.task-panel .panel-title` |  | 1 |
+| <a id="u-117661eb1d"></a>L59–62 | `.task-panel .task-motto` |  | 7 |
+| <a id="u-542fc9c0ca"></a>L63–74 | `.task-list-wrap` |  | 10 |
+| <a id="u-6f291c41bf"></a>L75–83 | `.task-panel .task-list` |  | 7 |
+| <a id="u-377b76dba3"></a>L84–93 | `.task-list-wrap::after, .menu-list-wrap::after` |  | 9 |
+| <a id="u-aa0e10e443"></a>L94–99 | `.task-panel .task-item` |  | 4 |
+| <a id="u-fe3c0940f1"></a>L100 | `.task-panel .task-copy b` |  | 1 |
+| <a id="u-5bc21263be"></a>L101 | `.task-panel .task-copy small` |  | 1 |
+| <a id="u-7ee0787a2a"></a>L102 | `.task-panel .task-diff` |  | 1 |
+| <a id="u-707ad0cb90"></a>L103–107 | `.task-panel .task-reward` |  | 3 |
+| <a id="u-c25b6020b3"></a>L108–116 | `.task-panel .task-note` |  | 7 |
+| <a id="u-17f7a2b89d"></a>L117–120 | `@media (max-width: 960px)` |  | 2 条子规则 |
+| <a id="u-0004607065"></a>L118 | `.task-panel` | `@media (max-width: 960px)` | 2 |
+| <a id="u-a4bf7c1e4e"></a>L119 | `.task-list-wrap` | `@media (max-width: 960px)` | 1 |
+
+#### <a id="u-529e3b9bc3"></a>L122–212 · ── 3. 今日菜单模块：单列清单行、独立内滚、底部说明栏固定在外 ──
+
+菜单面板内滚收口规则：让菜单面板变为弹性纵向容器且自身不溢出，菜单列表外层 .menu-list-wrap 用细金圆角边框独立包裹并负责固定高度内的滚动。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-9f365c08d9"></a>L123–128 | `.menu-panel` |  | 4 |
+| <a id="u-b179465eeb"></a>L129 | `.menu-panel .panel-head` |  | 1 |
+| <a id="u-10cd4a1ba8"></a>L130–139 | `.menu-list-wrap` |  | 8 |
+| <a id="u-4628f396f1"></a>L140–149 | `.menu-panel .menu-grid` |  | 8 |
+| <a id="u-dfcba7582b"></a>L150–160 | `.menu-panel .menu-item` |  | 9 |
+| <a id="u-9d182726b9"></a>L161 | `.menu-panel .menu-item.is-drink` |  | 1 |
+| <a id="u-22b7740291"></a>L162 | `.menu-panel .menu-glyph` |  | 3 |
+| <a id="u-451e673e18"></a>L163–164 | `.menu-panel .menu-glyph .glyph-token, .menu-panel .menu-glyph.glyph-token` |  | 4 |
+| <a id="u-9337a633d1"></a>L165–174 | `.menu-panel .menu-copy` |  | 8 |
+| <a id="u-94d1d9dbbe"></a>L175–184 | `.menu-panel .menu-copy b` |  | 8 |
+| <a id="u-475317d74d"></a>L185–192 | `.menu-panel .menu-copy .drink-tag` |  | 6 |
+| <a id="u-ab8c7ddd89"></a>L193 | `.menu-panel .menu-copy .dish-special` |  | 2 |
+| <a id="u-3f3981b83f"></a>L194 | `.menu-panel .menu-copy em` |  | 5 |
+| <a id="u-2dc3addab4"></a>L195 | `.menu-panel .menu-state` |  | 4 |
+| <a id="u-fa98a2ee53"></a>L196–203 | `.menu-panel .menu-copy small` |  | 6 |
+| <a id="u-83b02a834a"></a>L204–212 | `.menu-panel .menu-note` |  | 7 |
+
+#### <a id="u-6ebc051ff2"></a>L214–301 · ── 4. 客栈出餐舞台：三栏严格对齐，底部绝不越界（>1024px 桌面/宽屏） ──
+
+宽屏客栈出餐舞台收口规则（大于 1024px）：固定舞台高度 556px 并隐藏溢出，座位容器按三列网格对齐铺满舞台内部区域，保证三栏角色卡片顶部对齐且底部不越过舞台底线。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-796f81e112"></a>L215–220 | `.inn-stage` |  | 4 |
+| <a id="u-b18f3a049f"></a>L221–228 | `.inn-stage .inn-slots` |  | 6 |
+| <a id="u-beaa5c411e"></a>L229–238 | `.inn-stage .guest-slot` |  | 8 |
+| <a id="u-ae067d9bbe"></a>L239–249 | `.inn-stage .guest-bubble` |  | 9 |
+| <a id="u-e7fe2b08fe"></a>L250 | `.inn-stage .guest-name` |  | 1 |
+| <a id="u-06ba6517b4"></a>L251 | `.inn-stage .guest-name b` |  | 1 |
+| <a id="u-34d4447c52"></a>L252 | `.inn-stage .guest-order` |  | 4 |
+| <a id="u-25c7b7a3da"></a>L253 | `.inn-stage .guest-drink-req` |  | 7 |
+| <a id="u-f23f998add"></a>L254–261 | `.inn-stage .dish-picker` |  | 6 |
+| <a id="u-4ee275fcb0"></a>L262–273 | `.inn-stage .picker-group` |  | 10 |
+| <a id="u-db1d1b3f07"></a>L274 | `.inn-stage .picker-group:not(.drink-group)` |  | 1 |
+| <a id="u-cf06c95653"></a>L275–279 | `.inn-stage .picker-group.drink-group` |  | 3 |
+| <a id="u-368dbb1a26"></a>L280 | `.inn-stage .dish-picker-label` |  | 4 |
+| <a id="u-b3863641cb"></a>L281 | `.inn-stage .dish-pick` |  | 4 |
+| <a id="u-2e2ea8be28"></a>L282 | `.inn-stage .dish-picker-empty` |  | 3 |
+| <a id="u-b71f0bc245"></a>L284–291 | `.inn-stage .guest-figure` |  | 6 |
+| <a id="u-d26099a61f"></a>L292 | `.inn-stage .guest-img` |  | 5 |
+| <a id="u-6205a0612c"></a>L293–301 | `.inn-stage .guest-foot` |  | 7 |
+
+#### <a id="u-a297b61d8a"></a>L303–354 · 1024px 及以下（平板/小桌面/手机）：普通文档流包裹卡片，舞台随内容自然增高，永不超底线
+
+1024px 及以下客栈舞台自适应规则：取消固定舞台高度改用自然纵向文档流包裹卡片，背景场景图淡化为底层装饰，座位列表改为普通流式弹性布局使舞台随内容自然增高不超界。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-399f64fbf7"></a>L304–354 | `@media (max-width: 1024px)` |  | 11 条子规则 |
+| <a id="u-5113f5808f"></a>L305–312 | `.view-inn .inn-stage` | `@media (max-width: 1024px)` | 6 |
+| <a id="u-6f0c671d14"></a>L313 | `.view-inn .inn-stage .inn-scene-svg` | `@media (max-width: 1024px)` | 4 |
+| <a id="u-376bea1b02"></a>L314 | `.view-inn .inn-stage-head` | `@media (max-width: 1024px)` | 4 |
+| <a id="u-792ad5af5d"></a>L315–322 | `.view-inn .inn-slots` | `@media (max-width: 1024px)` | 6 |
+| <a id="u-1da3f42b65"></a>L323–337 | `.view-inn .guest-slot:not(.guest-empty)` | `@media (max-width: 1024px)` | 13 |
+| <a id="u-99f9e8f637"></a>L338–348 | `.view-inn .guest-bubble` | `@media (max-width: 1024px)` | 9 |
+| <a id="u-269538bc00"></a>L349 | `.view-inn .guest-bubble::after` | `@media (max-width: 1024px)` | 1 |
+| <a id="u-70e0744fa4"></a>L350 | `.view-inn .guest-figure` | `@media (max-width: 1024px)` | 6 |
+| <a id="u-d3522418eb"></a>L351 | `.view-inn .guest-img` | `@media (max-width: 1024px)` | 2 |
+| <a id="u-abcebb3608"></a>L352 | `.view-inn .guest-foot` | `@media (max-width: 1024px)` | 5 |
+| <a id="u-21484ee7e0"></a>L353 | `.view-inn .guest-slot.guest-empty` | `@media (max-width: 1024px)` | 2 |
+
+#### <a id="u-c0bb768472"></a>L356–360 · ── 5. 加工台与其他清单容器收口 ──
+
+加工队列与仓库清单限高滚动规则：为加工队列列表、记录列表和背包列表设置最大高度并允许内部滚动，防止长清单撑破所在卡片面板。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-634864a002"></a>L357 | `.queue-list` |  | 3 |
+| <a id="u-3f0b4eba24"></a>L358 | `.rec-list` |  | 3 |
+| <a id="u-25aa3a5138"></a>L359 | `.bag-list` |  | 3 |
+| <a id="u-6b824f3b20"></a>L360 | `.process-copy, .rec-copy` |  | 1 |
+
+#### <a id="u-772ab91ebc"></a>L362–365 · 清单滑动明示胶囊
+
+可滚动提示胶囊样式：定义任务面板底部说明栏中的可滑动提示小胶囊 .scroll-mini 的金色文字、圆角描边与不收缩定位。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-eb745decc6"></a>L363 | `.task-panel .task-motto` |  | 4 |
+| <a id="u-8aa232d245"></a>L364 | `.task-panel .task-motto span` |  | 4 |
+| <a id="u-668a9e0799"></a>L365 | `.scroll-mini` |  | 8 |
+
+#### <a id="u-ee39f34e58"></a>L366–368 · 加工台系统卡色调
+
+加工台系统入口卡色调：为总览页系统入口卡中 tone-process 变体指定暖棕金渐变背景与金色图标色，区分于其他玩法入口。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-3d23d6ed6d"></a>L367 | `.system-card.tone-process` |  | 1 |
+| <a id="u-d9178fcd86"></a>L368 | `.system-card.tone-process .sys-icon` |  | 1 |
+
+#### <a id="u-dfac4e2c0f"></a>L370–384 · ── 终极收口修正：面板自身永不硬裁、永不被 flex 压缩；固定高度只给内部清单滚动框 ──
+
+面板永不硬裁修正规则：取消任务与菜单面板自身的固定最大高度和硬裁剪（overflow 改 visible 且禁止 flex 压缩），把固定高度只交给内部清单滚动框并按桌面/窄屏分别设定最小或固定滚动高度。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-9005677a20"></a>L371 | `.task-panel` |  | 2 |
+| <a id="u-994bc1233c"></a>L372 | `.menu-panel` |  | 5 |
+| <a id="u-09f2628ec5"></a>L373 | `.menu-list-wrap` |  | 2 |
+| <a id="u-cd0f407657"></a>L374 | `.menu-panel .menu-grid` |  | 2 |
+| <a id="u-854aa798fa"></a>L376–380 | `@media (min-width: 961px)` |  | 3 条子规则 |
+| <a id="u-5dc635b6d5"></a>L378 | `.task-panel` | `@media (min-width: 961px)` | 3 |
+| <a id="u-5ce7a500e9"></a>L379 | `.task-list-wrap` | `@media (min-width: 961px)` | 2 |
+| <a id="u-a55e4d59a0"></a>L381–384 | `@media (max-width: 960px)` |  | 2 条子规则 |
+| <a id="u-f2c99c0b01"></a>L382 | `.task-panel` | `@media (max-width: 960px)` | 2 |
+| <a id="u-cd19e49de3"></a>L383 | `.task-list-wrap` | `@media (max-width: 960px)` | 2 |
+
+#### <a id="u-73112b3752"></a>L386–393 · 客人姓名不被徽章挤成竖排；偏好与徽章整齐排列
+
+客人姓名换行与徽章对齐规则：允许客人姓名区域在窄屏合理折行但名字本体保持单行不换，统一老饕徽章间距，并在 1024px 以下微调标签字号。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-030ff2741c"></a>L387 | `.guest-name` |  | 3 |
+| <a id="u-8c3b37ac04"></a>L388 | `.guest-name b` |  | 3 |
+| <a id="u-44677f07ce"></a>L389 | `.guest-name .gourmet-badge` |  | 1 |
+| <a id="u-0a29df082f"></a>L390–393 | `@media (max-width: 1024px)` |  | 2 条子规则 |
+| <a id="u-98f1e8cea8"></a>L391 | `.view-inn .guest-name span` | `@media (max-width: 1024px)` | 2 |
+| <a id="u-76481c2995"></a>L392 | `.view-inn .guest-name .gourmet-badge` | `@media (max-width: 1024px)` | 2 |
+
+#### <a id="u-bc4b1fe1c9"></a>L395–397 · 菜单底部说明栏与卡片底边留 10px 内边距，干净收口不贴边
+
+菜单底部说明留白收口：给菜单面板底部加 10px 内边距并让菜单底部说明栏背景透明、自然流式排布，与卡片底边留出干净间距。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-1be6eade6a"></a>L396 | `.menu-panel` |  | 1 |
+| <a id="u-999f55af0f"></a>L397 | `.menu-panel .menu-note` |  | 3 |
+
+#### <a id="u-32f0c5c048"></a>L399–405 · 任务模块清单框固定高度内滚（不依赖左栏拉伸、不裁底部）
+
+任务清单独立固定内滚规则：取消任务面板固定高度限制、让主视觉网格顶部对齐，把任务清单框固定为 236px（手机 228px）独立滚动，不依赖左栏拉伸。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-ce46a85653"></a>L400 | `.hero-grid` |  | 1 |
+| <a id="u-1b7fec946e"></a>L401 | `.task-panel` |  | 3 |
+| <a id="u-bbdf4b6435"></a>L402 | `.task-list-wrap` |  | 2 |
+| <a id="u-3bfa676abe"></a>L403–405 | `@media (max-width: 960px)` |  | 1 条子规则 |
+| <a id="u-1f982c3670"></a>L404 | `.task-list-wrap` | `@media (max-width: 960px)` | 1 |
+
+#### <a id="u-e1eedda5cf"></a>L407–419 · 底注说明文本取消一切旧高度/行数截断，自然完整显示并由面板包裹
+
+底部说明文字完整显示规则：取消菜单底部说明和任务底部说明的一切高度上限、行数截断与省略号，使其自然换行完整显示并由外层卡片包裹。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-26278fa8c0"></a>L408–419 | `.menu-panel .menu-note, .task-panel .task-note` |  | 10 |
+
+### `public/_v024/minigames/pass/farm/styles.css` <a id="f-43be2680e5"></a>
+
+> 独立农庄页样式总入口（farm/styles.css）：仅由 12 条带 ?v=20261229-55 版本参数的 @import 组成，按顺序引入基础、各子页面、响应式、紧凑布局和最后覆盖的 ui-refresh 样式文件。
+
+- 类型 css · 12 行 · 550 字节 · blob `9e2182212e` · 解析：postcss · 索引单元 13
+- 被引用：[`public/_v024/minigames/pass/farm/index.html`](04-frontend-html.md#f-9b1cdd7149)、[`tools/sync-farm.mjs`](10-deploy-meta.md#f-d3c24d9802)
+
+#### <a id="u-41b24a3cae"></a>L1–12 · (文件开头)
+
+独立农庄页样式入口文件 styles.css：通过 @import 按顺序加载 base、overview、farm、ranch、pond、inn、overlays、friends、process、responsive、farm-compact 以及最后覆盖用的 ui-refresh 样式表（均带统一缓存版本参数）。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-69048759cf"></a>L1 | `@import url('css/base.css?v=20261229-55')` |  |  |
+| <a id="u-f6b33ff3de"></a>L2 | `@import url('css/overview.css?v=20261229-55')` |  |  |
+| <a id="u-760425ed7d"></a>L3 | `@import url('css/farm.css?v=20261229-55')` |  |  |
+| <a id="u-1dad208002"></a>L4 | `@import url('css/ranch.css?v=20261229-55')` |  |  |
+| <a id="u-11f2f5fac9"></a>L5 | `@import url('css/pond.css?v=20261229-55')` |  |  |
+| <a id="u-1b22cb0081"></a>L6 | `@import url('css/inn.css?v=20261229-55')` |  |  |
+| <a id="u-1741c7b588"></a>L7 | `@import url('css/overlays.css?v=20261229-55')` |  |  |
+| <a id="u-ba8126ca9b"></a>L8 | `@import url('css/friends.css?v=20261229-55')` |  |  |
+| <a id="u-98ebb275f0"></a>L9 | `@import url('css/process.css?v=20261229-55')` |  |  |
+| <a id="u-2c19edb656"></a>L10 | `@import url('css/responsive.css?v=20261229-55')` |  |  |
+| <a id="u-8ebbb46ddd"></a>L11 | `@import url('css/farm-compact.css?v=20261229-55')` |  |  |
+| <a id="u-931cef5475"></a>L12 | `@import url('css/ui-refresh.css?v=20261229-55')` |  |  |
 
 ### `public/_v024/minigames/pass/market.css` <a id="f-dfdbc2d1e1"></a>
 
@@ -1163,56 +2836,64 @@
 
 ### `public/_v024/minigames/pass/showcase.css` <a id="f-3ebf5c792a"></a>
 
-> 公开展示页 `showcase.html` 的样式表，含字体声明、跟随系统的明暗配色和居中的展示布局。检视器样式另在 `card-viewer.css`。
+> 公开展示页样式表（showcase.css）：为独立公开分享页面定义深色背景与金色主题变量、最大宽 980px 居中容器与品牌页眉页脚、左右双列展示卡片网格（卡面大图区与右侧信息/操作列）以及移动端单列响应式布局和加载/错误提示样式。
 
-- 类型 css · 36 行 · 3,868 字节 · blob `e319c874bf` · 解析：postcss · 索引单元 33
+- 类型 css · 61 行 · 4,037 字节 · blob `4a4515cef1` · 解析：postcss · 索引单元 42
 - 被引用：[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)
-- 引用：[`public/_v024/minigames/pass/fonts/print-latin.woff2`](04-frontend-html.md#f-2b6f18994a)、[`public/_v024/minigames/pass/fonts/print-narrow.woff2`](04-frontend-html.md#f-4dd4c61e8b)、[`public/_v024/minigames/pass/fonts/print-sc.woff2`](04-frontend-html.md#f-81ecbd5067)、[`public/_v024/minigames/pass/fonts/yyz-serif.woff2`](04-frontend-html.md#f-7398ebf86a)、[`public/_v024/minigames/pass/showcase.html`](04-frontend-html.md#f-10efc68906)
 
-#### <a id="u-e6d64c2c6d"></a>L1–36 · 公开展示页（showcase.html），明暗跟随系统。Pass Print 等字体给立体卡背的印刷字用。
+#### <a id="u-479d080198"></a>L1–61 · (文件开头)
 
-公开展示页的全部样式：四种印刷字体的声明；明暗两组颜色变量跟随系统；页眉、居中的展示卡（卡面带品质色光晕）、头像与说明文字和两个按钮。
+公开分享展示页样式表 showcase.css：定义深色主题变量与背景、居中内容外壳（品牌页眉与页脚）、展示卡片的双列网格（左侧大卡面与右侧玩家头像/卡名/品质款式/钢印磨损详情及按钮组），并适配窄屏手机单列布局。
 
 | 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
 |---|---|---|---|
-| <a id="u-bd798c9e25"></a>L2 | `@font-face` |  | 4 条子规则 |
-| <a id="u-965dd0aa91"></a>L3 | `@font-face` |  | 4 条子规则 |
-| <a id="u-ece68c1ba2"></a>L4 | `@font-face` |  | 4 条子规则 |
-| <a id="u-828a8d7f6b"></a>L5 | `@font-face` |  | 4 条子规则 |
-| <a id="u-b9d1a0f9d8"></a>L6 | `:root` |  | 7 |
-| <a id="u-44434ad612"></a>L7–9 | `@media (prefers-color-scheme: dark)` |  | 1 条子规则 |
-| <a id="u-8670cb67fd"></a>L8 | `:root` | `@media (prefers-color-scheme: dark)` | 6 |
-| <a id="u-969bec16ff"></a>L10 | `*` |  | 1 |
-| <a id="u-3124fc06e1"></a>L11 | `body` |  | 7 |
-| <a id="u-dcdf570e7d"></a>L12 | `.showcase-shell` |  | 3 |
-| <a id="u-f93829c2c3"></a>L13 | `.showcase-brand` |  | 4 |
-| <a id="u-995a38a4fa"></a>L14 | `.showcase-brand a` |  | 3 |
-| <a id="u-312276e534"></a>L15 | `.showcase-mark` |  | 4 |
-| <a id="u-47e8204ecc"></a>L16 | `.showcase-label` |  | 4 |
-| <a id="u-ffb84fb50f"></a>L17 | `.showcase-content` |  | 4 |
-| <a id="u-b3ea19108a"></a>L18–19 | `.showcase-loading, .showcase-error` |  | 3 |
-| <a id="u-2918a6e464"></a>L20 | `.showcase-error strong` |  | 4 |
-| <a id="u-1adea5141e"></a>L21 | `.showcase-card` |  | 5 |
-| <a id="u-48c42d313a"></a>L22–23 | `.showcase-card p, .showcase-card h1` |  | 1 |
-| <a id="u-0de6cba648"></a>L24 | `.showcase-art` |  | 11 |
-| <a id="u-eba4bda97d"></a>L25 | `.showcase-art:hover` |  | 1 |
-| <a id="u-f55efaa859"></a>L26 | `.showcase-art img` |  | 4 |
-| <a id="u-ae7b96114e"></a>L27 | `.showcase-kicker` |  | 5 |
-| <a id="u-54a1fe2b14"></a>L28 | `.avatar` |  | 11 |
-| <a id="u-7fa96c6c77"></a>L29 | `.avatar img` |  | 5 |
-| <a id="u-e4c1172800"></a>L30 | `.showcase-card h1` |  | 2 |
-| <a id="u-c48ace8a06"></a>L31 | `.showcase-details` |  | 5 |
-| <a id="u-0c65e153f2"></a>L32 | `.showcase-details b` |  | 1 |
-| <a id="u-8ceb0f0800"></a>L33 | `.showcase-details > *` |  | 1 |
-| <a id="u-066a7a47ce"></a>L34 | `.showcase-actions` |  | 3 |
-| <a id="u-fc0aa2f979"></a>L35 | `.showcase-button` |  | 11 |
-| <a id="u-cc32e031fb"></a>L36 | `.showcase-button.secondary` |  | 4 |
+| <a id="u-ab19bd7e3c"></a>L1–10 | `:root` |  | 8 |
+| <a id="u-b8ba3685aa"></a>L11 | `*` |  | 1 |
+| <a id="u-06f654d3d7"></a>L12 | `html, body` |  | 2 |
+| <a id="u-0528ed2d8d"></a>L13–18 | `body` |  | 4 |
+| <a id="u-0bc1f98ff7"></a>L19 | `.showcase-shell` |  | 3 |
+| <a id="u-347001ae5e"></a>L20 | `.showcase-brand` |  | 6 |
+| <a id="u-38233fdb9d"></a>L21 | `.showcase-mark` |  | 8 |
+| <a id="u-799e931ec3"></a>L22 | `.showcase-mark span` |  | 8 |
+| <a id="u-8243aecf8f"></a>L23 | `.showcase-label` |  | 4 |
+| <a id="u-57f28dbd64"></a>L24 | `.showcase-content` |  | 1 |
+| <a id="u-1a602c37bf"></a>L25 | `.showcase-loading, .showcase-error` |  | 2 |
+| <a id="u-729614263e"></a>L26 | `.showcase-error strong` |  | 4 |
+| <a id="u-43efca56df"></a>L27–36 | `.showcase-card` |  | 8 |
+| <a id="u-5331d433fe"></a>L37 | `.showcase-copy` |  | 1 |
+| <a id="u-cc0ea83cc4"></a>L38 | `.showcase-kicker` |  | 4 |
+| <a id="u-af812a54d6"></a>L39 | `.showcase-copy h1` |  | 5 |
+| <a id="u-2ed151b8d5"></a>L40 | `.showcase-copy p` |  | 5 |
+| <a id="u-aae026eaa5"></a>L41 | `.showcase-details` |  | 6 |
+| <a id="u-a9f0ad02b9"></a>L42 | `.showcase-details span` |  | 2 |
+| <a id="u-42411f42ed"></a>L43 | `.showcase-owner` |  | 3 |
+| <a id="u-df3b65976a"></a>L44 | `.showcase-owner b` |  | 2 |
+| <a id="u-6911436b70"></a>L45 | `.showcase-actions` |  | 4 |
+| <a id="u-dbc3115511"></a>L46 | `.showcase-button` |  | 9 |
+| <a id="u-d5973d3764"></a>L47 | `.showcase-button.secondary` |  | 4 |
+| <a id="u-90d15a59f2"></a>L48 | `.showcase-art` |  | 2 |
+| <a id="u-5be57b6c90"></a>L49 | `.showcase-art-frame` |  | 7 |
+| <a id="u-b07fd82556"></a>L50 | `.showcase-art-frame img` |  | 4 |
+| <a id="u-d90b2f771e"></a>L51 | `.showcase-footer` |  | 6 |
+| <a id="u-a2107bf704"></a>L52–58 | `@media (max-width: 680px)` |  | 5 条子规则 |
+| <a id="u-ffc7bf0122"></a>L53 | `.showcase-shell` | `@media (max-width: 680px)` | 1 |
+| <a id="u-db36391fb3"></a>L54 | `.showcase-brand` | `@media (max-width: 680px)` | 3 |
+| <a id="u-20f259862e"></a>L55 | `.showcase-card` | `@media (max-width: 680px)` | 3 |
+| <a id="u-ec98344f74"></a>L56 | `.showcase-art` | `@media (max-width: 680px)` | 1 |
+| <a id="u-2645af4758"></a>L57 | `.showcase-art-frame` | `@media (max-width: 680px)` | 1 |
+| <a id="u-9a8e2d9281"></a>L59 | `.ostars-1` |  | 1 |
+| <a id="u-8f80ee6f9d"></a>L59 | `.ostars-2` |  | 1 |
+| <a id="u-f71da1ec65"></a>L59 | `.ostars-3` |  | 1 |
+| <a id="u-794facaeae"></a>L60 | `.ostars-4` |  | 1 |
+| <a id="u-da2e486ef7"></a>L60 | `.ostars-5` |  | 1 |
+| <a id="u-3ae109c6bf"></a>L60 | `.ostars-6` |  | 1 |
+| <a id="u-2ca721ad72"></a>L61 | `.showcase-details b` |  | 3 |
 
 ### `public/_v024/minigames/pass/style.css` <a id="f-a56c69a095"></a>
 
-> 「缘缘庄通行证」主界面的基础样式表，只被 `index.html` 引入，其后由 `market.css`、`ui.css`、`draw.css` 等补充或覆盖；公开展示页和 3D 检视器各有自己的样式文件。前半部分定义明暗两套配色变量和镭射渐变 `--foil`，以及表单、按钮、顶栏、公告、小卡片 `.pass-tile`、图鉴、弹窗与提示的基础样式。后半部分是主界面锁定滚动的布局、全屏按钮、手机与横屏适配，以及图鉴和个人展示面板。抽卡页样式在 `draw.css`，不在这里。
+> 主界面基础样式表（style.css）：游戏主应用最先加载的核心样式——定义深色与浅色主题变量和镭射渐变 --foil、表单按钮/卡片格子/图鉴网格/弹窗提示的基础样式，以及整屏锁定外壳布局、顶栏、个人展示面板和新增的官方星级与隐藏款角标样式规则。
 
-- 类型 css · 1,006 行 · 32,520 字节 · blob `75aee13676` · 解析：postcss · 索引单元 342
+- 类型 css · 1,081 行 · 38,021 字节 · blob `37e59508dc` · 解析：postcss · 索引单元 399
 - 被引用：[`public/_v024/minigames/pass/farm.css`](#f-64792203d4)、[`public/_v024/minigames/pass/index.html`](04-frontend-html.md#f-25dac52eed)、[`public/_v024/minigames/pass/ui.css`](#f-bcb1fd8276)
 
 #### <a id="u-003a1fb057"></a>L1–88 · (文件开头)
@@ -1688,6 +3369,69 @@ v6.1 样式（下半）：自定义展示弹窗的选项行 `.showcase-option`�
 | <a id="u-95f4d2f5dc"></a>L1004 | `.delete-guest-target span` |  | 2 |
 | <a id="u-9d0536c121"></a>L1005 | `.delete-guest-target strong` |  | 3 |
 | <a id="u-63ca0cff76"></a>L1006 | `.delete-guest-target small` |  | 2 |
+
+#### <a id="u-b49c2ea22d"></a>L1008–1080 · v54 official stars / hidden card UI badges (scoped additive rules)
+
+主样式表新增补丁段（v54 官方星级与隐藏款规则）：定义攻略页水印大字符样式、图鉴三形态网格的居中排版规则以及隐藏款专属徽章与卡片样式的补充 CSS。
+
+| 位置 | 选择器 / @规则 | 所在上下文 | 声明数 |
+|---|---|---|---|
+| <a id="u-bd462f4a05"></a>L1009–1020 | `.guide-slide-glyph` |  | 12 |
+| <a id="u-a998b321c4"></a>L1021 | `body.game-open.theme-dark .guide-slide-glyph` |  | 1 |
+| <a id="u-89f8a9c414"></a>L1022 | `.dex-forms[data-count="3"]` |  | 1 |
+| <a id="u-3a3ce5c2fe"></a>L1023 | `.dex-forms[data-count="3"] > .dex-form:last-child:nth-child(odd)` |  | 4 |
+| <a id="u-74ea3cfa42"></a>L1024 | `.ostars-1` |  | 1 |
+| <a id="u-41b1bfefbf"></a>L1025 | `.ostars-2` |  | 1 |
+| <a id="u-1f65ca1b2e"></a>L1026 | `.ostars-3` |  | 1 |
+| <a id="u-2d1ca82e87"></a>L1027 | `.ostars-4` |  | 1 |
+| <a id="u-4266383ad1"></a>L1028 | `.ostars-5` |  | 1 |
+| <a id="u-20d78dce74"></a>L1029 | `.ostars-6` |  | 1 |
+| <a id="u-bfa38c4bb3"></a>L1030 | `.ostars-hidden` |  | 1 |
+| <a id="u-2f328941ac"></a>L1031 | `body.theme-light .ostars-1` |  | 1 |
+| <a id="u-17fc96ffa9"></a>L1032 | `body.theme-light .ostars-2` |  | 1 |
+| <a id="u-7a65809a34"></a>L1033 | `body.theme-light .ostars-3` |  | 1 |
+| <a id="u-09c92cec72"></a>L1034 | `body.theme-light .ostars-4` |  | 1 |
+| <a id="u-03b74abc72"></a>L1035 | `body.theme-light .ostars-5` |  | 1 |
+| <a id="u-bd1e944d28"></a>L1036 | `body.theme-light .ostars-6` |  | 1 |
+| <a id="u-bd8b5677ea"></a>L1037 | `body.theme-light .ostars-hidden` |  | 1 |
+| <a id="u-2d2a3ee632"></a>L1038–1042 | `.stage-chip, .dex-stage-chip` |  | 12 |
+| <a id="u-4e8a10a179"></a>L1043 | `.sc-stage-1` |  | 3 |
+| <a id="u-3414d08517"></a>L1044 | `.sc-stage-2` |  | 4 |
+| <a id="u-582f021f39"></a>L1045 | `.sc-stage-3` |  | 3 |
+| <a id="u-859a5fb566"></a>L1046 | `.sc-stage-4` |  | 3 |
+| <a id="u-63d71747a8"></a>L1047 | `.tile-tags` |  | 8 |
+| <a id="u-f700df10bf"></a>L1048 | `.tile-tags .tag-new` |  | 4 |
+| <a id="u-3600012c38"></a>L1049 | `.pass-tile .tile-stars` |  | 4 |
+| <a id="u-c7f922dcf9"></a>L1050 | `.pass-tile .tile-stars b` |  | 3 |
+| <a id="u-131ca6ab70"></a>L1051 | `.tile-stage-txt` |  | 3 |
+| <a id="u-df99eed8be"></a>L1052 | `.tile-style-txt` |  | 5 |
+| <a id="u-220b2bbde8"></a>L1053 | `.dex-stage-chip` |  | 6 |
+| <a id="u-8cb5db02ca"></a>L1054 | `.tier-dot` |  | 6 |
+| <a id="u-61b75f50c8"></a>L1055 | `.td-common` |  | 1 |
+| <a id="u-5f436534a7"></a>L1056 | `.td-rare` |  | 1 |
+| <a id="u-67cf354018"></a>L1057 | `.td-epic` |  | 1 |
+| <a id="u-8752853f96"></a>L1058 | `.td-legendary` |  | 1 |
+| <a id="u-46be09ba6e"></a>L1059 | `.td-ultimate` |  | 1 |
+| <a id="u-56911644fc"></a>L1060 | `.dex-hidden-badges` |  | 4 |
+| <a id="u-1b777d17ca"></a>L1061 | `.dex-hidden-badge` |  | 7 |
+| <a id="u-c91dd95d4a"></a>L1062 | `.dex-hidden-badge.crimson` |  | 2 |
+| <a id="u-bd11074ec5"></a>L1063 | `.dex-hidden-badge.prism` |  | 2 |
+| <a id="u-6953875196"></a>L1064 | `.dex-core-tag` |  | 10 |
+| <a id="u-ea29143c69"></a>L1065 | `.pass-tile.hidden-style.hidden-crimson` |  | 1 |
+| <a id="u-97d40f722e"></a>L1066 | `.pass-tile.hidden-style.hidden-prism` |  | 1 |
+| <a id="u-8d748606c5"></a>L1068 | `.pass-tile .art` |  | 1 |
+| <a id="u-635139efb9"></a>L1069 | `.pass-tile .tile-tags` |  | 10 |
+| <a id="u-1c71433d48"></a>L1070 | `.pass-tile .tile-tags .tag-new` |  | 2 |
+| <a id="u-c93a910da9"></a>L1071 | `.pass-tile .tile-stars` |  | 4 |
+| <a id="u-95be5992eb"></a>L1072 | `.pass-tile .tile-stage-txt` |  | 3 |
+| <a id="u-2902706dbf"></a>L1073 | `.badge.rarity.ostars-1, .badge.rarity.ostars-2, .badge.rarity.ostars-3, .badge.rarity.ostars-4, .badge.rarity.ostars-5, .badge.rarity.ostars-6` |  | 1 |
+| <a id="u-9420f0faa8"></a>L1074 | `.dex-face` |  | 2 |
+| <a id="u-f3a1ca85c5"></a>L1075 | `.dex-face .dex-stage-chip` |  | 4 |
+| <a id="u-9d98f96294"></a>L1076 | `.dex-hidden-badges` |  | 3 |
+| <a id="u-fc1d94fe8d"></a>L1077 | `.dex-hidden-badge` |  | 4 |
+| <a id="u-069610d640"></a>L1078 | `.dex-hidden-badge.crimson` |  | 2 |
+| <a id="u-e91c1b1859"></a>L1079 | `.dex-hidden-badge.prism` |  | 2 |
+| <a id="u-d9db161dd0"></a>L1080 | `.dex-core-tag` |  | 8 |
 
 ### `public/_v024/minigames/pass/ui.css` <a id="f-bcb1fd8276"></a>
 
