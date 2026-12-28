@@ -2,11 +2,16 @@
  * 账号测试：游客、绑定、换新存档时缘元不凭空变多，以及昵称头像、款式、磨损和钢印号的分布。npm test 运行。
  */
 import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { after, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
 import Database from 'better-sqlite3';
+
+const runFile = promisify(execFile);
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ark-account-'));
 process.env.ARK_DB_PATH = path.join(dir, 'test.sqlite');
@@ -119,18 +124,37 @@ test('磨损：素面单抽偏旧，连抽成色更好，两种都覆盖全部�
   for (const list of [single, many]) assert.ok(list.some((wear) => wear < 0.07) && list.some((wear) => wear > 0.95) && list.every((wear) => wear >= 0 && wear <= 1));
 });
 
-test('六星：每张五星卡都有红色和白色棱彩两张六星卡，素材齐全，概率从二星里扣', () => {
+test('卡池：活跃池为官方 :1/:2 形态、135 个五星、旧 :3/:4 软退役保留解析且不进池', () => {
   const all = getPoolKeys(0);
   const six = all.filter((key) => getCard(key).rarity === 'ultimate');
   const five = all.filter((key) => getCard(key).rarity === 'legendary');
-  assert.equal(five.length, 139);
-  assert.deepEqual(six.toSorted(), five.flatMap((key) => [key.replace(/:2$/, ':3'), key.replace(/:2$/, ':4')]).toSorted());
-  assert.ok(six.every((key) => getCard(key).prism === key.endsWith(':4') && getCard(key).face && getCard(key).art));
-  assert.equal(new Set(all.map((key) => getCard(key).face)).size, all.length);
-  assert.equal(getCard('char_002_amiya:3').face.includes('/0785_'), true); // 早先的六星卡编号不变
-  const near = (series, expected) => buildPool({}, series).weights.forEach((weight, tier) => assert.ok(Math.abs(weight - expected[tier]) < 1e-9, `${series} ${tier} ${weight}`));
-  near(0, [0.731, 0.21, 0.045, 0.012, 0.002]);
-  for (const series of new Set(all.map((key) => getCard(key).number))) near(series, [0.6995, 0.27, 0.0275, 0.0025, 0.0005]);
+  assert.equal(all.length, 784);
+  assert.equal(five.length, 135);
+  assert.equal(six.length, 0);
+  assert.ok(all.every((key) => Number(key.split(':')[1]) <= 2));
+  for (const key of ['char_002_amiya:3', 'char_002_amiya:4']) {
+    const legacy = getCard(key);
+    assert.ok(legacy && legacy.retired === true && legacy.rarity === 'ultimate');
+    assert.ok(legacy.face && legacy.art && !all.includes(key));
+  }
+  assert.ok(all.every((key) => getCard(key).face && getCard(key).art));
+
+  // 普通池 ultimate 权重为 0；系列池缺失的稀有度档位权重为 0，其余保持基础权重
+  const mixed = buildPool({}, 0).weights;
+  [0.733, 0.21, 0.045, 0.012, 0].forEach((expected, tier) => assert.ok(Math.abs(mixed[tier] - expected) < 1e-9, `mixed ${tier} ${mixed[tier]}`));
+  const base = [0.7, 0.27, 0.0275, 0.0025];
+  for (const series of new Set(all.map((key) => getCard(key).number))) {
+    const tiers = getPoolKeys(series).map((key) => TIERS.indexOf(getCard(key).rarity));
+    const expected = base.map((weight, tier) => (tiers.includes(tier) ? weight : 0)).concat(0);
+    const weights = buildPool({}, series).weights;
+    expected.forEach((value, tier) => assert.ok(Math.abs(weights[tier] - value) < 1e-9, `series ${series} tier ${tier} ${weights[tier]}`));
+  }
+});
+
+test('抽卡合并离线回归：tests/test-draw-merge-offline.mjs 全部通过', async () => {
+  const script = fileURLToPath(new URL('../tests/test-draw-merge-offline.mjs', import.meta.url));
+  const { stdout } = await runFile(process.execPath, [script], { timeout: 120_000, maxBuffer: 16 * 1024 * 1024 });
+  assert.ok(stdout.includes('"ok": true'), stdout.slice(-1200));
 });
 
 test('特殊款式：约一成概率，四种均等，磨损偏低且不超过 50%', () => {
